@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-25",
+  "original_files": {
+    "x3.xem": {
+      "sha256": "bab3bc6cdee8be51f53993aa2722d04c5e9121d49a4afae2e79d7774564bfed0",
+      "unchanged": true
+    },
+    "xcorona.xem": {
+      "sha256": "4aa8e4c0ecd44e075ec6db02425a936059e78436b1feace6c8534f23fd11cb48",
+      "unchanged": true
+    },
+    "xcorona_x64.xem": {
+      "sha256": "4c5cf9b85fb0b4b9518df837f4d12243881b294353b874bc13a4449dc65ee507",
+      "unchanged": true
+    },
+    "xnina.xem": {
+      "sha256": "00e7ef9b39996596022b1e365f14aa18a3c5a4e4819fad062eecb1c7dbf7fa09",
+      "unchanged": true
+    }
+  },
+  "instruction_reports": 8,
+  "encoded_string_reports": 8,
+  "raw_text_cpuid_matches_listing": true,
+  "vendor_tables_verified": true,
+  "encoded_driver_paths_verified": true,
+  "qemu_false_match_checked": true,
+  "confirmed_vm_rejection_callsite": false,
+  "patch_created": false,
+  "native_game_or_driver_executed": false,
+  "arm64_driver_available": false,
+  "vm_runtime_test_performed": false,
+  "user_reported_prior_success": {
+    "vm": "UTM",
+    "guest_os_architecture": "ARM64",
+    "xigncode": "previously patched build",
+    "independently_reproduced": false,
+    "comparison_copy_available": false,
+    "reported_loss_reason": "BEST deleted the patched files"
+  },
+  "driver_context_followup": {
+    "report": "driver-callers/x3.xem.ghidra.txt",
+    "function_va": "0x10033c23",
+    "immediate_driver_open_failure_gate_found_in_this_function": false,
+    "driver_optional_gameplay_proven": false
+  }
+}

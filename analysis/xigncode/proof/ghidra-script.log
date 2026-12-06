@@ -1,0 +1,19 @@
+2026-11-24 17:25:34 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\BINS_155_1033.bin.ghidra.txt  
+2026-11-24 17:25:56 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\xcorona.xem.ghidra.txt  
+2026-11-24 17:28:03 INFO  FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\xcorona.xem.revision-search.txt  
+2026-11-24 17:28:06 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\xcorona.xem.ghidra.txt  
+2026-11-24 17:29:18 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-themida-stage1.bin.ghidra.txt  
+2026-11-24 17:29:21 INFO  FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-themida-stage1.bin.revision-search.txt  
+2026-11-24 17:30:44 INFO  OverlayHostStage.java> Applied decoded bytes in Ghidra memory only; source bytes unchanged  
+2026-11-24 17:31:27 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-full-stage1-view.bin.ghidra.txt  
+2026-11-24 17:31:29 INFO  FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-full-stage1-view.bin.revision-search.txt  
+2026-11-24 17:31:54 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\xcorona.xem.ghidra.txt  
+2026-11-24 17:32:35 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-full-stage1-view.bin.ghidra.txt  
+2026-11-24 17:32:51 INFO  XigncodeReport.java> Evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\xcorona.xem.ghidra.txt  
+2026-11-24 17:33:53 INFO  TraceHostStage.java> Static reachability written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-reachable.txt  
+2026-11-25 16:12:01 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-emulation.txt  
+2026-11-25 16:13:45 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-emulation.txt  
+2026-11-25 16:17:17 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-emulation.txt  
+2026-11-25 16:19:01 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-emulation.txt  
+2026-11-25 16:20:48 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-clock-model.txt  
+2026-11-25 16:23:47 INFO  EmulateHostDispatch.java> Emulation evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\proof\host-stage1-clock-model.txt  

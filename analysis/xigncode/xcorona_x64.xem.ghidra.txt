@@ -1,0 +1,427 @@
+Program: xcorona_x64.xem
+Language: x86:LE:64:default
+Image base: 180000000
+Executable SHA256: 4c5cf9b85fb0b4b9518df837f4d12243881b294353b874bc13a4449dc65ee507
+BLOCK Headers 180000000-1800003ff exec=false
+BLOCK .text 180001000-180029fff exec=true
+BLOCK .rdata 18002a000-180036fff exec=false
+BLOCK .data 180037000-180038fff exec=false
+BLOCK .pdata 180039000-18003bfff exec=false
+BLOCK .rsrc 18003c000-18062bfff exec=false
+BLOCK .reloc 18062c000-18062cfff exec=false
+BLOCK .vlizer 18062d000-180a48fff exec=true
+BLOCK tdb ff00000000-ff0000184f exec=false
+ENTRY 1800037c0 [FUN_1800037c0]
+ENTRY 180007fe4 [entry]
+IMPORT KERNEL32.DLL::CloseHandle
+IMPORT KERNEL32.DLL::SizeofResource
+IMPORT KERNEL32.DLL::LockResource
+IMPORT KERNEL32.DLL::LoadResource
+IMPORT KERNEL32.DLL::FindResourceW
+IMPORT KERNEL32.DLL::LocalFree
+IMPORT KERNEL32.DLL::DisableThreadLibraryCalls
+IMPORT KERNEL32.DLL::EnterCriticalSection
+IMPORT KERNEL32.DLL::WaitForMultipleObjects
+IMPORT KERNEL32.DLL::LeaveCriticalSection
+IMPORT KERNEL32.DLL::GetLastError
+IMPORT KERNEL32.DLL::WaitForSingleObject
+IMPORT KERNEL32.DLL::CreateEventW
+IMPORT KERNEL32.DLL::SetEvent
+IMPORT KERNEL32.DLL::TerminateThread
+IMPORT KERNEL32.DLL::DeleteCriticalSection
+IMPORT KERNEL32.DLL::TerminateProcess
+IMPORT KERNEL32.DLL::CreateNamedPipeW
+IMPORT KERNEL32.DLL::GetExitCodeThread
+IMPORT KERNEL32.DLL::GetFileSize
+IMPORT KERNEL32.DLL::ExitProcess
+IMPORT KERNEL32.DLL::GetCurrentProcessId
+IMPORT KERNEL32.DLL::CreateProcessW
+IMPORT KERNEL32.DLL::ConnectNamedPipe
+IMPORT KERNEL32.DLL::OpenProcess
+IMPORT KERNEL32.DLL::FreeLibrary
+IMPORT KERNEL32.DLL::GetProcAddress
+IMPORT KERNEL32.DLL::LoadLibraryW
+IMPORT KERNEL32.DLL::LoadLibraryA
+IMPORT KERNEL32.DLL::CreateFileA
+IMPORT KERNEL32.DLL::CreateFileW
+IMPORT KERNEL32.DLL::SetFilePointer
+IMPORT KERNEL32.DLL::WriteFile
+IMPORT KERNEL32.DLL::SetLastError
+IMPORT KERNEL32.DLL::InitializeCriticalSection
+IMPORT KERNEL32.DLL::ReadFile
+IMPORT KERNEL32.DLL::RtlCaptureContext
+IMPORT KERNEL32.DLL::RtlLookupFunctionEntry
+IMPORT KERNEL32.DLL::RtlVirtualUnwind
+IMPORT KERNEL32.DLL::UnhandledExceptionFilter
+IMPORT KERNEL32.DLL::SetUnhandledExceptionFilter
+IMPORT KERNEL32.DLL::GetCurrentProcess
+IMPORT KERNEL32.DLL::IsProcessorFeaturePresent
+IMPORT KERNEL32.DLL::QueryPerformanceCounter
+IMPORT KERNEL32.DLL::GetCurrentThreadId
+IMPORT KERNEL32.DLL::GetSystemTimeAsFileTime
+IMPORT KERNEL32.DLL::InitializeSListHead
+IMPORT KERNEL32.DLL::IsDebuggerPresent
+IMPORT KERNEL32.DLL::GetStartupInfoW
+IMPORT KERNEL32.DLL::GetModuleHandleW
+IMPORT KERNEL32.DLL::RtlUnwindEx
+IMPORT KERNEL32.DLL::InterlockedFlushSList
+IMPORT KERNEL32.DLL::RtlPcToFileHeader
+IMPORT KERNEL32.DLL::RaiseException
+IMPORT KERNEL32.DLL::EncodePointer
+IMPORT KERNEL32.DLL::InitializeCriticalSectionAndSpinCount
+IMPORT KERNEL32.DLL::TlsAlloc
+IMPORT KERNEL32.DLL::TlsGetValue
+IMPORT KERNEL32.DLL::TlsSetValue
+IMPORT KERNEL32.DLL::TlsFree
+IMPORT KERNEL32.DLL::LoadLibraryExW
+IMPORT KERNEL32.DLL::CreateThread
+IMPORT KERNEL32.DLL::ExitThread
+IMPORT KERNEL32.DLL::FreeLibraryAndExitThread
+IMPORT KERNEL32.DLL::GetModuleHandleExW
+IMPORT KERNEL32.DLL::GetModuleFileNameA
+IMPORT KERNEL32.DLL::MultiByteToWideChar
+IMPORT KERNEL32.DLL::WideCharToMultiByte
+IMPORT KERNEL32.DLL::SetFilePointerEx
+IMPORT KERNEL32.DLL::GetConsoleMode
+IMPORT KERNEL32.DLL::ReadConsoleW
+IMPORT KERNEL32.DLL::GetStdHandle
+IMPORT KERNEL32.DLL::GetFileType
+IMPORT KERNEL32.DLL::GetStringTypeW
+IMPORT KERNEL32.DLL::HeapAlloc
+IMPORT KERNEL32.DLL::HeapFree
+IMPORT KERNEL32.DLL::GetACP
+IMPORT KERNEL32.DLL::GetConsoleCP
+IMPORT KERNEL32.DLL::LCMapStringW
+IMPORT KERNEL32.DLL::FindClose
+IMPORT KERNEL32.DLL::FindFirstFileExA
+IMPORT KERNEL32.DLL::FindNextFileA
+IMPORT KERNEL32.DLL::IsValidCodePage
+IMPORT KERNEL32.DLL::GetOEMCP
+IMPORT KERNEL32.DLL::GetCPInfo
+IMPORT KERNEL32.DLL::GetCommandLineA
+IMPORT KERNEL32.DLL::GetCommandLineW
+IMPORT KERNEL32.DLL::GetEnvironmentStringsW
+IMPORT KERNEL32.DLL::FreeEnvironmentStringsW
+IMPORT KERNEL32.DLL::GetProcessHeap
+IMPORT KERNEL32.DLL::SetStdHandle
+IMPORT KERNEL32.DLL::FlushFileBuffers
+IMPORT KERNEL32.DLL::WriteConsoleW
+IMPORT KERNEL32.DLL::HeapSize
+IMPORT KERNEL32.DLL::HeapReAlloc
+IMPORT KERNEL32.DLL::SetEndOfFile
+IMPORT ADVAPI32.DLL::AllocateAndInitializeSid
+IMPORT ADVAPI32.DLL::SetEntriesInAclW
+IMPORT ADVAPI32.DLL::FreeSid
+IMPORT ADVAPI32.DLL::SetSecurityDescriptorDacl
+IMPORT ADVAPI32.DLL::OpenProcessToken
+IMPORT ADVAPI32.DLL::InitializeSecurityDescriptor
+IMPORT ADVAPI32.DLL::InitializeAcl
+IMPORT ADVAPI32.DLL::GetKernelObjectSecurity
+IMPORT ADVAPI32.DLL::SetKernelObjectSecurity
+IMPORT ADVAPI32.DLL::AddAccessAllowedAce
+IMPORT ADVAPI32.DLL::GetTokenInformation
+STRING 1800326b8 \xcoronahost.xem
+  XREF 18000529c DATA FUN_1800051d0
+STRING 18003641c xcorona_x64.dll
+  XREF 1800363fc DATA ?
+STRING 180037c40 .?AV?$_Ref_count@VXCommand@XCoronaAsyncSystem@@@std@@
+STRING 18062ac88 XIGNCODE3 SYSTEM
+STRING 18062ad20 XIGNCODE3 SYSTEM
+STRING 18062ada0 xcorona.xem
+STRING 18062ae60 xcorona.xem
+STRING 18062ae98 XIGNCODE3 SYSTEM
+FUNCTION_COUNT 905
+
+FUNCTION 1800037c0 FUN_1800037c0
+1800037c0 CMP qword ptr [0x180038fc0],0x0
+1800037c8 JZ 0x180003882
+1800037ce CMP EDX,0x1
+1800037d1 JNZ 0x1800037e0
+1800037d3 LEA RAX,[0x1800032f0]
+1800037da MOV qword ptr [RCX],RAX
+1800037dd XOR EAX,EAX
+1800037df RET
+1800037e0 CMP EDX,0x1f
+1800037e3 JNZ 0x1800037f2
+1800037e5 LEA RAX,[0x1800034f0]
+1800037ec MOV qword ptr [RCX],RAX
+1800037ef XOR EAX,EAX
+1800037f1 RET
+1800037f2 CMP EDX,0x1b
+1800037f5 JNZ 0x180003804
+1800037f7 LEA RAX,[0x1800032e0]
+1800037fe MOV qword ptr [RCX],RAX
+180003801 XOR EAX,EAX
+180003803 RET
+180003804 CMP EDX,0x16
+180003807 JNZ 0x180003816
+180003809 LEA RAX,[0x1800035c0]
+180003810 MOV qword ptr [RCX],RAX
+180003813 XOR EAX,EAX
+180003815 RET
+180003816 CMP EDX,0x3
+180003819 JNZ 0x180003828
+18000381b LEA RAX,[0x1800035e0]
+180003822 MOV qword ptr [RCX],RAX
+180003825 XOR EAX,EAX
+180003827 RET
+180003828 CMP EDX,0x4
+18000382b JNZ 0x18000383a
+18000382d LEA RAX,[0x1800035e0]
+180003834 MOV qword ptr [RCX],RAX
+180003837 XOR EAX,EAX
+180003839 RET
+18000383a CMP EDX,0x2
+18000383d JNZ 0x18000384c
+18000383f LEA RAX,[0x1800035f0]
+180003846 MOV qword ptr [RCX],RAX
+180003849 XOR EAX,EAX
+18000384b RET
+18000384c CMP EDX,0x1a
+18000384f JNZ 0x18000385e
+180003851 LEA RAX,[0x180003600]
+180003858 MOV qword ptr [RCX],RAX
+18000385b XOR EAX,EAX
+18000385d RET
+
+undefined8 FUN_1800037c0(undefined8 *param_1,int param_2)
+
+{
+                    /* 0x37c0  1   */
+  if (DAT_180038fc0 != 0) {
+    if (param_2 == 1) {
+      *param_1 = FUN_1800032f0;
+      return 0;
+    }
+    if (param_2 == 0x1f) {
+      *param_1 = FUN_1800034f0;
+      return 0;
+    }
+    if (param_2 == 0x1b) {
+      *param_1 = FUN_1800032e0;
+      return 0;
+    }
+    if (param_2 == 0x16) {
+      *param_1 = FUN_1800035c0;
+      return 0;
+    }
+    if (param_2 == 3) {
+      *param_1 = FUN_1800035e0;
+      return 0;
+    }
+    if (param_2 == 4) {
+      *param_1 = FUN_1800035e0;
+      return 0;
+    }
+    if (param_2 == 2) {
+      *param_1 = &DAT_1800035f0;
+      return 0;
+    }
+    if (param_2 == 0x1a) {
+      *param_1 = &LAB_180003600;
+      return 0;
+    }
+    if (param_2 == 0x1e) {
+      *param_1 = &LAB_180003660;
+      return 0;
+    }
+    if (param_2 == 6) {
+      *param_1 = FUN_1800036f0;
+      return 0;
+    }
+  }
+  return 0xe0010001;
+}
+
+
+
+FUNCTION 180007fe4 entry
+180007fe4 CALL 0x18062d050
+180007fe9 PUSH RAX
+180007fea CMC
+180007feb CMPSB RDI,RSI
+180007fec PUSH RSP
+180007fed JNZ 0x18000804d
+
+/* WARNING: Control flow encountered bad instruction data */
+
+void entry(HANDLE param_1,UINT param_2)
+
+{
+  char *unaff_RSI;
+  char *unaff_RDI;
+  
+  FUN_18062d050();
+  if (*unaff_RSI == *unaff_RDI) {
+                    /* WARNING: Bad instruction - Truncating control flow here */
+    halt_baddata();
+  }
+                    /* WARNING: Could not recover jumptable at 0x000180008051. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  TerminateProcess(param_1,param_2);
+  return;
+}
+
+
+
+FUNCTION 1800051d0 FUN_1800051d0
+1800051d0 MOV qword ptr [RSP + 0x10],RBX
+1800051d5 PUSH RDI
+1800051d6 SUB RSP,0x510
+1800051dd MOV RAX,qword ptr [0x180037008]
+1800051e4 XOR RAX,RSP
+1800051e7 MOV qword ptr [RSP + 0x500],RAX
+1800051ef LEA R10,[RCX + 0x220]
+1800051f6 MOV RBX,RCX
+1800051f9 CMP qword ptr [R10 + 0x18],0x8
+1800051fe JC 0x180005203
+180005200 MOV R10,qword ptr [R10]
+180005203 MOV R8D,0x104
+180005209 LEA RAX,[RSP + 0xe0]
+180005211 MOV R9D,R8D
+180005214 LEA RDX,[RSP + 0xe0]
+18000521c SUB R10,RAX
+18000521f NOP
+180005220 LEA RAX,[R9 + 0x7ffffefa]
+180005227 TEST RAX,RAX
+18000522a JZ 0x180005243
+18000522c MOVZX EAX,word ptr [R10 + RDX*0x1]
+180005231 TEST AX,AX
+180005234 JZ 0x180005243
+180005236 MOV word ptr [RDX],AX
+180005239 ADD RDX,0x2
+18000523d SUB R9,0x1
+180005241 JNZ 0x180005220
+180005243 TEST R9,R9
+180005246 LEA RAX,[RDX + -0x2]
+18000524a MOV RCX,R8
+18000524d CMOVNZ RAX,RDX
+180005251 XOR EDI,EDI
+180005253 MOV word ptr [RAX],DI
+180005256 LEA RAX,[RSP + 0xe0]
+18000525e NOP
+180005260 CMP word ptr [RAX],DI
+180005263 JZ 0x18000526f
+180005265 ADD RAX,0x2
+180005269 SUB RCX,0x1
+18000526d JNZ 0x180005260
+18000526f MOV RAX,R8
+180005272 MOV RDX,RDI
+180005275 SUB RAX,RCX
+180005278 TEST RCX,RCX
+18000527b CMOVNZ RDX,RAX
+18000527f JZ 0x1800052d3
+180005281 LEA RCX,[RSP + 0xe0]
+180005289 LEA RCX,[RCX + RDX*0x2]
+18000528d SUB R8,RDX
+180005290 JZ 0x1800052c5
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+ulonglong FUN_1800051d0(void *param_1)
+
+{
+  short sVar1;
+  BOOL BVar2;
+  DWORD DVar3;
+  short *psVar4;
+  short *psVar5;
+  ulonglong uVar6;
+  uintptr_t uVar7;
+  longlong lVar8;
+  longlong lVar9;
+  longlong lVar10;
+  undefined8 *puVar11;
+  undefined1 auStackY_518 [32];
+  _PROCESS_INFORMATION local_4c8;
+  _STARTUPINFOW local_4a8;
+  short local_438 [264];
+  WCHAR local_228 [264];
+  ulonglong local_18;
+  
+  local_18 = DAT_180037008 ^ (ulonglong)auStackY_518;
+  puVar11 = (undefined8 *)((longlong)param_1 + 0x220);
+  if (7 < *(ulonglong *)((longlong)param_1 + 0x238)) {
+    puVar11 = (undefined8 *)*puVar11;
+  }
+  lVar9 = 0x104;
+  psVar4 = local_438;
+  do {
+    if ((lVar9 == -0x7ffffefa) ||
+       (sVar1 = *(short *)(((longlong)puVar11 - (longlong)local_438) + (longlong)psVar4), sVar1 == 0
+       )) break;
+    *psVar4 = sVar1;
+    psVar4 = psVar4 + 1;
+    lVar9 = lVar9 + -1;
+  } while (lVar9 != 0);
+  lVar8 = 0x104;
+  psVar5 = psVar4 + -1;
+  if (lVar9 != 0) {
+    psVar5 = psVar4;
+  }
+  *psVar5 = 0;
+  psVar4 = local_438;
+  do {
+    if (*psVar4 == 0) break;
+    psVar4 = psVar4 + 1;
+    lVar8 = lVar8 + -1;
+  } while (lVar8 != 0);
+  lVar9 = -lVar8 + 0x104;
+  if (lVar8 != 0) {
+    psVar4 = local_438 + lVar9;
+    lVar9 = 0x104 - lVar9;
+    if (lVar9 != 0) {
+      lVar8 = -lVar8 + 0x7fffffff + lVar9;
+      lVar10 = (longlong)L"\\xcoronahost.xem" - (longlong)psVar4;
+      do {
+        if ((lVar8 == 0) || (sVar1 = *(short *)(lVar10 + (longlong)psVar4), sVar1 == 0)) break;
+        *psVar4 = sVar1;
+        lVar8 = lVar8 + -1;
+        psVar4 = psVar4 + 1;
+        lVar9 = lVar9 + -1;
+      } while (lVar9 != 0);
+    }
+    psVar5 = psVar4 + -1;
+    if (lVar9 != 0) {
+      psVar5 = psVar4;
+    }
+    *psVar5 = 0;
+  }
+  uVar6 = FUN_180004ff0(param_1,local_438);
+  if ((int)uVar6 < 0) {
+    return uVar6;
+  }
+  FUN_180009750(&local_4a8.field_0x4,0,100);
+  local_4a8.cb = 0x68;
+  local_4c8.hProcess = (HANDLE)0x0;
+  local_4c8.hThread = (HANDLE)0x0;
+  local_4c8.dwProcessId = 0;
+  local_4c8.dwThreadId = 0;
+  FUN_180004150(local_228,0x208,L"\"%ls\" %u",local_438);
+  BVar2 = CreateProcessW((LPCWSTR)0x0,local_228,(LPSECURITY_ATTRIBUTES)0x0,
+                         (LPSECURITY_ATTRIBUTES)0x0,0,0,(LPVOID)0x0,(LPCWSTR)0x0,&local_4a8,
+                         &local_4c8);
+  if (BVar2 == 0) {
+LAB_1800053ea:
+    DVar3 = GetLastError();
+    uVar6 = (ulonglong)(DVar3 | 0xe0ff0000);
+  }
+  else {
+    CloseHandle(local_4c8.hThread);
+    if ((*(uint *)((longlong)param_1 + 0x218) & 0x100) == 0) {
+      *(HANDLE *)((longlong)param_1 + 0x1f0) = local_4c8.hProcess;
+      uVar7 = _beginthreadex((void *)0x0,0,(_StartAddress *)&LAB_180007320,param_1,0,(uint *)0x0);
+      *(uintptr_t *)((longlong)param_1 + 0x200) = uVar7;
+      if (uVar7 == 0) {
+        TerminateProcess(*(HANDLE *)((longlong)param_1 + 0x1f0),0);
+        CloseHandle(*(HANDLE *)((longlong)param_1 + 0x1f0));
+        *(undefined8 *)((longlong)param_1 + 0x1f0) = 0;
+        goto LAB_1800053ea;
+      }
+    }
+    uVar6 = 0;
+  }
+  return uVar6;
+}
+
+

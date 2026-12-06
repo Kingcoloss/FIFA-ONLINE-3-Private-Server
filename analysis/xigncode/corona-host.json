@@ -1,0 +1,107 @@
+{
+  "file": "BINS_155_1033.bin",
+  "size": 6220328,
+  "sha256": "a52cadd0909aa0a9ff3434d187857c0c53b21e209d7df0a5a9802e4191ba84b2",
+  "markers": {
+    "current.rev:ascii": [],
+    "current.rev:utf-16le": [],
+    ".rev:ascii": [],
+    ".rev:utf-16le": [],
+    "patchreal:ascii": [],
+    "patchreal:utf-16le": [],
+    "goplay:ascii": [],
+    "goplay:utf-16le": [],
+    "xigncode:ascii": [],
+    "xigncode:utf-16le": [
+      "0x391140",
+      "0x3911d8",
+      "0x391360"
+    ]
+  },
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x400000",
+  "entry_rva": "0x78b058",
+  "sections": [
+    {
+      "name": "        ",
+      "rva": 4096,
+      "virtual_size": 84070,
+      "raw_offset": 1024,
+      "raw_size": 47104,
+      "entropy": 7.9724
+    },
+    {
+      "name": "        ",
+      "rva": 90112,
+      "virtual_size": 3683984,
+      "raw_offset": 48128,
+      "raw_size": 3684352,
+      "entropy": 7.998
+    },
+    {
+      "name": "        ",
+      "rva": 3776512,
+      "virtual_size": 14612,
+      "raw_offset": 3732480,
+      "raw_size": 1024,
+      "entropy": 6.5005
+    },
+    {
+      "name": "        ",
+      "rva": 3792896,
+      "virtual_size": 1432,
+      "raw_offset": 3733504,
+      "raw_size": 1024,
+      "entropy": 7.1552
+    },
+    {
+      "name": "        ",
+      "rva": 3796992,
+      "virtual_size": 5212,
+      "raw_offset": 3734528,
+      "raw_size": 4608,
+      "entropy": 7.895
+    },
+    {
+      "name": ".idata",
+      "rva": 3805184,
+      "virtual_size": 4096,
+      "raw_offset": 3739136,
+      "raw_size": 512,
+      "entropy": 0.6496
+    },
+    {
+      "name": ".rsrc",
+      "rva": 3809280,
+      "virtual_size": 4096,
+      "raw_offset": 3739648,
+      "raw_size": 1536,
+      "entropy": 4.022
+    },
+    {
+      "name": ".themida",
+      "rva": 3813376,
+      "virtual_size": 4096000,
+      "raw_offset": 3741184,
+      "raw_size": 0,
+      "entropy": 0
+    },
+    {
+      "name": ".boot",
+      "rva": 7909376,
+      "virtual_size": 2457600,
+      "raw_offset": 3741184,
+      "raw_size": 2457600,
+      "entropy": 7.9571
+    }
+  ],
+  "exports": [],
+  "certificate_table": {
+    "file_offset": "0x5e9600",
+    "size": 21544
+  },
+  "resource_path": "BINS/155/1033",
+  "outer_file_offset": "0x2e524",
+  "original_filename_from_version_resource": "xcoronahost.xem"
+}

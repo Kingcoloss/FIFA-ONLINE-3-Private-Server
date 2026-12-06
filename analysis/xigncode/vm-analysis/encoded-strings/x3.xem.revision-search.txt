@@ -1,0 +1,594 @@
+TARGETS [VMware, VMWare, VMwareVMware, VirtualBox, VBox, Parallels, Microsoft Hv, QEMU, KVMKVMKVM, VMXh, E0191003, e0191003, xhunter, xhunter1.sys, x3b:: iex, IsWow64Process]
+MATCH x3b:: iex function=10002130 store=100022c9 width=16 cipher=XOR key=52643 step=1
+MATCH IsWow64Process function=10024106 store=10024116 width=8 cipher=ADD key=11 step=0
+MATCH xhunter function=10025f1f store=1002638c width=8 cipher=XOR key=93 step=1
+MATCH xhunter function=10025f1f store=1002618c width=16 cipher=ADD key=6 step=0
+MATCH xhunter function=10025f1f store=100262aa width=16 cipher=ADD key=6 step=0
+MATCH IsWow64Process function=1002aa61 store=1002ab19 width=8 cipher=XOR key=9 step=0
+MATCH IsWow64Process function=1005e436 store=1005e548 width=8 cipher=XOR key=78 step=0
+MATCH IsWow64Process function=100abfa1 store=100ac048 width=8 cipher=XOR key=70 step=0
+FUNCTIONS_WITH_BYTE_OR_WORD_STORES_SCANNED 577
+
+FUNCTION 10002130
+
+void __thiscall
+FUN_10002130(int *param_1,int param_2,int param_3,int param_4,undefined4 param_5,undefined4 *param_6
+            ,int param_7,int *param_8)
+
+{
+  int *piVar1;
+  int *piVar2;
+  uint uVar3;
+  HMODULE pHVar4;
+  int iVar5;
+  int local_74;
+  undefined4 local_6c;
+  undefined4 local_68;
+  undefined4 local_64;
+  int local_60;
+  int *local_5c;
+  undefined4 *local_58;
+  undefined4 local_54;
+  ushort local_50 [30];
+  uint local_14;
+  void *local_10;
+  undefined1 *puStack_c;
+  undefined4 local_8;
+  
+  local_8 = 0xffffffff;
+  puStack_c = &LAB_1019e7c8;
+  local_10 = ExceptionList;
+  uVar3 = DAT_1026f004 ^ (uint)(local_50 + 0x26);
+  ExceptionList = &local_10;
+  local_58 = param_6;
+  local_14 = uVar3;
+  pHVar4 = GetModuleHandleW((LPCWSTR)0x0);
+  param_1[0x1d] = (int)pHVar4;
+  param_1[0x1e] = param_2;
+  iVar5 = (**(code **)(DAT_102a9048 + 0x2fc))(0xf02a,&local_64,uVar3);
+  if (-1 < iVar5) {
+    local_60 = 0;
+    local_5c = (int *)0x0;
+    FUN_100074a0(local_64,&LAB_10007a20);
+    iVar5 = param_1[0x17];
+    param_1[0x17] = local_60;
+    piVar2 = (int *)param_1[0x18];
+    param_1[0x18] = (int)local_5c;
+    local_8 = 0xffffffff;
+    local_60 = iVar5;
+    local_5c = piVar2;
+    if (piVar2 != (int *)0x0) {
+      LOCK();
+      iVar5 = piVar2[1] + -1;
+      piVar2[1] = iVar5;
+      UNLOCK();
+      if (iVar5 == 0) {
+        (**(code **)*piVar2)();
+        LOCK();
+        piVar1 = piVar2 + 2;
+        iVar5 = *piVar1;
+        *piVar1 = *piVar1 + -1;
+        UNLOCK();
+        if (iVar5 == 1) {
+          (**(code **)(*piVar2 + 4))();
+        }
+      }
+      param_6 = local_58;
+    }
+    iVar5 = (**(code **)(DAT_102a9048 + 0x2fc))(0xf102,&local_58);
+    if (-1 < iVar5) {
+      FUN_10006dc0(local_58,&LAB_10007a20);
+      iVar5 = FUN_10003b10(DAT_102a9048,param_1 + 4);
+      if (-1 < iVar5) {
+        iVar5 = (**(code **)(DAT_102a9048 + 0x2fc))(0xf00f,&local_68);
+        if (-1 < iVar5) {
+          FUN_10006e70(local_68,&LAB_10007a20);
+          iVar5 = (**(code **)(DAT_102a9048 + 0x2fc))(0xf001,&local_6c);
+          if (-1 < iVar5) {
+            FUN_10006f20(local_6c,&LAB_10007a20);
+            if (param_6 != (undefined4 *)0x0) {
+              piVar2 = (int *)param_1[0x1b];
+              local_54 = 0xcda3;
+              local_50[0] = 0xcddb;
+              local_50[1] = 0xcd97;
+              local_50[2] = 0xcdc7;
+              local_50[3] = 0xcd9c;
+              local_50[4] = 0xcd9d;
+              local_50[5] = 0xcd88;
+              local_50[6] = 0xcdc0;
+              local_50[7] = 0xcdcf;
+              local_50[8] = 0xcdd3;
+              local_50[9] = 0xcd8c;
+              local_50[10] = 0xcd88;
+              local_50[0xb] = 0xcd9e;
+              local_50[0xc] = 0xcd97;
+              local_50[0xd] = 0xcdc8;
+              local_50[0xe] = 0xcd91;
+              local_50[0xf] = 0xcd97;
+              local_50[0x10] = 0xcd83;
+              local_50[0x11] = 0xcd8c;
+              local_50[0x12] = 0xcdcd;
+              local_50[0x13] = 0xcd96;
+              local_50[0x14] = 0xcd92;
+              local_50[0x15] = 0xcd88;
+              local_50[0x16] = 0xcd81;
+              local_50[0x17] = 0xcdc2;
+              local_50[0x18] = 0xcd9b;
+              local_50[0x19] = 0xcd99;
+              local_50[0x1a] = 0xcd8d;
+              local_50[0x1b] = 0xcd86;
+              local_50[0x1c] = 0xcdc7;
+              uVar3 = 0;
+              do {
+                local_50[uVar3] = (short)uVar3 + 0xcda3U ^ local_50[uVar3];
+                uVar3 = uVar3 + 1;
+              } while (uVar3 < 0x1d);
+              local_50[0x1d] = 0;
+              (**(code **)(*piVar2 + 0x10))
+                        (piVar2,local_50,*param_6,param_6[1],param_6[2],param_6[3]);
+            }
+            param_1[0x26] = 0;
+            if (param_7 != 0) {
+              param_1[0x26] = *param_8;
+            }
+            if ((param_3 != 0) && (param_4 != 0)) {
+              iVar5 = (**(code **)(*param_1 + 0x34))(param_1,param_3,param_4);
+              if (iVar5 < 0) goto LAB_100024c7;
+            }
+            iVar5 = FUN_100138f0();
+            if (-1 < iVar5) {
+              param_1[0x25] = local_74;
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_100024c7:
+  ExceptionList = local_10;
+  __security_check_cookie(local_14 ^ (uint)(local_50 + 0x26));
+  return;
+}
+
+
+
+FUNCTION 10024106
+
+void FUN_10024106(void)
+
+{
+  HMODULE pHVar1;
+  FARPROC pFVar2;
+  uint uVar3;
+  CHAR *pCVar4;
+  int local_60;
+  undefined1 local_5c [4];
+  undefined1 local_58 [4];
+  WCHAR local_54 [14];
+  CHAR local_38 [48];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_38 + 0x34);
+  local_38[0] = 'T';
+  local_38[1] = 0x7e;
+  local_38[2] = 0x62;
+  local_38[3] = 0x7a;
+  local_38[4] = 0x82;
+  local_38[5] = 0x41;
+  local_38[6] = 0x3f;
+  local_38[7] = 0x5b;
+  local_38[8] = 0x7d;
+  local_38[9] = 0x7a;
+  local_38[10] = 0x6e;
+  local_38[0xb] = 0x70;
+  local_38[0xc] = 0x7e;
+  local_38[0xd] = 0x7e;
+  local_38[0xe] = 0x3d;
+  local_38[0xf] = 0;
+  uVar3 = 0;
+  do {
+    local_38[uVar3] = local_38[uVar3] + -0xb;
+    uVar3 = uVar3 + 1;
+  } while (uVar3 < 0xf);
+  builtin_memcpy(local_54,L"qkxtkr984jrr",0x1a);
+  uVar3 = 0;
+  do {
+    local_54[uVar3] = local_54[uVar3] + L'\xfffa';
+    uVar3 = uVar3 + 1;
+  } while (uVar3 < 0xc);
+  pCVar4 = local_38;
+  pHVar1 = GetModuleHandleW(local_54);
+  pFVar2 = GetProcAddress(pHVar1,pCVar4);
+  if (pFVar2 == (FARPROC)0x0) {
+    local_38[0x10] = 'Y';
+    local_38[0x11] = '\0';
+    local_38[0x12] = '\0';
+    local_38[0x13] = '\0';
+    local_38[0x14] = 0x17;
+    local_38[0x15] = 0x2e;
+    local_38[0x16] = 10;
+    local_38[0x17] = 0x29;
+    local_38[0x18] = 0x38;
+    local_38[0x19] = 0x2c;
+    local_38[0x1a] = 0x26;
+    local_38[0x1b] = 0x29;
+    local_38[0x1c] = 0xf;
+    local_38[0x1d] = 4;
+    local_38[0x1e] = 0xc;
+    local_38[0x1f] = 0x16;
+    local_38[0x20] = 8;
+    local_38[0x21] = 7;
+    local_38[0x22] = 0x13;
+    local_38[0x23] = 1;
+    local_38[0x24] = 6;
+    local_38[0x25] = 4;
+    local_38[0x26] = 0x3b;
+    local_38[0x27] = 0x1e;
+    uVar3 = 0;
+    local_38[0x28] = 2;
+    local_38[0x29] = 0xd;
+    local_38[0x2a] = 10;
+    local_38[0x2b] = 3;
+    local_38[0x2c] = 2;
+    do {
+      local_38[uVar3 + 0x14] = (char)uVar3 + 0x59U ^ local_38[uVar3 + 0x14];
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < 0x19);
+    pCVar4 = local_38 + 0x14;
+    local_38[0x2d] = 0;
+    pHVar1 = GetModuleHandleW(L"ntdll.dll");
+    pFVar2 = GetProcAddress(pHVar1,pCVar4);
+    (*pFVar2)(0xffffffff,0x1a,&local_60,4,0);
+  }
+  else {
+    (*pFVar2)(0xffffffff,local_5c,local_58);
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_38 + 0x34));
+  return;
+}
+
+
+
+FUNCTION 10025f1f
+
+void FUN_10025f1f(void)
+
+{
+  int iVar1;
+  LPCWSTR lpModuleName;
+  HMODULE hModule;
+  FARPROC pFVar2;
+  uint uVar3;
+  int *unaff_EBX;
+  undefined4 uStack_c4;
+  undefined4 local_c0;
+  undefined1 *puStack_bc;
+  undefined4 uStack_b8;
+  undefined4 uStack_b4;
+  undefined4 uStack_b0;
+  undefined1 auStack_ac [8];
+  undefined1 local_a4 [16];
+  undefined4 local_94;
+  byte local_90 [24];
+  undefined4 uStack_78;
+  byte abStack_74 [16];
+  WCHAR local_64 [14];
+  short local_48 [18];
+  undefined4 local_24;
+  undefined2 local_20;
+  undefined2 local_1e;
+  undefined2 local_1c;
+  undefined2 local_1a;
+  undefined2 local_18;
+  undefined2 local_16;
+  undefined2 local_14;
+  undefined2 local_12;
+  undefined2 local_10;
+  undefined2 local_e;
+  uint local_c;
+  
+  local_c = DAT_1026f004 ^ (uint)&uStack_c4;
+  iVar1 = FUN_100216b4();
+  if (-1 < iVar1) {
+    local_24 = 0xb22b;
+    local_20 = 0xb245;
+    local_1e = 0xb25f;
+    local_1c = 0xb24f;
+    local_1a = 0xb247;
+    local_18 = 0xb247;
+    local_16 = 0xb205;
+    local_14 = 0xb24f;
+    local_12 = 0xb247;
+    local_10 = 0xb247;
+    local_e = 0;
+    lpModuleName = (LPCWSTR)FUN_10013ac5();
+    hModule = GetModuleHandleW(lpModuleName);
+    if (hModule != (HMODULE)0x0) {
+      local_94 = 0xb;
+      local_90[0] = 0x59;
+      local_90[1] = 0x78;
+      local_90[2] = 0x61;
+      local_90[3] = 0x47;
+      local_90[4] = 0x61;
+      local_90[5] = 0x79;
+      local_90[6] = 0x65;
+      local_90[7] = 0x47;
+      local_90[8] = 0x7d;
+      local_90[9] = 0x7d;
+      local_90[10] = 0x76;
+      local_90[0xb] = 0x79;
+      local_90[0xc] = 0x73;
+      local_90[0xd] = 0x7d;
+      local_90[0xe] = 0x4a;
+      local_90[0xf] = 0x6e;
+      local_90[0x10] = 0x69;
+      local_90[0x11] = 0x75;
+      local_90[0x12] = 0x73;
+      uVar3 = 0;
+      local_90[0x13] = 0x79;
+      do {
+        local_90[uVar3] = (char)uVar3 + 0xbU ^ local_90[uVar3];
+        uVar3 = uVar3 + 1;
+      } while (uVar3 < 0x14);
+      local_90[0x14] = 0;
+      pFVar2 = GetProcAddress(hModule,(LPCSTR)local_90);
+      if (pFVar2 != (FARPROC)0x0) {
+        local_48[0] = 0x62;
+        local_48[1] = 0x4a;
+        local_48[2] = 0x6b;
+        local_48[3] = 0x7c;
+        local_48[4] = 0x6f;
+        local_48[5] = 0x69;
+        local_48[6] = 0x6b;
+        local_48[7] = 0x62;
+        local_48[8] = 0x7e;
+        local_48[9] = 0x6e;
+        local_48[10] = 0x7b;
+        local_48[0xb] = 0x74;
+        local_48[0xc] = 0x7a;
+        local_48[0xd] = 0x6b;
+        local_48[0xe] = 0x78;
+        uVar3 = 0;
+        local_48[0xf] = 0x37;
+        local_48[0x10] = 0;
+        do {
+          local_48[uVar3] = local_48[uVar3] + -6;
+          uVar3 = uVar3 + 1;
+        } while (uVar3 < 0x10);
+        (*pFVar2)(local_a4,local_48);
+        puStack_bc = auStack_ac;
+        uStack_c4 = &DAT_00000018;
+        local_c0 = 0;
+        uStack_b8 = 0x40;
+        uStack_b4 = 0;
+        uStack_b0 = 0;
+        iVar1 = (**(code **)(*unaff_EBX + 0x58))
+                          (unaff_EBX,auStack_ac + -0x20,0xc0100080,&uStack_c4,local_a4,0,0,1,1,0x20,
+                           0,0);
+        if (-1 < iVar1) {
+          iVar1 = FUN_10024ec6();
+          if (iVar1 != 0) goto LAB_1002644c;
+          CloseHandle(uStack_c4);
+        }
+      }
+    }
+  }
+  builtin_memcpy(local_64,L"bb4b~n{tzkx7",0x1a);
+  uVar3 = 0;
+  do {
+    local_64[uVar3] = local_64[uVar3] + L'\xfffa';
+    uVar3 = uVar3 + 1;
+  } while (uVar3 < 0xc);
+  uStack_c4 = CreateFileW(local_64,0xc0000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0);
+  if (uStack_c4 != (undefined1 *)0xffffffff) {
+    iVar1 = FUN_10024ec6();
+    if (iVar1 != 0) goto LAB_1002644c;
+    CloseHandle(uStack_c4);
+  }
+  uStack_78 = 0x59;
+  uVar3 = 0;
+  abStack_74[0] = 5;
+  abStack_74[1] = 6;
+  abStack_74[2] = 0x75;
+  abStack_74[3] = 0;
+  abStack_74[4] = 0x25;
+  abStack_74[5] = 0x36;
+  abStack_74[6] = 0x2a;
+  abStack_74[7] = 0xe;
+  abStack_74[8] = 0x15;
+  abStack_74[9] = 7;
+  abStack_74[10] = 0x11;
+  abStack_74[0xb] = 0x55;
+  do {
+    abStack_74[uVar3] = (char)uVar3 + 0x59U ^ abStack_74[uVar3];
+    uVar3 = uVar3 + 1;
+  } while (uVar3 < 0xc);
+  abStack_74[0xc] = 0;
+  uStack_c4 = CreateFileA((LPCSTR)abStack_74,0xc0000000,0,(LPSECURITY_ATTRIBUTES)0x0,3,0,(HANDLE)0x0
+                         );
+  if ((uStack_c4 != (undefined1 *)0xffffffff) && (iVar1 = FUN_10024ec6(), iVar1 == 0)) {
+    CloseHandle(uStack_c4);
+  }
+LAB_1002644c:
+  __security_check_cookie(local_c ^ (uint)&uStack_c4);
+  return;
+}
+
+
+
+FUNCTION 1002aa61
+
+void FUN_1002aa61(void)
+
+{
+  HMODULE hModule;
+  FARPROC pFVar1;
+  uint uVar2;
+  undefined1 local_48 [4];
+  short local_44 [2];
+  undefined4 local_40;
+  WCHAR local_3c [16];
+  undefined4 local_1c;
+  byte local_18 [16];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_18 + 0x14);
+  local_40 = 0x92e5;
+  builtin_memcpy(local_3c,L"銎銀銗銋銀銉銇銄銖銀鋋銁銉銉",0x1c);
+  uVar2 = 0;
+  do {
+    local_3c[uVar2] = local_3c[uVar2] ^ 0x92e5;
+    uVar2 = uVar2 + 1;
+  } while (uVar2 < 0xe);
+  local_3c[0xe] = 0;
+  hModule = GetModuleHandleW(local_3c);
+  if (hModule != (HMODULE)0x0) {
+    local_1c = 9;
+    uVar2 = 0;
+    local_18[0] = 0x40;
+    local_18[1] = 0x7a;
+    local_18[2] = 0x5e;
+    local_18[3] = 0x66;
+    local_18[4] = 0x7e;
+    local_18[5] = 0x3f;
+    local_18[6] = 0x3d;
+    local_18[7] = 0x59;
+    local_18[8] = 0x7b;
+    local_18[9] = 0x66;
+    local_18[10] = 0x6a;
+    local_18[0xb] = 0x6c;
+    local_18[0xc] = 0x7a;
+    local_18[0xd] = 0x7a;
+    local_18[0xe] = 0x3b;
+    do {
+      local_18[uVar2] = local_18[uVar2] ^ 9;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < 0xf);
+    local_18[0xf] = 0;
+    pFVar1 = GetProcAddress(hModule,(LPCSTR)local_18);
+    if (pFVar1 != (FARPROC)0x0) {
+      (*pFVar1)(0xffffffff,local_48,local_44);
+    }
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_18 + 0x14));
+  return;
+}
+
+
+
+FUNCTION 1005e436
+
+void FUN_1005e436(void)
+
+{
+  HMODULE hModule;
+  FARPROC pFVar1;
+  uint uVar2;
+  undefined1 local_48 [4];
+  short local_44 [2];
+  undefined4 local_40;
+  WCHAR local_3c [16];
+  undefined4 local_1c;
+  byte local_18 [16];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_18 + 0x14);
+  local_40 = 0x83b8;
+  builtin_memcpy(local_3c,L"菓菜菈菕菙菑菜菞莳莤菬莧莨莩",0x1c);
+  uVar2 = 0;
+  do {
+    local_3c[uVar2] = (short)uVar2 + 0x83b8U ^ local_3c[uVar2];
+    uVar2 = uVar2 + 1;
+  } while (uVar2 < 0xe);
+  local_3c[0xe] = 0;
+  hModule = GetModuleHandleW(local_3c);
+  if (hModule != (HMODULE)0x0) {
+    local_1c = 0x4e;
+    uVar2 = 0;
+    local_18[0] = 7;
+    local_18[1] = 0x3d;
+    local_18[2] = 0x19;
+    local_18[3] = 0x21;
+    local_18[4] = 0x39;
+    local_18[5] = 0x78;
+    local_18[6] = 0x7a;
+    local_18[7] = 0x1e;
+    local_18[8] = 0x3c;
+    local_18[9] = 0x21;
+    local_18[10] = 0x2d;
+    local_18[0xb] = 0x2b;
+    local_18[0xc] = 0x3d;
+    local_18[0xd] = 0x3d;
+    local_18[0xe] = 0x7c;
+    do {
+      local_18[uVar2] = local_18[uVar2] ^ 0x4e;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < 0xf);
+    local_18[0xf] = 0;
+    pFVar1 = GetProcAddress(hModule,(LPCSTR)local_18);
+    if (pFVar1 != (FARPROC)0x0) {
+      (*pFVar1)(0xffffffff,local_48,local_44);
+    }
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_18 + 0x14));
+  return;
+}
+
+
+
+FUNCTION 100abfa1
+
+void FUN_100abfa1(void)
+
+{
+  HMODULE hModule;
+  FARPROC pFVar1;
+  uint uVar2;
+  undefined1 local_44 [4];
+  short local_40 [2];
+  WCHAR local_3c [16];
+  undefined4 local_1c;
+  byte local_18 [16];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_18 + 0x14);
+  builtin_memcpy(local_3c,L"xr\x7f{ryon\x80r;qyy",0x1e);
+  uVar2 = 0;
+  do {
+    local_3c[uVar2] = local_3c[uVar2] + L'\xfff3';
+    uVar2 = uVar2 + 1;
+  } while (uVar2 < 0xe);
+  hModule = GetModuleHandleW(local_3c);
+  if (hModule != (HMODULE)0x0) {
+    local_1c = 0x46;
+    uVar2 = 0;
+    local_18[0] = 0xf;
+    local_18[1] = 0x35;
+    local_18[2] = 0x11;
+    local_18[3] = 0x29;
+    local_18[4] = 0x31;
+    local_18[5] = 0x70;
+    local_18[6] = 0x72;
+    local_18[7] = 0x16;
+    local_18[8] = 0x34;
+    local_18[9] = 0x29;
+    local_18[10] = 0x25;
+    local_18[0xb] = 0x23;
+    local_18[0xc] = 0x35;
+    local_18[0xd] = 0x35;
+    local_18[0xe] = 0x74;
+    do {
+      local_18[uVar2] = local_18[uVar2] ^ 0x46;
+      uVar2 = uVar2 + 1;
+    } while (uVar2 < 0xf);
+    local_18[0xf] = 0;
+    pFVar1 = GetProcAddress(hModule,(LPCSTR)local_18);
+    if (pFVar1 != (FARPROC)0x0) {
+      (*pFVar1)(0xffffffff,local_44,local_40);
+    }
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_18 + 0x14));
+  return;
+}
+
+

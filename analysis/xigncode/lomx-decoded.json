@@ -1,0 +1,20 @@
+[
+  {
+    "file": "xup.xem",
+    "decoded_size": 201472,
+    "expected_size": 201472,
+    "synthetic_dos_size": 256,
+    "lzma_eof": false,
+    "all_sections_in_bounds": true,
+    "analysis_pe_sha256": "962cc29db0d0bdfc9ad650902d79ee4808d37948f7e4e7931a37eb4ebfbd0c24"
+  },
+  {
+    "file": "xst.xem",
+    "decoded_size": 2920656,
+    "expected_size": 2920656,
+    "synthetic_dos_size": 304,
+    "lzma_eof": false,
+    "all_sections_in_bounds": true,
+    "analysis_pe_sha256": "0cd6a5a60c9898c6f05daa4e73080c433d415de81bfd0c3802af29058fdece18"
+  }
+]

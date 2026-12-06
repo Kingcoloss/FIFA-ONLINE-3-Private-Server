@@ -1,0 +1,2 @@
+TARGETS [VMware, VMWare, VMwareVMware, VirtualBox, VBox, Parallels, Microsoft Hv, QEMU, KVMKVMKVM, VMXh, E0191003, e0191003, xhunter, xhunter1.sys, x3b:: iex, IsWow64Process]
+FUNCTIONS_WITH_BYTE_OR_WORD_STORES_SCANNED 57

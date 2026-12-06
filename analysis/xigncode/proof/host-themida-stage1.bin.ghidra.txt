@@ -1,0 +1,24 @@
+Program: host-themida-stage1.bin
+Language: x86:LE:32:default
+Image base: 00000000
+Executable SHA256: 03cb966fbbedbff1fd5f40e459bea58f62a8a10e956b21a85faf8570ca5c643e
+BLOCK ram 007a3000-00b8afff exec=true
+ENTRY 007e8e36 [host_stage1_entry]
+WORD_STORE_COUNT 3
+STRING 00881b9b XIGNCODE3 SYSTEM
+STRING 008a0d97 XIGNCODE3 SYSTEM
+FUNCTION_COUNT 264
+
+FUNCTION 007e8e36 host_stage1_entry
+CALLER Entry Point
+007e8e36 PUSH EBP
+007e8e37 JMP 0x007a5e3e
+
+void host_stage1_entry(void)
+
+{
+  FUN_007a5e3e();
+  return;
+}
+
+

@@ -1,0 +1,2055 @@
+{
+  "image_base": "0x10000000",
+  "all_imports": [
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CloseHandle",
+      "iat_rva": "0x26030",
+      "references": [
+        {
+          "pointer_reference_rva": "0x156c",
+          "preceding_opcode": "8b1d"
+        },
+        {
+          "pointer_reference_rva": "0x2d42",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2d5b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2e22",
+          "preceding_opcode": "8b35"
+        },
+        {
+          "pointer_reference_rva": "0x36af",
+          "preceding_opcode": "8b35"
+        },
+        {
+          "pointer_reference_rva": "0x3739",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3ed1",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x487f",
+          "preceding_opcode": "ff35"
+        },
+        {
+          "pointer_reference_rva": "0x4f2c",
+          "preceding_opcode": "8b35"
+        },
+        {
+          "pointer_reference_rva": "0x580f",
+          "preceding_opcode": "8b3d"
+        },
+        {
+          "pointer_reference_rva": "0x5bee",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5c0e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6d84",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1619d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x161f8",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1adb2",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x206ab",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x207f5",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x230ae",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SizeofResource",
+      "iat_rva": "0x26034",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2b5e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LockResource",
+      "iat_rva": "0x26038",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2b77",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadResource",
+      "iat_rva": "0x2603c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2b6c",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FindResourceW",
+      "iat_rva": "0x26040",
+      "references": [
+        {
+          "pointer_reference_rva": "0x4b96",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x4c62",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x4e55",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LocalFree",
+      "iat_rva": "0x26044",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2d15",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DisableThreadLibraryCalls",
+      "iat_rva": "0x26048",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2de0",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "EnterCriticalSection",
+      "iat_rva": "0x2604c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x3803",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x399a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x507d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5240",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5615",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5e22",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6090",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x626a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6934",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x187bf",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d6c4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1eb1b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ec81",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WaitForMultipleObjects",
+      "iat_rva": "0x26050",
+      "references": [
+        {
+          "pointer_reference_rva": "0x376d",
+          "preceding_opcode": "8b3d"
+        },
+        {
+          "pointer_reference_rva": "0x702b",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LeaveCriticalSection",
+      "iat_rva": "0x26054",
+      "references": [
+        {
+          "pointer_reference_rva": "0x38bc",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x391e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x39d6",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3ae4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x50fb",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x52b8",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x568d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5eb2",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6113",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x62ed",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x69b2",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x187d3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d70c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ebd2",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ec8e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeCriticalSection",
+      "iat_rva": "0x26058",
+      "references": [
+        {
+          "pointer_reference_rva": "0x3634",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6ba1",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WaitForSingleObject",
+      "iat_rva": "0x2605c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2e0a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x581f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x585c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5bda",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetLastError",
+      "iat_rva": "0x26060",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1377",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x13c7",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x144f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1e25",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3715",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x373f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3df0",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3e44",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3e94",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x4f89",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5ade",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5b32",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5c14",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6a38",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6d2e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x8dda",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9e78",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1611d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x162b3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x185f8",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x18c0b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19090",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19132",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1961f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x198ff",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19cf0",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19d75",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1adbc",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c2d2",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c349",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c494",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c582",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c6af",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c931",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d1ca",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20665",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20682",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20827",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x208f4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x22b48",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x22b7c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x22d25",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetEvent",
+      "iat_rva": "0x26064",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2dfc",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x39de",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x584b",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TerminateThread",
+      "iat_rva": "0x26068",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2e19",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5809",
+          "preceding_opcode": "8b1d"
+        },
+        {
+          "pointer_reference_rva": "0x5be7",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DeleteCriticalSection",
+      "iat_rva": "0x2606c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2eb1",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x34f3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6df5",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9dfb",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x18790",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d6e4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ea4f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ee49",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InterlockedExchange",
+      "iat_rva": "0x26070",
+      "references": [
+        {
+          "pointer_reference_rva": "0x31bb",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5888",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5cc9",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InterlockedCompareExchange",
+      "iat_rva": "0x26074",
+      "references": [
+        {
+          "pointer_reference_rva": "0x3214",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x4ffa",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5d26",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5f4d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x61aa",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6364",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x67b9",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TerminateProcess",
+      "iat_rva": "0x26078",
+      "references": [
+        {
+          "pointer_reference_rva": "0x4f71",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x7aea",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x16102",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1675f",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateNamedPipeW",
+      "iat_rva": "0x2607c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x3dc4",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetExitCodeThread",
+      "iat_rva": "0x26080",
+      "references": [
+        {
+          "pointer_reference_rva": "0x5c03",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetFileSize",
+      "iat_rva": "0x26084",
+      "references": [
+        {
+          "pointer_reference_rva": "0x48a6",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ExitProcess",
+      "iat_rva": "0x26088",
+      "references": [
+        {
+          "pointer_reference_rva": "0x706d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x16771",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentProcessId",
+      "iat_rva": "0x2608c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x6c05",
+          "preceding_opcode": "8b35"
+        },
+        {
+          "pointer_reference_rva": "0x7c87",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateProcessW",
+      "iat_rva": "0x26090",
+      "references": [
+        {
+          "pointer_reference_rva": "0x4f1e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleW",
+      "iat_rva": "0x26094",
+      "references": [
+        {
+          "pointer_reference_rva": "0x4b1a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1677a",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ConnectNamedPipe",
+      "iat_rva": "0x26098",
+      "references": [
+        {
+          "pointer_reference_rva": "0x5b28",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6a2e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "OpenProcess",
+      "iat_rva": "0x2609c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x155c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1bf3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1e0a",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FreeLibrary",
+      "iat_rva": "0x260a0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1106",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x1405",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9ed4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0xa0de",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x161ac",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x16812",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d1fa",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d65b",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcAddress",
+      "iat_rva": "0x260a4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1116",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x1445",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x4b21",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9f3b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x167ef",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d150",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryW",
+      "iat_rva": "0x260a8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x10f6",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x13bd",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryA",
+      "iat_rva": "0x260ac",
+      "references": [
+        {
+          "pointer_reference_rva": "0x10e6",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x136d",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateFileA",
+      "iat_rva": "0x260b0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1226",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x2164",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateFileW",
+      "iat_rva": "0x260b4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1236",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x21c4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2d05",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x485c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2023c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x23092",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetFilePointer",
+      "iat_rva": "0x260b8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1266",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x22b6",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WriteFile",
+      "iat_rva": "0x260bc",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1256",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x226e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2d37",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3e3a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c257",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c290",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c46b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c559",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c67e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c927",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetLastError",
+      "iat_rva": "0x260c0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2f6f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3180",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x31a4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3223",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5009",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5c88",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5cb1",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x5f5c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x610a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x61b9",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x62e4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6373",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6419",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x6648",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x67c8",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x8e53",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19d58",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19d64",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19dde",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19de7",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateEventW",
+      "iat_rva": "0x260c4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x3666",
+          "preceding_opcode": "8b35"
+        },
+        {
+          "pointer_reference_rva": "0x6bf1",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ReadFile",
+      "iat_rva": "0x260c8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1246",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x221e",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x3e8a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x48ec",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0xb1ee",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1888a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x18a12",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x190ce",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "UnhandledExceptionFilter",
+      "iat_rva": "0x260cc",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7ad8",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x8127",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x15fef",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetUnhandledExceptionFilter",
+      "iat_rva": "0x260d0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7acf",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x811d",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x15fe2",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentProcess",
+      "iat_rva": "0x260d4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7ae3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x160fb",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x16758",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsProcessorFeaturePresent",
+      "iat_rva": "0x260d8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x24954",
+          "preceding_opcode": "ff25"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "QueryPerformanceCounter",
+      "iat_rva": "0x260dc",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7c94",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentThreadId",
+      "iat_rva": "0x260e0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7c7e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetSystemTimeAsFileTime",
+      "iat_rva": "0x260e4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7c6f",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeSListHead",
+      "iat_rva": "0x260e8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x7cfa",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsDebuggerPresent",
+      "iat_rva": "0x260ec",
+      "references": [
+        {
+          "pointer_reference_rva": "0x80fd",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x15fd8",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetStartupInfoW",
+      "iat_rva": "0x260f0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x19197",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlUnwind",
+      "iat_rva": "0x260f4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x85b4",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9d85",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0xa6d5",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InterlockedFlushSList",
+      "iat_rva": "0x260f8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x8792",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RaiseException",
+      "iat_rva": "0x260fc",
+      "references": [
+        {
+          "pointer_reference_rva": "0x8a04",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x245ba",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "EncodePointer",
+      "iat_rva": "0x26100",
+      "references": [
+        {
+          "pointer_reference_rva": "0x94b6",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeCriticalSectionAndSpinCount",
+      "iat_rva": "0x26104",
+      "references": [
+        {
+          "pointer_reference_rva": "0xa091",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d3fb",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TlsAlloc",
+      "iat_rva": "0x26108",
+      "references": [
+        {
+          "pointer_reference_rva": "0x9f99",
+          "preceding_opcode": "ff25"
+        },
+        {
+          "pointer_reference_rva": "0x1d294",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TlsGetValue",
+      "iat_rva": "0x2610c",
+      "references": [
+        {
+          "pointer_reference_rva": "0xa00c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d340",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TlsSetValue",
+      "iat_rva": "0x26110",
+      "references": [
+        {
+          "pointer_reference_rva": "0xa04a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d399",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "TlsFree",
+      "iat_rva": "0x26114",
+      "references": [
+        {
+          "pointer_reference_rva": "0x9fd1",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d2ea",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryExW",
+      "iat_rva": "0x26118",
+      "references": [
+        {
+          "pointer_reference_rva": "0x9e6c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x9eae",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d1be",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1d1d8",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateThread",
+      "iat_rva": "0x2611c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x162a7",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ExitThread",
+      "iat_rva": "0x26120",
+      "references": [
+        {
+          "pointer_reference_rva": "0x16124",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x161d0",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FreeLibraryAndExitThread",
+      "iat_rva": "0x26124",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1620e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleExW",
+      "iat_rva": "0x26128",
+      "references": [
+        {
+          "pointer_reference_rva": "0x16247",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x167dc",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleFileNameA",
+      "iat_rva": "0x2612c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x168a0",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "MultiByteToWideChar",
+      "iat_rva": "0x26130",
+      "references": [
+        {
+          "pointer_reference_rva": "0x18bff",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x19790",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x197c6",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ef65",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1efee",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20a23",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20aa9",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x22b3b",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x22b72",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WideCharToMultiByte",
+      "iat_rva": "0x26134",
+      "references": [
+        {
+          "pointer_reference_rva": "0x198e3",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c238",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c650",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1e43a",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1e460",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20ba3",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetFilePointerEx",
+      "iat_rva": "0x26138",
+      "references": [
+        {
+          "pointer_reference_rva": "0x185ee",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetConsoleMode",
+      "iat_rva": "0x2613c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x19064",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1c3bf",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ReadConsoleW",
+      "iat_rva": "0x26140",
+      "references": [
+        {
+          "pointer_reference_rva": "0x19086",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetStdHandle",
+      "iat_rva": "0x26144",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1928d",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetFileType",
+      "iat_rva": "0x26148",
+      "references": [
+        {
+          "pointer_reference_rva": "0x19200",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1929f",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x20678",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetStringTypeW",
+      "iat_rva": "0x2614c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x193e6",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1f000",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "HeapAlloc",
+      "iat_rva": "0x26150",
+      "references": [
+        {
+          "pointer_reference_rva": "0x195db",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1b1a7",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "HeapFree",
+      "iat_rva": "0x26154",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1960d",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetACP",
+      "iat_rva": "0x26158",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1dd71",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetConsoleCP",
+      "iat_rva": "0x2615c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1c17c",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LCMapStringW",
+      "iat_rva": "0x26160",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1d483",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FindClose",
+      "iat_rva": "0x26164",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1da28",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FindFirstFileExA",
+      "iat_rva": "0x26168",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1da01",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FindNextFileA",
+      "iat_rva": "0x2616c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1da93",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsValidCodePage",
+      "iat_rva": "0x26170",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e1d0",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetOEMCP",
+      "iat_rva": "0x26174",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1dd5a",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCPInfo",
+      "iat_rva": "0x26178",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1de2c",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1e1e3",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCommandLineA",
+      "iat_rva": "0x2617c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e3be",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCommandLineW",
+      "iat_rva": "0x26180",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e3c9",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetEnvironmentStringsW",
+      "iat_rva": "0x26184",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e417",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FreeEnvironmentStringsW",
+      "iat_rva": "0x26188",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e482",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcessHeap",
+      "iat_rva": "0x2618c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1e509",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetStdHandle",
+      "iat_rva": "0x26190",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1eb82",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x1ed4c",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlushFileBuffers",
+      "iat_rva": "0x26194",
+      "references": [
+        {
+          "pointer_reference_rva": "0x208e3",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WriteConsoleW",
+      "iat_rva": "0x26198",
+      "references": [
+        {
+          "pointer_reference_rva": "0x220e6",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "HeapSize",
+      "iat_rva": "0x2619c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x22840",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "HeapReAlloc",
+      "iat_rva": "0x261a0",
+      "references": [
+        {
+          "pointer_reference_rva": "0x228a5",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetEndOfFile",
+      "iat_rva": "0x261a4",
+      "references": [
+        {
+          "pointer_reference_rva": "0x22d09",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DecodePointer",
+      "iat_rva": "0x261a8",
+      "references": [
+        {
+          "pointer_reference_rva": "0x23a78",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "AllocateAndInitializeSid",
+      "iat_rva": "0x26000",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2c55",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "SetEntriesInAclW",
+      "iat_rva": "0x26004",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2ca0",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "FreeSid",
+      "iat_rva": "0x26008",
+      "references": [
+        {
+          "pointer_reference_rva": "0x2d23",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "SetSecurityDescriptorDacl",
+      "iat_rva": "0x2600c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x19bb",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2be5",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2cbd",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "OpenProcessToken",
+      "iat_rva": "0x26010",
+      "references": [
+        {
+          "pointer_reference_rva": "0x16d1",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "InitializeSecurityDescriptor",
+      "iat_rva": "0x26014",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1845",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2bd5",
+          "preceding_opcode": "ff15"
+        },
+        {
+          "pointer_reference_rva": "0x2cac",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "InitializeAcl",
+      "iat_rva": "0x26018",
+      "references": [
+        {
+          "pointer_reference_rva": "0x188e",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "GetKernelObjectSecurity",
+      "iat_rva": "0x2601c",
+      "references": [
+        {
+          "pointer_reference_rva": "0x15bb",
+          "preceding_opcode": "8b3d"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "SetKernelObjectSecurity",
+      "iat_rva": "0x26020",
+      "references": [
+        {
+          "pointer_reference_rva": "0x1ac8",
+          "preceding_opcode": "8b3d"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "AddAccessAllowedAce",
+      "iat_rva": "0x26024",
+      "references": [
+        {
+          "pointer_reference_rva": "0x18a2",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "GetTokenInformation",
+      "iat_rva": "0x26028",
+      "references": [
+        {
+          "pointer_reference_rva": "0x178b",
+          "preceding_opcode": "ff15"
+        }
+      ]
+    }
+  ]
+}

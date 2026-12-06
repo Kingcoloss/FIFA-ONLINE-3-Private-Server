@@ -1,0 +1,178 @@
+Program xcorona.xem sha256=4aa8e4c0ecd44e075ec6db02425a936059e78436b1feace6c8534f23fd11cb48
+Instructions are from the static listing; presence alone does not prove a VM rejection path.
+CPU 1000823d CPUID function=___isa_available_init
+  10008215 CALL 0x10024952
+  1000821a TEST EAX,EAX
+  1000821c JZ 0x1000838e
+  10008222 AND dword ptr [EBP + -0x10],0x0
+  10008226 XOR EAX,EAX
+  10008228 OR dword ptr [0x1002f010],0x2
+  1000822f XOR ECX,ECX
+  10008231 PUSH ESI
+  10008232 PUSH EDI
+  10008233 MOV dword ptr [0x1002fed8],EBX
+  10008239 LEA EDI,[EBP + -0x24]
+  1000823c PUSH EBX
+  1000823d CPUID
+  1000823f MOV ESI,EBX
+  10008241 POP EBX
+  10008242 MOV dword ptr [EDI],EAX
+  10008244 MOV dword ptr [EDI + 0x4],ESI
+  10008247 MOV dword ptr [EDI + 0x8],ECX
+  1000824a XOR ECX,ECX
+  1000824c MOV dword ptr [EDI + 0xc],EDX
+  1000824f MOV EAX,dword ptr [EBP + -0x24]
+  10008252 MOV EDI,dword ptr [EBP + -0x20]
+  10008255 MOV dword ptr [EBP + -0xc],EAX
+  10008258 XOR EDI,0x756e6547
+  1000825e MOV EAX,dword ptr [EBP + -0x18]
+  10008261 XOR EAX,0x49656e69
+  10008266 MOV dword ptr [EBP + -0x8],EAX
+  10008269 MOV EAX,dword ptr [EBP + -0x1c]
+  1000826c XOR EAX,0x6c65746e
+  10008271 MOV dword ptr [EBP + -0x4],EAX
+  10008274 XOR EAX,EAX
+  10008276 INC EAX
+  10008277 PUSH EBX
+  10008278 CPUID
+CPU 10008278 CPUID function=___isa_available_init
+  10008252 MOV EDI,dword ptr [EBP + -0x20]
+  10008255 MOV dword ptr [EBP + -0xc],EAX
+  10008258 XOR EDI,0x756e6547
+  1000825e MOV EAX,dword ptr [EBP + -0x18]
+  10008261 XOR EAX,0x49656e69
+  10008266 MOV dword ptr [EBP + -0x8],EAX
+  10008269 MOV EAX,dword ptr [EBP + -0x1c]
+  1000826c XOR EAX,0x6c65746e
+  10008271 MOV dword ptr [EBP + -0x4],EAX
+  10008274 XOR EAX,EAX
+  10008276 INC EAX
+  10008277 PUSH EBX
+  10008278 CPUID
+  1000827a MOV ESI,EBX
+  1000827c POP EBX
+  1000827d LEA EBX,[EBP + -0x24]
+  10008280 MOV dword ptr [EBX],EAX
+  10008282 MOV EAX,dword ptr [EBP + -0x4]
+  10008285 OR EAX,dword ptr [EBP + -0x8]
+  10008288 OR EAX,EDI
+  1000828a MOV dword ptr [EBX + 0x4],ESI
+  1000828d MOV dword ptr [EBX + 0x8],ECX
+  10008290 MOV dword ptr [EBX + 0xc],EDX
+  10008293 JNZ 0x100082d8
+  10008295 MOV EAX,dword ptr [EBP + -0x24]
+  10008298 AND EAX,0xfff3ff0
+  1000829d CMP EAX,0x106c0
+  100082a2 JZ 0x100082c7
+  100082a4 CMP EAX,0x20660
+  100082a9 JZ 0x100082c7
+  100082ab CMP EAX,0x20670
+  100082b0 JZ 0x100082c7
+  100082b2 CMP EAX,0x30650
+  100082b7 JZ 0x100082c7
+CPU 100082f0 CPUID function=___isa_available_init
+  100082cd OR EDI,0x1
+  100082d0 MOV dword ptr [0x1002fedc],EDI
+  100082d6 JMP 0x100082de
+  100082d8 MOV EDI,dword ptr [0x1002fedc]
+  100082de CMP dword ptr [EBP + -0xc],0x7
+  100082e2 MOV EAX,dword ptr [EBP + -0x1c]
+  100082e5 MOV dword ptr [EBP + -0x4],EAX
+  100082e8 JL 0x1000831c
+  100082ea PUSH 0x7
+  100082ec POP EAX
+  100082ed XOR ECX,ECX
+  100082ef PUSH EBX
+  100082f0 CPUID
+  100082f2 MOV ESI,EBX
+  100082f4 POP EBX
+  100082f5 LEA EBX,[EBP + -0x24]
+  100082f8 MOV dword ptr [EBX],EAX
+  100082fa MOV EAX,dword ptr [EBP + -0x4]
+  100082fd MOV dword ptr [EBX + 0x4],ESI
+  10008300 MOV dword ptr [EBX + 0x8],ECX
+  10008303 MOV dword ptr [EBX + 0xc],EDX
+  10008306 MOV EBX,dword ptr [EBP + -0x20]
+  10008309 TEST EBX,0x200
+  1000830f JZ 0x1000831f
+  10008311 OR EDI,0x2
+  10008314 MOV dword ptr [0x1002fedc],EDI
+  1000831a JMP 0x1000831f
+  1000831c MOV EBX,dword ptr [EBP + -0x10]
+  1000831f POP EDI
+  10008320 POP ESI
+  10008321 TEST EAX,0x100000
+  10008326 JZ 0x1000838e
+  10008328 OR dword ptr [0x1002f010],0x4
+  1000832f MOV dword ptr [0x1002fed8],0x2
+COUNTS {CPUID=3}
+
+FUNCTION 100081fc ___isa_available_init
+CALLER 10007da7
+CALLER 10007e77
+
+/* WARNING: Removing unreachable block (ram,0x10008278) */
+/* WARNING: Removing unreachable block (ram,0x1000823d) */
+/* WARNING: Removing unreachable block (ram,0x100082f0) */
+/* Library Function - Single Match
+    ___isa_available_init
+   
+   Library: Visual Studio 2017 Release */
+
+undefined4 ___isa_available_init(void)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  int iVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  BOOL BVar6;
+  uint uVar7;
+  uint uVar8;
+  uint in_XCR0;
+  
+  DAT_1002fed8 = 0;
+  DAT_1002f010 = DAT_1002f010 | 1;
+  BVar6 = IsProcessorFeaturePresent(10);
+  uVar5 = DAT_1002f010;
+  if (BVar6 != 0) {
+    DAT_1002f010 = DAT_1002f010 | 2;
+    DAT_1002fed8 = 1;
+    piVar1 = (int *)cpuid_basic_info(0);
+    puVar2 = (uint *)cpuid_Version_info(1);
+    uVar8 = puVar2[3];
+    if (((piVar1[3] == 0x6c65746e && piVar1[2] == 0x49656e69) && piVar1[1] == 0x756e6547) &&
+       (((((uVar7 = *puVar2 & 0xfff3ff0, uVar7 == 0x106c0 || (uVar7 == 0x20660)) ||
+          (uVar7 == 0x20670)) || ((uVar7 == 0x30650 || (uVar7 == 0x30660)))) || (uVar7 == 0x30670)))
+       ) {
+      DAT_1002fedc = DAT_1002fedc | 1;
+    }
+    if (*piVar1 < 7) {
+      uVar7 = 0;
+    }
+    else {
+      iVar3 = cpuid_Extended_Feature_Enumeration_info(7);
+      uVar7 = *(uint *)(iVar3 + 4);
+      if ((uVar7 & 0x200) != 0) {
+        DAT_1002fedc = DAT_1002fedc | 2;
+      }
+    }
+    if ((uVar8 & 0x100000) != 0) {
+      DAT_1002f010 = uVar5 | 6;
+      DAT_1002fed8 = 2;
+      if ((((uVar8 & 0x8000000) != 0) && ((uVar8 & 0x10000000) != 0)) &&
+         (uVar4 = xinuse(0), (in_XCR0 & (uint)uVar4 & 6) == 6)) {
+        DAT_1002f010 = uVar5 | 0xe;
+        DAT_1002fed8 = 3;
+        if ((uVar7 & 0x20) != 0) {
+          DAT_1002f010 = uVar5 | 0x2e;
+          DAT_1002fed8 = 5;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+

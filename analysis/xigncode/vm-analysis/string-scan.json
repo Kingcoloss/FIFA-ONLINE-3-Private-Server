@@ -1,0 +1,122 @@
+[
+  {
+    "file": "Xigncode\\x3.xem",
+    "size": 3605360,
+    "hits": [
+      {
+        "term": "vmware",
+        "encoding": "ascii",
+        "file_offset": "0x21bd94"
+      },
+      {
+        "term": "parallels",
+        "encoding": "ascii",
+        "file_offset": "0x238bb8"
+      },
+      {
+        "term": "innotek",
+        "encoding": "ascii",
+        "file_offset": "0x234a27"
+      },
+      {
+        "term": "IsProcessorFeaturePresent",
+        "encoding": "ascii",
+        "file_offset": "0x26bb66"
+      },
+      {
+        "term": "IsWow64Process",
+        "encoding": "ascii",
+        "file_offset": "0x204dc0"
+      },
+      {
+        "term": "IsWow64Process",
+        "encoding": "ascii",
+        "file_offset": "0x26c41a"
+      }
+    ]
+  },
+  {
+    "file": "Xigncode\\xcorona.xem",
+    "size": 7056896,
+    "hits": [
+      {
+        "term": "IsProcessorFeaturePresent",
+        "encoding": "ascii",
+        "file_offset": "0x2d31c"
+      }
+    ]
+  },
+  {
+    "file": "Xigncode\\xcorona_x64.xem",
+    "size": 7481576,
+    "hits": [
+      {
+        "term": "IsProcessorFeaturePresent",
+        "encoding": "ascii",
+        "file_offset": "0x353fa"
+      }
+    ]
+  },
+  {
+    "file": "Xigncode\\xnina.xem",
+    "size": 1417216,
+    "hits": []
+  },
+  {
+    "file": "analysis\\xigncode\\runtime\\corona-resources\\BINS_155_1033.bin",
+    "size": 6220328,
+    "hits": []
+  },
+  {
+    "file": "analysis\\xigncode\\runtime\\host-themida-stage1.bin",
+    "size": 4096000,
+    "hits": []
+  },
+  {
+    "file": "analysis\\xigncode\\runtime\\extracted\\xup.xem.analysis.pe",
+    "size": 201728,
+    "hits": [
+      {
+        "term": "IsProcessorFeaturePresent",
+        "encoding": "ascii",
+        "file_offset": "0x2ea48"
+      }
+    ]
+  },
+  {
+    "file": "analysis\\xigncode\\runtime\\extracted\\xst.xem.analysis.pe",
+    "size": 2920960,
+    "hits": [
+      {
+        "term": "vmware",
+        "encoding": "ascii",
+        "file_offset": "0x239288"
+      },
+      {
+        "term": "parallels",
+        "encoding": "ascii",
+        "file_offset": "0x214e54"
+      },
+      {
+        "term": "innotek",
+        "encoding": "ascii",
+        "file_offset": "0x210bd7"
+      },
+      {
+        "term": "IsProcessorFeaturePresent",
+        "encoding": "ascii",
+        "file_offset": "0x2778fe"
+      },
+      {
+        "term": "IsWow64Process",
+        "encoding": "ascii",
+        "file_offset": "0x252b8c"
+      },
+      {
+        "term": "IsWow64Process",
+        "encoding": "ascii",
+        "file_offset": "0x2766cc"
+      }
+    ]
+  }
+]

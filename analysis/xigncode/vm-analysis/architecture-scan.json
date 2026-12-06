@@ -1,0 +1,116 @@
+[
+  {
+    "file": "x3.xem",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 6
+      }
+    ],
+    "markers": {
+      "CreateService:ascii": [
+        "0x26cafc"
+      ],
+      "StartService:ascii": [
+        "0x26caa0"
+      ],
+      "VMware:ascii": [
+        "0x21bd94"
+      ]
+    }
+  },
+  {
+    "file": "xcorona.xem",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 6
+      },
+      {
+        "offset": "0x2e524",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 9
+      }
+    ],
+    "markers": {}
+  },
+  {
+    "file": "xcorona_x64.xem",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x8664",
+        "subsystem": 2,
+        "sections": 7
+      },
+      {
+        "offset": "0x38b24",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 9
+      }
+    ],
+    "markers": {}
+  },
+  {
+    "file": "xnina.xem",
+    "valid_pe_headers": [],
+    "markers": {}
+  },
+  {
+    "file": "xup.xem.analysis.pe",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 5
+      }
+    ],
+    "markers": {}
+  },
+  {
+    "file": "xst.xem.analysis.pe",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 5
+      }
+    ],
+    "markers": {
+      "CreateService:ascii": [
+        "0x27731c"
+      ],
+      "StartService:ascii": [
+        "0x2772c0"
+      ],
+      "VMware:ascii": [
+        "0x239288"
+      ]
+    }
+  },
+  {
+    "file": "BINS_155_1033.bin",
+    "valid_pe_headers": [
+      {
+        "offset": "0x0",
+        "machine": "0x14c",
+        "subsystem": 2,
+        "sections": 9
+      }
+    ],
+    "markers": {}
+  },
+  {
+    "file": "host-themida-stage1.bin",
+    "valid_pe_headers": [],
+    "markers": {}
+  }
+]

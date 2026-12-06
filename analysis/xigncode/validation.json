@@ -1,0 +1,9 @@
+{
+  "source_sha256_unchanged": true,
+  "archive_header_checksum_zero": true,
+  "all_archive_payload_md5_verified": true,
+  "all_decoded_pe_sections_in_bounds": true,
+  "stack_string_search_positive_control": true,
+  "patch_created": false,
+  "runtime_game_test_performed": false
+}

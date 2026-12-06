@@ -1,0 +1,307 @@
+Program: BINS_155_1033.bin
+Language: x86:LE:32:default
+Image base: 00400000
+Executable SHA256: a52cadd0909aa0a9ff3434d187857c0c53b21e209d7df0a5a9802e4191ba84b2
+BLOCK Headers 00400000-004003ff exec=false
+BLOCK SECTION.0 00401000-00415fff exec=true
+BLOCK SECTION.1 00416000-00799fff exec=false
+BLOCK SECTION.2 0079a000-0079dfff exec=false
+BLOCK SECTION.3 0079e000-0079efff exec=false
+BLOCK SECTION.4 0079f000-007a0fff exec=false
+BLOCK .idata 007a1000-007a1fff exec=false
+BLOCK .rsrc 007a2000-007a2fff exec=false
+BLOCK .themida 007a3000-00b8afff exec=true
+BLOCK .boot 00b8b000-00de2fff exec=true
+BLOCK tdb ffdff000-ffdfffff exec=false
+ENTRY 00b8b058 [entry]
+IMPORT KERNEL32.DLL::GetModuleHandleA
+WORD_STORE_COUNT 0
+STRING 007a2140 XIGNCODE3 SYSTEM
+STRING 007a21d8 XIGNCODE3 SYSTEM
+STRING 007a2258 xcoronahost.xem
+STRING 007a2320 xcoronahost.xem
+STRING 007a2360 XIGNCODE3 SYSTEM
+FUNCTION_COUNT 3
+
+FUNCTION 00b8b058 entry
+CALLER 00400128
+CALLER Entry Point
+00b8b058 CALL 0x00b8b1a8
+00b8b05d PUSH EBX
+00b8b05e MOV EBX,ESP
+00b8b060 PUSH EBX
+00b8b061 MOV ESI,dword ptr [EBX + 0x8]
+00b8b064 MOV EDI,dword ptr [EBX + 0x10]
+00b8b067 CLD
+00b8b068 MOV DL,0x80
+00b8b06a MOV AL,byte ptr [ESI]
+00b8b06c INC ESI
+00b8b06d MOV byte ptr [EDI],AL
+00b8b06f INC EDI
+00b8b070 MOV EBX,0x2
+00b8b075 ADD DL,DL
+00b8b077 JNZ 0x00b8b07e
+00b8b079 MOV DL,byte ptr [ESI]
+00b8b07b INC ESI
+00b8b07c ADC DL,DL
+00b8b07e JNC 0x00b8b06a
+00b8b080 ADD DL,DL
+00b8b082 JNZ 0x00b8b089
+00b8b084 MOV DL,byte ptr [ESI]
+00b8b086 INC ESI
+00b8b087 ADC DL,DL
+00b8b089 JNC 0x00b8b0dc
+00b8b08b XOR EAX,EAX
+00b8b08d ADD DL,DL
+00b8b08f JNZ 0x00b8b096
+00b8b091 MOV DL,byte ptr [ESI]
+00b8b093 INC ESI
+00b8b094 ADC DL,DL
+00b8b096 JNC 0x00b8b17d
+00b8b09c ADD DL,DL
+00b8b09e JNZ 0x00b8b0a5
+00b8b0a0 MOV DL,byte ptr [ESI]
+00b8b0a2 INC ESI
+00b8b0a3 ADC DL,DL
+00b8b0a5 ADC EAX,EAX
+00b8b0a7 ADD DL,DL
+00b8b0a9 JNZ 0x00b8b0b0
+00b8b0ab MOV DL,byte ptr [ESI]
+00b8b0ad INC ESI
+00b8b0ae ADC DL,DL
+00b8b0b0 ADC EAX,EAX
+00b8b0b2 ADD DL,DL
+00b8b0b4 JNZ 0x00b8b0bb
+00b8b0b6 MOV DL,byte ptr [ESI]
+00b8b0b8 INC ESI
+00b8b0b9 ADC DL,DL
+00b8b0bb ADC EAX,EAX
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+int entry(byte *param_1,undefined4 param_2,byte *param_3)
+
+{
+  byte bVar1;
+  byte bVar2;
+  int iVar3;
+  byte bVar4;
+  int iVar5;
+  uint unaff_EBP;
+  byte *pbVar6;
+  byte *pbVar7;
+  bool bVar8;
+  bool bVar9;
+  bool bVar10;
+  bool bVar11;
+  bool bVar12;
+  
+  FUN_00b8b1a8();
+  bVar4 = 0x80;
+  pbVar7 = param_3;
+  do {
+    bVar1 = *param_1;
+    param_1 = param_1 + 1;
+    *pbVar7 = bVar1;
+    pbVar7 = pbVar7 + 1;
+    iVar5 = 2;
+LAB_00b8b075:
+    bVar8 = CARRY1(bVar4,bVar4);
+    bVar4 = bVar4 * '\x02';
+    bVar9 = bVar8;
+    if (bVar4 == 0) {
+      bVar4 = *param_1;
+      param_1 = param_1 + 1;
+      bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+      bVar4 = bVar4 * '\x02' + bVar8;
+    }
+  } while (!bVar9);
+  bVar8 = CARRY1(bVar4,bVar4);
+  bVar4 = bVar4 * '\x02';
+  bVar9 = bVar8;
+  if (bVar4 == 0) {
+    bVar4 = *param_1;
+    param_1 = param_1 + 1;
+    bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+    bVar4 = bVar4 * '\x02' + bVar8;
+  }
+  if (bVar9) {
+    bVar8 = CARRY1(bVar4,bVar4);
+    bVar4 = bVar4 * '\x02';
+    bVar9 = bVar8;
+    if (bVar4 == 0) {
+      bVar4 = *param_1;
+      param_1 = param_1 + 1;
+      bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+      bVar4 = bVar4 * '\x02' + bVar8;
+    }
+    if (bVar9) {
+      bVar8 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar9 = bVar8;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+        bVar4 = bVar4 * '\x02' + bVar8;
+      }
+      bVar10 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar8 = bVar10;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar8 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar10);
+        bVar4 = bVar4 * '\x02' + bVar10;
+      }
+      bVar11 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar10 = bVar11;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar10 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar11);
+        bVar4 = bVar4 * '\x02' + bVar11;
+      }
+      bVar12 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar11 = bVar12;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar11 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar12);
+        bVar4 = bVar4 * '\x02' + bVar12;
+      }
+      iVar5 = (((uint)bVar9 * 2 + (uint)bVar8) * 2 + (uint)bVar10) * 2 + (uint)bVar11;
+      bVar1 = 0;
+      if (iVar5 != 0) {
+        bVar1 = pbVar7[-iVar5];
+      }
+      *pbVar7 = bVar1;
+      pbVar7 = pbVar7 + 1;
+      iVar5 = 2;
+    }
+    else {
+      bVar1 = *param_1;
+      param_1 = param_1 + 1;
+      bVar2 = bVar1 >> 1;
+      unaff_EBP = (uint)bVar2;
+      if (bVar2 == 0) {
+        return (int)pbVar7 - (int)param_3;
+      }
+      pbVar6 = pbVar7 + -unaff_EBP;
+      for (iVar5 = ((bVar1 & 1) != 0) + 2; iVar5 != 0; iVar5 = iVar5 + -1) {
+        *pbVar7 = *pbVar6;
+        pbVar6 = pbVar6 + 1;
+        pbVar7 = pbVar7 + 1;
+      }
+      iVar5 = 1;
+    }
+  }
+  else {
+    iVar3 = 1;
+    do {
+      bVar8 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar9 = bVar8;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+        bVar4 = bVar4 * '\x02' + bVar8;
+      }
+      iVar3 = iVar3 * 2 + (uint)bVar9;
+      bVar8 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar9 = bVar8;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+        bVar4 = bVar4 * '\x02' + bVar8;
+      }
+    } while (bVar9);
+    iVar3 = iVar3 - iVar5;
+    iVar5 = 1;
+    if (iVar3 != 0) {
+      unaff_EBP = CONCAT31((int3)((uint)((iVar3 + -1) * 0x100) >> 8),*param_1);
+      param_1 = param_1 + 1;
+      iVar3 = 1;
+      do {
+        bVar8 = CARRY1(bVar4,bVar4);
+        bVar4 = bVar4 * '\x02';
+        bVar9 = bVar8;
+        if (bVar4 == 0) {
+          bVar4 = *param_1;
+          param_1 = param_1 + 1;
+          bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+          bVar4 = bVar4 * '\x02' + bVar8;
+        }
+        iVar3 = iVar3 * 2 + (uint)bVar9;
+        bVar8 = CARRY1(bVar4,bVar4);
+        bVar4 = bVar4 * '\x02';
+        bVar9 = bVar8;
+        if (bVar4 == 0) {
+          bVar4 = *param_1;
+          param_1 = param_1 + 1;
+          bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+          bVar4 = bVar4 * '\x02' + bVar8;
+        }
+      } while (bVar9);
+      if (unaff_EBP < 32000) {
+        if (0x4ff < unaff_EBP) {
+          pbVar6 = pbVar7 + -unaff_EBP;
+          for (iVar3 = iVar3 + 1; iVar3 != 0; iVar3 = iVar3 + -1) {
+            *pbVar7 = *pbVar6;
+            pbVar6 = pbVar6 + 1;
+            pbVar7 = pbVar7 + 1;
+          }
+          goto LAB_00b8b075;
+        }
+        if (unaff_EBP < 0x80) goto LAB_00b8b16d;
+      }
+      else {
+LAB_00b8b16d:
+        iVar3 = iVar3 + 2;
+      }
+      pbVar6 = pbVar7 + -unaff_EBP;
+      for (; iVar3 != 0; iVar3 = iVar3 + -1) {
+        *pbVar7 = *pbVar6;
+        pbVar6 = pbVar6 + 1;
+        pbVar7 = pbVar7 + 1;
+      }
+      goto LAB_00b8b075;
+    }
+    iVar3 = 1;
+    do {
+      bVar8 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar9 = bVar8;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+        bVar4 = bVar4 * '\x02' + bVar8;
+      }
+      iVar3 = iVar3 * 2 + (uint)bVar9;
+      bVar8 = CARRY1(bVar4,bVar4);
+      bVar4 = bVar4 * '\x02';
+      bVar9 = bVar8;
+      if (bVar4 == 0) {
+        bVar4 = *param_1;
+        param_1 = param_1 + 1;
+        bVar9 = CARRY1(bVar4,bVar4) || CARRY1(bVar4 * '\x02',bVar8);
+        bVar4 = bVar4 * '\x02' + bVar8;
+      }
+    } while (bVar9);
+    pbVar6 = pbVar7 + -unaff_EBP;
+    for (; iVar3 != 0; iVar3 = iVar3 + -1) {
+      *pbVar7 = *pbVar6;
+      pbVar6 = pbVar6 + 1;
+      pbVar7 = pbVar7 + 1;
+    }
+  }
+  goto LAB_00b8b075;
+}
+
+
