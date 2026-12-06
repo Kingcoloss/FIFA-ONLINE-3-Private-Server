@@ -94,6 +94,13 @@ The zip is EA's data out of the game client, like the fifaaddict pictures alread
 | 28002, 28003 | messenger TCP, its UDP push port (the next one) | `FO3_MESSENGER_PORT` |
 | 8088 | admin page | `FO3_ADMIN_PORT` (0 = off) |
 
+`start_all.py` (what `play.bat` runs) checks these first. When another program already holds
+the admin page's or messenger's port, it takes the next free one (up to 100 further) and
+passes it to `http_config.py` and `messenger.py`; the server window prints the port it moved
+to (for example `admin page on http://127.0.0.1:8089/`). 28000 and 28001 are only handed to
+the game on its command line; nothing listens on them. 443 cannot move, so a clash there is
+only reported, with the way round it below.
+
 When another program already holds 443 on 127.0.0.1, bind the server to another loopback
 address: hosts entry `127.0.0.2 APSEODESK172` and `set FO3_HTTP_BIND=127.0.0.2` in `play.bat`.
 This still fails if that program holds 443 on every address (`0.0.0.0`), as some Windows

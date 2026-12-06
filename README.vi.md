@@ -360,7 +360,9 @@ Chưa làm: chơi online với người khác (xếp hạng PvP, giao hữu, Kin
 4. File hosts (với quyền quản trị): `127.0.0.1 APSEODESK172`.
 5. Build launcher một lần (`launcher/fifalauncher.cs`, lệnh build ghi bên trong), rồi nhấp đúp
    **`play.bat`**: nó mở cửa sổ máy chủ (`python start_all.py` = `http_config.py 443 --tls` +
-   `messenger.py`; đóng cửa sổ đó để dừng máy chủ) và chạy game mà không hiện hộp thoại UAC.
+   `messenger.py`; đóng cửa sổ đó để dừng máy chủ) và chạy game mà không hiện hộp thoại UAC. Nếu cổng của
+   trang quản trị (8088) hoặc messenger (28002/28003) đã bị chương trình khác dùng, máy chủ tự chọn cổng
+   trống kế tiếp và in ra trong cửa sổ đó (443 không đổi được: xung đột ở đó được báo kèm cách `127.0.0.2`).
 
 6. Hoặc làm tay: `python start_all.py`, rồi chạy client với các tham số máy chủ (giống những gì
    `launcher/fifalauncher.exe` và `launch_game.ps1` truyền vào):

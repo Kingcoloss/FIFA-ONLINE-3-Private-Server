@@ -296,7 +296,9 @@
 4. hosts 文件（以管理员身份）：`127.0.0.1 APSEODESK172`。
 5. 编译一次启动器（`launcher/fifalauncher.cs`，编译命令写在文件里），然后双击 **`play.bat`**：它会打开
    服务器窗口（`python start_all.py` = `http_config.py 443 --tls` + `messenger.py`；关闭该窗口即停止
-   服务器），并在不弹出 UAC 提示的情况下启动游戏。
+   服务器），并在不弹出 UAC 提示的情况下启动游戏。如果管理后台（8088）或 messenger（28002/28003）的端口已被
+   其他程序占用，服务器会自动改用下一个空闲端口并在该窗口中显示（443 无法更改：冲突时会提示 `127.0.0.2`
+   的解决办法）。
 
 6. 也可以手动：先运行 `python start_all.py`，再用服务器参数启动客户端（即
    `launcher/fifalauncher.exe` 和 `launch_game.ps1` 传入的参数）：
