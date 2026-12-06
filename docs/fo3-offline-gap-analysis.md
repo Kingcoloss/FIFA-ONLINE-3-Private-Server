@@ -1,6 +1,7 @@
 # FO3 OFFLINE 2.1.8 compared with this server: gap analysis and port
 
-Updated 2026-12-06. Status: analysis done; port in progress (see "Port status").
+Updated 2026-12-06. Status: analysis done; items 3 to 6 and the admin page done, World Cup and
+more cups (items 1, 2) in progress (see "Port status").
 
 A second local server sits on the development PC at `C:\FO3-Server-Offline` ("FO3 OFFLINE",
 version 2.1.8, a Vietnamese community distribution with its own launcher). It ships only compiled
@@ -63,12 +64,12 @@ the main checkout has a full Ladder_PvP_1v1 match on 2026-12-05 22:47-22:50.
 
 | # | Area | FO3 OFFLINE 2.1.8 | This server (`develop`) | Decision |
 |---|---|---|---|---|
-| 1 | World Cup mode | `/worldcup`, WorldCup_PvE with 3 draws (10001 real groups, 10002 by pots, 10003 all random), 32 nations, groups + knock-out + third place, reputation points (RP) and 35 quests, World Cup Live (64 real 2014 fixtures), `/static/db/WORLDCUPTEAMS`, `SORTWORLDCUPTEAM`, `REPUTATIONQUEST` | none: `/cup/list?type=wcpve` answers `[]` | port (P1) |
-| 2 | More cups | UCL (32 clubs), Club World Cup (8), EURO (16 nations), WC14 cup (16 nations); `GET /cup/<id>/phase/<n>/reward` | 2 cups of 16 clubs | port (P1) |
+| 1 | World Cup mode | `/worldcup`, WorldCup_PvE with 3 draws (10001 real groups, 10002 by pots, 10003 all random), 32 nations, groups + knock-out + third place, reputation points (RP) and 35 quests, World Cup Live (64 real 2014 fixtures), `/static/db/WORLDCUPTEAMS`, `SORTWORLDCUPTEAM`, `REPUTATIONQUEST`. Off by default (`FO3_ENABLE_WORLDCUP=0` hides the menu); its data is its own `gamedata\wc2014.json` | none: `/cup/list?type=wcpve` answers `[]`; the client's own World Cup code is there (`WCProxyImpl`, `WCControllerImpl` on top of the cup classes; `WCFrontScreen` .. `WCRewardScreen`) | port (P1), opt-in, from our own data |
+| 2 | More cups | UCL (32 clubs), Club World Cup (8), EURO (16 nations), WC14 cup (16 nations) are in its `CUP_DEFS`, but its `/cup/list` never lists them (dead code); `GET /cup/<id>/phase/<n>/reward` | 2 cups of 16 clubs | port (P1) with item 1 |
 | 3 | Staff extras | `/staff/expand`, `/staff/openslot`, `/staff/status/expand`; admin: add, delete, appoint, auto-appoint, unlock all | recruit, appoint, study, enhance, recontract | port (P2) |
 | 4 | Consumables | 93000101..108: team EXP +1,000, manager EXP +5,000, free sale coupon, upgrade +20 points, upgrade guard, contracts +100, club capacity +50, 10 Liga simulation tickets | Shop items and boxes, no such consumables | port (P2) |
 | 5 | Upgrade odds | admin sets the base odds per grade (`enhance_config`) | fixed `ENHANCE_RATE`; a ready patch `C:\FO3-Server-Offline\PrivateServerEnhancement\enhancement-rates.patch` adds `FO3_ENHANCE_RATES` | port (P2) |
-| 6 | Small endpoints | `/league2/cup/end`, `/match/<id>/side/<side>/team/formations`, `/account/features`, `/telemetry/ui/errors` (logged), `/static/db/STATICVALUES/<key>`, `/static/db/LEAGUE2DIFFICULTY` | fall back to `{}` / `{"result": true}` | port (P3) |
+| 6 | Small endpoints | `/league2/cup/end`, `/match/<id>/side/<side>/team/formations`, `/account/features`, `/telemetry/ui/errors` (logged), `/static/db/STATICVALUES/<key>`, `/static/db/LEAGUE2DIFFICULTY` | `STATICVALUES/<key>` and `LEAGUE2DIFFICULTY` come from `responses/`; the others fall back to `{}` / `{"result": true}` | checked, nothing to port (see "Port status") |
 | 7 | Player form | condition rolled per match from the card's consistency type and grade | left out on purpose (native scale unknown, see `http_config.py` "Boost mental status") | review (P3) |
 | 8 | Ranked | Elo, 15 divisions, generated opponents with special cards, Top 100, pushes over a TCP IPC port | ladder 1v1/2v2/3v3/manager against 2,000 virtual managers, King of the Hill, seasons | covered, not ported |
 | 9 | Prices | admin price multiplier, per-card jitter | admin economy (player/pack multipliers, dynamic Market) | covered |
@@ -86,11 +87,12 @@ issue #44). They come with source and history, so they are a merge, not a port.
 
 | # | Item | Status | Commit |
 |---|---|---|---|
-| 1 | World Cup mode | not started | |
-| 2 | More cups | not started | |
-| 3 | Staff extras | done: the Staff roles tab's capacity button (`GET /staff/status/expand`, which the client called and got `{}`, so the button stayed hidden; `POST /staff/expand`): +5 staff for 100,000 EP (on the Economy tab's player price setting) from 30 up to 100. `/staff/openslot` is not needed: every role frame is open here. The admin staff tools go with the new admin page | |
-| 4 | Consumables | not started | |
-| 5 | Upgrade odds | done: `FO3_ENHANCE_RATES=4=60,9=5` in `fo3.local.env` sets the base odds of the grades it names (the ready patch, applied as is); the Upgrade screen's preview and the roll use them, virtual managers keep the defaults | |
-| 6 | Small endpoints | not started | |
+| 1 | World Cup mode | in progress: opt-in, built on our cup code and the client's own World Cup classes, teams from our fifadb (not its `wc2014.json`) | |
+| 2 | More cups | in progress, with item 1 | |
+| 3 | Staff extras | done: the Staff roles tab's capacity button (`GET /staff/status/expand`, which the client called and got `{}`, so the button stayed hidden; `POST /staff/expand`): +5 staff for 100,000 EP (on the Economy tab's player price setting) from 30 up to 100. `/staff/openslot` is not needed: every role frame is open here. Admin page Staff tab: add by role or from the catalogue (1 to 5 stars), appoint, auto-appoint the best, refill contracts, delete | `101604c`, `56526c0` |
+| 4 | Consumables | done, 7 of 8 (ids kept, 93000101..108 without 106), Shop > Dapat dikonsumsi, random-box use screen showing the item itself: team EXP +1,000, manager EXP +5,000, 10 League Simulations, club places +50 up to 1,000 (`player_limit`: `limits.players` and `firstTeam` grow, `baseplayers` stays 200; every 200 check uses it), and three armed for the next sale or upgrade: no transfer fee (Batal gives it back), +20% upgrade chance below 100%, a failed upgrade keeps its grade (Upgrade v1 and 2.5). Left out: 106, +100 match contracts, as contracts never run down here. Admin: "Instant use" item category; the Shop editor keeps an instant item's effect | `7006f0a` |
+| 5 | Upgrade odds | done: `FO3_ENHANCE_RATES=4=60,9=5` in `fo3.local.env` sets the base odds of the grades it names (the ready patch, applied as is); the Upgrade screen's preview and the roll use them, virtual managers keep the defaults. Admin page Upgrade odds tab (`gamedata/enhance.json`): odds of +0..+9 with presets, the grade a failure starts dropping from, the material bonus on or off; `FO3_ENHANCE_RATES` still wins for the grades it names | `13a1613`, `56526c0` |
+| 6 | Small endpoints | checked, nothing to port: `/account/features` is read only by the chat ban check (`ChattingController.checkBannedChat`), where `{}` means not banned; `STATICVALUES/<key>` and `LEAGUE2DIFFICULTY` are files in `responses/`; `/league2/cup/end`, `.../team/formations` and `/telemetry/ui/errors` were never called in our logs (every request is logged with its body anyway). `/club/ranked/season/info` stays `{}` on purpose | |
+| - | Admin page | done: FO3 OFFLINE's layout (side menu in groups, top bar with the manager, EP and server time), kept all our tabs and the 6 languages; Pak & Bag gets one picker for packs and items with 16 category chips and a search on name, itemid or season (WL, 14WC) | `7df1f64`, `56526c0` |
 
 `play.bat` stays as it is: `prepare.py`, then `start_all.py`, then `launcher\fifalauncher.exe`.
