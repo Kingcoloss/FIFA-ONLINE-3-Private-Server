@@ -2753,16 +2753,25 @@ def _pvp_side_ready(side):
 
 
 NEXT_STAGE = {"created": "squad", "squad": "setting"}
+# A match run by ladder_match (Rank, Friendly, vs COM, King of the Hill, Exhibition) skips the
+# squad screen: MatchController.onPlayerReady sends SetMatchState(PLAYER_READY) only when this
+# reply's stage is setting or playing. While the native match state stays CONNECTED (2),
+# LobbyManager's tick (fifazf 0x9717e0) posts MATCH_USERCLOSE_ABNORMAL_CONNECTION 300 s after
+# the session connected, and its callback sets the quit flag (0x18abe00 -> CLIENT_CLOSE, exit).
+# The cost: no squad screen there (the club's saved squad plays).
+LADDER_NEXT_STAGE = {"created": "setting", "squad": "setting"}
 
 
 def _player_ready(match, req):
     if req.get("ready", True) and req.get("stage", match["stage"]) == match["stage"]:
-        match["stage"] = NEXT_STAGE.get(match["stage"], match["stage"])
+        ladder = (_state().get("ladder_pending") or {}).get("id") == match["id"]
+        match["stage"] = (LADDER_NEXT_STAGE if ladder else NEXT_STAGE).get(match["stage"], match["stage"])
 
 
 def ep_match_player_ready(mid, query, body):
     """PUT /match/<id>/player/ready {ready, stage}: created -> squad (ON_SQUADING: squad screen),
-    squad -> setting (LeagueCupSquadSettingHandler.updateStage: game setting screen)."""
+    squad -> setting (LeagueCupSquadSettingHandler.updateStage: game setting screen); a
+    ladder_match match created -> setting (LADDER_NEXT_STAGE)."""
     return match_step(mid, body, _player_ready)
 
 
@@ -7946,9 +7955,11 @@ def ladder_found(search):
 def ladder_squad(mid):
     with STATE_LOCK:
         st = _state(); match = st.get("match")
-        # the one-user session connects at once and the client asks for squad itself
-        if match and match["id"] == mid and match["stage"] in ("created", "squad"):
-            match["stage"] = "squad"
+        # the one-user session connects at once and the client's player/ready usually comes
+        # first, moving the stage to setting (LADDER_NEXT_STAGE): keep it, only created -> squad
+        if match and match["id"] == mid and match["stage"] in ("created", "squad", "setting"):
+            if match["stage"] == "created":
+                match["stage"] = "squad"
             vm = vm_by_id((st.get("ladder_pending") or {}).get("opponent"))  # his name and ready back (see ladder_match)
             for p in match["side"]["right"]["players"]:
                 p["name"] = vm["name"] if vm else "COM"

@@ -541,6 +541,14 @@ def main():
         try:
             st = hc._state(); hc.ladder_match(st, {"roomid": 1, "type": "pvp_ladder_mgr", "side": {"right": {}}}); hc._save(st)
             mid, vm = st["match"]["id"], hc.vm_by_id(st["ladder_pending"]["opponent"])
+            # player/ready at created goes straight to setting (the native 300 s quit: LADDER_NEXT_STAGE),
+            # where a league match's goes to squad (below); his timer after it keeps setting, gives him back
+            pr = body(hc.route(f"/match/{mid}/player/ready")("", json.dumps({"ready": True, "stage": "created"}).encode()))
+            assert pr["resources"][0]["body"]["stage"] == "setting" and not pr["resources"][0]["body"]["side"]["left"]["ready"]
+            hc.ladder_squad(mid)
+            lm = hc._state()["match"]
+            assert lm["stage"] == "setting" and lm["side"]["right"]["players"][0]["name"] == vm["name"] and lm["side"]["right"]["ready"]
+            assert pushed[-1] == (f"/match/{mid}", hc.push_match(lm))
             chat = json.load(open(os.path.join(hc.RESPONSES, "vm_chat.json"), encoding="utf-8"))
             mine = lambda trig, lang="id": chat[lang][trig][hc.vm_personality(vm)]
             # the library (issue #30: about 10x the lines): 20 per trigger and personality, none twice

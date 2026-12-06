@@ -1,7 +1,8 @@
 # Running the server with the 3Sea client
 
-_Updated 2026-12-06. Status: login, lobby and a full VS COM match work; Rank (Ladder PvP)
-matches quit after 5 minutes, cause not found yet (see "Open defects")._
+_Updated 2026-12-06. Status: login, lobby and a full VS COM match work; the Rank (Ladder PvP)
+quit after 5 minutes has its cause found and a fix applied (no squad screen in Rank), awaiting a
+Rank match past 5 minutes (see "Open defects")._
 
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
@@ -116,7 +117,7 @@ services do; then that program has to stop while you play.
 
 | Defect | Status (2026-12-06) | Evidence |
 |---|---|---|
-| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Open. The relay on udp 28010 (PR #2) did not fix it: the client sends it nothing | below |
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fix applied, awaiting a Rank match past 5 minutes | below |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
 **Rank match closes after 5 minutes.** Five Rank matches (2026-12-05 16:18, 22:45,
@@ -129,11 +130,23 @@ timer. The ladder match is the PvP type, whose native session is given the relay
 `127.0.0.1:28010` (`forceRelay`), and nothing listened there; the client pings the relay
 (packet type 0x4005, `tools/re/relay_emu.py`) and the pong marks the relay connected.
 `start_all.py` now runs that relay (PR #2), but in the 14:56 and 15:06 matches
-`captures\relay.log` got no packet at all and the match still ended at 300 s, so the relay is
-not the cause (the relay stays: it costs nothing and logs any PvP traffic). Next step: the
-client's own debug output during a Rank match (`python tools\re\dbwin.py captures\dbwin.log`)
-and a VS COM room match past 5 minutes (type Friendly_PvE_1v1, a native session with no
-opponent user) to see whether the timer belongs to the PvP session or to Rank. The `ConnectionResetError` in `messenger.py` and the `ConnectionAbortedError` in
+`captures\relay.log` got no packet at all and the match still ended at 300 s, so the relay was
+not the cause (the relay stays: it costs nothing and logs any PvP traffic). The client's own
+debug output (`tools\re\dbwin.py`) showed nothing either.
+
+The cause is a 300 s timer in the native `LobbyManager`: its tick (fifazf `0x9717e0`) posts
+`MATCH_USERCLOSE_ABNORMAL_CONNECTION` 300 s after the session connected while the native match
+state is still CONNECTED (2), and that event's callback sets the quit flag (`0x18abe00`, then
+`CLIENT_CLOSE` and a normal exit). Only a match state change clears it: `SetMatchState` from AS3,
+or a referee in `ConnectSession` / `PopulateGameSettings`. AS3 sends
+`SetMatchState(PLAYER_READY)` from `MatchController.onPlayerReady` only when the
+`PUT /match/<id>/player/ready` reply's stage is `setting` or `playing`; the server answered
+`squad` (squad screen), so the state stayed CONNECTED for the whole match. The fix
+(`http_config.py`, `LADDER_NEXT_STAGE`): for a match run by `ladder_match` (Rank, Friendly,
+vs COM room, King of the Hill, Exhibition) that reply moves `created` straight to `setting`;
+`ladder_squad` keeps `setting` and still gives the opponent his name and ready. Every other
+match keeps `created` -> `squad`. The cost: Rank has no squad screen (the club's saved squad
+plays). The `ConnectionResetError` in `messenger.py` and the `ConnectionAbortedError` in
 `admin.py` in the same log are side effects (the client or a browser tab closing a socket).
 
 ## Checked in Phase 0 (2026-11-08)
