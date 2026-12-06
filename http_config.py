@@ -309,7 +309,7 @@ def purge_deleted_coaches(st):
         st["offers"] = [o for o in st.get("offers", []) if o.get("slot", ds) != c["slot"]]
         if c["_id"] == st["defaultcoachid"]:
             st["defaultcoachid"] = ""
-            for k in ("league2", "cups", "match", "trade", "club"):
+            for k in ("league2", "cups", "match", "trade", "club", "worldcup"):
                 st.pop(k, None)
     if not st.get("offers"):
         st.pop("offers", None)
@@ -460,6 +460,9 @@ def ep_account(query, body):
     # featuresAt("/friendlymatch"); none = an empty screen): against AI, see room_kind
     acc["features"]["friendlymatch"] = {"quickmatch": {}, "randommatch": {}, "custommatch": {}}
     acc["features"].setdefault("esports", {})["regionalleague"] = {}  # King of the Hill (issue #36)
+    if fo3conf.WORLDCUP:  # Single > World Cup (FO3_WORLDCUP=1): the mode's feature and its menu button
+        acc["features"]["worldcup"] = {}
+        acc["features"].setdefault("mainmenu", {}).setdefault("singlemode", {})["worldcup"] = {}
     return _json(acc)
 
 
@@ -2146,8 +2149,17 @@ def _poisson(rng, lam):
 
 def team_strength(st, teamid):
     """Average rating (+ grade boost) of the best 11."""
-    raw = st["teams"].get(str(_default_slot(st))) if teamid == my_teamid(st) else None
-    ovrs = sorted((player_ovr(p) for p in (raw or roster_team(teamid))["players"]), reverse=True)[:11]
+    if teamid != my_teamid(st):
+        return roster_strength(teamid)
+    ovrs = sorted((player_ovr(p) for p in st["teams"][str(_default_slot(st))]["players"]), reverse=True)[:11]
+    return sum(ovrs) / len(ovrs) if ovrs else 60
+
+
+@functools.lru_cache(maxsize=None)
+def roster_strength(teamid):
+    """team_strength of an AI club or national team, by its fifadb squad (fixed while the server
+    runs; building it takes ~60 ms, and a 32-team cup round simulates 16 matches)."""
+    ovrs = sorted((player_ovr(p) for p in roster_team(teamid)["players"]), reverse=True)[:11]
     return sum(ovrs) / len(ovrs) if ovrs else 60
 
 
@@ -2905,7 +2917,7 @@ def ep_match_end(mid, query, body):
         fill_players(match, req)
         match["result"] = {k: v for k, v in req.items() if k != "_method"}
         exhibition = (st.get("ladder_pending") or {}).get("id") == mid and st["ladder_pending"].get("kind") == "exhibition"
-        match["reward"] = match_reward(st, req, own=not exhibition)
+        match["reward"] = match_reward(st, req, own=not exhibition and match.get("type") != "WorldCup_PvE")  # not my cards
         add_ep(st, match["reward"]["money"]["reward"]["total"])
         staff_after_match(st)
         ladder_result(st, mid, req)
@@ -2945,60 +2957,96 @@ def ep_match_end(mid, query, body):
 # Single > Cup (PvE cups; also the "Eropa/Amerika Selatan" shortcut). CupProxy/CupController.
 #   GET /cup/list -> metas the front screen lists; GET /cup/record -> my cup records.
 # --------------------------------------------------------------------------- #
-def cup_meta(metaid, name, trophy, quality, matchcount, teams, reward):
+def cup_meta(metaid, name, trophy, quality, teams, groups, reward, pool=0, skin=None):
     """A /cup/list entry: CupFrontScreen.onCupDetailInternal + CupProxy.onCupListReceived
-    fields. difficulty = minimum AI level index (0 amateur .. 4 legendary)."""
+    fields. difficulty = minimum AI level index (0 amateur .. 4 legendary). `teams` clubs play
+    `groups` round-robin groups of 4 whose first two go on to a knock-out, or only a knock-out
+    (groups 0); `pool` = where the cup's AI clubs start in cup_pool's list. The client shows the
+    match count (3 group matches + one per knock-out round) and the team count."""
+    ko = 2 * groups if groups else teams
     # visible: Boolean (isVisibleValue indexes it per condition otherwise); joinable.allteams
     # skips the teamids/leagueids whitelist ("Tim ini tidak dapat bergabung")
     return {"metaid": metaid, "_id": str(metaid), "name": name, "type": "pve", "teamselect": "user", "visible": True,
-            "difficulty": 0, "quality": quality, "matchcount": matchcount, "teamcount_desc": teams,
-            "proviso_desc": "PVECUP_INFO_OPTION_NO", "trophy": trophy, "skin": str(metaid),
+            "difficulty": 0, "quality": quality, "matchcount": (3 if groups else 0) + ko.bit_length() - 1,
+            "teamcount_desc": teams, "proviso_desc": "PVECUP_INFO_OPTION_NO", "trophy": trophy, "skin": skin or str(metaid),
             # onCupDetailInternal sums bestrewards[-1][*].count where itemid == 1 (EP)
             "bestrewards": [[{"itemid": 1, "count": reward}]],
             "startat": "2020-01-01T00:00:00.000Z", "endat": "2030-12-31T00:00:00.000Z",
-            "joinable": {"fee": 0, "igr": False, "vip": 0, "allteams": True, "dayofweek": [1, 1, 1, 1, 1, 1, 1]}}
+            "joinable": {"fee": 0, "igr": False, "vip": 0, "allteams": True, "dayofweek": [1, 1, 1, 1, 1, 1, 1]},
+            "_groups": groups, "_pool": pool}
 
 
-CUPS = [cup_meta(1, "European Champions Cup", "66", 4, 6, 16, 60000),  # 3 group + QF/SF/F
-        cup_meta(2, "South American Cup", "300000", 3, 6, 16, 40000)]
+# trophies/t<trophy>.png and skins/s<skin>.png must exist in the client (issue #36): 66 / 300000, 1 / 2
+CUPS = [cup_meta(1, "European Champions Cup", "66", 4, 16, 4, 60000),  # 3 group + QF/SF/F
+        cup_meta(2, "South American Cup", "300000", 3, 16, 4, 40000, pool=15),
+        cup_meta(3, "Grand Club Cup", "66", 5, 32, 8, 100000, skin="1"),  # 3 group + R16/QF/SF/F
+        cup_meta(4, "Knock-out Cup", "300000", 2, 8, 0, 20000, pool=30, skin="2")]  # QF/SF/F
 
 
 def ep_cup_list(query, body):
-    return _json([] if "type=wcpve" in query else CUPS)  # wcpve = World Cup PvE list
+    # type=wcpve: the World Cup's own list (WCProxy), when it is on (FO3_WORLDCUP)
+    return _json((WORLDCUP_CUPS if fo3conf.WORLDCUP else []) if "type=wcpve" in query else CUPS)
 
 
-def cup_pool(metaid, mine):
-    """15 AI clubs: the strongest clubs in fifadb (cup 1) or the next tier (cup 2)."""
+def cup_meta_of(cup):
+    return next((m for m in CUPS + WORLDCUP_CUPS if m["metaid"] == cup.get("metaid")), None)
+
+
+def cup_pool(meta, mine):
+    """A cup's AI clubs: the strongest clubs in fifadb, from the meta's `_pool` place on (cup 1
+    the top 15, cup 2 the next 15)."""
     with closing(_db()) as c:
         rows = c.execute(f"""SELECT p.teamid FROM players p JOIN {PERM} m ON m.spid = p.spid AND m.licensed = 1
                             WHERE p.spid < 1000000 GROUP BY p.teamid HAVING COUNT(*) >= 16
                             ORDER BY MAX(p.overallrating) DESC LIMIT 60""").fetchall()
     ids = [r[0] for r in rows if r[0] != mine]
-    return ids[:15] if metaid == 1 else ids[15:30]
+    return ids[meta["_pool"]:meta["_pool"] + meta["teamcount_desc"] - 1]
 
 
-def cup_team(st, teamid):
-    me = my_teamid(st)
-    return {"teamid": teamid, "coach": coach_id(_default_slot(st)) if teamid == me else None}
+def cup_team(st, teamid, mine):
+    return {"teamid": teamid, "coach": coach_id(_default_slot(st)) if teamid == mine else None}
 
 
-def new_cup(st, meta, difficulty):
-    """A cup instance (CupProxy.updateCurrentCupData): 16 clubs, 4 round-robin groups of 4
-    (3 rounds), then an 8-club knock-out. pairs[].legs[leg] = {homeidx, awayidx, score?,
-    shootout?} index into that group's teams; rounds[].shuffle -> the draw screen."""
-    me = my_teamid(st)
-    teams = [me] + cup_pool(meta["metaid"], me)
-    random.shuffle(teams)
-    groups = [{"teams": [cup_team(st, t) for t in teams[g * 4:g * 4 + 4]],
-               "rounds": [{"shuffle": r == 0, "pairs": [{"legs": [{"homeidx": h, "awayidx": a}]}
-                                                         for h, a in league_round([0, 1, 2, 3], r)]}
-                          for r in range(3)]} for g in range(4)]
+def cup_knockout(teams, thirdplace=False):
+    """A knock-out phase over `teams`, paired in order (0-1, 2-3, ..): one round per halving,
+    each later one filled in from the winners (cup_play_round). With `thirdplace` the final round
+    also holds the semi-final losers' match: pair.tpp (CupProxy.matchListMakeFunction copies it;
+    the World Cup screens name it WORLDCUP_3)."""
+    rounds = [{"shuffle": True, "pairs": [{"legs": [{"homeidx": i, "awayidx": i + 1}]} for i in range(0, len(teams), 2)]}]
+    while len(rounds[-1]["pairs"]) > 1:
+        rounds.append({"pairs": [{"legs": [{}]} for _ in range(len(rounds[-1]["pairs"]) // 2)]})
+    if thirdplace and len(rounds) > 1:
+        rounds[-1]["pairs"].append({"tpp": True, "legs": [{}]})
+    return {"system": "knock-out", "name": "Babak gugur", "maxrounds": len(rounds), "groups": [{"teams": teams, "rounds": rounds}]}
+
+
+def new_cup(st, meta, difficulty, mine=None, teams=None):
+    """A cup instance (CupProxy.updateCurrentCupData): round-robin groups of 4 (3 rounds) and a
+    knock-out of their first two (cup_play_round), or only the knock-out (meta _groups 0).
+    pairs[].legs[leg] = {homeidx, awayidx, score?, shootout?} index into that group's teams;
+    rounds[].shuffle -> the draw screen. `teams` in group order (the World Cup's draw), else my
+    club and cup_pool's clubs at random; `mine` = my team (myteamid; my club when not given)."""
+    me = my_teamid(st) if mine is None else mine
+    if teams is None:
+        teams = [me] + cup_pool(meta, me)
+        random.shuffle(teams)
+    if meta["_groups"]:
+        phase = {"system": "round-robin", "name": "Fase grup", "maxrounds": 3, "groups": [
+            {"teams": [cup_team(st, t, me) for t in teams[g * 4:g * 4 + 4]],
+             "rounds": [{"shuffle": r == 0, "pairs": [{"legs": [{"homeidx": h, "awayidx": a}]}
+                                                      for h, a in league_round([0, 1, 2, 3], r)]}
+                        for r in range(3)]} for g in range(meta["_groups"])]}
+    else:
+        phase = cup_knockout([cup_team(st, t, me) for t in teams], meta.get("_thirdplace"))
     cupid = f"{int(time.time()):08x}{os.urandom(8).hex()}"
-    cup = {"_id": cupid, "metaid": meta["metaid"], "name": meta["name"], "type": "pve",
-           "difficulty": difficulty, "current": {"phase": 0, "round": 0, "leg": 0},
-           "phases": [{"system": "round-robin", "name": "Fase grup", "maxrounds": 3, "groups": groups}],
+    cup = {"_id": cupid, "metaid": meta["metaid"], "name": meta["name"], "type": meta["type"],
+           "difficulty": difficulty, "current": {"phase": 0, "round": 0, "leg": 0}, "phases": [phase],
            "coaches": [{"_id": coach_id(_default_slot(st)), "state": "playing"}],
-           "teams": [cup_team(st, t) for t in teams]}
+           "teams": [cup_team(st, t, me) for t in teams]}
+    if mine is not None:
+        cup["myteamid"] = mine
+    if meta.get("_thirdplace"):
+        cup["_thirdplace"] = True
     cup_refresh_stats(cup)
     return cup
 
@@ -3055,9 +3103,13 @@ def cup_refresh_stats(cup):
 
 def cup_play_round(st, cup, mine=None):
     """Play the current round (my fixture = `mine` (home, away) if given, the rest simulated),
-    then advance current / build the knock-out / settle my state."""
+    then advance current / build the knock-out / settle my state: coaches[0] state won /
+    eliminated and rank (1 champion, 2 runner-up, 3 / 4 the third-place match, else the teams
+    left in the round I went out in, 8 = quarter-final; the cup's size for a group exit)."""
     cur = cup["current"]; phase = cup["phases"][cur["phase"]]; ko = phase["system"] == "knock-out"
     rng = random.Random()
+    # a World Cup's AI national teams by their own squads (my club can be one of them)
+    strength = roster_strength if cup.get("myteamid") else (lambda t: team_strength(st, t))
     for g in phase["groups"]:
         for pair in g["rounds"][cur["round"]]["pairs"]:
             leg = pair["legs"][cur["leg"]]
@@ -3068,9 +3120,9 @@ def cup_play_round(st, cup, mine=None):
             if played:
                 gh, ga = mine[:2]
             else:
-                gh, ga = sim_score(rng, team_strength(st, h["teamid"]), team_strength(st, a["teamid"]))
+                gh, ga = sim_score(rng, strength(h["teamid"]), strength(a["teamid"]))
             leg["score"] = {"home": gh, "away": ga}
-            if h["coach"] or a["coach"]:  # Info Manager's cup record
+            if (h["coach"] or a["coach"]) and cup.get("type") == "pve":  # Info Manager's cup record
                 record_match(st, "cup", *((gh, ga) if h["coach"] else (ga, gh)))
             if ko and gh == ga and played and len(mine) > 3 and mine[2] != mine[3]:  # shootout played in game
                 leg["shootout"] = {"home": mine[2], "away": mine[3]}
@@ -3082,57 +3134,72 @@ def cup_play_round(st, cup, mine=None):
         if cur["round"] + 1 < len(phase["groups"][0]["rounds"]):
             cur["round"] += 1
             return
-        # groups done: A1-B2, B1-A2, C1-D2, D1-C2
-        tables = [group_table(g) for g in phase["groups"]]
-        qual = []
-        for x, y in ((0, 1), (2, 3)):
-            qual += [phase["groups"][x]["teams"][tables[x][0]], phase["groups"][y]["teams"][tables[y][1]],
-                     phase["groups"][y]["teams"][tables[y][0]], phase["groups"][x]["teams"][tables[x][1]]]
-        cup["phases"].append({"system": "knock-out", "name": "Babak gugur", "maxrounds": 3, "groups": [{"teams": qual, "rounds": [
-            {"shuffle": True, "pairs": [{"legs": [{"homeidx": i, "awayidx": i + 1}]} for i in range(0, 8, 2)]},
-            {"pairs": [{"legs": [{}]} for _ in range(2)]}, {"pairs": [{"legs": [{}]}]}]}]})
+        # groups done: the winners of A, C, E, .. meet the runners-up of B, D, F, .., then B1-A2,
+        # D1-C2, ..: two teams of one group can meet again only in the final (as at a World Cup)
+        gs = phase["groups"]; tables = [group_table(g) for g in gs]
+        sides = [(x, x + 1) for x in range(0, len(gs), 2)] + [(x + 1, x) for x in range(0, len(gs), 2)]
+        qual = [t for w, r in sides for t in (gs[w]["teams"][tables[w][0]], gs[r]["teams"][tables[r][1]])]
+        cup["phases"].append(cup_knockout(qual, cup.get("_thirdplace")))
         cup.update(current={"phase": cur["phase"] + 1, "round": 0, "leg": 0})
         if not any(t["coach"] for t in qual):
-            me_state["state"] = "eliminated"
+            me_state.update(state="eliminated", rank=len(cup["teams"]))
         return
     g = phase["groups"][0]
-    winners = []
+    results = []  # (pair, winner, loser): team indexes
     for pair in g["rounds"][cur["round"]]["pairs"]:
         leg = pair["legs"][0]; s = leg.get("shootout") or leg["score"]
-        winners.append(leg["homeidx"] if s["home"] > s["away"] else leg["awayidx"])
-    my_idx = next(i for i, t in enumerate(g["teams"]) if t["coach"]) if any(t["coach"] for t in g["teams"]) else None
-    if my_idx is not None and me_state["state"] == "playing" and my_idx not in winners and \
-            any(my_idx in (p["legs"][0].get("homeidx"), p["legs"][0].get("awayidx")) for p in g["rounds"][cur["round"]]["pairs"]):
-        me_state["state"] = "eliminated"
-    if cur["round"] + 1 < len(g["rounds"]):
-        for k, pair in enumerate(g["rounds"][cur["round"] + 1]["pairs"]):
+        h, a = leg["homeidx"], leg["awayidx"]
+        results.append((pair, *((h, a) if s["home"] > s["away"] else (a, h))))
+    winners = [w for pair, w, _ in results if not pair.get("tpp")]
+    losers = [l for pair, _, l in results if not pair.get("tpp")]
+    nxt = g["rounds"][cur["round"] + 1]["pairs"] if cur["round"] + 1 < len(g["rounds"]) else None
+    tpp = [pair for pair in nxt or [] if pair.get("tpp")]  # the semi-final losers' match
+    if nxt is not None:
+        for k, pair in enumerate(pair for pair in nxt if not pair.get("tpp")):
             pair["legs"][0] = {"homeidx": winners[2 * k], "awayidx": winners[2 * k + 1]}
+        for pair in tpp:
+            pair["legs"][0] = {"homeidx": losers[0], "awayidx": losers[1]}
         cur["round"] += 1
     else:  # final played
         cup["finished"] = True
-        if me_state["state"] == "playing":
-            me_state["state"] = "won" if my_idx in winners else "eliminated"  # CupMainScreen._cupState
+    my = next(((pair, g["teams"][w]["coach"] is not None) for pair, w, l in results
+               if g["teams"][w]["coach"] or g["teams"][l]["coach"]), None)
+    if my is None or me_state["state"] != "playing":
+        return
+    pair, won = my
+    if pair.get("tpp"):
+        me_state.update(state="eliminated", rank=3 if won else 4)
+    elif nxt is None:
+        me_state.update(state="won" if won else "eliminated", rank=1 if won else 2)  # CupMainScreen._cupState
+    elif not won and not tpp:
+        me_state.update(state="eliminated", rank=2 * len(winners))
 
 
 def cup_resources(cup):
     """The cup with its meta's trophy and skin (issue #36: CupMainScreen draws
     trophies/t<currentCup.trophy>.png, and cups saved without them asked for tundefined.png)."""
     uri = f"/cup/{cup['_id']}"
-    meta = next((m for m in CUPS if m["metaid"] == cup.get("metaid")), {})
+    meta = cup_meta_of(cup) or {}
     return [{"resource": uri, "uri": uri, "body": {"trophy": meta.get("trophy"), "skin": meta.get("skin"), **cup}}]
 
 
 def ep_cup_new(query, body):
-    """POST /cup/new {metaid, difficulty, teamid, lineup}."""
+    """POST /cup/new {metaid, difficulty, teamid, lineup}: a cup with my club, or a World Cup
+    with the national team teamid (wc_new_cup)."""
     req = json.loads(body or b"{}")
-    meta = next((m for m in CUPS if m["metaid"] == int(req.get("metaid") or 0)), None)
+    meta = next((m for m in CUPS + (WORLDCUP_CUPS if fo3conf.WORLDCUP else []) if m["metaid"] == int(req.get("metaid") or 0)), None)
     if meta is None:
         return _json({"result": False, "reason": "invalid metaid"})
     st = _state()
-    cup = new_cup(st, meta, int(req.get("difficulty") or 0))
+    if meta["type"] == "wcpve":
+        cup = wc_new_cup(st, meta, int(req.get("difficulty") or 0), req)
+        if cup is None:
+            return _json({"result": False, "reason": "invalid teamid"})
+    else:
+        cup = new_cup(st, meta, int(req.get("difficulty") or 0))
+        r = coach_record(my_coach(st), "cup")
+        r["totalchallenges"] = r.get("totalchallenges", 0) + 1
     st.setdefault("cups", {})[cup["_id"]] = cup
-    r = coach_record(my_coach(st), "cup")
-    r["totalchallenges"] = r.get("totalchallenges", 0) + 1
     _save(st)
     return _json({"result": True, "resources": cup_resources(cup)})
 
@@ -3162,31 +3229,32 @@ def ep_cup_next(cupid, query, body):
 
 
 def cup_reward_ep(cup):
-    """EP for an ended cup: the meta's prize for the champion, a share of it by the round
-    reached otherwise (group exit 10%, QF 20%, SF 35%, final 50%); 0 while still playing."""
-    state = cup["coaches"][0]["state"]
-    meta = next((m for m in CUPS if m["metaid"] == cup["metaid"]), CUPS[0])
-    prize = meta["bestrewards"][-1][0]["count"]
-    if state == "won":
+    """EP for an ended cup: the meta's prize (the one for the cup's level when it has one per
+    level, as the World Cup) for the champion, a share of it by my rank otherwise (runner-up 50%,
+    third 40%, fourth or out in the semi-final 35%, quarter-final 20%, last 16 15%, group exit
+    10%); 0 while still playing."""
+    me = cup["coaches"][0]
+    prizes = (cup_meta_of(cup) or CUPS[0])["bestrewards"]
+    prize = prizes[min(int(cup.get("difficulty", 0)), len(prizes) - 1)][0]["count"]
+    if me["state"] == "won":
         return prize
-    if state != "eliminated":
+    if me["state"] != "eliminated":
         return 0
-    ko = cup["phases"][1]["groups"][0] if len(cup["phases"]) > 1 else None
-    mine = next((i for i, t in enumerate(ko["teams"]) if t["coach"]), None) if ko else None
-    if mine is None:
-        return prize // 10
-    played = sum(1 for r in ko["rounds"] for p in r["pairs"]
-                 if mine in (p["legs"][0].get("homeidx"), p["legs"][0].get("awayidx")) and "score" in p["legs"][0])
-    return prize * (20, 35, 50)[max(0, min(played, 3) - 1)] // 100
+    return prize * {2: 50, 3: 40, 4: 35, 8: 20, 16: 15}.get(me.get("rank"), 10) // 100
 
 
 def ep_cup_leave(cupid, query, body):
     """PUT /cup/<id>/leave: give up, or collect an ended cup's reward. CupReward*Scene.onItemExpand
-    reads body.rewards[]: itemid 1 = EP (count), anything else is an item card."""
+    reads body.rewards[]: itemid 1 = EP (count), 4 = World Cup reputation points (WCRewardCommon
+    RewardScene), anything else is an item card."""
     st = _state(); cup = (st.get("cups") or {}).pop(cupid, None)
     ep = cup_reward_ep(cup) if cup else 0
     add_ep(st, ep)
-    if cup:  # Info Manager's cup record: given up, won (by AI level), prize money and the best
+    rewards = [{"itemid": 1, "count": ep}] if ep else []
+    if cup and cup.get("type") == "wcpve":  # my World Cup record, not the cups'
+        rp = wc_settle(st, cup)
+        rewards += [{"itemid": 4, "count": rp}] if rp else []
+    elif cup:  # Info Manager's cup record: given up, won (by AI level), prize money and the best
         r, state = coach_record(my_coach(st), "cup"), cup["coaches"][0]["state"]
         r["abandonments"] = r.get("abandonments", 0) + (state == "playing")
         if state == "won":
@@ -3197,7 +3265,7 @@ def ep_cup_leave(cupid, query, body):
         if ep > (r.get("best") or {}).get("prize", 0):
             r["best"] = {"prize": ep, "metaid": cup["metaid"], "date": w3c(time.time())}
     _save(st)
-    return _json({"result": True, "rewards": [{"itemid": 1, "count": ep}] if ep else []})
+    return _json({"result": True, "rewards": rewards})
 
 
 def ep_cup_match(cupid, query, body):
@@ -3206,11 +3274,13 @@ def ep_cup_match(cupid, query, body):
     g, leg = cup_my_pair(cup) if cup else (None, None)
     if leg is None or "score" in leg:
         return _json({"result": False, "reason": "already played match"})
-    me = coach_me(st, _default_slot(st)); teamid = me["teamid"]
+    me = coach_me(st, _default_slot(st)); teamid = cup.get("myteamid") or me["teamid"]
     home = g["teams"][leg["homeidx"]]["teamid"]; away = g["teams"][leg["awayidx"]]["teamid"]
     opp = away if home == teamid else home
     user = {"id": me["id"], "name": me["name"], "levelinfo": me["levelinfo"]}
-    match = new_match("Cup_PvE", match_side(st["teams"][str(_default_slot(st))], teamid, user, _tactics(st)[1]),
+    wc = cup.get("type") == "wcpve"  # my national team (WorldCup_PvE is a non-PvP type too)
+    match = new_match("WorldCup_PvE" if wc else "Cup_PvE",
+                      match_side(wc_my_team(cup) if wc else st["teams"][str(_default_slot(st))], teamid, user, _tactics(st)[1]),
                       match_side(roster_team(opp), opp))
     gs = match["gamesettings"]
     gs["home"] = home == teamid
@@ -3235,6 +3305,238 @@ def ep_cup_record(query, body):
     return _json({"result": True, "resources": [{"resource": "/cup/record", "uri": "/cup/record",
                   "body": {"_id": coach["_id"], "recordsbymetaid": [],
                            **{k: r.get(k, 0) for k in ("totalchallenges", "totalwins", "totalprize")}}}]})
+
+
+# --------------------------------------------------------------------------- #
+# Single > World Cup (FO3_WORLDCUP=1 in fo3.local.env; off by default, as in FO3 OFFLINE). The
+# client has the whole mode (WCFrontScreen .. WCRewardScreen; WCProxy / WCController extend the
+# cup classes), so a World Cup is a cup above: type "wcpve", 32 national teams in 8 groups, a
+# knock-out from the last 16 with a third-place match, and my national team picked on the
+# creation screen. The teams are our fifadb's national teams; FO3 OFFLINE's wc2014.json is not used.
+#   GET /worldcup {pve, pvp, live}: my record and the World Cup I play (ep_worldcup)
+#   GET /static/db/WORLDCUPTEAMS, /static/db/SORTWORLDCUPTEAM: the 32 teams (rank, stars,
+#       confederation) and the creation screen's continent and team wheels
+#   GET /worldcup/info/authentic/team/<id>: the creation screen's player list and info panel
+#   reputation points (RP), given at the end (ep_cup_leave): GET /worldcup/rpinfo, GET
+#       /worldcup/reputation/rewards (none here), POST /worldcup/reputation/reward
+# World Cup PvP and Live are not offered (pvp idle, no live matches).
+# --------------------------------------------------------------------------- #
+WC_EU, WC_AF, WC_SA, WC_AS, WC_NA = 2, 3, 4, 5, 7  # confederation ids (WCFrontScreen continent map frames 2..7)
+# fifadb's national teams with a full squad, by confederation (Australia plays in Asia)
+NATIONAL_TEAMS = {
+    WC_EU: (1318, 1325, 1327, 1330, 1334, 1335, 1337, 1341, 1343, 1352, 1353, 1354, 1355, 1356, 1357, 1361, 1362,
+            1364, 1365, 1367, 1886, 105035),
+    WC_SA: (1370, 1375, 1377, 111108, 111109, 111451, 111465, 111487),
+    WC_AF: (1395, 111099, 111112, 111130),
+    WC_AS: (1413, 111466, 1415),
+    WC_NA: (1386, 1387, 111455)}
+WC_HOST = 1370  # Brazil, group A's head in the 2014 draws
+# the 2014 World Cup's groups A..H in draw order as (team, pot): a national team above, or the
+# confederation of a nation fifadb has no squad for (Croatia; Chile; Greece, Japan; Costa Rica;
+# Honduras; Argentina, Bosnia, Iran, Nigeria; Ghana; Algeria, Korea), whose place goes to the
+# strongest team of that confederation not in the draw (wc_teams)
+WC2014 = ((1370, 1), (WC_EU, 4), (1386, 3), (1395, 2),         # A Brazil . Mexico Cameroon
+          (1362, 1), (105035, 4), (WC_SA, 2), (1415, 3),       # B Spain Netherlands . Australia
+          (111109, 1), (WC_EU, 4), (111112, 2), (WC_AS, 3),    # C Colombia . Ivory Coast .
+          (1377, 1), (WC_NA, 3), (1318, 4), (1343, 2),         # D Uruguay . England Italy
+          (1364, 1), (111465, 2), (1335, 4), (WC_NA, 3),       # E Switzerland Ecuador France .
+          (WC_SA, 1), (WC_EU, 4), (WC_AS, 3), (WC_AF, 2),      # F . . . .
+          (1337, 1), (1354, 4), (WC_AF, 2), (1387, 3),         # G Germany Portugal . USA
+          (1325, 1), (WC_AF, 2), (1357, 4), (WC_AS, 3))        # H Belgium . Russia .
+WC_PRIZE = 30000  # EP for the title at the lowest level, x2 .. x5 up to legendary (bestrewards[level])
+WC_RP = {1: 100, 2: 60, 3: 50, 4: 40, 8: 30, 16: 20}  # RP by my place (a group exit 10), x (level + 1)
+WC_WEEKLY_RP = 5000  # = max_weeklyrp in responses/static_db_STATICVALUES.json (the RP bars' weekly maximum)
+
+
+def wc_meta(metaid, name):
+    """A /cup/list?type=wcpve entry (WCController.joinWCPve; the creation screen's level scene
+    reads bestrewards[level])."""
+    m = cup_meta(metaid, name, "66", 5, 32, 8, WC_PRIZE, skin="1")
+    m.update(type="wcpve", teamselect="authentic", _thirdplace=True,
+             bestrewards=[[{"itemid": 1, "count": WC_PRIZE * (d + 1)}] for d in range(CUP_LEVELS)])
+    return m
+
+
+# the draw (wc_draw): 10001 the 2014 groups, 10002 by the 2014 pots, 10003 at random
+WORLDCUP_CUPS = [wc_meta(10001, "World Cup 2014"), wc_meta(10002, "World Cup: pot draw"),
+                 wc_meta(10003, "World Cup: random draw")]
+
+
+@functools.lru_cache(maxsize=None)
+def wc_teams():
+    """The 32 teams in WC2014's order: ((teamid, pot, confederation), ..). A missing nation's
+    place is filled pot 1 first, so Argentina's goes to the strongest of its confederation left."""
+    confed = {t: c for c, ids in NATIONAL_TEAMS.items() for t in ids}
+    out = list(WC2014)
+    used = {t for t, _ in out if t in confed}
+    for i in sorted(range(len(out)), key=lambda i: out[i][1]):
+        t, pot = out[i]
+        if t not in confed:
+            spare = sorted((x for x in confed if x not in used), key=roster_strength, reverse=True)
+            pick = next((x for x in spare if confed[x] == t), spare[0])
+            used.add(pick)
+            out[i] = (pick, pot)
+    return tuple((t, pot, confed[t]) for t, pot in out)
+
+
+def wc_static():
+    """/static/db/WORLDCUPTEAMS {teamid: ..}: fifarank (the front, creation and main screens; 1 =
+    the strongest of the 32) and grade (the creation screen's StarRatingWC frame, 10 .. 1)."""
+    teams = wc_teams()
+    order = sorted(teams, key=lambda x: -roster_strength(x[0]))
+    return {str(t): {"teamid": t, "fifarank": i + 1, "grade": 10 - 9 * i // (len(order) - 1), "confederation": c,
+                     "continentid": c, "pot": pot, "group": "ABCDEFGH"[teams.index((t, pot, c)) // 4]}
+            for i, (t, pot, c) in enumerate(order)}
+
+
+def wc_sort():
+    """/static/db/SORTWORLDCUPTEAM {confederation: [teamid]}, the strongest first."""
+    out = {}
+    for t, _, c in sorted(wc_teams(), key=lambda x: -roster_strength(x[0])):
+        out.setdefault(str(c), []).append(t)
+    return out
+
+
+def ep_wc_team(teamid, query, body):
+    """GET /worldcup/info/authentic/team/<id>[?metaid&difficulty] (WCCreationTeamSelectionScene):
+    team -> PlayerListUtil.createPlayerList, the captain picked in it by extra.captain; kit; extra
+    = the info panel, whose four texts are localization keys and show as they are."""
+    teamid = int(teamid); r = roster(teamid); s = wc_static().get(str(teamid), {})
+    return _json({"teamid": teamid, "team": r["team"], "summary": r["summary"], "kit": team_kit(teamid),
+                  "extra": {"fifarank": s.get("fifarank", 0), "grade": s.get("grade", 1), "captain": r["team"]["squad"]["captain"],
+                            **{k: "-" for k in ("preliminary_result", "worldcup_results", "qualification", "coach")}}})
+
+
+def wc_draw(metaid, rng=random):
+    """The 32 teams in group order (A1..A4, B1.., H4). 10001: the 2014 groups. 10002: by the 2014
+    pots, Brazil heading group A; each team goes into a random group with room for its pot that
+    has fewer teams of its confederation than an even spread allows (2 for Europe) and leaves
+    room for the teams still to come (wc_room); a stuck draw is drawn again (the 2014 groups
+    after 100 tries). 10003: at random."""
+    teams = list(wc_teams())
+    if metaid == 10003:
+        out = [t for t, _, _ in teams]
+        rng.shuffle(out)
+        return out
+    if metaid == 10002:
+        cap = {c: -(-sum(x[2] == c for x in teams) // 8) for _, _, c in teams}
+        for _ in range(100):
+            groups = [teams[:1]] + [[] for _ in range(7)]  # wc_teams' first: the host, A1
+            order = []
+            for pot in (1, 2, 3, 4):
+                drawn = [x for x in teams[1:] if x[1] == pot]
+                rng.shuffle(drawn)
+                order += drawn
+            for i, x in enumerate(order):
+                fits = []
+                for g in groups:
+                    if len(g) == x[1] - 1 and sum(y[2] == x[2] for y in g) < cap[x[2]]:
+                        g.append(x)
+                        if wc_room(groups, cap, order[i + 1:]):
+                            fits.append(g)
+                        g.pop()
+                if not fits:
+                    break  # stuck: draw again
+                rng.choice(fits).append(x)
+            else:
+                return [t for g in groups for t, _, _ in g]
+    return [t for t, _, _ in teams]
+
+
+def wc_room(groups, cap, todo):
+    """True when, for each pot and confederation, the teams still to draw have as many groups
+    left that lack that pot and are under the confederation's cap."""
+    for pot, c in {(x[1], x[2]) for x in todo}:
+        n = sum(x[1] == pot and x[2] == c for x in todo)
+        if n > sum(len(g) < pot and sum(y[2] == c for y in g) < cap[c] for g in groups):
+            return False
+    return True
+
+
+def wc_new_cup(st, meta, difficulty, req):
+    """A World Cup with the national team I picked (teamid) and my lineup (the creation screen's
+    player list in order, generateLineupArr: 23 spids at most); None for a team not in it."""
+    teamid = int(req.get("teamid") or 0)
+    if teamid not in [t for t, _, _ in wc_teams()]:
+        return None
+    cup = new_cup(st, meta, difficulty, mine=teamid, teams=wc_draw(meta["metaid"]))
+    cup["lineup"] = [int(s) for s in req.get("lineup") or [] if str(s).isdigit()]
+    wc_state(st)["join"] += 1
+    return cup
+
+
+def wc_my_team(cup):
+    """My national team for a World Cup match: its fifadb squad with my lineup. Its first 11 are
+    the XI: a starter of the squad keeps his place, the others take the places left in list
+    order; the bench is the rest of the lineup. The squad as it is without a lineup of 11."""
+    team = roster_team(cup["myteamid"])
+    have = {p["spid"]: p for p in team["players"]}
+    lineup = list(dict.fromkeys(s for s in cup.get("lineup") or [] if s in have))[:23]
+    if len(lineup) >= 11:
+        sq = team["squad"]; xi = lineup[:11]
+        free = [s for s in xi if s not in {slot["spid"] for slot in sq["positions"]}]
+        for slot in sq["positions"]:
+            if slot["spid"] not in xi:
+                slot["spid"] = free.pop(0)
+        team["players"] = [have[s] for s in lineup]
+        sq["kickers"] = [slot["spid"] for slot in sq["positions"] if slot["pos"]][-5:]
+        if sq["captain"] not in xi:
+            sq["captain"] = sq["positions"][1]["spid"]
+    return team
+
+
+def wc_state(st):
+    """My World Cup record: join, win (titles), won (teams I won it with), rp, this week's weeklyrp."""
+    wc = st.setdefault("worldcup", {"join": 0, "win": 0, "won": [], "rp": 0})
+    week = time.strftime("%G-%V", time.gmtime())
+    if wc.get("week") != week:
+        wc.update(week=week, weeklyrp=0)
+    return wc
+
+
+def wc_settle(st, cup):
+    """An ended World Cup into my record: a title, and RP by my place x (level + 1), up to
+    WC_WEEKLY_RP a week. Returns the RP (0 for one given up)."""
+    me = cup["coaches"][0]; wc = wc_state(st)
+    if me["state"] == "playing":
+        return 0
+    if me["state"] == "won":
+        wc["win"] += 1
+        if cup["myteamid"] not in wc["won"]:
+            wc["won"].append(cup["myteamid"])
+    rp = max(0, min(WC_RP.get(me.get("rank"), 10) * (int(cup.get("difficulty", 0)) + 1), WC_WEEKLY_RP - wc["weeklyrp"]))
+    wc["rp"] += rp; wc["weeklyrp"] += rp
+    return rp
+
+
+def ep_worldcup(query, body):
+    """GET /worldcup (WCProxy's cached resource, WCFrontScreen). pve: my record (total, stat, rp,
+    wonteams, join limits) and the World Cup I play: ongoing -> WCController.joinWCPve resumes
+    cupid; team, confederation, group (index into A..H), current, coach {state, rank} (won / rank 2
+    = lost the final / other), thirdplace = in the third-place match. pvp idle, live: none."""
+    st = _state(); wc = wc_state(st)
+    cup = next((c for c in (st.get("cups") or {}).values() if c.get("type") == "wcpve"), None)
+    pve = {"ongoing": cup is not None, "total": {"win": wc["win"], "join": wc["join"]},
+           "stat": {"win": wc["win"], "lose": wc["join"] - wc["win"]}, "rp": wc["rp"], "wonteams": len(wc["won"]),
+           "join": {"max": 99, "rest": 99}}
+    if cup:
+        t = cup["myteamid"]; me = cup["coaches"][0]
+        g, leg = cup_my_pair(cup)
+        pairs = g["rounds"][cup["current"]["round"]]["pairs"] if g else []
+        pve.update(cupid=cup["_id"], metaid=cup["metaid"], team=t, difficulty=cup["difficulty"], current=cup["current"],
+                   confederation=dict((x, c) for x, _, c in wc_teams()).get(t, 0),
+                   group=next((i for i, grp in enumerate(cup["phases"][0]["groups"]) if any(x["teamid"] == t for x in grp["teams"])), 0),
+                   coach={"state": me["state"], "rank": me.get("rank", 0)},
+                   thirdplace=any(pair.get("tpp") and pair["legs"][0] is leg for pair in pairs))
+    pvp = {"state": "idle", "total": {"win": 0, "join": 0}, "stat": {"win": 0, "lose": 0}, "rp": 0,
+           "join": {"max": 0, "rest": 0}, "openinghour": {"from": "00:00", "to": "00:00"}}
+    return _json({"pve": pve, "pvp": pvp, "live": {"livematch": {}}})
+
+
+def wc_rpinfo(st):
+    """My RP: accumrp (all time) and weeklyrp (WCFrontScreen's and WCRewardScreen's RP bars)."""
+    wc = wc_state(st)
+    return {"accumrp": wc["rp"], "weeklyrp": wc["weeklyrp"]}
 
 
 # --------------------------------------------------------------------------- #
@@ -8865,6 +9167,9 @@ ROUTES = [
     (re.compile(r"/cup/([0-9a-f]{24})/next"), ep_cup_next),
     (re.compile(r"/cup/([0-9a-f]{24})/(?:resume|test)"), ep_cup_resume),
     (re.compile(r"/cup/([0-9a-f]{24})/leave"), ep_cup_leave),
+    # a passed phase's reward (CupPhasePassPage, WCMainPhasePassPage: body = [{itemid, count}]): none
+    (re.compile(r"/cup/([0-9a-f]{24})/phase/\d+/reward"), lambda cupid, q, b: _json([])),
+    (re.compile(r"/worldcup/info/authentic/team/(\d+)"), ep_wc_team),
     (re.compile(r"/cup/([0-9a-f]{24})"), lambda cupid, q, b: _json(next(
         (r["body"] for c in [(_state().get("cups") or {}).get(cupid)] if c for r in cup_resources(c)), {}))),
     # the ladder room (RoomController paths under /room/<id>) and its AI picker (RoomProxy
@@ -8984,6 +9289,11 @@ ENDPOINTS.update({
     "/league2/history/players/cup": lambda q, b: _json([]),
     "/league2/leader/cup": lambda q, b: _json({k: [] for k in (*LINES, "ratings", "goals", "assists", "tackles", "passes", "saves")}),
     "/cup/list": ep_cup_list, "/cup/record": ep_cup_record, "/cup/new": ep_cup_new,
+    "/worldcup": ep_worldcup, "/static/db/WORLDCUPTEAMS": lambda q, b: _json(wc_static()),
+    "/static/db/SORTWORLDCUPTEAM": lambda q, b: _json(wc_sort()),
+    "/worldcup/rpinfo": lambda q, b: _json({"result": True, "resources": [{"uri": "/worldcup/rpinfo", "body": wc_rpinfo(_state())}]}),
+    "/worldcup/reputation/rewards": lambda q, b: _json({"reputation": {"accumrp": [], "weeklyrp": []}}),
+    "/worldcup/reputation/reward": lambda q, b: _json({"rpinfo": wc_rpinfo(_state()), "rewardeditems": {}, "rewardedquests": {}}),
     "/transfer/offer": ep_transfer_offer, "/transfer/my/offer/list": ep_offer_list,
     "/transfer/my/boostfactor": lambda q, b: _json(NO_BOOST),
     "/players/trade/proposal": ep_trade_proposal, "/players/trade/contract": ep_trade_contract,
