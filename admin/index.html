@@ -906,6 +906,7 @@ function openEditor(kind, p) {
 function renderTypeFields(type) {
   const d = editing.itemDef;
   $("#typeFields").innerHTML = type === "EP_LOTTERY" ? `<div class="row">${field(t("f_ep_min"), num("ep_min", d.ep?.[0] ?? 100000, 1, 0, 1000))}${field(t("f_ep_max"), num("ep_max", d.ep?.[1] ?? 1000000, 1, 0, 1000))}</div>`
+    : type === "ITEM_LOTTERY" && d.action ? `<p class="muted">${esc(t("f_instant"))}</p>`
     : type === "ITEM_LOTTERY" ? `<h3>${esc(t("f_prizes"))}</h3>` + rowsBox("prizes", "prizes", d.prizes || [], t("add_prize"))
     : type === "ENHANCEMENT_BOOST" ? `<div class="row">${field(t("f_boost"), num("boost", Math.round((d.boost ?? 0.1) * 100), 1, 100))}</div>`
     : type === "PLAYER_EXP_CAPSULE" ? `<div class="row">${field(t("f_exp"), num("exp", d.exp || 1000, 1, 10000000))}${field(t("f_maxlv"), num("lv", d.lv, 1, 22))}
@@ -928,7 +929,8 @@ function readEditor() {
   if (editing.kind === "items") {
     d.type = v("type");
     if (d.type === "EP_LOTTERY") d.ep = [Number(v("ep_min")), Number(v("ep_max"))];
-    if (d.type === "ITEM_LOTTERY") d.prizes = readRows($("[data-rows=prizes]", f));
+    if (d.type === "ITEM_LOTTERY" && editing.itemDef.action) d.action = editing.itemDef.action;  // an instant item keeps its effect
+    else if (d.type === "ITEM_LOTTERY") d.prizes = readRows($("[data-rows=prizes]", f));
     if (d.type === "ENHANCEMENT_BOOST") d.boost = Number(v("boost")) / 100;
     if (d.type === "PLAYER_EXP_CAPSULE") Object.assign(d, {exp: Number(v("exp")), lv: optNum("lv"), season: optNum("season")});
   }
@@ -1094,7 +1096,7 @@ $("#searchRows").addEventListener("click", e => {
 
 /* Pak & Bag: pick a pack or item by category chip or search (name, itemid, a season's short name) */
 const ITEM_CATS = ["cat_season", "cat_legend", "cat_cup", "cat_top", "cat_grade", "cat_position", "cat_league", "cat_draft",
-                   "cat_ep", "cat_box", "cat_boost", "cat_exp", "cat_other"];
+                   "cat_ep", "cat_box", "cat_instant", "cat_boost", "cat_exp", "cat_other"];
 let itemCat = "cat_all", picked = null;
 const inCat = (x, c) => c === "cat_all" || (c === "cat_packs" ? x.kind === "packs" : c === "cat_items" ? x.kind === "items" : x.cats.includes(c));
 function renderItems() {

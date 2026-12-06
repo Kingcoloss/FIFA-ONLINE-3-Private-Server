@@ -164,6 +164,12 @@ Added, passing the tests but not yet checked in the client:
   and below, one for 2017 cards): pick a player and he gets the EXP. The draft screen's requests
   (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) and the capsule item type were
   missing. The admin page makes more of both (a pack's "Draft" field, item type "EXP Capsule").
+- **Instant items** (from FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi sells seven items whose
+  "Gunakan" works at once: EXP +1,000 for every player below LV.23, manager EXP +5,000, 10 League
+  Simulations, club places +50 for good (up to 1,000), and three that wait for the next sale or
+  upgrade: a sale with no transfer fee (Batal gives it back), +20% upgrade chance (only when it is
+  under 100%) and a failed upgrade that keeps its grade (the material is still used). They stack.
+  Its eighth item, a +100 match contract for every player, is left out: contracts never run down here.
 - **Multiple > Rank: other managers and real matches** (issue #30): the ranked screen stopped on a UI
   error, as the server sent no divisions, rewards or ladder record. It now opens, and virtual managers
   fill its rankings: the top 3 (VS Manager Top) and a friends ranking of 20, each with a name, a club,

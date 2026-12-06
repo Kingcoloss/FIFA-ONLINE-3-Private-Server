@@ -162,6 +162,12 @@ Item saya, Gudang bên dưới là tên màn hình trong game, được giữ ng
   xuống, một viên cho thẻ 2017): chọn một cầu thủ và anh ấy nhận EXP đó. Trước đây thiếu các yêu cầu của
   màn hình draft (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) và loại vật phẩm
   viên EXP. Trang admin tạo thêm được cả hai (ô "Draft" của gói, loại vật phẩm "EXP Capsule").
+- **Vật phẩm dùng ngay** (từ FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi bán bảy vật phẩm có tác dụng
+  ngay khi bấm "Gunakan": +1.000 EXP cho mỗi cầu thủ dưới LV.23, +5.000 EXP HLV, 10 lượt mô phỏng
+  League, +50 chỗ cầu thủ vĩnh viễn (tối đa 1.000), và ba vật phẩm chờ lần bán hoặc nâng cấp tiếp theo:
+  bán không mất phí chuyển nhượng (hủy bán thì được trả lại), +20% tỉ lệ nâng cấp (chỉ khi dưới 100%)
+  và nâng cấp thất bại không tụt cấp (phôi vẫn mất). Có thể cộng dồn. Vật phẩm thứ tám, gia hạn hợp
+  đồng +100 trận cho mọi cầu thủ, không được đưa vào: hợp đồng ở đây không bao giờ giảm.
 - **Multiple > Rank: các HLV khác và trận đấu thật** (issue #30): màn hình xếp hạng trước đây dừng ở lỗi UI
   vì máy chủ không gửi hạng đấu, phần thưởng và thành tích ladder. Giờ màn hình mở được, và các HLV ảo lấp
   đầy bảng xếp hạng: top 3 (VS Manager Top) và xếp hạng bạn bè gồm 20 người, mỗi người có tên, câu lạc bộ,

@@ -1961,11 +1961,12 @@ def coach_me(st, slot):
         "profile": {"description": "", "views": 0, **coach.get("profile", {})},
         "league": {"leagueid": roster_summary(teamid).get("league", {}).get("id", 0)},
         # limits.cups -> CupProxy.playMax (cups you can run at once); limits.players/baseplayers
-        # -> the market's player-slot check (TransferPurchaseTabPage._limitPlayerCount)
+        # -> the market's player-slot check (TransferPurchaseTabPage._limitPlayerCount); players and
+        # firstTeam grow with Kapasitas klub items (player_limit), baseplayers stays MAX_PLAYERS
         # limits.firstTeam: Skuad tab moveToFirstTeam reads it first and silently gives up when
         # it is missing, so Tim Cadangan cards (packs, trades) could never reach Tim inti/Formasi
-        "club": {"clubid": club_id(st)}, "uimode": 0, "limits": {"cups": 3, "players": MAX_PLAYERS, "baseplayers": MAX_PLAYERS,
-                                             "firstTeam": FIRST_TEAM_MAX},
+        "club": {"clubid": club_id(st)}, "uimode": 0, "limits": {"cups": 3, "players": player_limit(coach), "baseplayers": MAX_PLAYERS,
+                                             "firstTeam": player_limit(coach)},
         "transferfavorites": [], "currdivision": "",
         # Manager > Info Manager > "Hasil tanding multiplayer": my Rank matches (ladder_record)
         "multiplay": coach.get("multiplay", []),
@@ -2033,7 +2034,7 @@ def ep_default_coach(slot, query, body):
     st = _state(); st["defaultcoachid"] = coach_id(slot)
     daily_login(st)  # first login of the day: today's reward goes to the Bag
     if str(slot) in st["teams"]:
-        balance_first_team(st["teams"][str(slot)])
+        balance_first_team(st["teams"][str(slot)], player_limit(my_coach(st)))
         fix_formation(st["teams"][str(slot)], next(c["teamid"] for c in st["coaches"] if c["slot"] == slot))
     _save(st)
     return _json({"result": True, "resources": coach_me_resources(st, slot)})
@@ -3247,16 +3248,23 @@ MAX_PLAYERS = 200  # coach.limits.players (squad size; user: "max skuad naikan",
 # x/200" in Skuad). Skuad's Tim column shows MAIN/SUB for the 18 of the squad, a green RES button
 # for the rest of Tim inti and "-" for Tim Cadangan; the button moves a card between the two.
 FIRST_TEAM_MAX = MAX_PLAYERS
+CLUB_SLOTS_STEP, CLUB_SLOTS_TOP = 50, 1000  # Kapasitas klub +50 (FO3 OFFLINE 2.1.8's item): +50 places, up to 1,000
+
+
+def player_limit(coach):
+    """Players (and Tim inti cards) a manager's club may hold: MAX_PLAYERS, more after Kapasitas
+    klub items (coach clubslots)."""
+    return min(CLUB_SLOTS_TOP, MAX_PLAYERS + int(coach.get("clubslots") or 0))
 
 
 def first_team_count(team):
     return sum(1 for p in team["players"] if not p.get("team2"))
 
 
-def balance_first_team(team):
-    """Tim inti over FIRST_TEAM_MAX (clubs from before the cap): the least valuable cards outside
+def balance_first_team(team, limit):
+    """Tim inti over its limit (clubs from before the cap): the least valuable cards outside
     the 18 of the squad move to Tim Cadangan."""
-    extra = first_team_count(team) - FIRST_TEAM_MAX
+    extra = first_team_count(team) - limit
     spare = [p for p in team["players"] if not p.get("team2") and not in_squad(team, p)]
     for p in sorted(spare, key=lambda p: card_price(p["spid"], grade_of(p)))[:max(0, extra)]:
         p["team2"] = True
@@ -3442,7 +3450,7 @@ def ep_transfer_purchase(spid, grade, price, query, body):
     gone since the list was fetched is NO_SUCH_OFFER ("Pemain tidak ada."; the client refreshes)."""
     spid, grade, price = int(spid), int(grade), int(price)
     st = _state(); slot = _default_slot(st); team = st["teams"][str(slot)]
-    if len(team["players"]) >= MAX_PLAYERS:
+    if len(team["players"]) >= player_limit(my_coach(st)):
         return _json({"result": False, "reason": "Exceed plyer limit"})
     if coach_me(st, slot)["money"]["ep"] < price:
         return _json({"result": False, "reason": "NOT_ENOUGH_EP"})
@@ -3471,7 +3479,7 @@ VM_SALE_SLOW = 48  # dynamic Market: asking MARKET_ASK_MAX waits 48 x 300 s = 4 
 # TRANSFERMARKET_MAX_REGISTERED ("Silahkan hapus daftar penjualan"). Keeps the pushed list (about
 # 270 bytes an offer) far under the 64 KB a messenger push can carry.
 OFFERS_MAX = 100
-OFFER_PRIVATE = ("card", "buyat", "buyer", "slot")  # the card, when and who buys it, whose club: not sent
+OFFER_PRIVATE = ("card", "buyat", "buyer", "slot", "coupon")  # the card, when and who buys it, whose club: not sent
 # transfer-fee discounts (TransferMarketProxy.modifyOffersFee: floor(factor * completefee.base)):
 # PC warnet (IGR) 20%, VIP 30% -- fifaaddict's FO3 tax calculator; both always active here
 NO_BOOST = {"igr": 0.2, "vip": 0.3, "event": 0, "item": 0, "discountlimit": 0}
@@ -3613,10 +3621,14 @@ def ep_transfer_offer(query, body):
         return _json({"result": False, "reason": "TRANSFERMARKET_MAX_REGISTERED"})
     remove_player(team, p)
     now = time.time()
+    coach = my_coach(st)
+    coupon = coach.get("sale_coupon", 0) > 0  # Kupon jual tanpa biaya armed: this listing pays no fee
+    if coupon:
+        coach["sale_coupon"] -= 1
     o = {"_id": f"{int(now):08x}{os.urandom(8).hex()}", "status": "waiting", "issuedat": w3c(now),
          "spid": p["spid"], "expandme": "player", "grade": grade_of(p), "price": price,
-         "playerobjectid": pid, "completefee": {"base": int(price * SALE_FEE)}, "card": p,
-         "slot": _default_slot(st)}
+         "playerobjectid": pid, "completefee": {"base": 0 if coupon else int(price * SALE_FEE)}, "card": p,
+         "slot": _default_slot(st), **({"coupon": True} if coupon else {})}
     vm_buyer(o, now)
     st.setdefault("offers", []).append(o)
     _save(st)
@@ -3632,12 +3644,14 @@ def ep_offer_cancel(status, offerid, query, body):
     if o is None:
         return _json({"result": False, "reason": "OFFER_NOT_EXIST_ERROR"})
     team = st["teams"][str(_default_slot(st))]
-    if len(team["players"]) >= MAX_PLAYERS:
+    if len(team["players"]) >= player_limit(my_coach(st)):
         return _json({"result": False, "reason": "Exceed plyer limit"})
     if o.get("card"):
         team["players"].append(o["card"])
     else:
         add_player(team, o["spid"], o["grade"])
+    if o.get("coupon"):  # a fee-free listing taken back gives its coupon back
+        my_coach(st)["sale_coupon"] = my_coach(st).get("sale_coupon", 0) + 1
     st["offers"].remove(o)
     _save(st)
     return _json({"result": True, "resources": offer_resources(st)})
@@ -3654,7 +3668,7 @@ def ep_offer_reoffer(offerid, query, body):
     if not 0 < price <= sell_band(o["spid"], o["grade"])[1]:
         return _json({"result": False, "reason": "TRANSFERMARKET_LOWERLIMIT"})
     now = time.time()
-    o.update(status="waiting", issuedat=w3c(now), price=price, completefee={"base": int(price * SALE_FEE)})
+    o.update(status="waiting", issuedat=w3c(now), price=price, completefee={"base": 0 if o.get("coupon") else int(price * SALE_FEE)})
     vm_buyer(o, now)
     _save(st)
     return _json({"result": True, "resources": offer_resources(st)})
@@ -3780,6 +3794,26 @@ def enhance_rate(target, material):
     return min(1.0, PLAYER_ENHANCE_RATE[tg] * bonus)
 
 
+def item_boost(st, rate):
+    """rate with an armed Upgrade +20% item (coach enhance_boost): below 100% only (enhance_spend uses it)."""
+    return min(1.0, rate + ENHANCE_ITEM_BOOST) if rate < 1 and my_coach(st).get("enhance_boost", 0) > 0 else rate
+
+
+def enhance_spend(st, base, before, success):
+    """After a try at base chance from grade before: an armed Upgrade +20% item is used up when it
+    raised the chance, an armed Pelindung grade item when it keeps a failed card from dropping a
+    grade (PLAYER_ENHANCE_DROP_FROM up). The grade a failure leaves."""
+    coach = my_coach(st)
+    if item_boost(st, base) != base:
+        coach["enhance_boost"] -= 1
+    if success or before < PLAYER_ENHANCE_DROP_FROM:
+        return before
+    if coach.get("enhance_guard", 0) > 0:
+        coach["enhance_guard"] -= 1
+        return before
+    return before - 1
+
+
 def enhance_cost(target, material, rate):
     """EP for one try: 2% of the target's value (at least 1,000). When EP is scarce (a Shop that
     costs EP: the Realistis and Sulit economies) at least what the try adds to the card's Market
@@ -3816,7 +3850,7 @@ def ep_enhance_preview(a, b, query, body):
     pa, pb = enhance_pair(team, a, b)
     if pa is None:
         return _json({"result": False, "reason": "INVALID_PARAM"})
-    g, rate = enhance_grade(pa, pb), enhance_rate(pa, pb)
+    g, rate = enhance_grade(pa, pb), item_boost(st, enhance_rate(pa, pb))
     return _json({"result": True, "grade": g, "levelinfo": pa.get("levelinfo", {"level": 1, "exp": 0}),
                   "price": card_price(pa["spid"], g), "enhancepay": enhance_cost(pa, pb, rate),
                   "probability": round(rate * 100)})
@@ -3829,14 +3863,16 @@ def ep_enhance(a, b, boost, guard, query, body):
     pa, pb = enhance_pair(team, a, b)
     if pa is None:
         return _json({"result": False, "reason": "INVALID_PARAM"})
-    rate = enhance_rate(pa, pb)
+    base = enhance_rate(pa, pb)
+    rate = item_boost(st, base)
     cost = enhance_cost(pa, pb, rate)
     if coach_me(st, slot)["money"]["ep"] < cost:
         return _json({"result": False, "reason": "Invalid target ep price"})
     add_ep(st, -cost)
     before = grade_of(pa)
     success = random.random() < rate
-    after = enhance_grade(pa, pb) if success else before - 1 if before >= PLAYER_ENHANCE_DROP_FROM else before
+    fail = enhance_spend(st, base, before, success)
+    after = enhance_grade(pa, pb) if success else fail
     pa["grade"] = after
     merge_into(team, pa, pb)
     mission_event(st, upgrade=int(after > before))  # a grade up (a +0 material adds none)
@@ -3902,8 +3938,8 @@ def boost_stack(st, itemid):
                  and i["itemid"] in ITEMS and ITEMS[i["itemid"]][2] == "ENHANCEMENT_BOOST"), None)
 
 
-def enhance25_rate(pa, pb, use_point, item, eventid):
-    rate = enhance_rate(pa, pb)
+def enhance25_rate(st, pa, pb, use_point, item, eventid):
+    rate = item_boost(st, enhance_rate(pa, pb))
     if grade_of(pb) > 0:  # a +0 material always succeeds: nothing to boost
         event = eventid == str(ENHANCE_EVENT["eventid"]) and 1 <= grade_of(pa) <= 9
         rate += ES_BOOST * use_point + (ITEMS[item["itemid"]][3]["boost"] if item else 0) + EVENT_BOOST * event
@@ -3918,7 +3954,7 @@ def ep_enhance25_preview(a, b, use_point, itemid, event, query, body):
     if pa is None:
         return _json({"result": False, "reason": "INVALID_PARAM"})
     g = enhance_grade(pa, pb)
-    rate = enhance25_rate(pa, pb, use_point == "1", boost_stack(st, itemid), event)
+    rate = enhance25_rate(st, pa, pb, use_point == "1", boost_stack(st, itemid), event)
     return _json({"result": True, "grade": g, "levelinfo": player_levelinfo(pa), "price": card_price(pa["spid"], g),
                   "probability": round(rate * 100), "enhancepay": enhance_cost(pa, pb, rate), "needes": enhance_es(pa)})
 
@@ -3943,7 +3979,7 @@ def ep_enhance25(a, b, use_point, itemid, event, query, body):
     item = boost_stack(st, itemid) if boostable else None
     if boostable and itemid != "-1" and item is None:
         return _json({"result": False, "reason": "expired item"})  # popup: ENHANCEMENT_25_ERROR_ITEM01
-    rate = enhance25_rate(pa, pb, use_point, item, event)
+    rate = enhance25_rate(st, pa, pb, use_point, item, event)
     cost, need = enhance_cost(pa, pb, rate), enhance_es(pa)
     if coach_me(st, slot)["money"]["ep"] < cost:
         return _json({"result": False, "reason": "Invalid target ep price"})
@@ -3957,7 +3993,8 @@ def ep_enhance25(a, b, use_point, itemid, event, query, body):
             my_coach(st)["items"].remove(item)
     before = grade_of(pa)
     success = random.random() < rate
-    pa["grade"] = enhance_grade(pa, pb) if success else before - 1 if before >= PLAYER_ENHANCE_DROP_FROM else before
+    fail = enhance_spend(st, enhance_rate(pa, pb), before, success)
+    pa["grade"] = enhance_grade(pa, pb) if success else fail
     merge_into(team, pa, pb)
     mission_event(st, upgrade=int(grade_of(pa) > before))
     grant = 0 if success else need
@@ -4330,7 +4367,7 @@ def ep_player_move(pid, where, query, body):
     p = next((x for x in team["players"] if iid(x) == pid), None)
     if p is None or (where == "secondteam" and in_squad(team, p)):
         return _json({"result": False, "reason": "TRANSFERMARKET_SELL_ERROR_FIRSTTEAM"})
-    if where == "firstteam" and p.get("team2") and first_team_count(team) >= FIRST_TEAM_MAX:
+    if where == "firstteam" and p.get("team2") and first_team_count(team) >= player_limit(my_coach(st)):
         return _json({"result": False, "reason": "FIRSTTEAM_REGISTRATION_FAIL_POPUP_TITLE"})  # Tim inti full
     if where == "secondteam":
         p["team2"] = True
@@ -4783,8 +4820,27 @@ ITEMS = {  # itemid: (name, icon, type, effect, description)
            "EXP pemain +3.000, untuk pemain LV.10 ke bawah."),
     6005: ("EXP Capsule 2017", "ID50071", "PLAYER_EXP_CAPSULE", {"exp": 10_000, "season": 88},
            "EXP pemain +10.000, untuk pemain musim 2017."),
+    # FO3 OFFLINE 2.1.8's consumables (its offline_items, ids kept): random box screen items whose
+    # "Gunakan" works at once (use_item) or arms the next sale / upgrade (coach sale_coupon,
+    # enhance_boost, enhance_guard). Its 93000106, a contract of +100 matches for every player, is
+    # left out: player contracts never run down here (life stays 100).
+    93000101: ("EXP tim +1.000", 300, "ITEM_LOTTERY", {"action": "player_exp"},
+               "EXP +1.000 untuk tiap pemain klub yang belum level max."),
+    93000102: ("EXP manager +5.000", 200, "ITEM_LOTTERY", {"action": "coach_exp"},
+               "EXP manager +5.000 (hadiah naik level masuk Bag)."),
+    93000103: ("Kupon jual tanpa biaya", 160, "ITEM_LOTTERY", {"action": "sale_coupon"},
+               "Penjualan Market berikutnya tanpa biaya transfer: 100% EP. Bisa ditumpuk."),
+    93000104: ("Upgrade +20%", 1000002, "ITEM_LOTTERY", {"action": "enhance_boost"},
+               "Upgrade berikutnya yang peluangnya di bawah 100%: peluang sukses +20%. Bisa ditumpuk."),
+    93000105: ("Pelindung grade", 8700001, "ITEM_LOTTERY", {"action": "enhance_guard"},
+               "Upgrade berikutnya yang gagal tidak menurunkan grade kartu utama (bahannya tetap habis). Bisa ditumpuk."),
+    93000107: ("Kapasitas klub +50", 5026, "ITEM_LOTTERY", {"action": "club_slots"},
+               "Tempat pemain klub +50 untuk selamanya, sampai 1.000."),
+    93000108: ("Simulasi Liga x10", 2001, "ITEM_LOTTERY", {"action": "simulation"}, "10 Simulasi Liga masuk Item saya."),
 }
 SIM_COUPON = 2001
+ENHANCE_ITEM_BOOST = 0.20  # Upgrade +20%
+ITEM_ACTIONS = frozenset(e[3]["action"] for e in ITEMS.values() if "action" in e[3])
 PACKAGES = {  # itemid: (name, icon, [(itemid, count)], description); bought = contents to Item saya
     801: ("Paket Starter", 801, [(28006, 1), (28007, 1), (28008, 1), (28009, 1), (50020, 2)],
           "Pak FW/MF/DF/GK 60+ dan 2x EP +500.000."),
@@ -4845,6 +4901,8 @@ def use_item_def(itemid, prizes=True):
             # none crashed every box at "Gunakan" (issue #12). A box among the prizes shows no prizes
             # of its own (no loop).
             **({"availables": [prize_item(p) for _, p in eff["prizes"]]} if prizes and "prizes" in eff else {}),
+            # an item that works at once shows itself as the prize (FO3 OFFLINE 2.1.8 does the same)
+            **({"availables": [prize_item(itemid)]} if prizes and "action" in eff else {}),
             "bunches": [{"bunch": n, "price": product_price(itemid, n)} for n in PACK_BUNCHES]}
 
 
@@ -4972,6 +5030,7 @@ def pack_to(entry):
 def item_from(v):
     t = v["type"]
     eff = ({"ep": tuple(int(x) for x in v["ep"])} if t == "EP_LOTTERY"
+           else {"action": v["action"]} if t == "ITEM_LOTTERY" and v.get("action") in ITEM_ACTIONS
            else {"prizes": [(int(w), ("ep", int(p["ep"])) if isinstance(p, dict) else int(p)) for w, p in v["prizes"]]}
            if t == "ITEM_LOTTERY" else {"boost": float(v["boost"])} if t == "ENHANCEMENT_BOOST"
            else {k: int(v[k]) for k in ("exp", "lv", "season") if v.get(k)} if t == "PLAYER_EXP_CAPSULE" else {})
@@ -4982,7 +5041,7 @@ def item_to(entry):
     name, icon, t, eff, desc = entry
     return {"name": name, "icon": icon, "type": t, "description": desc,
             **({"ep": list(eff["ep"])} if "ep" in eff else {}), **({"boost": eff["boost"]} if "boost" in eff else {}),
-            **{k: eff[k] for k in ("exp", "lv", "season") if k in eff},
+            **{k: eff[k] for k in ("exp", "lv", "season", "action") if k in eff},
             **({"prizes": [[w, {"ep": p[1]} if isinstance(p, tuple) else p] for w, p in eff["prizes"]]}
                if "prizes" in eff else {})}
 
@@ -5056,6 +5115,12 @@ def product_price(itemid, n):
 ES_EP = 1000  # an upgrade point
 EXP_EP = 10  # a point of a player's EXP (LV.1 -> LV.23 takes 25,300)
 CHANGE_EP = {"COACHNAME_CHANGE": 100_000, "TEAM_CHANGE": 300_000}
+# an instant item's set price (item_action): 1,000 EXP for each of the 18 of the squad, 5,000
+# manager EXP, the fee of a 2,000,000 EP sale, the upgrade points of +20% and of a restore at +9,
+# 50 club places; Simulasi Liga x10 is ten coupons (shop_worth)
+ACTION_EP = {"player_exp": 18 * 1000 * EXP_EP, "coach_exp": 5000 * EXP_EP, "sale_coupon": int(2_000_000 * SALE_FEE),
+             "enhance_boost": round(ENHANCE_ITEM_BOOST / ES_BOOST * enhance_es({"grade": 9}) * ES_EP),
+             "enhance_guard": ES_RESTORE * enhance_es({"grade": 9}) * ES_EP, "club_slots": 500_000}
 
 
 def shop_worth(itemid, depth=0):
@@ -5080,6 +5145,8 @@ def shop_worth(itemid, depth=0):
             return eff["boost"] / ES_BOOST * enhance_es({"grade": 9}) * ES_EP * ECONOMY["players"]
         if "exp" in eff:
             return eff["exp"] * EXP_EP * ECONOMY["players"]
+        if "action" in eff:
+            return 10 * worth(SIM_COUPON) if eff["action"] == "simulation" else ACTION_EP[eff["action"]] * ECONOMY["players"]
         if typ in CHANGE_EP:
             return CHANGE_EP[typ] * ECONOMY["players"]
         if typ == "LEAGUE_SIMULATION":  # a won match, its reward card, its share of the season's prizes
@@ -5205,13 +5272,41 @@ def ep_shop_purchase(query, body):
                   + ([{"uri": "/monthlypack", "body": monthly_list(st)}] if itemid in MONTHLY else [])})
 
 
+def item_action(st, slot, coach, action):
+    """An instant item's effect (ITEMS 93000101..); False when it can do nothing now."""
+    if action == "player_exp":
+        players = [p for p in st["teams"][str(slot)]["players"] if player_levelinfo(p)["level"] < PLAYER_MAX_LEVEL]
+        for p in players:
+            gain_exp(p, 1000, player_need, PLAYER_MAX_LEVEL)
+        return bool(players)
+    if action == "coach_exp":
+        if coach_levelinfo(coach)["level"] >= COACH_MAX_LEVEL:
+            return False
+        coach_gain_exp(st, 5000)
+    elif action == "club_slots":
+        limit = player_limit(coach)
+        if limit >= CLUB_SLOTS_TOP:
+            return False
+        coach["clubslots"] = min(CLUB_SLOTS_TOP, limit + CLUB_SLOTS_STEP) - MAX_PLAYERS
+    elif action == "simulation":
+        inventory_add(coach, SIM_COUPON, 10)
+    else:  # sale_coupon, enhance_boost, enhance_guard: armed for the next sale / upgrade
+        coach[action] = coach.get(action, 0) + 1
+    return True
+
+
 def use_item(st, slot, coach, it, req):
     """/item/<_id>/use for a USE item (see ITEMS): its effect, one used up."""
     _, _, typ, eff, _ = ITEMS[it["itemid"]]
     if typ in ("ENHANCEMENT_BOOST", "LEAGUE_SIMULATION"):  # spent by the Upgrade tab / Liga's Simulasi, not by "Gunakan"
         return {"result": False, "reason": "ITEM_USE_ERROR"}
     out = {"result": True}
-    if typ == "EP_LOTTERY":  # lower amounts more likely
+    if "action" in eff:
+        if not item_action(st, slot, coach, eff["action"]):
+            return {"result": False, "reason": "ITEM_USE_ERROR"}
+        out["item"] = {"itemid": it["itemid"], "count": 1,
+                       "staticdata": {**use_item_def(it["itemid"], False), "name": "Aktif: " + ITEMS[it["itemid"]][0]}}
+    elif typ == "EP_LOTTERY":  # lower amounts more likely
         lo, hi = eff["ep"]
         out["ep"] = lo if lo == hi else max(lo, round(random.triangular(lo, hi, lo), -4))
         add_ep(st, out["ep"])
@@ -5259,7 +5354,7 @@ def ep_item_use(item_id, query, body):
         return _json({**out, "resources": coach_me_resources(st, slot)})
     if it is None or it["itemid"] not in PACKS:
         return _json({"result": False, "reason": "INVALID_ITEM"})
-    if len(team["players"]) >= MAX_PLAYERS:
+    if len(team["players"]) >= player_limit(coach):
         return _json({"result": False, "reason": "Exceed plyer limit"})  # client shows "squad full"
     pool = pack_pool(it["itemid"])
     draft = PACKS[it["itemid"]][1].get("draft")
@@ -6056,7 +6151,7 @@ def ep_bag_unpack(bid, query, body):
     entry = next((e for e in my_coach(st).get("bag", []) if e["_id"] == bid), None)
     if entry is None:
         return _json({"result": False, "reason": "ITEM_USE_ERROR"})
-    if len(st["teams"][str(_default_slot(st))]["players"]) + len(entry["players"]) > MAX_PLAYERS:
+    if len(st["teams"][str(_default_slot(st))]["players"]) + len(entry["players"]) > player_limit(my_coach(st)):
         return _json({"result": False, "reason": "TRANSFERMARKET_FULLSLOT_DESC"})
     bag_apply(st, entry)
     _save(st)
@@ -6068,7 +6163,7 @@ def ep_bag_unpackall(query, body):
     ids = set(map(str, json.loads(body or b"{}").get("reqUnpackItems") or []))
     st = _state(); team = st["teams"][str(_default_slot(st))]
     for e in [e for e in my_coach(st).get("bag", []) if e["_id"] in ids]:
-        if len(team["players"]) + len(e["players"]) <= MAX_PLAYERS:
+        if len(team["players"]) + len(e["players"]) <= player_limit(my_coach(st)):
             bag_apply(st, e)
     _save(st)
     return bag_reply(st)

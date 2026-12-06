@@ -172,6 +172,13 @@ Sudah ditambahkan dan lolos tes, tapi belum dicek di client:
   satu untuk kartu 2017): pilih pemain, dia dapat EXP-nya. Request layar draft
   (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) dan jenis item capsule belum
   ada. Admin page bisa membuat lagi keduanya (isian "Draft" di pak, jenis item "EXP Capsule").
+- **Item langsung aktif** (dari FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi menjual tujuh item yang
+  "Gunakan"-nya langsung bekerja: EXP +1.000 untuk tiap pemain di bawah LV.23, EXP manager +5.000, 10
+  Simulasi Liga, tempat pemain klub +50 untuk selamanya (sampai 1.000), dan tiga yang menunggu
+  penjualan atau upgrade berikutnya: penjualan tanpa biaya transfer (Batal mengembalikannya), peluang
+  upgrade +20% (hanya bila di bawah 100%) dan upgrade gagal yang tidak turun grade (bahannya tetap
+  habis). Bisa ditumpuk. Item kedelapannya, kontrak +100 match untuk tiap pemain, tidak dipakai:
+  kontrak pemain di sini tidak pernah habis.
 - **Multiple > Rank: manajer lain dan pertandingan sungguhan** (issue #30): layar rank sebelumnya
   berhenti di error UI karena server tidak mengirim divisi, hadiah, dan rekor ladder. Sekarang
   layarnya terbuka, dan manajer virtual mengisi peringkatnya: 3 teratas (VS Manager Top) dan
