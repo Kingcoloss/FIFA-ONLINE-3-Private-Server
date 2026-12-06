@@ -142,9 +142,39 @@ def search(p):
                       "market": hc.on_market(s), "price": hc.card_price(s)} for s, n, o, pp in rows]}
 
 
+# the Pak & Bag tab's picker: category chips (a pack can sit in several) and a search on the name,
+# the itemid or a season's short name (WL, 14WC, ...)
+LEGEND_SEASONS = {27, 28, 30, 31, 33, 48, 51, 61, 71, 89, 91, 93, 95}  # EL UB UL CEL MUL TL VL ML CL WB WL KL02
+CUP_SEASONS = {35, 47, 65, 67, 77, 78}  # 16EC 10WC 06WC 08E 14WC WC18
+ITEM_CATS = {"EP_LOTTERY": "cat_ep", "ITEM_LOTTERY": "cat_box", "ENHANCEMENT_BOOST": "cat_boost", "PLAYER_EXP_CAPSULE": "cat_exp"}
+
+
+def pack_cats(f):
+    seasons = set(f.get("seasons") or ()) | ({f["season"]} if f.get("season") else set())
+    cats = [c for c, on in (("cat_legend", seasons & LEGEND_SEASONS), ("cat_cup", seasons & CUP_SEASONS),
+                            ("cat_season", seasons - LEGEND_SEASONS - CUP_SEASONS),
+                            ("cat_top", not seasons and (f.get("top") or f.get("all"))), ("cat_grade", (f.get("grade") or 0) >= 2),
+                            ("cat_position", f.get("pos")), ("cat_league", f.get("league")), ("cat_draft", f.get("draft"))) if on]
+    return cats, sorted(seasons)
+
+
 @api("packs")
 def packs(p):
-    return {"packs": [{"itemid": i, "name": n, "price": hc.pack_price(i)} for i, (n, _) in hc.PACKS.items()]}
+    """What the Pak & Bag tab can give: packs (also the Bag's and the daily table's choice) and
+    items, each with its shop icon and categories."""
+    label = {c: name for name, codes in hc.tc_seasons() for c in codes}
+    out = {"packs": [], "items": []}
+    for i, (n, f) in hc.PACKS.items():
+        cats, seasons = pack_cats(f)
+        out["packs"].append({"itemid": i, "name": n, "price": hc.pack_price(i), "cats": cats,
+                             "seasons": list(dict.fromkeys(label[s] for s in seasons if s in label))})
+    for i, entry in hc.ITEMS.items():
+        out["items"].append({"itemid": i, "name": entry[0], "price": hc.item_def(i)["bunches"][0]["price"],
+                             "cats": [ITEM_CATS.get(entry[2], "cat_other")], "seasons": []})
+    for row in out["packs"] + out["items"]:
+        d = hc.item_def(row["itemid"])
+        row["icon"] = str(d.get("bundleicon") or d.get("itemicon") or row["itemid"])
+    return out
 
 
 @api("ep")
@@ -949,6 +979,7 @@ I18N = {
         scouts_ready="Semua scout siap dipakai lagi.", q_value="nilai pemain ≥", q_grade="grade ≥", q_count="jumlah", q_season="musim",
         log_lead="Baris terakhir dari captures/http_config.log.", log_reload="Muat ulang log", log_auto="Muat otomatis tiap 3 detik",
         failed="Gagal: ", load_failed="Gagal memuat: ",
+        brand_sub="Server pribadi · Web Admin", nav_group_club="Klub", nav_group_game="Fitur game", nav_group_server="Server", quick="Cepat:", item_pick_title="Pilih pak atau item", ph_item_search="Cari nama, itemid atau musim (mis. WL, 14WC)", th_category="Kategori", item_none="Pilih pak atau item di daftar dulu.", no_item_match="Tidak ada pak atau item yang cocok.", cat_all="Semua", cat_packs="Pak pemain", cat_items="Item", cat_season="Musim", cat_legend="Legend & World Best", cat_cup="Piala Dunia & Euro", cat_top="Top / Best semua musim", cat_grade="Pak +grade", cat_position="Posisi", cat_league="Liga", cat_draft="Draft", cat_ep="EP", cat_box="Kotak acak", cat_boost="Boost upgrade", cat_exp="EXP Capsule", cat_other="Tiket & lainnya",
         lang_name="Bahasa Indonesia", locale="id-ID",
         grade="Grade", th_market="Market", th_scout="Scout", th_status="Status", th_quest="Quest", f_item="Item", upgrade_point="Upgrade point",
         e_player_missing="pemain tidak ditemukan", e_number="{0} harus angka", e_range="{0} harus {1}..{2}",
@@ -1032,6 +1063,7 @@ I18N = {
         scouts_ready="Every scout is ready again.", q_value="player value ≥", q_grade="grade ≥", q_count="count", q_season="season",
         log_lead="The last lines of captures/http_config.log.", log_reload="Reload log", log_auto="Reload every 3 seconds",
         failed="Failed: ", load_failed="Could not load: ",
+        brand_sub="Private server · Web Admin", nav_group_club="Club", nav_group_game="Game features", nav_group_server="Server", quick="Quick:", item_pick_title="Pick a pack or item", ph_item_search="Search a name, itemid or season (e.g. WL, 14WC)", th_category="Category", item_none="Pick a pack or item in the list first.", no_item_match="No pack or item matches.", cat_all="All", cat_packs="Player packs", cat_items="Items", cat_season="Seasons", cat_legend="Legends & World Best", cat_cup="World Cup & Euro", cat_top="Top / Best of all seasons", cat_grade="+grade packs", cat_position="Position", cat_league="League", cat_draft="Draft", cat_ep="EP", cat_box="Random boxes", cat_boost="Upgrade boosts", cat_exp="EXP capsules", cat_other="Tickets & other",
         lang_name="English", locale="en-GB",
         grade="Grade", th_market="Market", th_scout="Scout", th_status="Status", th_quest="Quest", f_item="Item", upgrade_point="Upgrade point",
         e_player_missing="player not found", e_number="{0} must be a number", e_range="{0} must be {1}..{2}",
@@ -1053,6 +1085,7 @@ I18N = {
         nav_economy="Economy", eco_title="Economy", eco_lead="Prices and EP for every manager. Easy = as always (free Shop). Realistic: a paid Shop (a product costs what it gives, one with no EP in it such as a boost or an EXP capsule a set price times the player price setting; a pack the worth of its cards, +13% with the dynamic Market, as a pack can be opened on a dear day) and the dynamic Market. Hard: player and pack prices x2, little starting EP. Dynamic Market: each player's price moves every day, virtual managers sometimes sell cheap, and you may ask up to 105% (it sells slower): buy low, sell high. While the Shop is paid, Upgrade, Tukar and Scout make no EP: an upgrade costs what it adds, a restore costs EP, and no offer is worth more than the cards given. Match EP is set on the Match rewards tab; starting EP is for new managers.", eco_preset="Preset", eco_custom="Custom", eco_easy="Easy (as always)", eco_real="Realistic", eco_hard="Hard", eco_shopfree="Free Shop (0 EP)", eco_players="Player prices (x)", eco_packs="Pack prices (x)", eco_start="A new manager's EP", eco_dynamic="Dynamic Market (prices move, trading can pay)", eco_saved="Economy settings saved.", e_eco_value="invalid economy setting (multipliers 0.1-100, starting EP 0 or more)",
     ),
     "zh": dict(
+        brand_sub="私服 · 网页管理", nav_group_club="俱乐部", nav_group_game="游戏功能", nav_group_server="服务器", quick="快捷：", item_pick_title="选择卡包或物品", ph_item_search="搜索名称、itemid 或赛季（如 WL、14WC）", th_category="类别", item_none="请先在列表中选择卡包或物品。", no_item_match="没有匹配的卡包或物品。", cat_all="全部", cat_packs="球员卡包", cat_items="物品", cat_season="赛季", cat_legend="传奇与世界最佳", cat_cup="世界杯与欧洲杯", cat_top="全赛季 Top / Best", cat_grade="强化卡包", cat_position="位置", cat_league="联赛", cat_draft="选秀", cat_ep="EP", cat_box="随机箱", cat_boost="强化加成", cat_exp="经验胶囊", cat_other="票券及其他",
         lang_name="简体中文", locale="zh-CN",
         ep_balance="EP 余额", language="语言", menu="管理菜单",
         nav_ringkasan="概览", nav_pemain="俱乐部球员", nav_tambah="添加球员", nav_item="卡包与 Bag", nav_shop="商城",
@@ -1137,6 +1170,7 @@ I18N = {
         nav_economy="经济", eco_title="经济", eco_lead="所有经理的价格与 EP。轻松 = 保持原样（商店免费）。真实：商店收费（商品价格 = 其内容的价值，不含 EP 的商品（如强化加成、经验胶囊）按基础价格乘以球员价格倍率；卡包 = 卡包内球员的价值，开启动态市场时 +13%，因为卡包可以留到价格高的日子再开）并开启动态市场。困难：球员和卡包价格 x2，初始 EP 很少。动态市场：每位球员的价格每天涨跌，虚拟经理有时会低价出售，你可以把售价定到 105%（卖出更慢）：低买高卖。商店收费时，强化、交易和球探都无法刷 EP：强化费用等于它增加的价值，恢复需支付 EP，报价不会超过交出球员的价值。比赛 EP 在“比赛奖励”页设置；初始 EP 只对新经理有效。", eco_preset="预设", eco_custom="自定义", eco_easy="轻松（保持原样）", eco_real="真实", eco_hard="困难", eco_shopfree="商店免费（0 EP）", eco_players="球员价格（倍）", eco_packs="卡包价格（倍）", eco_start="新经理的初始 EP", eco_dynamic="动态市场（价格涨跌，买卖可以获利）", eco_saved="经济设置已保存。", e_eco_value="无效的经济设置（倍率 0.1-100，初始 EP 不小于 0）",
     ),
     "th": dict(
+        brand_sub="เซิร์ฟเวอร์ส่วนตัว · Web Admin", nav_group_club="สโมสร", nav_group_game="ฟีเจอร์เกม", nav_group_server="เซิร์ฟเวอร์", quick="ใส่ด่วน:", item_pick_title="เลือกแพ็คหรือไอเทม", ph_item_search="ค้นหาชื่อ, itemid หรือซีซัน (เช่น WL, 14WC)", th_category="หมวด", item_none="เลือกแพ็คหรือไอเทมในรายการก่อน", no_item_match="ไม่พบแพ็คหรือไอเทมที่ตรงกัน", cat_all="ทั้งหมด", cat_packs="แพ็คนักเตะ", cat_items="ไอเทม", cat_season="ซีซัน", cat_legend="Legend และ World Best", cat_cup="ฟุตบอลโลกและยูโร", cat_top="Top / Best ทุกซีซัน", cat_grade="แพ็คการ์ดตีบวก", cat_position="ตำแหน่ง", cat_league="ลีก", cat_draft="Draft", cat_ep="EP", cat_box="กล่องสุ่ม", cat_boost="บูสต์อัปเกรด", cat_exp="EXP Capsule", cat_other="ตั๋วและอื่นๆ",
         lang_name="ไทย", locale="th-TH",
         ep_balance="ยอด EP", language="ภาษา", menu="เมนูผู้ดูแล",
         nav_ringkasan="ภาพรวม", nav_pemain="นักเตะในสโมสร", nav_tambah="เพิ่มนักเตะ", nav_item="แพ็คและ Bag", nav_shop="ร้านค้า",
@@ -1221,6 +1255,7 @@ I18N = {
         nav_economy="เศรษฐกิจ", eco_title="เศรษฐกิจ", eco_lead="ราคาและ EP ของผู้จัดการทุกคน ง่าย = เหมือนเดิม (ร้านค้าฟรี) สมจริง: ร้านค้าเสียเงิน (ราคาสินค้า = มูลค่าของที่ได้ สินค้าที่ไม่มี EP เช่นบูสต์หรือแคปซูล EXP ใช้ราคาพื้นฐานคูณตัวคูณราคานักเตะ ราคาแพ็ค = มูลค่าการ์ดในแพ็ค +13% เมื่อเปิดตลาดแบบไดนามิก เพราะเก็บแพ็คไว้เปิดวันที่ราคาสูงได้) และตลาดแบบไดนามิก ยาก: ราคานักเตะและแพ็ค x2 และ EP เริ่มต้นน้อย ตลาดแบบไดนามิก: ราคานักเตะแต่ละคนขึ้นลงทุกวัน ผู้จัดการเสมือนบางครั้งขายถูก และคุณตั้งราคาได้ถึง 105% (ขายได้ช้าลง): ซื้อถูก ขายแพง เมื่อร้านค้าเสียเงิน การอัปเกรด การแลกเปลี่ยน และแมวมองจะไม่สร้าง EP เพิ่ม: ค่าอัปเกรดเท่ากับมูลค่าที่เพิ่มขึ้น การกู้คืนจ่ายด้วย EP และข้อเสนอจะไม่สูงกว่ามูลค่าการ์ดที่ให้ไป EP จากแมตช์ตั้งได้ที่แท็บรางวัลหลังแมตช์ EP เริ่มต้นใช้กับผู้จัดการใหม่", eco_preset="พรีเซ็ต", eco_custom="กำหนดเอง", eco_easy="ง่าย (เหมือนเดิม)", eco_real="สมจริง", eco_hard="ยาก", eco_shopfree="ร้านค้าฟรี (0 EP)", eco_players="ราคานักเตะ (เท่า)", eco_packs="ราคาแพ็ค (เท่า)", eco_start="EP เริ่มต้นของผู้จัดการใหม่", eco_dynamic="ตลาดแบบไดนามิก (ราคาขึ้นลง ซื้อขายทำกำไรได้)", eco_saved="บันทึกการตั้งค่าเศรษฐกิจแล้ว", e_eco_value="ค่าการตั้งค่าเศรษฐกิจไม่ถูกต้อง (ตัวคูณ 0.1-100, EP เริ่มต้น 0 ขึ้นไป)",
     ),
     "vi": dict(
+        brand_sub="Máy chủ riêng · Web Admin", nav_group_club="Câu lạc bộ", nav_group_game="Tính năng game", nav_group_server="Máy chủ", quick="Nhập nhanh:", item_pick_title="Chọn gói thẻ hoặc vật phẩm", ph_item_search="Tìm tên, itemid hoặc mùa (vd. WL, 14WC)", th_category="Danh mục", item_none="Hãy chọn một gói thẻ hoặc vật phẩm trong danh sách trước.", no_item_match="Không có gói thẻ hay vật phẩm nào khớp.", cat_all="Tất cả", cat_packs="Gói cầu thủ", cat_items="Vật phẩm", cat_season="Mùa giải", cat_legend="Legend & World Best", cat_cup="World Cup & Euro", cat_top="Top / Best mọi mùa", cat_grade="Gói thẻ +cấp", cat_position="Vị trí", cat_league="Giải đấu", cat_draft="Draft", cat_ep="EP", cat_box="Hộp ngẫu nhiên", cat_boost="Tăng tỉ lệ nâng cấp", cat_exp="Viên EXP", cat_other="Vé & khác",
         lang_name="Tiếng Việt", locale="vi-VN",
         ep_balance="Số dư EP", language="Ngôn ngữ", menu="Menu quản trị",
         nav_ringkasan="Tổng quan", nav_pemain="Cầu thủ CLB", nav_tambah="Thêm cầu thủ", nav_item="Gói & Bag", nav_shop="Cửa hàng",
@@ -1305,6 +1340,7 @@ I18N = {
         nav_economy="Kinh tế", eco_title="Kinh tế", eco_lead="Giá và EP cho mọi HLV. Dễ = như trước (Shop miễn phí). Thực tế: Shop tính phí (giá vật phẩm = giá trị bên trong, vật phẩm không chứa EP như tăng tỉ lệ hay viên EXP có giá cơ bản nhân hệ số giá cầu thủ; giá gói = giá trị các thẻ, +13% khi thị trường biến động vì gói có thể để dành mở vào ngày giá cao) và thị trường biến động. Khó: giá cầu thủ và giá gói x2, EP ban đầu ít. Thị trường biến động: giá mỗi cầu thủ lên xuống mỗi ngày, HLV ảo đôi khi bán rẻ, và bạn có thể đặt giá đến 105% (bán chậm hơn): mua rẻ, bán đắt. Khi Shop tính phí, Nâng cấp, Trao đổi và Tuyển trạch không tạo thêm EP: phí nâng cấp bằng giá trị nó thêm vào, khôi phục trả bằng EP, và đề nghị không vượt quá giá trị các thẻ đã đưa. EP từ trận đấu chỉnh ở tab Thưởng sau trận; EP ban đầu áp dụng cho HLV mới.", eco_preset="Mẫu", eco_custom="Tùy chỉnh", eco_easy="Dễ (như trước)", eco_real="Thực tế", eco_hard="Khó", eco_shopfree="Shop miễn phí (0 EP)", eco_players="Giá cầu thủ (x)", eco_packs="Giá gói (x)", eco_start="EP ban đầu của HLV mới", eco_dynamic="Thị trường biến động (giá lên xuống, mua bán có lãi)", eco_saved="Đã lưu cài đặt kinh tế.", e_eco_value="giá trị kinh tế không hợp lệ (hệ số 0.1-100, EP ban đầu từ 0 trở lên)",
     ),
     "ko": dict(
+        brand_sub="개인 서버 · 웹 관리", nav_group_club="클럽", nav_group_game="게임 기능", nav_group_server="서버", quick="빠른 입력:", item_pick_title="팩 또는 아이템 선택", ph_item_search="이름, itemid 또는 시즌 검색 (예: WL, 14WC)", th_category="분류", item_none="먼저 목록에서 팩이나 아이템을 고르세요.", no_item_match="맞는 팩이나 아이템이 없습니다.", cat_all="전체", cat_packs="선수 팩", cat_items="아이템", cat_season="시즌", cat_legend="레전드 & 월드 베스트", cat_cup="월드컵 & 유로", cat_top="전 시즌 Top / Best", cat_grade="강화 팩", cat_position="포지션", cat_league="리그", cat_draft="드래프트", cat_ep="EP", cat_box="랜덤 상자", cat_boost="강화 부스트", cat_exp="EXP 캡슐", cat_other="티켓 및 기타",
         lang_name="한국어", locale="ko-KR",
         ep_balance="EP 잔액", language="언어", menu="관리자 메뉴",
         nav_ringkasan="개요", nav_pemain="구단 선수", nav_tambah="선수 추가", nav_item="팩 & Bag", nav_shop="상점",

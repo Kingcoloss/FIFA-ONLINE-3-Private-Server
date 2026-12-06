@@ -3,101 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin FO3ID</title>
+<title>FO3ID admin</title>
 <style>
+  /* light admin look after FO3 OFFLINE 2.1.8's Web Admin: grouped side menu, cards, quick-amount chips */
   :root {
-    --page: #1a2530; --panel: #223140; --panel-2: #2a3b4c; --line: #34495d;
-    --ink: #e8eef4; --mute: #91a4b6; --gold: #f2c200; --gold-ink: #1a1400;
-    --ep: #5aa91a; --pc: #2563c6; --vip: #b81d24; --res: #2f8f3a; --danger: #d4483e;
-    --radius: 3px;
-    font-family: Bahnschrift, "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+    --bg: #f8fafc; --surface: #fff; --line: #e2e8f0; --line-2: #cbd5e1; --hover: #f1f5f9;
+    --ink: #0f172a; --mute: #475569; --dim: #64748b;
+    --primary: #0284c7; --primary-ink: #0369a1; --primary-soft: #e0f2fe;
+    --go: #059669; --go-hover: #047857; --gold: #d97706; --gold-soft: #fef3c7; --danger: #e11d48; --danger-soft: #fff1f2;
+    --r-sm: 6px; --r-md: 10px; --r-lg: 14px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, .06);
+    font-family: "Segoe UI", "Leelawadee UI", "Noto Sans Thai", "Malgun Gothic", "Microsoft YaHei", Tahoma, system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
-    color-scheme: dark;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink); font-size: 15px; line-height: 1.45; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
   button, input, select, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* top bar: the in-game HUD strip */
-  .hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 20px;
-         background: #13202b; border-bottom: 2px solid var(--gold); }
-  .hud h1 { margin: 0; font-size: 20px; font-weight: 600; font-stretch: condensed; letter-spacing: .01em; }
-  .hud .who { display: flex; align-items: center; gap: 8px; color: var(--mute); }
-  .badge { display: inline-block; padding: 1px 6px; border-radius: 2px; font-size: 12px; font-weight: 700; color: #fff; }
-  .badge.pc { background: var(--pc); } .badge.vip { background: var(--vip); }
-  .wallet { margin-left: auto; display: flex; align-items: baseline; gap: 8px; }
-  .coin { width: 14px; height: 14px; border-radius: 50%; background: var(--ep); box-shadow: inset 0 0 0 2px #2f6a06; align-self: center; }
-  .wallet strong { font-size: 30px; font-weight: 600; font-stretch: condensed; color: #8fd14f; }
-  .wallet small { color: var(--mute); }
+  /* top bar */
+  .hud { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+         min-height: 64px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; font-weight: 800; font-size: 13px;
+          color: #fff; background: linear-gradient(135deg, #f59e0b, #d97706); letter-spacing: .02em; }
+  .hud h1 { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.15; }
+  .hud .sub { display: block; font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+  .who { margin: 0 auto; font-weight: 600; }
+  .who .muted { font-weight: 400; font-size: 12px; }
+  .badge { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: #fff; }
+  .badge.pc { background: var(--primary); } .badge.vip { background: var(--danger); }
+  .wallet { border-color: #fcd34d; background: var(--gold-soft); }
+  .coin { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #f59e0b; color: #fff; font-size: 9px; font-weight: 800; }
+  .wallet strong { font-size: 17px; font-weight: 800; color: #b45309; }
+  .wallet small { color: #b45309; font-weight: 700; }
+  #lang { border-radius: 999px; padding: 6px 12px; }
 
-  .shell { display: grid; grid-template-columns: 210px 1fr; min-height: calc(100vh - 62px); }
-  nav { background: #1e2c38; border-right: 1px solid var(--line); padding: 12px 0; }
-  nav button { display: block; width: 100%; text-align: left; padding: 10px 20px; border: 0; background: none;
-               border-left: 3px solid transparent; cursor: pointer; color: var(--mute); }
-  nav button:hover { color: var(--ink); background: #243443; }
-  nav button[aria-selected="true"] { color: var(--ink); border-left-color: var(--gold); background: #263749; }
-  main { padding: 20px 24px 40px; max-width: 1180px; min-width: 0; }
+  .shell { display: grid; grid-template-columns: 236px 1fr; min-height: calc(100vh - 64px); }
+  nav { position: sticky; top: 64px; align-self: start; max-height: calc(100vh - 64px); overflow-y: auto;
+        background: var(--surface); border-right: 1px solid var(--line); padding: 14px 10px 24px; }
+  nav .group { margin: 14px 10px 6px; font-size: 11px; font-weight: 700; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  nav .group:first-child { margin-top: 2px; }
+  nav button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 9px 12px; margin: 1px 0;
+               border: 1px solid transparent; border-radius: var(--r-md); background: none; cursor: pointer; color: var(--mute); font-weight: 500; }
+  nav button:hover { color: var(--ink); background: var(--hover); }
+  nav button[aria-selected="true"] { color: var(--primary-ink); background: var(--primary-soft); border-color: #bae6fd; font-weight: 600; }
+  main { padding: 18px 24px 48px; max-width: 1240px; min-width: 0; }
   section[hidden] { display: none; }
-  h2 { margin: 0 0 4px; font-size: 22px; font-weight: 600; font-stretch: condensed; }
-  .lead { margin: 0 0 18px; color: var(--mute); max-width: 72ch; }
-  h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; }
+  .page-header { margin: 4px 0 14px; }
+  h2 { margin: 0 0 2px; font-size: 21px; font-weight: 800; }
+  .lead { margin: 0 0 14px; color: var(--mute); max-width: 90ch; font-size: 13px; }
+  .page-header .lead { margin: 0; }
+  h3 { margin: 18px 0 8px; font-size: 14px; font-weight: 700; }
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin: 0 1px 1px 0; }
-  .facts div { background: var(--panel); padding: 12px 14px; border: 1px solid var(--line); margin: 0 -1px -1px 0; }
-  .facts dt { color: var(--mute); font-size: 13px; }
-  .facts dd { margin: 2px 0 0; font-size: 22px; font-weight: 600; font-stretch: condensed; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .panel > h3:first-child, .panel-title { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15px; font-weight: 700; }
+  .panel-title svg.i { color: var(--primary); }
+  .panel .lead { margin-bottom: 10px; }
+  .cards2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 0 14px; }
 
-  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 8px 0; }
-  label.f { display: grid; gap: 3px; font-size: 13px; color: var(--mute); }
-  label.check { display: flex; gap: 6px; align-items: center; color: var(--mute); font-size: 14px; }
-  input, select, textarea { background: #172330; border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; min-width: 0; }
-  input[type=number] { width: 130px; }
-  input.wide, textarea.wide { width: min(360px, 100%); }
-  input[type=checkbox] { padding: 0; }
-  button.b { border: 1px solid var(--line); background: var(--panel-2); border-radius: var(--radius); padding: 7px 12px; cursor: pointer; }
-  button.b:hover { border-color: var(--mute); }
-  button.b.primary { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); font-weight: 600; }
-  button.b.danger { color: #ffb4ad; border-color: #6b3330; }
-  button.b.small { padding: 3px 8px; font-size: 13px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 0 0 14px; }
+  .facts div { background: var(--surface); padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); }
+  .facts dt { color: var(--dim); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .facts dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 8px 0; }
+  label.f { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--mute); }
+  label.check { display: flex; gap: 8px; align-items: center; color: var(--ink); font-size: 13px; }
+  input, select, textarea { background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; min-width: 0; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primary); outline: 3px solid #bae6fd; outline-offset: 0; }
+  input[type=number] { width: 140px; }
+  input.wide, textarea.wide { width: min(380px, 100%); }
+  input[type=checkbox] { padding: 0; width: 16px; height: 16px; accent-color: var(--go); }
+  input[type=color] { padding: 2px; width: 56px; height: 36px; }
+  button.b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line-2); background: var(--surface);
+             border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+  button.b:hover { background: var(--hover); border-color: var(--dim); }
+  button.b.primary { background: var(--go); border-color: var(--go); color: #fff; }
+  button.b.primary:hover { background: var(--go-hover); }
+  button.b.danger { color: var(--danger); border-color: #fecdd3; background: var(--danger-soft); }
+  button.b.small { padding: 3px 10px; font-size: 12px; }
+  button.b:disabled { opacity: .5; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 2px; font-size: 12px; color: var(--dim); }
+  .chips button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 2px 10px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--mute); }
+  .chips button:hover { border-color: var(--primary); color: var(--primary-ink); }
+  .chips button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chips button .n { opacity: .7; font-weight: 500; margin-left: 3px; }
+
   /* the login notice's 800x720 box, shown at half size */
   .notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 400px)); gap: 16px; margin-top: 12px; }
   .notice-grid figure { margin: 0; }
   .notice-grid figcaption { color: var(--mute); margin-bottom: 6px; }
   #noticeCanvas, #noticeNow { display: block; width: 100%; height: auto; aspect-ratio: 800 / 720;
-                              border: 1px solid var(--line); background: #11181f; }
+                              border: 1px solid var(--line); border-radius: var(--r-md); background: #11181f; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th { text-align: left; font-weight: 500; color: var(--mute); background: #1d2a36; padding: 8px 10px; white-space: nowrap; }
-  td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
-  tr:hover td { background: #2636454d; }
+  .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .table-wrap.tall { max-height: 440px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { position: sticky; top: 0; z-index: 1; text-align: left; font-size: 11px; font-weight: 700; color: var(--dim); text-transform: uppercase;
+       letter-spacing: .04em; background: #f8fafc; padding: 9px 12px; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:first-child td { border-top: 0; }
+  tr:hover td { background: var(--hover); }
   td.num, th.num { text-align: right; }
-  .chip { display: inline-block; min-width: 46px; text-align: center; padding: 1px 6px; border-radius: 2px; font-size: 12px; font-weight: 700; background: #3a4b5c; }
-  .chip.SUB { background: #2d3d4c; color: #c9d6e2; } .chip.RES { background: var(--res); color: #fff; }
-  .chip.t2 { background: #6b5a1a; color: #fbe7a1; }
-  .chip.new { background: var(--gold); color: var(--gold-ink); } .chip.changed { background: #2563c6; color: #fff; }
-  .muted { color: var(--mute); }
+  tr.pickable { cursor: pointer; }
+  tr.pickable[aria-selected="true"] td { background: var(--primary-soft); }
+  .chip { display: inline-block; min-width: 40px; text-align: center; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+          background: #e2e8f0; color: #334155; margin: 1px 2px 1px 0; }
+  .chip.SUB { background: #e0e7ff; color: #3730a3; } .chip.RES { background: #dcfce7; color: #166534; }
+  .chip.t2 { background: var(--gold-soft); color: #92400e; }
+  .chip.new { background: var(--gold); color: #fff; } .chip.changed { background: var(--primary); color: #fff; }
+  .muted { color: var(--dim); }
+  .picked { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; margin: 6px 0 10px;
+            border: 1px dashed var(--line-2); border-radius: var(--r-md); background: var(--bg); }
 
-  .status { position: sticky; top: 0; z-index: 2; margin: -20px -24px 16px; padding: 8px 24px; min-height: 36px;
-            background: #172430; border-bottom: 1px solid var(--line); color: var(--mute); }
-  .status.ok { color: #9fe06a; } .status.err { color: #ffb4ad; }
-  pre.log { margin: 0; padding: 12px; max-height: 60vh; overflow: auto; font: 12px/1.5 Consolas, "Cascadia Mono", monospace;
-            background: #111b24; border: 1px solid var(--line); border-radius: var(--radius); white-space: pre-wrap; word-break: break-all; }
+  .status { position: sticky; top: 72px; z-index: 4; margin: 0 0 14px; padding: 8px 14px; min-height: 36px; border-radius: var(--r-md);
+            background: #f0f9ff; border: 1px solid #bae6fd; color: var(--primary-ink); font-size: 13px; }
+  .status.ok { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+  .status.err { background: var(--danger-soft); border-color: #fecdd3; color: #be123c; }
+  pre.log { margin: 0; padding: 12px; max-height: 60vh; overflow: auto; font: 12px/1.5 Consolas, "Cascadia Mono", monospace; color: #e2e8f0;
+            background: #0f172a; border-radius: var(--r-md); white-space: pre-wrap; word-break: break-all; }
 
   /* Shop: sub-tabs, product icons, editor, icon picker */
-  .seg { display: flex; flex-wrap: wrap; gap: 0; margin: 12px 0; border-bottom: 1px solid var(--line); }
-  .seg button { border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--mute); border-bottom: 3px solid transparent; margin-bottom: -1px; }
-  .seg button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
-  img.ico { width: 40px; height: 40px; object-fit: contain; display: block; background: #13202b; border-radius: 2px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; border-bottom: 1px solid var(--line); }
+  .seg button { border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--mute); font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .seg button[aria-selected="true"] { color: var(--primary-ink); border-bottom-color: var(--primary); }
+  img.ico { width: 40px; height: 40px; object-fit: contain; display: block; background: #1e293b; border-radius: 6px; }
   td.ico { width: 56px; }
   input.price { width: 120px; }
   .hiddenrow td { opacity: .55; }
-  dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius);
-           padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
-  dialog::backdrop { background: #0008; }
+  dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg);
+           padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 20px 40px rgba(15, 23, 42, .2); }
+  dialog::backdrop { background: rgba(15, 23, 42, .45); }
   dialog .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px;
-                 border-bottom: 1px solid var(--line); background: #1d2a36; position: sticky; top: 0; z-index: 1; }
+                 border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 2; }
   dialog .head h3 { margin: 0; }
   dialog .body { padding: 14px 18px 18px; }
   dialog .foot { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); }
@@ -105,294 +147,362 @@
   dialog .body > label.f { margin-top: 14px; }
   .pick { display: flex; align-items: center; gap: 10px; }
   .seasons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px 10px; max-height: 180px;
-             overflow: auto; padding: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: #172330; }
+             overflow: auto; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
   .rows .r { display: flex; flex-wrap: wrap; gap: 6px; align-items: end; margin: 4px 0; }
   .rows select { max-width: 320px; }
   .rows .chance { min-width: 8.5em; padding-bottom: 8px; }
   .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
   .icons button { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; border: 1px solid var(--line);
-                  border-radius: var(--radius); background: #172330; cursor: pointer; font-size: 11px; color: var(--mute); word-break: break-all; }
-  .icons button:hover, .icons button[aria-pressed="true"] { border-color: var(--gold); color: var(--ink); }
-  .icons img { width: 56px; height: 56px; object-fit: contain; }
+                  border-radius: var(--r-md); background: var(--bg); cursor: pointer; font-size: 11px; color: var(--mute); word-break: break-all; }
+  .icons button:hover, .icons button[aria-pressed="true"] { border-color: var(--primary); color: var(--ink); background: var(--primary-soft); }
+  .icons img { width: 56px; height: 56px; object-fit: contain; background: #1e293b; border-radius: 6px; }
   .listbox { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
-  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border: 1px solid var(--line);
-         border-radius: 2px; background: #172330; font-size: 13px; }
-  .tag button { border: 0; background: none; cursor: pointer; color: var(--mute); padding: 0 4px; }
-  .tag button:hover { color: #ffb4ad; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line);
+         border-radius: 999px; background: var(--bg); font-size: 12px; }
+  .tag button { border: 0; background: none; cursor: pointer; color: var(--dim); padding: 0 4px; }
+  .tag button:hover { color: var(--danger); }
 
-  @media (max-width: 760px) {
+  @media (max-width: 860px) {
     .shell { grid-template-columns: 1fr; }
-    nav { display: flex; overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-    nav button { width: auto; white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; padding: 10px 14px; }
-    nav button[aria-selected="true"] { border-bottom-color: var(--gold); }
-    main { padding: 16px; }
-    .status { margin: -16px -16px 12px; padding: 8px 16px; }
-    .wallet { margin-left: 0; }
+    nav { position: static; display: flex; overflow-x: auto; max-height: none; padding: 6px; border-right: 0; border-bottom: 1px solid var(--line); }
+    nav .group { display: none; }
+    nav button { width: auto; white-space: nowrap; }
+    main { padding: 14px; }
+    .status { top: 8px; }
+    .who { margin: 0; }
+    .cards2 { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: no-preference) { nav button, .seg button { transition: background .12s, color .12s; } }
+  @media (prefers-reduced-motion: no-preference) { nav button, .seg button, .chips button { transition: background .12s, color .12s; } }
 </style>
 </head>
 <body>
 <header class="hud">
-  <h1>FO3ID admin</h1>
-  <span class="who"><span id="coachName">…</span><span class="badge pc">PC</span><span class="badge vip">VIP</span></span>
-  <span class="muted" id="serverTime"></span>
-  <div class="wallet" data-i18n-aria="ep_balance"><span class="coin" aria-hidden="true"></span><strong id="epTop">…</strong><small>EP</small></div>
+  <div class="brand"><span class="mark" aria-hidden="true">FO3</span><div><h1>FO3ID admin</h1><span class="sub" data-i18n="brand_sub"></span></div></div>
+  <span class="pill who"><span id="coachName">…</span><span class="badge pc">PC</span><span class="badge vip">VIP</span><span class="muted" id="serverTime"></span></span>
+  <div class="pill wallet" data-i18n-aria="ep_balance"><span class="coin" aria-hidden="true">EP</span><strong id="epTop">…</strong><small>EP</small></div>
   <select id="lang" data-i18n-aria="language"></select>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></symbol>
+  <symbol id="i-useradd" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.6 0 3 .4 4.1 1.2"/><path d="M18 14v6M15 17h6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5"/><path d="M12 8c-1.5-3.5-5-3.5-5-1.5S10 8 12 8c1.5-3.5 5-3.5 5-1.5S14 8 12 8"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3.5M8.5 20.5h7l-1-3h-5z"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.2M2.5 8h1.2M4.1 4.1l.9.9M12 4.1l-.9.9"/><path d="M8.5 19.5h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.4A2.8 2.8 0 0 0 8.5 19.5z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6.5" rx="5.5" ry="2.5"/><path d="M3.5 6.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4"/><path d="M9.5 15.5v2c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-6c0-1.4-2.5-2.5-5.5-2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3.5 10v4h3l8 5V5l-8 5z"/><path d="M18 9a4 4 0 0 1 0 6M6.5 14l1.5 6h2.5l-1-5.2"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m3.5 17 5-5 4 4 2.5-2.5 5.5 5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 15.5h7M9 19h4"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.4-.6-2.9-1.6M12 6v1.6M12 16.3V18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m3.5 11.5 17-7.5-6.5 17-3-7z"/><path d="m11 14 9.5-10"/></symbol>
+</svg>
+
 <div class="shell">
   <nav role="tablist" data-i18n-aria="menu">
-    <button role="tab" data-tab="ringkasan" aria-selected="true" data-i18n="nav_ringkasan"></button>
-    <button role="tab" data-tab="pemain" data-i18n="nav_pemain"></button>
-    <button role="tab" data-tab="tambah" data-i18n="nav_tambah"></button>
-    <button role="tab" data-tab="item" data-i18n="nav_item"></button>
-    <button role="tab" data-tab="shop" data-i18n="nav_shop"></button>
-    <button role="tab" data-tab="harian" data-i18n="nav_harian"></button>
-    <button role="tab" data-tab="match" data-i18n="nav_match"></button>
-    <button role="tab" data-tab="prematch" data-i18n="nav_prematch"></button>
-    <button role="tab" data-tab="economy" data-i18n="nav_economy"></button>
-    <button role="tab" data-tab="chat" data-i18n="nav_chat"></button>
-    <button role="tab" data-tab="notice" data-i18n="nav_notice"></button>
-    <button role="tab" data-tab="assets" data-i18n="nav_assets"></button>
-    <button role="tab" data-tab="missions" data-i18n="nav_missions"></button>
-    <button role="tab" data-tab="scout" data-i18n="nav_scout"></button>
-    <button role="tab" data-tab="log" data-i18n="nav_log"></button>
+    <div class="group" data-i18n="nav_group_club"></div>
+    <button role="tab" data-tab="ringkasan" aria-selected="true"><svg class="i"><use href="#i-home"/></svg><span data-i18n="nav_ringkasan"></span></button>
+    <button role="tab" data-tab="pemain"><svg class="i"><use href="#i-users"/></svg><span data-i18n="nav_pemain"></span></button>
+    <button role="tab" data-tab="tambah"><svg class="i"><use href="#i-useradd"/></svg><span data-i18n="nav_tambah"></span></button>
+    <button role="tab" data-tab="item"><svg class="i"><use href="#i-box"/></svg><span data-i18n="nav_item"></span></button>
+    <button role="tab" data-tab="scout"><svg class="i"><use href="#i-search"/></svg><span data-i18n="nav_scout"></span></button>
+    <div class="group" data-i18n="nav_group_game"></div>
+    <button role="tab" data-tab="shop"><svg class="i"><use href="#i-shop"/></svg><span data-i18n="nav_shop"></span></button>
+    <button role="tab" data-tab="economy"><svg class="i"><use href="#i-coins"/></svg><span data-i18n="nav_economy"></span></button>
+    <button role="tab" data-tab="harian"><svg class="i"><use href="#i-gift"/></svg><span data-i18n="nav_harian"></span></button>
+    <button role="tab" data-tab="match"><svg class="i"><use href="#i-trophy"/></svg><span data-i18n="nav_match"></span></button>
+    <button role="tab" data-tab="prematch"><svg class="i"><use href="#i-weather"/></svg><span data-i18n="nav_prematch"></span></button>
+    <button role="tab" data-tab="missions"><svg class="i"><use href="#i-target"/></svg><span data-i18n="nav_missions"></span></button>
+    <div class="group" data-i18n="nav_group_server"></div>
+    <button role="tab" data-tab="chat"><svg class="i"><use href="#i-chat"/></svg><span data-i18n="nav_chat"></span></button>
+    <button role="tab" data-tab="notice"><svg class="i"><use href="#i-megaphone"/></svg><span data-i18n="nav_notice"></span></button>
+    <button role="tab" data-tab="assets"><svg class="i"><use href="#i-image"/></svg><span data-i18n="nav_assets"></span></button>
+    <button role="tab" data-tab="log"><svg class="i"><use href="#i-log"/></svg><span data-i18n="nav_log"></span></button>
   </nav>
 
   <main>
     <div class="status" id="status" role="status" aria-live="polite" data-i18n="status_default"></div>
 
     <section id="ringkasan">
-      <h2 data-i18n="sum_title"></h2>
-      <p class="lead" data-i18n="sum_lead"></p>
+      <div class="page-header"><h2 data-i18n="sum_title"></h2><p class="lead" data-i18n="sum_lead"></p></div>
       <dl class="facts" id="facts"></dl>
-      <h3 data-i18n="ep_title"></h3>
-      <form class="row" id="epForm">
-        <label class="f"><span data-i18n="amount"></span><input type="number" id="epValue" min="0" step="1000" required></label>
-        <button class="b primary" data-mode="add" data-i18n="ep_add"></button>
-        <button class="b" data-mode="sub" data-i18n="ep_sub"></button>
-        <button class="b" data-mode="set" data-i18n="ep_set"></button>
-      </form>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-coin"/></svg><span data-i18n="ep_title"></span></div>
+        <form class="row" id="epForm">
+          <label class="f"><span data-i18n="amount"></span><input type="number" id="epValue" min="0" step="1000" required></label>
+          <button class="b primary" data-mode="add" data-i18n="ep_add"></button>
+          <button class="b" data-mode="sub" data-i18n="ep_sub"></button>
+          <button class="b" data-mode="set" data-i18n="ep_set"></button>
+        </form>
+        <div class="chips" data-for="epValue"><span data-i18n="quick"></span>
+          <button type="button" data-set="1000000"></button><button type="button" data-set="10000000"></button>
+          <button type="button" data-set="100000000"></button><button type="button" data-set="1000000000"></button>
+          <button type="button" data-set="10000000000"></button></div>
+      </div>
     </section>
 
     <section id="pemain" hidden>
-      <h2 data-i18n="nav_pemain"></h2>
-      <p class="lead" data-i18n="pl_lead"></p>
-      <div class="row">
-        <label class="f"><span data-i18n="pl_filter"></span><input class="wide" id="playerFilter" data-i18n-ph="ph_player"></label>
-        <button class="b" id="team2Clear" data-i18n="pl_team2_clear"></button>
+      <div class="page-header"><h2 data-i18n="nav_pemain"></h2><p class="lead" data-i18n="pl_lead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="f"><span data-i18n="pl_filter"></span><input class="wide" id="playerFilter" data-i18n-ph="ph_player"></label>
+          <button class="b" id="team2Clear" data-i18n="pl_team2_clear"></button>
+        </div>
+        <div class="table-wrap tall"><table>
+          <thead><tr><th data-i18n="th_role"></th><th data-i18n="th_name"></th><th class="num" data-i18n="th_season"></th><th class="num">OVR</th><th data-i18n="grade"></th><th class="num" data-i18n="th_value"></th><th data-i18n="th_team"></th><th></th></tr></thead>
+          <tbody id="playerRows"></tbody>
+        </table></div>
       </div>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="th_role"></th><th data-i18n="th_name"></th><th class="num" data-i18n="th_season"></th><th class="num">OVR</th><th data-i18n="grade"></th><th class="num" data-i18n="th_value"></th><th data-i18n="th_team"></th><th></th></tr></thead>
-        <tbody id="playerRows"></tbody>
-      </table></div>
     </section>
 
     <section id="tambah" hidden>
-      <h2 data-i18n="nav_tambah"></h2>
-      <p class="lead" data-i18n="add_lead"></p>
-      <form class="row" id="searchForm">
-        <label class="f"><span data-i18n="add_name"></span><input class="wide" id="searchQ" minlength="2" data-i18n-ph="ph_messi" required></label>
-        <label class="f"><span data-i18n="grade"></span><select id="searchGrade"></select></label>
-        <button class="b primary" data-i18n="search"></button>
-      </form>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="th_name"></th><th class="num" data-i18n="th_season"></th><th data-i18n="th_pos"></th><th class="num">OVR</th><th class="num" data-i18n="th_value"></th><th data-i18n="th_market"></th><th></th></tr></thead>
-        <tbody id="searchRows"><tr><td colspan="7" class="muted" data-i18n="add_hint"></td></tr></tbody>
-      </table></div>
+      <div class="page-header"><h2 data-i18n="nav_tambah"></h2><p class="lead" data-i18n="add_lead"></p></div>
+      <div class="panel">
+        <form class="row" id="searchForm">
+          <label class="f"><span data-i18n="add_name"></span><input class="wide" id="searchQ" minlength="2" data-i18n-ph="ph_messi" required></label>
+          <label class="f"><span data-i18n="grade"></span><select id="searchGrade"></select></label>
+          <button class="b primary" data-i18n="search"></button>
+        </form>
+        <div class="table-wrap tall"><table>
+          <thead><tr><th data-i18n="th_name"></th><th class="num" data-i18n="th_season"></th><th data-i18n="th_pos"></th><th class="num">OVR</th><th class="num" data-i18n="th_value"></th><th data-i18n="th_market"></th><th></th></tr></thead>
+          <tbody id="searchRows"><tr><td colspan="7" class="muted" data-i18n="add_hint"></td></tr></tbody>
+        </table></div>
+      </div>
     </section>
 
     <section id="item" hidden>
-      <h2 data-i18n="item_title"></h2>
-      <p class="lead" data-i18n="item_lead"></p>
-      <h3 data-i18n="item_give"></h3>
-      <form class="row" id="packForm">
-        <label class="f"><span data-i18n="pack"></span><select id="packSel"></select></label>
-        <label class="f"><span data-i18n="count"></span><input type="number" id="packCount" min="1" max="999" value="1"></label>
-        <button class="b primary" data-i18n="item_give_btn"></button>
-      </form>
-      <h3 data-i18n="bag_title"></h3>
-      <form class="row" id="bagForm">
-        <label class="f"><span data-i18n="title"></span><input class="wide" id="bagTitle" value="Hadiah admin" maxlength="60"></label>
-        <label class="f">EP<input type="number" id="bagEp" min="0" step="1000" value="0"></label>
-        <label class="f"><span data-i18n="pack"></span><select id="bagPack"></select></label>
-        <label class="f"><span data-i18n="pack_count"></span><input type="number" id="bagCount" min="1" max="999" value="1"></label>
-        <label class="f"><span data-i18n="bag_spid"></span><input type="number" id="bagSpid" data-i18n-ph="ph_optional"></label>
-        <label class="f"><span data-i18n="grade"></span><select id="bagGrade"></select></label>
-        <button class="b primary" data-i18n="bag_send"></button>
-      </form>
+      <div class="page-header"><h2 data-i18n="item_title"></h2><p class="lead" data-i18n="item_lead"></p></div>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-search"/></svg><span data-i18n="item_pick_title"></span></div>
+        <div class="row"><input class="wide" id="itemFilter" type="search" data-i18n-ph="ph_item_search" data-i18n-aria="ph_item_search"></div>
+        <div class="chips" id="itemCats"></div>
+        <div class="table-wrap tall" style="margin-top:8px"><table>
+          <thead><tr><th data-i18n="th_icon"></th><th data-i18n="th_name"></th><th class="num">itemid</th><th data-i18n="th_category"></th><th class="num" data-i18n="th_shop_price"></th></tr></thead>
+          <tbody id="itemRows"></tbody>
+        </table></div>
+      </div>
+      <div class="cards2">
+        <div class="panel">
+          <div class="panel-title"><svg class="i"><use href="#i-box"/></svg><span data-i18n="item_give"></span></div>
+          <div class="picked" id="givePicked"></div>
+          <form class="row" id="packForm">
+            <label class="f"><span data-i18n="count"></span><input type="number" id="packCount" min="1" max="999" value="1"></label>
+            <button class="b primary" data-i18n="item_give_btn"></button>
+          </form>
+          <div class="chips" data-for="packCount"><span data-i18n="quick"></span>
+            <button type="button" data-set="1"></button><button type="button" data-set="5"></button><button type="button" data-set="10"></button>
+            <button type="button" data-set="50"></button><button type="button" data-set="100"></button></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><svg class="i"><use href="#i-send"/></svg><span data-i18n="bag_title"></span></div>
+          <form id="bagForm">
+            <div class="row">
+              <label class="f"><span data-i18n="title"></span><input class="wide" id="bagTitle" value="Hadiah admin" maxlength="60"></label>
+              <label class="f">EP<input type="number" id="bagEp" min="0" step="1000" value="0"></label>
+            </div>
+            <div class="chips" data-for="bagEp"><span data-i18n="quick"></span>
+              <button type="button" data-set="100000"></button><button type="button" data-set="1000000"></button><button type="button" data-set="10000000"></button></div>
+            <div class="row">
+              <label class="f"><span data-i18n="pack"></span><select id="bagPack"></select></label>
+              <label class="f"><span data-i18n="pack_count"></span><input type="number" id="bagCount" min="1" max="999" value="1"></label>
+            </div>
+            <div class="row">
+              <label class="f"><span data-i18n="bag_spid"></span><input type="number" id="bagSpid" data-i18n-ph="ph_optional"></label>
+              <label class="f"><span data-i18n="grade"></span><select id="bagGrade"></select></label>
+              <button class="b primary" data-i18n="bag_send"></button>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
 
     <section id="shop" hidden>
-      <h2 data-i18n="nav_shop"></h2>
-      <p class="lead" id="shopLead"></p>
-      <div class="row">
-        <label class="check"><input type="checkbox" id="shopFree"> <span data-i18n="shop_free"></span></label>
-        <span class="muted" data-i18n="shop_free_note"></span>
-      </div>
-      <div class="seg" role="tablist" id="shopTabs">
-        <button role="tab" data-kind="packs" aria-selected="true" data-i18n="kind_packs_tab"></button>
-        <button role="tab" data-kind="items" data-i18n="kind_items_tab"></button>
-        <button role="tab" data-kind="packages" data-i18n="kind_packages_tab"></button>
-        <button role="tab" data-kind="monthly" data-i18n="kind_monthly_tab"></button>
-        <button role="tab" data-kind="lists" data-i18n="kind_lists_tab"></button>
-      </div>
-      <div id="shopProducts">
+      <div class="page-header"><h2 data-i18n="nav_shop"></h2><p class="lead" id="shopLead"></p></div>
+      <div class="panel">
         <div class="row">
-          <button class="b primary" id="shopNew"></button>
-          <label class="f"><span data-i18n="shop_filter"></span><input class="wide" id="shopFilter" data-i18n-ph="ph_shop_filter"></label>
+          <label class="check"><input type="checkbox" id="shopFree"> <span data-i18n="shop_free"></span></label>
+          <span class="muted" data-i18n="shop_free_note"></span>
         </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th data-i18n="th_icon"></th><th data-i18n="th_name"></th><th class="num">itemid</th><th data-i18n="th_source"></th>
-                     <th class="num" data-i18n="th_shop_price"></th><th data-i18n="th_fixed_price"></th><th data-i18n="th_shown"></th><th></th></tr></thead>
-          <tbody id="shopRows"></tbody>
-        </table></div>
-      </div>
-      <div id="shopLists" hidden>
-        <p class="lead" data-i18n="lists_lead"></p>
-        <div id="listEditors"></div>
-        <h3 data-i18n="list_chained"></h3>
-        <p class="muted" data-i18n="list_chained_hint"></p>
-        <div id="chainEditors"></div>
-        <div class="row">
-          <button class="b" id="chainAdd" data-i18n="list_chain_add"></button>
-          <button class="b primary" id="listsSave" data-i18n="lists_save"></button>
+        <div class="seg" role="tablist" id="shopTabs">
+          <button role="tab" data-kind="packs" aria-selected="true" data-i18n="kind_packs_tab"></button>
+          <button role="tab" data-kind="items" data-i18n="kind_items_tab"></button>
+          <button role="tab" data-kind="packages" data-i18n="kind_packages_tab"></button>
+          <button role="tab" data-kind="monthly" data-i18n="kind_monthly_tab"></button>
+          <button role="tab" data-kind="lists" data-i18n="kind_lists_tab"></button>
+        </div>
+        <div id="shopProducts">
+          <div class="row">
+            <button class="b primary" id="shopNew"></button>
+            <label class="f"><span data-i18n="shop_filter"></span><input class="wide" id="shopFilter" data-i18n-ph="ph_shop_filter"></label>
+          </div>
+          <div class="table-wrap tall"><table>
+            <thead><tr><th data-i18n="th_icon"></th><th data-i18n="th_name"></th><th class="num">itemid</th><th data-i18n="th_source"></th>
+                       <th class="num" data-i18n="th_shop_price"></th><th data-i18n="th_fixed_price"></th><th data-i18n="th_shown"></th><th></th></tr></thead>
+            <tbody id="shopRows"></tbody>
+          </table></div>
+        </div>
+        <div id="shopLists" hidden>
+          <p class="lead" data-i18n="lists_lead"></p>
+          <div id="listEditors"></div>
+          <h3 data-i18n="list_chained"></h3>
+          <p class="muted" data-i18n="list_chained_hint"></p>
+          <div id="chainEditors"></div>
+          <div class="row">
+            <button class="b" id="chainAdd" data-i18n="list_chain_add"></button>
+            <button class="b primary" id="listsSave" data-i18n="lists_save"></button>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="harian" hidden>
-      <h2 data-i18n="daily_title"></h2>
-      <p class="lead" data-i18n="daily_lead"></p>
+      <div class="page-header"><h2 data-i18n="daily_title"></h2><p class="lead" data-i18n="daily_lead"></p></div>
       <dl class="facts" id="dailyFacts"></dl>
-      <div class="row">
-        <button class="b" id="dailyGrant" data-i18n="daily_grant"></button>
-        <button class="b danger" id="dailyReset" data-i18n="daily_reset"></button>
-      </div>
-      <h3 data-i18n="daily_table"></h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="th_day"></th><th>EP</th><th data-i18n="pack"></th><th data-i18n="pack_count"></th><th></th></tr></thead>
-        <tbody id="dailyRows"></tbody>
-      </table></div>
-      <div class="row">
-        <button class="b" id="dailyAdd" data-i18n="daily_add"></button>
-        <button class="b primary" id="dailySave" data-i18n="daily_save"></button>
+      <div class="panel">
+        <div class="row">
+          <button class="b" id="dailyGrant" data-i18n="daily_grant"></button>
+          <button class="b danger" id="dailyReset" data-i18n="daily_reset"></button>
+        </div>
+        <h3 data-i18n="daily_table"></h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="th_day"></th><th>EP</th><th data-i18n="pack"></th><th data-i18n="pack_count"></th><th></th></tr></thead>
+          <tbody id="dailyRows"></tbody>
+        </table></div>
+        <div class="row">
+          <button class="b" id="dailyAdd" data-i18n="daily_add"></button>
+          <button class="b primary" id="dailySave" data-i18n="daily_save"></button>
+        </div>
       </div>
     </section>
 
     <section id="match" hidden>
-      <h2 data-i18n="mr_title"></h2>
-      <p class="lead" id="mrLead"></p>
-      <h3 data-i18n="mr_result"></h3>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="th_result"></th><th>EP</th><th data-i18n="mr_coach_exp"></th><th data-i18n="mr_player_exp"></th></tr></thead>
-        <tbody id="mrResult"></tbody>
-      </table></div>
-      <h3 data-i18n="mr_cards"></h3>
-      <div class="rows" id="mrCards" data-rowkind="prizes"></div>
-      <div class="row">
-        <button class="b" id="mrAdd" data-i18n="add_prize"></button>
-        <button class="b primary" id="mrSave" data-i18n="save"></button>
+      <div class="page-header"><h2 data-i18n="mr_title"></h2><p class="lead" id="mrLead"></p></div>
+      <div class="panel">
+        <h3 data-i18n="mr_result"></h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="th_result"></th><th>EP</th><th data-i18n="mr_coach_exp"></th><th data-i18n="mr_player_exp"></th></tr></thead>
+          <tbody id="mrResult"></tbody>
+        </table></div>
+        <h3 data-i18n="mr_cards"></h3>
+        <div class="rows" id="mrCards" data-rowkind="prizes"></div>
+        <div class="row">
+          <button class="b" id="mrAdd" data-i18n="add_prize"></button>
+          <button class="b primary" id="mrSave" data-i18n="save"></button>
+        </div>
       </div>
     </section>
 
     <section id="prematch" hidden>
-      <h2 data-i18n="pm_title"></h2>
-      <p class="lead" data-i18n="pm_lead"></p>
-      <div class="row">
-        <label class="f"><span data-i18n="pm_stadium"></span><select id="pmStadium"></select></label>
-        <label class="f"><span data-i18n="pm_tod"></span><select id="pmTod"></select></label>
-        <label class="f"><span data-i18n="pm_weather"></span><select id="pmWeather"></select></label>
-        <label class="f"><span data-i18n="pm_length"></span><select id="pmLength"></select></label>
-        <label class="f"><span data-i18n="pm_ball"></span><select id="pmBall"></select></label>
-        <button class="b primary" id="pmSave" data-i18n="save"></button>
+      <div class="page-header"><h2 data-i18n="pm_title"></h2><p class="lead" data-i18n="pm_lead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="f"><span data-i18n="pm_stadium"></span><select id="pmStadium"></select></label>
+          <label class="f"><span data-i18n="pm_tod"></span><select id="pmTod"></select></label>
+          <label class="f"><span data-i18n="pm_weather"></span><select id="pmWeather"></select></label>
+          <label class="f"><span data-i18n="pm_length"></span><select id="pmLength"></select></label>
+          <label class="f"><span data-i18n="pm_ball"></span><select id="pmBall"></select></label>
+          <button class="b primary" id="pmSave" data-i18n="save"></button>
+        </div>
       </div>
     </section>
 
     <section id="economy" hidden>
-      <h2 data-i18n="eco_title"></h2>
-      <p class="lead" data-i18n="eco_lead"></p>
-      <div class="row">
-        <label class="f"><span data-i18n="eco_preset"></span><select id="ecoPreset"></select></label>
-        <label class="check"><input type="checkbox" id="ecoShopFree"> <span data-i18n="eco_shopfree"></span></label>
-        <label class="f"><span data-i18n="eco_players"></span><input type="number" id="ecoPlayers" min="0.1" max="100" step="0.1"></label>
-        <label class="f"><span data-i18n="eco_packs"></span><input type="number" id="ecoPacks" min="0.1" max="100" step="0.1"></label>
-        <label class="f"><span data-i18n="eco_start"></span><input type="number" id="ecoStart" min="0" step="1000"></label>
-        <label class="check"><input type="checkbox" id="ecoDynamic"> <span data-i18n="eco_dynamic"></span></label>
-        <button class="b primary" id="ecoSave" data-i18n="save"></button>
+      <div class="page-header"><h2 data-i18n="eco_title"></h2><p class="lead" data-i18n="eco_lead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="f"><span data-i18n="eco_preset"></span><select id="ecoPreset"></select></label>
+          <label class="f"><span data-i18n="eco_players"></span><input type="number" id="ecoPlayers" min="0.1" max="100" step="0.1"></label>
+          <label class="f"><span data-i18n="eco_packs"></span><input type="number" id="ecoPacks" min="0.1" max="100" step="0.1"></label>
+          <label class="f"><span data-i18n="eco_start"></span><input type="number" id="ecoStart" min="0" step="1000"></label>
+        </div>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="ecoShopFree"> <span data-i18n="eco_shopfree"></span></label>
+          <label class="check"><input type="checkbox" id="ecoDynamic"> <span data-i18n="eco_dynamic"></span></label>
+          <button class="b primary" id="ecoSave" data-i18n="save"></button>
+        </div>
       </div>
     </section>
 
     <section id="chat" hidden>
-      <h2 data-i18n="chat_title"></h2>
-      <p class="lead" id="chatLead"></p>
-      <div class="row">
-        <label class="check"><input type="checkbox" id="chatOn"> <span data-i18n="chat_on"></span></label>
-        <label class="f"><span data-i18n="chat_lang"></span><select id="chatLang"></select></label>
-        <button class="b primary" id="chatSave" data-i18n="save"></button>
+      <div class="page-header"><h2 data-i18n="chat_title"></h2><p class="lead" id="chatLead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="check"><input type="checkbox" id="chatOn"> <span data-i18n="chat_on"></span></label>
+          <label class="f"><span data-i18n="chat_lang"></span><select id="chatLang"></select></label>
+          <button class="b primary" id="chatSave" data-i18n="save"></button>
+        </div>
       </div>
     </section>
 
     <section id="notice" hidden>
-      <h2 data-i18n="notice_title"></h2>
-      <p class="lead" data-i18n="notice_lead"></p>
-      <div class="row">
-        <label class="f"><span data-i18n="notice_file"></span><input type="file" id="noticeFile" accept="image/png,image/jpeg"></label>
-        <label class="f"><span data-i18n="notice_mode"></span><select id="noticeMode">
-          <option value="fit" data-i18n="notice_fit"></option><option value="fill" data-i18n="notice_fill"></option></select></label>
-        <label class="f"><span data-i18n="notice_bg"></span><input type="color" id="noticeBg" value="#1b232c"></label>
-        <button class="b primary" id="noticeSave" data-i18n="notice_save"></button>
-        <button class="b danger" id="noticeDelete" data-i18n="notice_delete"></button>
-      </div>
-      <div class="notice-grid">
-        <figure><figcaption data-i18n="notice_new"></figcaption><canvas id="noticeCanvas" width="800" height="720"></canvas></figure>
-        <figure><figcaption data-i18n="notice_current"></figcaption><div id="noticeNowBox"></div>
-          <p class="muted" id="noticeNone" data-i18n="notice_none"></p></figure>
+      <div class="page-header"><h2 data-i18n="notice_title"></h2><p class="lead" data-i18n="notice_lead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="f"><span data-i18n="notice_file"></span><input type="file" id="noticeFile" accept="image/png,image/jpeg"></label>
+          <label class="f"><span data-i18n="notice_mode"></span><select id="noticeMode">
+            <option value="fit" data-i18n="notice_fit"></option><option value="fill" data-i18n="notice_fill"></option></select></label>
+          <label class="f"><span data-i18n="notice_bg"></span><input type="color" id="noticeBg" value="#1b232c"></label>
+          <button class="b primary" id="noticeSave" data-i18n="notice_save"></button>
+          <button class="b danger" id="noticeDelete" data-i18n="notice_delete"></button>
+        </div>
+        <div class="notice-grid">
+          <figure><figcaption data-i18n="notice_new"></figcaption><canvas id="noticeCanvas" width="800" height="720"></canvas></figure>
+          <figure><figcaption data-i18n="notice_current"></figcaption><div id="noticeNowBox"></div>
+            <p class="muted" id="noticeNone" data-i18n="notice_none"></p></figure>
+        </div>
       </div>
     </section>
 
     <section id="assets" hidden>
-      <h2 data-i18n="as_title"></h2>
-      <p class="lead" data-i18n="as_lead"></p>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="as_kind"></th><th data-i18n="as_added"></th><th data-i18n="as_failed"></th><th></th></tr></thead>
-        <tbody id="assetRows"></tbody>
-      </table></div>
-      <div class="row"><span class="muted" id="assetState"></span><button class="b danger" id="assetStop" data-i18n="as_stop" hidden></button></div>
-      <pre class="log" id="assetLog"></pre>
+      <div class="page-header"><h2 data-i18n="as_title"></h2><p class="lead" data-i18n="as_lead"></p></div>
+      <div class="panel">
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="as_kind"></th><th data-i18n="as_added"></th><th data-i18n="as_failed"></th><th></th></tr></thead>
+          <tbody id="assetRows"></tbody>
+        </table></div>
+        <div class="row"><span class="muted" id="assetState"></span><button class="b danger" id="assetStop" data-i18n="as_stop" hidden></button></div>
+        <pre class="log" id="assetLog"></pre>
+      </div>
     </section>
 
     <section id="missions" hidden>
-      <h2 data-i18n="mis_title"></h2>
-      <p class="lead" id="misLead"></p>
-      <div class="row">
-        <label class="check"><input type="checkbox" id="misOn"> <span data-i18n="mis_on"></span></label>
-        <label class="f"><span data-i18n="mis_lang"></span><select id="misLang"></select></label>
-        <label class="f"><span data-i18n="mis_targets"></span><input type="number" id="misTargets" min="0.1" max="10" step="0.1"></label>
-        <label class="f"><span data-i18n="mis_rewards"></span><input type="number" id="misRewards" min="0" max="10" step="0.1"></label>
-        <button class="b primary" id="misSave" data-i18n="save"></button>
+      <div class="page-header"><h2 data-i18n="mis_title"></h2><p class="lead" id="misLead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <label class="check"><input type="checkbox" id="misOn"> <span data-i18n="mis_on"></span></label>
+          <label class="f"><span data-i18n="mis_lang"></span><select id="misLang"></select></label>
+          <label class="f"><span data-i18n="mis_targets"></span><input type="number" id="misTargets" min="0.1" max="10" step="0.1"></label>
+          <label class="f"><span data-i18n="mis_rewards"></span><input type="number" id="misRewards" min="0" max="10" step="0.1"></label>
+          <button class="b primary" id="misSave" data-i18n="save"></button>
+        </div>
       </div>
     </section>
 
     <section id="scout" hidden>
-      <h2 data-i18n="scout_title"></h2>
-      <p class="lead" data-i18n="scout_lead"></p>
-      <div class="table-wrap"><table>
-        <thead><tr><th data-i18n="th_scout"></th><th data-i18n="th_status"></th><th data-i18n="th_available"></th><th data-i18n="th_quest"></th></tr></thead>
-        <tbody id="scoutRows"></tbody>
-      </table></div>
-      <div class="row"><button class="b primary" id="scoutReset" data-i18n="scout_reset"></button></div>
+      <div class="page-header"><h2 data-i18n="scout_title"></h2><p class="lead" data-i18n="scout_lead"></p></div>
+      <div class="panel">
+        <div class="table-wrap"><table>
+          <thead><tr><th data-i18n="th_scout"></th><th data-i18n="th_status"></th><th data-i18n="th_available"></th><th data-i18n="th_quest"></th></tr></thead>
+          <tbody id="scoutRows"></tbody>
+        </table></div>
+        <div class="row"><button class="b primary" id="scoutReset" data-i18n="scout_reset"></button></div>
+      </div>
     </section>
 
     <section id="log" hidden>
-      <h2 data-i18n="nav_log"></h2>
-      <p class="lead" data-i18n="log_lead"></p>
-      <div class="row">
-        <button class="b" id="logRefresh" data-i18n="log_reload"></button>
-        <label class="check"><input type="checkbox" id="logAuto"> <span data-i18n="log_auto"></span></label>
+      <div class="page-header"><h2 data-i18n="nav_log"></h2><p class="lead" data-i18n="log_lead"></p></div>
+      <div class="panel">
+        <div class="row">
+          <button class="b" id="logRefresh" data-i18n="log_reload"></button>
+          <label class="check"><input type="checkbox" id="logAuto"> <span data-i18n="log_auto"></span></label>
+        </div>
+        <pre class="log" id="logBox"></pre>
       </div>
-      <pre class="log" id="logBox"></pre>
     </section>
   </main>
 </div>
@@ -422,17 +532,19 @@ const t = (k, ...a) => String(I18N[LANG]?.[k] ?? I18N.id?.[k] ?? k).replace(/\{(
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const fmt = n => Number(n || 0).toLocaleString(t("locale"));
+const compact = n => new Intl.NumberFormat(t("locale"), {notation: "compact", maximumFractionDigits: 1}).format(n);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const SCOUT_NAMES = {default_A01: "Scout Amatir", default_B01: "Scout Profesional", igr: "Scout Cyberindo (PC)", vip: "Scout Spesial VIP",
                      event: "Scout Khusus (event)", vvip: "VVIP Scout"};
 const QUEST_KEY = {require_value: "q_value", require_grade: "q_grade", require_grade_count: "q_count", require_season: "q_season", require_season_count: "q_count"};
-let packs = [], packsReady, current = "ringkasan";
+let packs = [], items = [], packsReady, current = "ringkasan";
 
 function applyLang() {
   document.documentElement.lang = t("locale");
   $$("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   $$("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $$(".chips [data-set]").forEach(b => b.textContent = compact(b.dataset.set));
   $("#lang").value = LANG;
 }
 $("#lang").innerHTML = Object.entries(I18N).map(([k, v]) => `<option value="${k}">${esc(v.lang_name)}</option>`).join("");
@@ -461,7 +573,6 @@ const gradeOpts = (val, lo = 1) => Array.from({length: 11 - lo}, (_, i) => i + l
 const packOpts = val => packs.map(p => `<option value="${p.itemid}"${p.itemid == val ? " selected" : ""}>${esc(p.name)}</option>`).join("");
 const facts = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 function fillPackSelects() {
-  $("#packSel").innerHTML = packOpts();
   $("#bagPack").innerHTML = `<option value="">${esc(t("no_pack"))}</option>` + packOpts();
 }
 
@@ -498,7 +609,7 @@ const loaders = {
     </tr>`).join("") || `<tr><td colspan="8" class="muted">${esc(t("no_player"))}</td></tr>`;
   },
   async tambah() { if (found) renderSearch(); },
-  async item() { await packsReady; },
+  async item() { await packsReady; renderItems(); },
   async shop() { await loadShop(); },
   async harian() {
     await packsReady;
@@ -882,10 +993,47 @@ $("#searchRows").addEventListener("click", e => {
   if (tg.dataset.gift) act(() => api("bag_send", {title: t("gift_player", tg.dataset.name), spid: Number(tg.dataset.gift), grade}), t("gifted", tg.dataset.name, grade));
 });
 
+/* Pak & Bag: pick a pack or item by category chip or search (name, itemid, a season's short name) */
+const ITEM_CATS = ["cat_season", "cat_legend", "cat_cup", "cat_top", "cat_grade", "cat_position", "cat_league", "cat_draft",
+                   "cat_ep", "cat_box", "cat_boost", "cat_exp", "cat_other"];
+let itemCat = "cat_all", picked = null;
+const inCat = (x, c) => c === "cat_all" || (c === "cat_packs" ? x.kind === "packs" : c === "cat_items" ? x.kind === "items" : x.cats.includes(c));
+function renderItems() {
+  const q = $("#itemFilter").value.trim().toLowerCase();
+  const found = items.filter(x => !q || x.name.toLowerCase().includes(q) || String(x.itemid).includes(q) || x.seasons.some(s => s.toLowerCase() === q));
+  $("#itemCats").innerHTML = ["cat_all", "cat_packs", "cat_items", ...ITEM_CATS].map(c => {
+    const n = found.filter(x => inCat(x, c)).length;
+    return n || c === itemCat ? `<button type="button" data-cat="${c}" aria-pressed="${c === itemCat}">${esc(t(c))}<span class="n">${n}</span></button>` : "";
+  }).join("");
+  $("#itemRows").innerHTML = found.filter(x => inCat(x, itemCat)).map(x => `<tr class="pickable" data-pick="${x.itemid}" aria-selected="${picked?.itemid === x.itemid}">
+    <td class="ico">${iconImg(x.icon)}</td><td>${esc(x.name)}${x.seasons.length ? ` <span class="muted">${esc(x.seasons.join(" · "))}</span>` : ""}</td>
+    <td class="num">${x.itemid}</td><td>${x.cats.map(c => `<span class="chip">${esc(t(c))}</span>`).join("")}</td><td class="num">${fmt(x.price)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">${esc(t("no_item_match"))}</td></tr>`;
+  renderPicked();
+}
+function renderPicked() {
+  $("#givePicked").innerHTML = picked ? `${iconImg(picked.icon)}<div><b>${esc(picked.name)}</b><div class="muted">itemid ${picked.itemid}</div></div>`
+    : `<span class="muted">${esc(t("item_none"))}</span>`;
+}
+$("#itemFilter").addEventListener("input", renderItems);
+$("#itemCats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { itemCat = b.dataset.cat; renderItems(); } });
+$("#itemRows").addEventListener("click", e => {
+  const tr = e.target.closest("[data-pick]"); if (!tr) return;
+  picked = items.find(x => x.itemid === Number(tr.dataset.pick));
+  $$("#itemRows tr").forEach(r => r.setAttribute("aria-selected", r === tr));
+  if (picked.kind === "packs") $("#bagPack").value = picked.itemid;  // the Bag gift takes the picked pack too
+  renderPicked();
+});
+// quick amounts: a chip puts its number in the field it is for
+document.addEventListener("click", e => {
+  const b = e.target.closest(".chips[data-for] [data-set]"); if (!b) return;
+  const field = $("#" + b.closest(".chips").dataset.for); field.value = b.dataset.set; field.focus();
+});
 $("#packForm").addEventListener("submit", e => {
   e.preventDefault();
-  const name = $("#packSel").selectedOptions[0].text, count = Number($("#packCount").value);
-  act(() => api("give_pack", {itemid: Number($("#packSel").value), count}), t("given_packs", count, name));
+  if (!picked) return say(t("item_none"), "err");
+  const count = Number($("#packCount").value);
+  act(() => api("give_pack", {itemid: picked.itemid, count}), t("given_packs", count, picked.name));
 });
 $("#bagForm").addEventListener("submit", e => {
   e.preventDefault();
@@ -1003,7 +1151,10 @@ setInterval(() => { if ($("#logAuto").checked && !$("#log").hidden) loaders.log(
 
 applyLang();
 $("#searchGrade").innerHTML = gradeOpts(1); $("#bagGrade").innerHTML = gradeOpts(1);
-packsReady = api("packs").then(j => { packs = j.packs; fillPackSelects(); })
+packsReady = api("packs").then(j => {
+  packs = j.packs; items = [...j.packs.map(x => ({...x, kind: "packs"})), ...j.items.map(x => ({...x, kind: "items"}))];
+  fillPackSelects();
+})
   .catch(e => say(t("load_failed") + e.message, "err"));
 show("ringkasan");
 </script>
