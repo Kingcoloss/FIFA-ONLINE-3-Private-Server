@@ -39,7 +39,7 @@ Gudang 등은 게임에 표시되는 화면 이름이라, 게임에서 찾기 �
   감독 / 선수 레벨: 경기마다 EXP, 선수 LV.1-23(레벨당 모든 능력치 +1), 감독 LV.1-100.
 - 게임 사운드와 EA Trax 메뉴 음악. `tools/eatrax_song.py`로 내 노래를 맨 앞에 넣을 수 있지만, 그러면
   경기 후 게임이 튕깁니다(아래 알려진 문제 참고).
-- 웹 관리자 페이지 http://127.0.0.1:8088/ (EP, 선수, 팩, 선물, 출석 보상, 경기 보상, 경기 설정, 경제, AI 채팅, 상점, 로그), 언어 전환 가능
+- 웹 관리자 페이지 http://127.0.0.1:8088/ (EP, 선수, 분류와 검색이 있는 팩·아이템, 선물, 스태프, 강화 확률, 출석 보상, 경기 보상, 경기 설정, 경제, AI 채팅, 상점, 로그), 언어 전환 가능
   (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어. 브라우저가 선택을 기억합니다.
 - 경기에서 실제 구단 유니폼(kit id = `teamid << 5 | type`, 예전의 `<< 10`은 체크무늬로 나옴).
 - **team color**(팀 컬러)를 켠 상태로 후반전까지 경기가 진행되고(예전에는 시즌 컬러 때문에 하프타임에
@@ -328,7 +328,7 @@ EALayer3(6.5 MB, `tools/re/ealayer3.py`)로 넣어도, 원본보다 작은 음�
 
 | 파일 | 역할 |
 |---|---|
-| `http_config.py` | 클라이언트가 호출하는 REST 백엔드(`https://APSEODESK172`): 로그인, 계정, 감독, 구단 생성, 스쿼드, 리그, 컵, 마켓, 강화, 트레이드, 상점, 아이템, Bag, 출석 보상, 정적 표, `/cdn/`(클라이언트 자체 `_cache`에서 엠블럼과 카드 제공). 데이터는 `gamedata/state.json`에 저장. 환경 변수: `FO3_LANGUAGE`(기본값 `ind`), `FO3_GAME`(클라이언트 폴더), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES`(등급별 강화 기본 확률, 예: `4=60,9=5`). |
+| `http_config.py` | 클라이언트가 호출하는 REST 백엔드(`https://APSEODESK172`): 로그인, 계정, 감독, 구단 생성, 스쿼드, 리그, 컵, 마켓, 강화, 트레이드, 상점, 아이템, Bag, 출석 보상, 정적 표, `/cdn/`(클라이언트 자체 `_cache`에서 엠블럼과 카드 제공). 데이터는 `gamedata/state.json`에 저장. 환경 변수: `FO3_LANGUAGE`(기본값 `ind`), `FO3_GAME`(클라이언트 폴더), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES`(등급별 강화 기본 확률, 예: `4=60,9=5`; 지정한 등급은 관리자 페이지의 강화 확률 탭보다 우선). |
 | `messenger.py` | `:28002`의 알림 서버. 프레임 `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`. `auth`, `ping`, `signon`에 응답. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | 관리자 페이지(`http_config.py`가 시작, 이 PC에서만 접속, 비밀번호 없음). 상점 탭은 `gamedata/shop.json`에 저장. 오류 메시지를 포함한 페이지의 모든 문구는 `admin.py` 끝의 `I18N` 표에 언어마다 하나씩 있음. 새 언어는 표 하나만 추가하면 되고, `python admin.py`가 모든 표의 키가 같은지 검사함. |
 | `responses/` | 엔드포인트별 JSON 본문(`/a/b/c` → `responses/a_b_c.json`, 요청마다 다시 읽음). 구조는 클라이언트의 AS3 코드에서 가져옴. |

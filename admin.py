@@ -17,6 +17,7 @@ import binascii
 import http.server
 import json
 import os
+import random
 import re
 import struct
 import subprocess
@@ -31,7 +32,7 @@ PAGE = os.path.join(HERE, "admin", "index.html")
 POS_NAMES = "GK SW RWB RB RCB CB LCB LB LWB RDM CDM LDM RM RCM CM LCM LM RAM CAM LAM RF CF LF RW RS ST LS LW".split()
 API = {}
 READ_ONLY = {"summary", "players", "search", "packs", "daily", "match_rewards", "vm_chat", "missions", "prematch", "economy", "log", "shop",
-             "notice", "assets"}  # the rest must be POST + header
+             "notice", "assets", "staff", "enhance"}  # the rest must be POST + header
 hc = None  # the http_config module, set by start() (or by tests)
 
 
@@ -418,6 +419,139 @@ def prematch_set(p):
     st["matchprefs"] = prefs
     hc._save(st)
     return hc.match_prefs(st)
+
+
+# --- Staff (FO3 OFFLINE 2.1.8's admin has the tab): the club's staff (the game's Staff screens),
+# the role frames, and quick ways to fill them. Names and stat labels are the client's strings.
+def staff_row(s, slots, strings):
+    """A staff of my club as the Staff tab lists it."""
+    out = hc.staff_out(s)
+    label = lambda k: "OVR" if k == "ovr" else strings.get(f"COMMON_ATTRIBUTES_{k.upper()}") or k
+    return {"id": s["_id"], "stfid": s["stfid"], "name": strings.get(f"STAFF_NAME_{s['stfid']}", ""),
+            "position": out["position"], "grade": out["grade"], "life": out["life"], "status": out["status"] or "",
+            "slot": slots.index(s["_id"]) + 1 if s["_id"] in slots else 0, "material": out["material"],
+            "effects": [{"stat": label(e["effect"]), "amount": e["amount"]} for e in out["effect"]]}
+
+
+@api("staff")
+def staff(p):
+    """The Staff tab: my staff, the role frames, the catalogue (name "": the client has none for it)."""
+    st = hc._state(); tm, staffs = hc.my_staff(st)
+    slots, strings = hc.staff_slots(tm), hc.client_strings()
+    rows = [staff_row(s, slots, strings) for s in staffs]
+    by = {r["id"]: r for r in rows}
+    return {"staffs": rows, "max": hc.staff_cap(tm), "max_grade": hc.STAFF_MAX_GRADE, "life": hc.STAFF_LIFE,
+            "roles": [{"slot": i + 1, "position": pos, "staff": by.get(slots[i])} for i, pos in enumerate(hc.STAFF_SLOTS)],
+            "catalog": [{"stfid": i, "position": c[0], "material": not c[1],
+                         "name": strings.get(f"STAFF_NAME_{i}", "")} for i, c in hc.STAFF_CATALOGUE.items()]}
+
+
+@api("staff_add")
+def staff_add(p):
+    """New staff of a grade: one of the catalogue (stfid), a random one of a position, or one of
+    every role frame's position (position ALL)."""
+    grade = as_int(p.get("grade"), 1, hc.STAFF_MAX_GRADE, ("staff_grade",))
+    if p.get("stfid") not in (None, ""):
+        sid = as_int(p.get("stfid"), 0, 99999, "stfid")
+        if sid not in hc.STAFF_CATALOGUE:
+            raise AdminError("e_staff_unknown")
+        ids = [sid]
+    else:
+        pos = p.get("position")
+        if pos != "ALL" and pos not in hc.STAFF_SLOTS:
+            raise AdminError("e_staff_unknown")
+        pick = lambda x: random.choice([i for i, c in hc.STAFF_CATALOGUE.items() if c[0] == x and c[1]])
+        ids = [pick(x) for x in (hc.STAFF_SLOTS if pos == "ALL" else (pos,))]
+    st = hc._state(); tm, staffs = hc.my_staff(st)
+    if len(staffs) + len(ids) > hc.staff_cap(tm):
+        raise AdminError("e_staff_full", len(staffs), hc.staff_cap(tm))
+    staffs.extend(hc.staff_make(i, grade) for i in ids)
+    hc._save(st)
+    return {"added": len(ids)}
+
+
+def staff_put(tm, staffs, s):
+    """s into the role frame of its position, in place of the one there."""
+    slots = hc.staff_slots(tm)
+    i = hc.STAFF_SLOTS.index(hc.STAFF_CATALOGUE[s["stfid"]][0])
+    prev = hc.staff_find(staffs, slots[i])
+    if prev is not None and prev is not s:
+        prev["status"] = None
+    slots[i], s["status"], tm["staffslots"] = s["_id"], "appointed", slots
+
+
+def staff_can_work(s):
+    return not hc.staff_helper(s) and s.get("status") != "studying"
+
+
+@api("staff_appoint")
+def staff_appoint(p):
+    st = hc._state(); tm, staffs = hc.my_staff(st)
+    s = hc.staff_find(staffs, p.get("id"))
+    if s is None or not staff_can_work(s):
+        raise AdminError("e_staff_appoint")
+    staff_put(tm, staffs, s)
+    hc._save(st)
+    return {"slot": hc.staff_slots(tm).index(s["_id"]) + 1}
+
+
+@api("staff_auto")
+def staff_auto(p):
+    """Each role frame takes the best staff of its position (grade, then contract left)."""
+    st = hc._state(); tm, staffs = hc.my_staff(st)
+    n = 0
+    for pos in hc.STAFF_SLOTS:
+        best = max((s for s in staffs if staff_can_work(s) and s["life"] > 0 and hc.STAFF_CATALOGUE[s["stfid"]][0] == pos),
+                   key=lambda s: (s["grade"], s["life"]), default=None)
+        if best is not None and best.get("status") != "appointed":
+            staff_put(tm, staffs, best)
+            n += 1
+    hc._save(st)
+    return {"appointed": n}
+
+
+@api("staff_refill")
+def staff_refill(p):
+    """Every staff's contract back to full (STAFF_LIFE matches)."""
+    st = hc._state(); _, staffs = hc.my_staff(st)
+    for s in staffs:
+        s["life"] = hc.STAFF_LIFE
+    hc._save(st)
+    return {"staffs": len(staffs)}
+
+
+@api("staff_delete")
+def staff_delete(p):
+    st = hc._state(); tm, staffs = hc.my_staff(st)
+    s = hc.staff_find(staffs, p.get("id"))
+    if s is None:
+        raise AdminError("e_staff_unknown")
+    tm["staffslots"] = [None if x == s["_id"] else x for x in hc.staff_slots(tm)]
+    staffs.remove(s)
+    hc._save(st)
+    return {"deleted": s["_id"]}
+
+
+# --- Upgrade odds (FO3 OFFLINE 2.1.8's admin has the tab): gamedata/enhance.json (hc.set_enhance)
+@api("enhance")
+def enhance(p):
+    """The saved odds, the defaults, and what the game uses: FO3_ENHANCE_RATES wins for the grades
+    it names (env)."""
+    return {**hc.ENHANCE, "defaults": hc.ENHANCE_DEFAULT, "env": hc.fo3conf._env("FO3_ENHANCE_RATES"),
+            "effective": [round(r * 100, 2) for r in hc.PLAYER_ENHANCE_RATE[:10]], "file": rel(hc.ENHANCE_FILE)}
+
+
+@api("enhance_set")
+def enhance_set(p):
+    try:
+        rates = [float(r) for r in p.get("rates")]
+        drop = int(p.get("drop_from"))
+    except (TypeError, ValueError):
+        raise AdminError("e_enh_value")
+    if len(rates) != 10 or not all(0 <= r <= 100 for r in rates) or not 1 <= drop <= 11:
+        raise AdminError("e_enh_value")
+    hc.set_enhance({"rates": rates, "drop_from": drop, "material_bonus": bool(p.get("material_bonus"))})
+    return enhance(p)
 
 
 @api("economy")
@@ -980,6 +1114,7 @@ I18N = {
         log_lead="Baris terakhir dari captures/http_config.log.", log_reload="Muat ulang log", log_auto="Muat otomatis tiap 3 detik",
         failed="Gagal: ", load_failed="Gagal memuat: ",
         brand_sub="Server pribadi · Web Admin", nav_group_club="Klub", nav_group_game="Fitur game", nav_group_server="Server", quick="Cepat:", item_pick_title="Pilih pak atau item", ph_item_search="Cari nama, itemid atau musim (mis. WL, 14WC)", th_category="Kategori", item_none="Pilih pak atau item di daftar dulu.", no_item_match="Tidak ada pak atau item yang cocok.", cat_all="Semua", cat_packs="Pak pemain", cat_items="Item", cat_season="Musim", cat_legend="Legend & World Best", cat_cup="Piala Dunia & Euro", cat_top="Top / Best semua musim", cat_grade="Pak +grade", cat_position="Posisi", cat_league="Liga", cat_draft="Draft", cat_ep="EP", cat_box="Kotak acak", cat_boost="Boost upgrade", cat_exp="EXP Capsule", cat_other="Tiket & lainnya",
+        nav_staff="Staff", nav_upgrade="Peluang upgrade", staff_title="Staff klub", staff_lead="Staff di layar Staff game: tiap role meningkatkan stat starter posisinya (Medical, Premium dan Front: semua starter) selama kontraknya masih ada. Grade 1..10 = 0,5..5 bintang. Game menampilkan perubahan setelah layar Staff dibuka ulang.", staff_roles="Role (7 posisi)", staff_empty_role="Kosong", staff_all_btn="Tambah 7 staff ★5 dan pasang", staff_auto_btn="Isi role otomatis (terbaik)", staff_refill_btn="Kontrak semua penuh", staff_add_title="Tambah staff", staff_who="Staff", staff_random="Acak per posisi", staff_grade="Grade (bintang)", staff_add_btn="Tambah", staff_list="Staff dimiliki", staff_count="{0} / {1}", staff_th_boost="Boost", staff_th_life="Kontrak", staff_appointed="Role {0}", staff_studying="Pembinaan", staff_idle="Belum dipasang", staff_material="Bahan Latihan", staff_appoint="Pasang", staff_none="Belum ada staff.", staff_added="{0} staff ditambahkan.", staff_all_done="7 staff ★5 ditambahkan dan dipasang.", staff_auto_done="{0} role diisi.", staff_refilled="Kontrak {0} staff penuh lagi.", staff_deleted="Staff dihapus.", staff_appointed_msg="Staff dipasang di role {0}.", confirm_staff_delete="Hapus staff {0}?", staff_pos_ALL="Semua posisi (1 per role)", staff_pos_FW="Pelatih FW", staff_pos_MF="Pelatih MF", staff_pos_DF="Pelatih DF", staff_pos_GK="Pelatih GK", staff_pos_MEDICAL="Medical", staff_pos_PREMIUM="Pelatih Premium", staff_pos_FRONT="Pelatih Front", e_staff_unknown="Staff itu tidak ada.", e_staff_full="Daftar staff penuh ({0} / {1}): hapus staff atau tambah kapasitas di game.", e_staff_appoint="Staff ini tidak bisa dipasang (bahan Latihan atau sedang Pembinaan).", enh_title="Peluang upgrade pemain", enh_lead="Peluang dasar berhasil Upgrade menurut grade kartu utama, sebelum bonus bahan, poin, item dan event. Layar Upgrade game langsung memakainya. Tersimpan di {0}.", enh_env="FO3_ENHANCE_RATES diatur ({0}, di fo3.local.env atau environment): grade yang disebut di sana memakai nilai itu, bukan tabel ini.", enh_rates="Peluang per grade", enh_presets="Preset:", enh_p_defaults="Bawaan server (100% → 2%)", enh_p_all100="Selalu berhasil (100%)", enh_p_easy="Mudah (100% → 5%)", enh_p_hard="Sulit (80% → 1%)", enh_preset_note="Preset dimuat; tekan Simpan untuk memakainya.", enh_effective="Dipakai game: {0}% (FO3_ENHANCE_RATES)", enh_drop="Saat gagal", enh_drop_from="Turun 1 grade dari +{0} ke atas", enh_drop_never="Tidak pernah turun", enh_bonus="Rasio bonus bahan (x1,1..x1,5 dengan bahan grade tinggi)", enh_saved="Peluang upgrade disimpan.", e_enh_value="Peluang harus 0..100 dan grade turun +1..+11.",
         lang_name="Bahasa Indonesia", locale="id-ID",
         grade="Grade", th_market="Market", th_scout="Scout", th_status="Status", th_quest="Quest", f_item="Item", upgrade_point="Upgrade point",
         e_player_missing="pemain tidak ditemukan", e_number="{0} harus angka", e_range="{0} harus {1}..{2}",
@@ -1064,6 +1199,7 @@ I18N = {
         log_lead="The last lines of captures/http_config.log.", log_reload="Reload log", log_auto="Reload every 3 seconds",
         failed="Failed: ", load_failed="Could not load: ",
         brand_sub="Private server · Web Admin", nav_group_club="Club", nav_group_game="Game features", nav_group_server="Server", quick="Quick:", item_pick_title="Pick a pack or item", ph_item_search="Search a name, itemid or season (e.g. WL, 14WC)", th_category="Category", item_none="Pick a pack or item in the list first.", no_item_match="No pack or item matches.", cat_all="All", cat_packs="Player packs", cat_items="Items", cat_season="Seasons", cat_legend="Legends & World Best", cat_cup="World Cup & Euro", cat_top="Top / Best of all seasons", cat_grade="+grade packs", cat_position="Position", cat_league="League", cat_draft="Draft", cat_ep="EP", cat_box="Random boxes", cat_boost="Upgrade boosts", cat_exp="EXP capsules", cat_other="Tickets & other",
+        nav_staff="Staff", nav_upgrade="Upgrade odds", staff_title="Club staff", staff_lead="The staff of the game's Staff screens: each role frame boosts the starters of its position (Medical, Premium and Front: every starter) while its contract lasts. Grade 1..10 = 0.5..5 stars. The game shows changes once the Staff screen is opened again.", staff_roles="Role frames (7)", staff_empty_role="Empty", staff_all_btn="Add 7 staff at 5★ and appoint", staff_auto_btn="Auto-appoint the best", staff_refill_btn="Refill every contract", staff_add_title="Add staff", staff_who="Staff", staff_random="Random by position", staff_grade="Grade (stars)", staff_add_btn="Add", staff_list="Staff owned", staff_count="{0} / {1}", staff_th_boost="Boosts", staff_th_life="Contract", staff_appointed="Role {0}", staff_studying="Studying", staff_idle="Not appointed", staff_material="Upgrade material", staff_appoint="Appoint", staff_none="No staff yet.", staff_added="{0} staff added.", staff_all_done="7 staff at 5★ added and appointed.", staff_auto_done="{0} role frames filled.", staff_refilled="{0} staff contracts are full again.", staff_deleted="Staff deleted.", staff_appointed_msg="Staff appointed to role frame {0}.", confirm_staff_delete="Delete staff {0}?", staff_pos_ALL="Every position (1 per role)", staff_pos_FW="FW coach", staff_pos_MF="MF coach", staff_pos_DF="DF coach", staff_pos_GK="GK coach", staff_pos_MEDICAL="Medical coach", staff_pos_PREMIUM="Premium coach", staff_pos_FRONT="Front coach", e_staff_unknown="No such staff.", e_staff_full="The staff list is full ({0} / {1}): delete some or add capacity in the game.", e_staff_appoint="This staff can't be appointed (an upgrade material, or studying).", enh_title="Player upgrade odds", enh_lead="The base chance an Upgrade succeeds, by the main card's grade, before the material bonus, points, items and events. The game's Upgrade screen uses it at once. Saved in {0}.", enh_env="FO3_ENHANCE_RATES is set ({0}, in fo3.local.env or the environment): the grades it names use those values, not this table.", enh_rates="Chance by grade", enh_presets="Presets:", enh_p_defaults="Server default (100% → 2%)", enh_p_all100="Always succeeds (100%)", enh_p_easy="Easy (100% → 5%)", enh_p_hard="Hard (80% → 1%)", enh_preset_note="Preset loaded; press Save to use it.", enh_effective="The game uses {0}% (FO3_ENHANCE_RATES)", enh_drop="On a failure", enh_drop_from="Drops one grade from +{0} up", enh_drop_never="Never drops", enh_bonus="Material bonus (x1.1..x1.5 with a high-grade material)", enh_saved="Upgrade odds saved.", e_enh_value="Each chance must be 0..100 and the drop grade +1..+11.",
         lang_name="English", locale="en-GB",
         grade="Grade", th_market="Market", th_scout="Scout", th_status="Status", th_quest="Quest", f_item="Item", upgrade_point="Upgrade point",
         e_player_missing="player not found", e_number="{0} must be a number", e_range="{0} must be {1}..{2}",
@@ -1086,6 +1222,7 @@ I18N = {
     ),
     "zh": dict(
         brand_sub="私服 · 网页管理", nav_group_club="俱乐部", nav_group_game="游戏功能", nav_group_server="服务器", quick="快捷：", item_pick_title="选择卡包或物品", ph_item_search="搜索名称、itemid 或赛季（如 WL、14WC）", th_category="类别", item_none="请先在列表中选择卡包或物品。", no_item_match="没有匹配的卡包或物品。", cat_all="全部", cat_packs="球员卡包", cat_items="物品", cat_season="赛季", cat_legend="传奇与世界最佳", cat_cup="世界杯与欧洲杯", cat_top="全赛季 Top / Best", cat_grade="强化卡包", cat_position="位置", cat_league="联赛", cat_draft="选秀", cat_ep="EP", cat_box="随机箱", cat_boost="强化加成", cat_exp="经验胶囊", cat_other="票券及其他",
+        nav_staff="教练团队", nav_upgrade="强化概率", staff_title="俱乐部教练团队", staff_lead="游戏教练界面中的教练：每个职位上的教练在合同期内提升该位置首发球员的属性（Medical、Premium 和 Front：全体首发）。等级 1..10 = 0.5..5 星。重新打开教练界面后游戏会显示更改。", staff_roles="职位（7 个）", staff_empty_role="空缺", staff_all_btn="添加 7 名 5★ 教练并任命", staff_auto_btn="自动任命最佳教练", staff_refill_btn="续满所有合同", staff_add_title="添加教练", staff_who="教练", staff_random="按位置随机", staff_grade="等级（星）", staff_add_btn="添加", staff_list="拥有的教练", staff_count="{0} / {1}", staff_th_boost="加成", staff_th_life="合同", staff_appointed="职位 {0}", staff_studying="进修中", staff_idle="未任命", staff_material="强化材料", staff_appoint="任命", staff_none="还没有教练。", staff_added="已添加 {0} 名教练。", staff_all_done="已添加并任命 7 名 5★ 教练。", staff_auto_done="已任命 {0} 个职位。", staff_refilled="{0} 名教练的合同已续满。", staff_deleted="已删除教练。", staff_appointed_msg="已任命到职位 {0}。", confirm_staff_delete="删除教练 {0}？", staff_pos_ALL="全部位置（每个职位 1 名）", staff_pos_FW="前锋教练 (FW)", staff_pos_MF="中场教练 (MF)", staff_pos_DF="后卫教练 (DF)", staff_pos_GK="门将教练 (GK)", staff_pos_MEDICAL="队医 (Medical)", staff_pos_PREMIUM="高级教练 (Premium)", staff_pos_FRONT="Front 教练", e_staff_unknown="没有这个教练。", e_staff_full="教练名单已满（{0} / {1}）：删除一些或在游戏中扩充容量。", e_staff_appoint="该教练无法任命（强化材料或正在进修）。", enh_title="球员强化概率", enh_lead="按主卡等级的强化基础成功率，未计材料加成、点数、道具和活动。游戏的强化界面会立即使用。保存在 {0}。", enh_env="已设置 FO3_ENHANCE_RATES（{0}，在 fo3.local.env 或环境变量中）：其中列出的等级使用该值，而不是此表。", enh_rates="各等级成功率", enh_presets="预设：", enh_p_defaults="服务器默认 (100% → 2%)", enh_p_all100="必定成功 (100%)", enh_p_easy="简单 (100% → 5%)", enh_p_hard="困难 (80% → 1%)", enh_preset_note="已载入预设，点击保存后生效。", enh_effective="游戏使用 {0}%（FO3_ENHANCE_RATES）", enh_drop="失败时", enh_drop_from="+{0} 及以上降 1 级", enh_drop_never="从不降级", enh_bonus="材料加成（高等级材料 x1.1..x1.5）", enh_saved="强化概率已保存。", e_enh_value="每个概率须为 0..100，降级起点须为 +1..+11。",
         lang_name="简体中文", locale="zh-CN",
         ep_balance="EP 余额", language="语言", menu="管理菜单",
         nav_ringkasan="概览", nav_pemain="俱乐部球员", nav_tambah="添加球员", nav_item="卡包与 Bag", nav_shop="商城",
@@ -1171,6 +1308,7 @@ I18N = {
     ),
     "th": dict(
         brand_sub="เซิร์ฟเวอร์ส่วนตัว · Web Admin", nav_group_club="สโมสร", nav_group_game="ฟีเจอร์เกม", nav_group_server="เซิร์ฟเวอร์", quick="ใส่ด่วน:", item_pick_title="เลือกแพ็คหรือไอเทม", ph_item_search="ค้นหาชื่อ, itemid หรือซีซัน (เช่น WL, 14WC)", th_category="หมวด", item_none="เลือกแพ็คหรือไอเทมในรายการก่อน", no_item_match="ไม่พบแพ็คหรือไอเทมที่ตรงกัน", cat_all="ทั้งหมด", cat_packs="แพ็คนักเตะ", cat_items="ไอเทม", cat_season="ซีซัน", cat_legend="Legend และ World Best", cat_cup="ฟุตบอลโลกและยูโร", cat_top="Top / Best ทุกซีซัน", cat_grade="แพ็คการ์ดตีบวก", cat_position="ตำแหน่ง", cat_league="ลีก", cat_draft="Draft", cat_ep="EP", cat_box="กล่องสุ่ม", cat_boost="บูสต์อัปเกรด", cat_exp="EXP Capsule", cat_other="ตั๋วและอื่นๆ",
+        nav_staff="สตาฟโค้ช", nav_upgrade="อัตราตีบวก", staff_title="สตาฟโค้ชของสโมสร", staff_lead="สตาฟโค้ชในหน้า Staff ของเกม: โค้ชที่อยู่ในตำแหน่งจะเพิ่มค่าพลังตัวจริงในตำแหน่งนั้น (Medical, Premium และ Front: ตัวจริงทุกคน) ตราบที่สัญญายังเหลือ เกรด 1..10 = 0.5..5 ดาว เกมจะแสดงผลเมื่อเปิดหน้า Staff ใหม่", staff_roles="ตำแหน่งที่แต่งตั้ง (7 ช่อง)", staff_empty_role="ว่าง", staff_all_btn="เพิ่มโค้ช 5★ ครบ 7 ตำแหน่งและแต่งตั้ง", staff_auto_btn="แต่งตั้งอัตโนมัติ (ตัวที่ดีที่สุด)", staff_refill_btn="ต่อสัญญาเต็มทุกคน", staff_add_title="เพิ่มโค้ช", staff_who="โค้ช", staff_random="สุ่มตามตำแหน่ง", staff_grade="เกรด (ดาว)", staff_add_btn="เพิ่ม", staff_list="โค้ชที่มี", staff_count="{0} / {1}", staff_th_boost="ค่าที่เพิ่ม", staff_th_life="สัญญา", staff_appointed="ตำแหน่ง {0}", staff_studying="กำลังฝึก (Pembinaan)", staff_idle="ยังไม่แต่งตั้ง", staff_material="วัตถุดิบอัปเกรด", staff_appoint="แต่งตั้ง", staff_none="ยังไม่มีโค้ช", staff_added="เพิ่มโค้ช {0} คนแล้ว", staff_all_done="เพิ่มโค้ช 5★ 7 คนและแต่งตั้งแล้ว", staff_auto_done="แต่งตั้งแล้ว {0} ตำแหน่ง", staff_refilled="ต่อสัญญาเต็มให้โค้ช {0} คนแล้ว", staff_deleted="ลบโค้ชแล้ว", staff_appointed_msg="แต่งตั้งโค้ชในตำแหน่ง {0} แล้ว", confirm_staff_delete="ลบโค้ช {0} ใช่ไหม?", staff_pos_ALL="ทุกตำแหน่ง (ตำแหน่งละ 1)", staff_pos_FW="โค้ชกองหน้า (FW)", staff_pos_MF="โค้ชกองกลาง (MF)", staff_pos_DF="โค้ชกองหลัง (DF)", staff_pos_GK="โค้ชผู้รักษาประตู (GK)", staff_pos_MEDICAL="ทีมแพทย์ (Medical)", staff_pos_PREMIUM="โค้ชพรีเมียม (Premium)", staff_pos_FRONT="โค้ชฟรอนต์ (Front)", e_staff_unknown="ไม่มีโค้ชนี้", e_staff_full="รายชื่อโค้ชเต็มแล้ว ({0} / {1}): ลบโค้ชออก หรือเพิ่มความจุในเกม", e_staff_appoint="แต่งตั้งโค้ชคนนี้ไม่ได้ (เป็นวัตถุดิบอัปเกรดหรือกำลังฝึก)", enh_title="อัตราตีบวกนักเตะ", enh_lead="โอกาสสำเร็จพื้นฐานของการอัปเกรดตามเกรดการ์ดหลัก ก่อนบวกโบนัสวัตถุดิบ แต้ม ไอเทม และอีเวนต์ หน้าอัปเกรดในเกมใช้ค่าใหม่ทันที บันทึกไว้ที่ {0}", enh_env="ตั้ง FO3_ENHANCE_RATES ไว้ ({0} ใน fo3.local.env หรือ environment): เกรดที่ระบุไว้ในนั้นจะใช้ค่านั้นแทนตารางนี้", enh_rates="อัตราสำเร็จแต่ละเกรด", enh_presets="ค่าสำเร็จรูป:", enh_p_defaults="ค่าเริ่มต้นของเซิร์ฟเวอร์ (100% → 2%)", enh_p_all100="สำเร็จทุกครั้ง (100%)", enh_p_easy="ง่าย (100% → 5%)", enh_p_hard="ยาก (80% → 1%)", enh_preset_note="โหลดค่าสำเร็จรูปแล้ว กดบันทึกเพื่อใช้งาน", enh_effective="เกมใช้ {0}% (FO3_ENHANCE_RATES)", enh_drop="เมื่อตีบวกไม่สำเร็จ", enh_drop_from="ลด 1 เกรดตั้งแต่ +{0} ขึ้นไป", enh_drop_never="ไม่ลดเกรดเลย", enh_bonus="โบนัสวัตถุดิบ (x1.1..x1.5 เมื่อใช้การ์ดวัตถุดิบเกรดสูง)", enh_saved="บันทึกอัตราตีบวกแล้ว", e_enh_value="อัตราต้องอยู่ระหว่าง 0..100 และเกรดที่เริ่มลดต้องเป็น +1..+11",
         lang_name="ไทย", locale="th-TH",
         ep_balance="ยอด EP", language="ภาษา", menu="เมนูผู้ดูแล",
         nav_ringkasan="ภาพรวม", nav_pemain="นักเตะในสโมสร", nav_tambah="เพิ่มนักเตะ", nav_item="แพ็คและ Bag", nav_shop="ร้านค้า",
@@ -1256,6 +1394,7 @@ I18N = {
     ),
     "vi": dict(
         brand_sub="Máy chủ riêng · Web Admin", nav_group_club="Câu lạc bộ", nav_group_game="Tính năng game", nav_group_server="Máy chủ", quick="Nhập nhanh:", item_pick_title="Chọn gói thẻ hoặc vật phẩm", ph_item_search="Tìm tên, itemid hoặc mùa (vd. WL, 14WC)", th_category="Danh mục", item_none="Hãy chọn một gói thẻ hoặc vật phẩm trong danh sách trước.", no_item_match="Không có gói thẻ hay vật phẩm nào khớp.", cat_all="Tất cả", cat_packs="Gói cầu thủ", cat_items="Vật phẩm", cat_season="Mùa giải", cat_legend="Legend & World Best", cat_cup="World Cup & Euro", cat_top="Top / Best mọi mùa", cat_grade="Gói thẻ +cấp", cat_position="Vị trí", cat_league="Giải đấu", cat_draft="Draft", cat_ep="EP", cat_box="Hộp ngẫu nhiên", cat_boost="Tăng tỉ lệ nâng cấp", cat_exp="Viên EXP", cat_other="Vé & khác",
+        nav_staff="Ban huấn luyện", nav_upgrade="Tỷ lệ nâng cấp", staff_title="Ban huấn luyện của CLB", staff_lead="Ban huấn luyện trong màn hình Staff của game: mỗi vị trí tăng chỉ số cho cầu thủ đá chính cùng vị trí (Medical, Premium và Front: mọi cầu thủ đá chính) khi hợp đồng còn. Cấp 1..10 = 0,5..5 sao. Game hiển thị thay đổi khi mở lại màn hình Staff.", staff_roles="Vị trí bổ nhiệm (7)", staff_empty_role="Trống", staff_all_btn="Thêm 7 HLV 5★ và bổ nhiệm", staff_auto_btn="Tự động bổ nhiệm (tốt nhất)", staff_refill_btn="Gia hạn đầy hợp đồng", staff_add_title="Thêm HLV", staff_who="HLV", staff_random="Ngẫu nhiên theo vị trí", staff_grade="Cấp (sao)", staff_add_btn="Thêm", staff_list="HLV đang sở hữu", staff_count="{0} / {1}", staff_th_boost="Chỉ số tăng", staff_th_life="Hợp đồng", staff_appointed="Vị trí {0}", staff_studying="Đang đào tạo", staff_idle="Chưa bổ nhiệm", staff_material="Nguyên liệu nâng cấp", staff_appoint="Bổ nhiệm", staff_none="Chưa có HLV nào.", staff_added="Đã thêm {0} HLV.", staff_all_done="Đã thêm và bổ nhiệm 7 HLV 5★.", staff_auto_done="Đã bổ nhiệm {0} vị trí.", staff_refilled="Đã gia hạn đầy hợp đồng cho {0} HLV.", staff_deleted="Đã xóa HLV.", staff_appointed_msg="Đã bổ nhiệm vào vị trí {0}.", confirm_staff_delete="Xóa HLV {0}?", staff_pos_ALL="Mọi vị trí (mỗi vị trí 1)", staff_pos_FW="HLV tiền đạo (FW)", staff_pos_MF="HLV tiền vệ (MF)", staff_pos_DF="HLV hậu vệ (DF)", staff_pos_GK="HLV thủ môn (GK)", staff_pos_MEDICAL="Y tế (Medical)", staff_pos_PREMIUM="HLV cao cấp (Premium)", staff_pos_FRONT="HLV Front", e_staff_unknown="Không có HLV này.", e_staff_full="Danh sách HLV đã đầy ({0} / {1}): xóa bớt hoặc mở rộng sức chứa trong game.", e_staff_appoint="Không thể bổ nhiệm HLV này (nguyên liệu nâng cấp hoặc đang đào tạo).", enh_title="Tỷ lệ nâng cấp cầu thủ", enh_lead="Tỷ lệ thành công cơ bản khi nâng cấp theo cấp thẻ chính, chưa tính thưởng phôi, điểm, vật phẩm và sự kiện. Màn hình nâng cấp trong game dùng ngay. Lưu tại {0}.", enh_env="Đã đặt FO3_ENHANCE_RATES ({0}, trong fo3.local.env hoặc biến môi trường): các cấp có trong đó dùng giá trị ấy thay cho bảng này.", enh_rates="Tỷ lệ theo cấp", enh_presets="Mẫu:", enh_p_defaults="Mặc định máy chủ (100% → 2%)", enh_p_all100="Luôn thành công (100%)", enh_p_easy="Dễ (100% → 5%)", enh_p_hard="Khó (80% → 1%)", enh_preset_note="Đã tải mẫu; bấm Lưu để áp dụng.", enh_effective="Game dùng {0}% (FO3_ENHANCE_RATES)", enh_drop="Khi thất bại", enh_drop_from="Giảm 1 cấp từ +{0} trở lên", enh_drop_never="Không bao giờ giảm cấp", enh_bonus="Thưởng phôi (x1,1..x1,5 khi dùng phôi cấp cao)", enh_saved="Đã lưu tỷ lệ nâng cấp.", e_enh_value="Mỗi tỷ lệ phải 0..100 và cấp bắt đầu giảm +1..+11.",
         lang_name="Tiếng Việt", locale="vi-VN",
         ep_balance="Số dư EP", language="Ngôn ngữ", menu="Menu quản trị",
         nav_ringkasan="Tổng quan", nav_pemain="Cầu thủ CLB", nav_tambah="Thêm cầu thủ", nav_item="Gói & Bag", nav_shop="Cửa hàng",
@@ -1341,6 +1480,7 @@ I18N = {
     ),
     "ko": dict(
         brand_sub="개인 서버 · 웹 관리", nav_group_club="클럽", nav_group_game="게임 기능", nav_group_server="서버", quick="빠른 입력:", item_pick_title="팩 또는 아이템 선택", ph_item_search="이름, itemid 또는 시즌 검색 (예: WL, 14WC)", th_category="분류", item_none="먼저 목록에서 팩이나 아이템을 고르세요.", no_item_match="맞는 팩이나 아이템이 없습니다.", cat_all="전체", cat_packs="선수 팩", cat_items="아이템", cat_season="시즌", cat_legend="레전드 & 월드 베스트", cat_cup="월드컵 & 유로", cat_top="전 시즌 Top / Best", cat_grade="강화 팩", cat_position="포지션", cat_league="리그", cat_draft="드래프트", cat_ep="EP", cat_box="랜덤 상자", cat_boost="강화 부스트", cat_exp="EXP 캡슐", cat_other="티켓 및 기타",
+        nav_staff="스태프", nav_upgrade="강화 확률", staff_title="클럽 스태프", staff_lead="게임 스태프 화면의 스태프: 각 역할 슬롯의 스태프는 계약이 남아 있는 동안 해당 포지션 선발 선수의 능력치를 올립니다 (Medical, Premium, Front: 선발 전원). 등급 1..10 = 0.5..5성. 스태프 화면을 다시 열면 게임에 반영됩니다.", staff_roles="역할 슬롯 (7)", staff_empty_role="비어 있음", staff_all_btn="5★ 스태프 7명 추가 후 임명", staff_auto_btn="최고 스태프 자동 임명", staff_refill_btn="모든 계약 채우기", staff_add_title="스태프 추가", staff_who="스태프", staff_random="포지션별 랜덤", staff_grade="등급 (별)", staff_add_btn="추가", staff_list="보유 스태프", staff_count="{0} / {1}", staff_th_boost="부스트", staff_th_life="계약", staff_appointed="슬롯 {0}", staff_studying="연수 중", staff_idle="미임명", staff_material="강화 재료", staff_appoint="임명", staff_none="스태프가 없습니다.", staff_added="스태프 {0}명 추가했습니다.", staff_all_done="5★ 스태프 7명을 추가하고 임명했습니다.", staff_auto_done="슬롯 {0}개를 채웠습니다.", staff_refilled="스태프 {0}명의 계약을 채웠습니다.", staff_deleted="스태프를 삭제했습니다.", staff_appointed_msg="슬롯 {0}에 임명했습니다.", confirm_staff_delete="스태프 {0}을(를) 삭제할까요?", staff_pos_ALL="모든 포지션 (슬롯마다 1명)", staff_pos_FW="FW 코치", staff_pos_MF="MF 코치", staff_pos_DF="DF 코치", staff_pos_GK="GK 코치", staff_pos_MEDICAL="메디컬 코치", staff_pos_PREMIUM="프리미엄 코치", staff_pos_FRONT="프런트 코치", e_staff_unknown="그런 스태프가 없습니다.", e_staff_full="스태프 목록이 가득 찼습니다 ({0} / {1}): 일부를 삭제하거나 게임에서 수용량을 늘리세요.", e_staff_appoint="이 스태프는 임명할 수 없습니다 (강화 재료이거나 연수 중).", enh_title="선수 강화 확률", enh_lead="본 카드 등급별 강화 기본 성공 확률 (재료 보너스, 포인트, 아이템, 이벤트 제외). 게임의 강화 화면에 바로 적용됩니다. 저장 위치: {0}.", enh_env="FO3_ENHANCE_RATES가 설정되어 있습니다 ({0}, fo3.local.env 또는 환경 변수): 거기 적힌 등급은 이 표 대신 그 값을 씁니다.", enh_rates="등급별 확률", enh_presets="프리셋:", enh_p_defaults="서버 기본 (100% → 2%)", enh_p_all100="항상 성공 (100%)", enh_p_easy="쉬움 (100% → 5%)", enh_p_hard="어려움 (80% → 1%)", enh_preset_note="프리셋을 불러왔습니다. 저장을 눌러 적용하세요.", enh_effective="게임 적용값 {0}% (FO3_ENHANCE_RATES)", enh_drop="실패 시", enh_drop_from="+{0} 이상이면 1등급 하락", enh_drop_never="하락 없음", enh_bonus="재료 보너스 (고등급 재료 시 x1.1..x1.5)", enh_saved="강화 확률을 저장했습니다.", e_enh_value="각 확률은 0..100, 하락 시작 등급은 +1..+11이어야 합니다.",
         lang_name="한국어", locale="ko-KR",
         ep_balance="EP 잔액", language="언어", menu="관리자 메뉴",
         nav_ringkasan="개요", nav_pemain="구단 선수", nav_tambah="선수 추가", nav_item="팩 & Bag", nav_shop="상점",

@@ -34,6 +34,7 @@ def main():
         hc.ECONOMY_FILE = os.path.join(tmp, "economy.json"); hc.ECONOMY = dict(hc.ECONOMY_DEFAULT)  # not the live one
         hc.MATCH_REWARD_FILE = os.path.join(tmp, "match_rewards.json")  # default match rewards; admin test writes here
         hc.MISSIONS_FILE = os.path.join(tmp, "missions.json")  # default missions; admin test writes here
+        hc.ENHANCE_FILE = os.path.join(tmp, "enhance.json"); hc.apply_enhance(copy.deepcopy(hc.ENHANCE_DEFAULT))  # not the live odds
         # the Shop admin and picture parts use files of the FO3 ID client's CDN copy (shop icons,
         # ball 6, a big flag); 3Sea ships none (fo3conf.ASSETS ""), so stand-in files let them test
         # the server's side alone
@@ -916,6 +917,20 @@ def main():
         finally:
             del os.environ["FO3_ENHANCE_RATES"]
         assert hc.fo3conf.enhance_rates(hc.ENHANCE_RATE) == hc.ENHANCE_RATE
+        # the admin page's Upgrade odds (gamedata/enhance.json): its rates, drop rule and material
+        # bonus play at once; FO3_ENHANCE_RATES still decides the grades it names
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and hc.PLAYER_ENHANCE_DROP_FROM == hc.ENHANCE_DROP_FROM
+        hc.set_enhance({"rates": [100] * 4 + [50] * 6, "drop_from": 11, "material_bonus": False})
+        assert rate(6, 4) == 0.5 and hc.PLAYER_ENHANCE_DROP_FROM == 11 and hc.load_enhance()["rates"][6] == 50
+        os.environ["FO3_ENHANCE_RATES"] = "6=7"
+        try:
+            hc.apply_enhance(hc.load_enhance())
+            assert rate(6, 4) == 0.07 and rate(5, 4) == 0.5
+        finally:
+            del os.environ["FO3_ENHANCE_RATES"]
+        assert hc.enhance_clean({"rates": [101] * 10, "drop_from": 0, "material_bonus": "on"}) == hc.ENHANCE_DEFAULT
+        hc.set_enhance(hc.ENHANCE_DEFAULT)
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and round(rate(6, 4), 4) == 0.225
         # +0 material (issue #5): a club card adds no grade, so the target keeps its grade at
         # 100% and a +10 may take one; the copy takes its squad slot and joins Tim inti
         st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
@@ -1943,6 +1958,40 @@ def main():
         # the Rank opponents' chat: on/off and language (gamedata/vm_chat.json)
         assert A("vm_chat")["enabled"] and A("vm_chat")["lang"] == "id" and refused("vm_chat_set", enabled=True, lang="xx")
         assert A("vm_chat_set", enabled=False, lang="vi") == hc.vm_chat_cfg() == {"enabled": False, "lang": "vi"}
+        # Staff tab (FO3 OFFLINE 2.1.8's admin has one): add by position, by catalogue or one per role
+        # frame, appoint the best, refill contracts, delete; the club's capacity holds
+        st = hc._state(); tm = hc.my_staff(st)[0]
+        kept = {k: copy.deepcopy(tm[k]) for k in ("staffs", "staffslots", "staffmax") if k in tm}
+        tm["staffs"], tm["staffslots"] = [], [None] * len(hc.STAFF_SLOTS); tm.pop("staffmax", None); hc._save(st)
+        assert A("staff")["staffs"] == [] and A("staff_add", position="ALL", grade=10)["added"] == 7 and A("staff_auto")["appointed"] == 7
+        d = A("staff")
+        assert [r["position"] for r in d["roles"]] == list(hc.STAFF_SLOTS) and d["max"] == hc.STAFF_MAX
+        assert all(r["staff"]["grade"] == 10 and r["staff"]["slot"] == r["slot"] and r["staff"]["status"] == "appointed" for r in d["roles"])
+        assert A("staff_add", stfid=4102, grade=3)["added"] == 1
+        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102)
+        assert A("staff_appoint", id=gk["id"])["slot"] == hc.STAFF_SLOTS.index("GK") + 1
+        assert A("staff_auto")["appointed"] == 1 and A("staff")["roles"][4]["staff"]["grade"] == 10  # the 5-star one is back
+        assert refused("staff_add", stfid=4102, grade=11) and refused("staff_add", position="XX", grade=5) and refused("staff_add", stfid=1, grade=5)
+        A("staff_add", stfid=4901, grade=1)
+        assert refused("staff_appoint", id=next(s for s in A("staff")["staffs"] if s["material"])["id"])
+        st = hc._state(); hc.my_staff(st)[1][0]["life"] = 0; hc._save(st)
+        assert A("staff_refill")["staffs"] == 9 and {s["life"] for s in A("staff")["staffs"]} == {hc.STAFF_LIFE}
+        first = A("staff")["roles"][0]["staff"]["id"]
+        assert A("staff_delete", id=first)["deleted"] == first and A("staff")["roles"][0]["staff"] is None and refused("staff_delete", id=first)
+        st = hc._state(); tm = hc.my_staff(st)[0]; tm["staffmax"] = len(tm["staffs"]) + 6; hc._save(st)
+        assert refused("staff_add", position="ALL", grade=1)  # 7 staff, room for 6
+        assert {s["_id"] for s in hc.staff_working(hc.staff_team(hc.my_staff(hc._state())[0]))} == {r["staff"]["id"] for r in A("staff")["roles"] if r["staff"]}
+        st = hc._state(); tm = hc.my_staff(st)[0]
+        for k in ("staffs", "staffslots", "staffmax"):
+            tm.pop(k, None)
+        tm.update(kept); hc._save(st)
+        # Upgrade odds tab: gamedata/enhance.json through hc.set_enhance
+        assert A("enhance")["effective"] == [round(r * 100, 2) for r in hc.ENHANCE_RATE[:10]] and A("enhance")["env"] == ""
+        assert refused("enhance_set", rates=[50] * 9, drop_from=5) and refused("enhance_set", rates=[101] * 10, drop_from=5)
+        assert refused("enhance_set", rates=[50] * 10, drop_from=12)
+        assert A("enhance_set", rates=[50] * 10, drop_from=6, material_bonus=False)["effective"] == [50] * 10 and hc.PLAYER_ENHANCE_DROP_FROM == 6
+        A("enhance_set", **hc.ENHANCE_DEFAULT)
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and hc.ENHANCE["material_bonus"]
         # issue #33, Info Manager: the record tab draws once /coach/me has createdat, playtime, career and
         # statistics with every object it reads (one missing stopped it at "-")
         me = hc.coach_me(hc._state(), 0)
@@ -2141,7 +2190,7 @@ def main():
                     pa, pb = {"spid": s, "grade": tg}, {"spid": s, "grade": mg}
                     for b in (0, 0.10, 0.35):  # none, the event, the event + Gold + points
                         r = min(1.0, hc.enhance_rate(pa, pb) + (b if mg else 0))
-                        bad = tg - 1 if tg >= hc.ENHANCE_DROP_FROM else tg
+                        bad = tg - 1 if tg >= hc.PLAYER_ENHANCE_DROP_FROM else tg
                         out = r * net(s, hc.enhance_grade(pa, pb)) + (1 - r) * net(s, bad)
                         assert out <= hc.market_value(s, tg) + hc.market_value(s, mg) + hc.enhance_cost(pa, pb, r), (s, tg, mg, b)
         hc.SHOP_FREE = True

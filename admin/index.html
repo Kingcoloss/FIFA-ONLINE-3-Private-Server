@@ -93,6 +93,19 @@
   .chips button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
   .chips button .n { opacity: .7; font-weight: 500; margin-left: 3px; }
 
+  /* Staff: the 7 role frames; Upgrade odds: one card per grade */
+  .roles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin: 10px 0; }
+  .role { border: 1px solid var(--line); border-radius: var(--r-md); padding: 8px 10px; background: var(--bg); font-size: 12px; min-width: 0; }
+  .role.on { border-color: #86efac; background: #f0fdf4; }
+  .role b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stars { color: #ca8a04; font-weight: 700; white-space: nowrap; }
+  .note { margin: 0 0 12px; padding: 8px 12px; border-radius: var(--r-md); background: var(--gold-soft); border: 1px solid #fcd34d; color: #92400e; font-size: 13px; }
+  .rates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin: 10px 0; }
+  .rate { border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; background: var(--surface); }
+  .rate .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  input.pct { width: 84px; text-align: right; }
+  input[type=range] { width: 100%; padding: 0; border: 0; accent-color: var(--primary); }
+
   /* the login notice's 800x720 box, shown at half size */
   .notice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 400px)); gap: 16px; margin-top: 12px; }
   .notice-grid figure { margin: 0; }
@@ -200,6 +213,8 @@
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 15.5h7M9 19h4"/></symbol>
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.4-.6-2.9-1.6M12 6v1.6M12 16.3V18"/></symbol>
+  <symbol id="i-staff" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 20.5h14"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m3.5 11.5 17-7.5-6.5 17-3-7z"/><path d="m11 14 9.5-10"/></symbol>
 </svg>
 
@@ -210,10 +225,12 @@
     <button role="tab" data-tab="pemain"><svg class="i"><use href="#i-users"/></svg><span data-i18n="nav_pemain"></span></button>
     <button role="tab" data-tab="tambah"><svg class="i"><use href="#i-useradd"/></svg><span data-i18n="nav_tambah"></span></button>
     <button role="tab" data-tab="item"><svg class="i"><use href="#i-box"/></svg><span data-i18n="nav_item"></span></button>
+    <button role="tab" data-tab="staff"><svg class="i"><use href="#i-staff"/></svg><span data-i18n="nav_staff"></span></button>
     <button role="tab" data-tab="scout"><svg class="i"><use href="#i-search"/></svg><span data-i18n="nav_scout"></span></button>
     <div class="group" data-i18n="nav_group_game"></div>
     <button role="tab" data-tab="shop"><svg class="i"><use href="#i-shop"/></svg><span data-i18n="nav_shop"></span></button>
     <button role="tab" data-tab="economy"><svg class="i"><use href="#i-coins"/></svg><span data-i18n="nav_economy"></span></button>
+    <button role="tab" data-tab="upgrade"><svg class="i"><use href="#i-up"/></svg><span data-i18n="nav_upgrade"></span></button>
     <button role="tab" data-tab="harian"><svg class="i"><use href="#i-gift"/></svg><span data-i18n="nav_harian"></span></button>
     <button role="tab" data-tab="match"><svg class="i"><use href="#i-trophy"/></svg><span data-i18n="nav_match"></span></button>
     <button role="tab" data-tab="prematch"><svg class="i"><use href="#i-weather"/></svg><span data-i18n="nav_prematch"></span></button>
@@ -407,6 +424,52 @@
           <label class="f"><span data-i18n="pm_length"></span><select id="pmLength"></select></label>
           <label class="f"><span data-i18n="pm_ball"></span><select id="pmBall"></select></label>
           <button class="b primary" id="pmSave" data-i18n="save"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="staff" hidden>
+      <div class="page-header"><h2 data-i18n="staff_title"></h2><p class="lead" data-i18n="staff_lead"></p></div>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-staff"/></svg><span data-i18n="staff_roles"></span></div>
+        <div class="roles" id="staffRoles"></div>
+        <div class="row">
+          <button class="b primary" id="staffAll" data-i18n="staff_all_btn"></button>
+          <button class="b" id="staffAuto" data-i18n="staff_auto_btn"></button>
+          <button class="b" id="staffRefill" data-i18n="staff_refill_btn"></button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-useradd"/></svg><span data-i18n="staff_add_title"></span></div>
+        <form class="row" id="staffAddForm">
+          <label class="f"><span data-i18n="staff_who"></span><select id="staffWho"></select></label>
+          <label class="f"><span data-i18n="staff_grade"></span><select id="staffGrade"></select></label>
+          <button class="b primary" data-i18n="staff_add_btn"></button>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-users"/></svg><span data-i18n="staff_list"></span> <span class="muted" id="staffCount"></span></div>
+        <div class="table-wrap tall"><table>
+          <thead><tr><th data-i18n="th_name"></th><th data-i18n="th_pos"></th><th data-i18n="grade"></th><th data-i18n="staff_th_boost"></th>
+            <th class="num" data-i18n="staff_th_life"></th><th data-i18n="th_status"></th><th></th></tr></thead>
+          <tbody id="staffRows"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="upgrade" hidden>
+      <div class="page-header"><h2 data-i18n="enh_title"></h2><p class="lead" id="enhLead"></p></div>
+      <p class="note" id="enhEnv" hidden></p>
+      <div class="panel">
+        <div class="panel-title"><svg class="i"><use href="#i-up"/></svg><span data-i18n="enh_rates"></span></div>
+        <div class="chips" id="enhPresets"><span data-i18n="enh_presets"></span>
+          <button type="button" data-enh="defaults" data-i18n="enh_p_defaults"></button><button type="button" data-enh="all100" data-i18n="enh_p_all100"></button>
+          <button type="button" data-enh="easy" data-i18n="enh_p_easy"></button><button type="button" data-enh="hard" data-i18n="enh_p_hard"></button></div>
+        <div class="rates" id="enhRates"></div>
+        <div class="row">
+          <label class="f"><span data-i18n="enh_drop"></span><select id="enhDrop"></select></label>
+          <label class="check"><input type="checkbox" id="enhBonus"> <span data-i18n="enh_bonus"></span></label>
+          <button class="b primary" id="enhSave" data-i18n="save"></button>
         </div>
       </div>
     </section>
@@ -644,6 +707,42 @@ const loaders = {
     $("#ecoPreset").innerHTML = ["custom", "easy", "real", "hard"].map(k => `<option value="${k}">${esc(t("eco_" + k))}</option>`).join("");
     ecoFill({shopfree: d.shopfree, players: d.players, packs: d.packs, start_ep: d.start_ep, dynamic: d.dynamic});
     $("#ecoPreset").value = Object.keys(ECO_PRESETS).find(k => JSON.stringify(ECO_PRESETS[k]) === JSON.stringify(ecoRead())) || "custom";
+  },
+  async staff() {
+    const d = await api("staff"), pos = p => t("staff_pos_" + p);
+    $("#staffRoles").innerHTML = d.roles.map(r => `<div class="role${r.staff ? " on" : ""}"><div class="muted">${r.slot}. ${esc(pos(r.position))}</div>
+      ${r.staff ? `<b title="${esc(staffName(r.staff))}">${esc(staffName(r.staff))}</b><span class="stars">${stars(r.staff.grade)}</span>
+        <div class="muted">${esc(boosts(r.staff))}</div>` : `<i class="muted">${esc(t("staff_empty_role"))}</i>`}</div>`).join("");
+    $("#staffCount").textContent = t("staff_count", d.staffs.length, d.max);
+    const who = $("#staffWho").value, grade = $("#staffGrade").value;
+    $("#staffWho").innerHTML = `<optgroup label="${esc(t("staff_random"))}"><option value="pos:ALL">${esc(pos("ALL"))}</option>`
+      + d.roles.map(r => `<option value="pos:${r.position}">${esc(pos(r.position))}</option>`).join("") + "</optgroup>"
+      + d.roles.map(r => `<optgroup label="${esc(pos(r.position))}">${d.catalog.filter(c => c.position === r.position)
+          .map(c => `<option value="${c.stfid}">${esc(staffName(c))}${c.material ? " · " + esc(t("staff_material")) : ""}</option>`).join("")}</optgroup>`).join("");
+    $("#staffGrade").innerHTML = Array.from({length: d.max_grade}, (_, i) => d.max_grade - i)
+      .map(g => `<option value="${g}">${g} · ${stars(g)}</option>`).join("");
+    if (who) $("#staffWho").value = who;
+    $("#staffGrade").value = grade || d.max_grade;
+    const order = s => s.slot ? s.slot : 100 - s.grade;
+    $("#staffRows").innerHTML = d.staffs.sort((a, b) => order(a) - order(b)).map(s => `<tr>
+      <td><b>${esc(staffName(s))}</b>${s.name ? ` <span class="muted">${s.stfid}</span>` : ""}</td><td>${esc(pos(s.position))}</td>
+      <td class="stars">${stars(s.grade)}</td><td>${s.effects.map(e => `<span class="chip">${esc(e.stat)} +${e.amount}</span>`).join("")}</td>
+      <td class="num">${s.life} / ${d.life}</td>
+      <td>${s.slot ? `<span class="chip RES">${esc(t("staff_appointed", s.slot))}</span>` : s.status === "studying" ? `<span class="chip t2">${esc(t("staff_studying"))}</span>`
+        : s.material ? `<span class="chip">${esc(t("staff_material"))}</span>` : `<span class="muted">${esc(t("staff_idle"))}</span>`}</td>
+      <td>${!s.slot && !s.material && s.status !== "studying" ? `<button class="b small" data-appoint="${s.id}">${esc(t("staff_appoint"))}</button> ` : ""}<button
+        class="b small danger" data-del="${s.id}" data-name="${esc(staffName(s))}">${esc(t("delete"))}</button></td></tr>`).join("")
+      || `<tr><td colspan="7" class="muted">${esc(t("staff_none"))}</td></tr>`;
+  },
+  async upgrade() {
+    const d = await api("enhance");
+    enhDefaults = d.defaults;
+    $("#enhLead").textContent = t("enh_lead", d.file);
+    $("#enhEnv").hidden = !d.env;
+    $("#enhEnv").textContent = d.env ? t("enh_env", d.env) : "";
+    $("#enhDrop").innerHTML = Array.from({length: 10}, (_, i) => `<option value="${i + 1}">${esc(t("enh_drop_from", i + 1))}</option>`).join("")
+      + `<option value="11">${esc(t("enh_drop_never"))}</option>`;
+    enhFill(d.rates, d.drop_from, d.material_bonus, d.effective);
   },
   async chat() {
     const d = await api("vm_chat");
@@ -1090,6 +1189,63 @@ $("#ecoSave").addEventListener("click", () => act(async () => {
   await api("economy_set", ecoRead());
   await loaders.economy();
 }, t("eco_saved")));
+// Staff: half stars by grade (1..10), the boosts in one line
+const stars = g => "★".repeat(Math.floor(g / 2)) + (g % 2 ? "½" : "");
+const staffName = s => s.name || "#" + s.stfid;  // some staff have no name in the client's strings
+const boosts = s => s.effects.map(e => `${e.stat} +${e.amount}`).join(", ");
+$("#staffAll").addEventListener("click", () => act(async () => {
+  await api("staff_add", {position: "ALL", grade: 10});
+  await api("staff_auto", {});
+  await loaders.staff();
+}, t("staff_all_done")));
+$("#staffAuto").addEventListener("click", () => act(async () => {
+  const r = await api("staff_auto", {});
+  await loaders.staff(); say(t("staff_auto_done", r.appointed), "ok");
+}));
+$("#staffRefill").addEventListener("click", () => act(async () => {
+  const r = await api("staff_refill", {});
+  await loaders.staff(); say(t("staff_refilled", r.staffs), "ok");
+}));
+$("#staffAddForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const who = $("#staffWho").value, grade = Number($("#staffGrade").value);
+  act(async () => {
+    const r = await api("staff_add", who.startsWith("pos:") ? {position: who.slice(4), grade} : {stfid: Number(who), grade});
+    await loaders.staff(); say(t("staff_added", r.added), "ok");
+  });
+});
+$("#staffRows").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.appoint) act(async () => { const r = await api("staff_appoint", {id: b.dataset.appoint}); await loaders.staff(); say(t("staff_appointed_msg", r.slot), "ok"); });
+  else if (b.dataset.del && confirm(t("confirm_staff_delete", b.dataset.name)))
+    act(async () => { await api("staff_delete", {id: b.dataset.del}); await loaders.staff(); }, t("staff_deleted"));
+});
+// Upgrade odds: a slider and a number per grade (+0..+9), kept in step; presets fill them, Save applies
+const ENH_PRESETS = {all100: Array(10).fill(100), easy: [100, 100, 90, 80, 70, 50, 35, 20, 10, 5], hard: [100, 80, 60, 40, 30, 15, 8, 4, 2, 1]};
+let enhDefaults = null;
+function enhFill(rates, drop, bonus, effective) {
+  $("#enhRates").innerHTML = rates.map((r, g) => `<div class="rate"><div class="top"><b>+${g} → +${g + 1}</b>
+    <label><input type="number" class="pct" min="0" max="100" step="0.1" data-g="${g}" value="${r}" aria-label="+${g} → +${g + 1}"> %</label></div>
+    <input type="range" min="0" max="100" step="0.5" data-g="${g}" value="${r}" aria-label="+${g} → +${g + 1}">
+    ${effective && effective[g] !== r ? `<div class="muted">${esc(t("enh_effective", effective[g]))}</div>` : ""}</div>`).join("");
+  if (drop != null) $("#enhDrop").value = drop;
+  if (bonus != null) $("#enhBonus").checked = bonus;
+}
+$("#enhRates").addEventListener("input", e => {
+  const g = e.target.dataset.g; if (g == null) return;
+  $$(`#enhRates [data-g="${g}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; });
+});
+$("#enhPresets").addEventListener("click", e => {
+  const b = e.target.closest("[data-enh]"); if (!b) return;
+  const def = b.dataset.enh === "defaults";
+  enhFill(def ? enhDefaults.rates : ENH_PRESETS[b.dataset.enh], def ? enhDefaults.drop_from : null, def ? enhDefaults.material_bonus : null);
+  say(t("enh_preset_note"));
+});
+$("#enhSave").addEventListener("click", () => act(async () => {
+  const rates = Array.from({length: 10}, (_, g) => Number($(`#enhRates .pct[data-g="${g}"]`).value));
+  await api("enhance_set", {rates, drop_from: Number($("#enhDrop").value), material_bonus: $("#enhBonus").checked});
+  await loaders.upgrade();
+}, t("enh_saved")));
 $("#pmSave").addEventListener("click", () => act(async () => {
   const v = sel => { const x = $(sel).value; return /^\d+$/.test(x) ? Number(x) : x; };
   await api("prematch_set", {stadium: v("#pmStadium"), tod: v("#pmTod"), weather: v("#pmWeather"),

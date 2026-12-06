@@ -3699,7 +3699,57 @@ def ep_offer_collect(offerid, coupon, query, body):
 # --------------------------------------------------------------------------- #
 ENHANCE_RATE = (1.0, 1.0, 0.81, 0.64, 0.50, 0.26, 0.15, 0.07, 0.04, 0.02, 0)  # +g -> +(g+1) chance
 ENHANCE_DROP_FROM = 5  # a failed upgrade from +5 or higher drops one grade
-PLAYER_ENHANCE_RATE = fo3conf.enhance_rates(ENHANCE_RATE)
+# The admin page's Upgrade odds tab (FO3 OFFLINE 2.1.8 has one): gamedata/enhance.json holds the
+# base chance in percent by the target's grade (+0..+9), drop_from (a failed try from that grade
+# or higher drops one; 11 = never) and material_bonus (enhance_rate's Rasio bonus on or off).
+# FO3_ENHANCE_RATES (fo3.local.env) still decides the grades it names. Virtual managers keep
+# ENHANCE_RATE and ENHANCE_DROP_FROM.
+ENHANCE_FILE = os.path.join(HERE, "gamedata", "enhance.json")
+ENHANCE_DEFAULT = {"rates": [round(r * 100, 2) for r in ENHANCE_RATE[:10]], "drop_from": ENHANCE_DROP_FROM, "material_bonus": True}
+
+
+def enhance_clean(cfg):
+    """cfg's valid Upgrade odds over ENHANCE_DEFAULT."""
+    out = copy.deepcopy(ENHANCE_DEFAULT)
+    rates = cfg.get("rates")
+    if isinstance(rates, list) and len(rates) == 10 and all(
+            isinstance(r, (int, float)) and not isinstance(r, bool) and 0 <= r <= 100 for r in rates):
+        out["rates"] = [float(r) for r in rates]
+    v = cfg.get("drop_from")
+    if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 11:
+        out["drop_from"] = v
+    if isinstance(cfg.get("material_bonus"), bool):
+        out["material_bonus"] = cfg["material_bonus"]
+    return out
+
+
+def apply_enhance(cfg):
+    """Play by Upgrade odds cfg, FO3_ENHANCE_RATES over its rates."""
+    global ENHANCE, PLAYER_ENHANCE_RATE, PLAYER_ENHANCE_DROP_FROM
+    ENHANCE = cfg
+    PLAYER_ENHANCE_RATE = fo3conf.enhance_rates(tuple(r / 100 for r in cfg["rates"]) + ENHANCE_RATE[10:])
+    PLAYER_ENHANCE_DROP_FROM = cfg["drop_from"]
+
+
+def load_enhance():
+    try:
+        with open(ENHANCE_FILE, encoding="utf-8") as f:
+            return enhance_clean(json.load(f))
+    except (OSError, ValueError, AttributeError):
+        return copy.deepcopy(ENHANCE_DEFAULT)
+
+
+def set_enhance(cfg):
+    """Save and apply new Upgrade odds."""
+    new = enhance_clean(cfg)
+    os.makedirs(os.path.dirname(ENHANCE_FILE), exist_ok=True)
+    with open(ENHANCE_FILE, "w", encoding="utf-8") as f:
+        json.dump(new, f, indent=1)
+    apply_enhance(new)
+    return new
+
+
+apply_enhance(load_enhance())
 
 
 def enhance_pair(team, a, b):
@@ -3726,7 +3776,7 @@ def enhance_rate(target, material):
     tg, mg = grade_of(target), grade_of(material)
     if mg == 0:
         return 1.0
-    bonus = 1.0 if mg <= 1 else 1.5 if mg >= tg * 2 / 3 else 1.25 if mg >= tg / 3 else 1.1
+    bonus = 1.0 if mg <= 1 or not ENHANCE["material_bonus"] else 1.5 if mg >= tg * 2 / 3 else 1.25 if mg >= tg / 3 else 1.1
     return min(1.0, PLAYER_ENHANCE_RATE[tg] * bonus)
 
 
@@ -3740,7 +3790,7 @@ def enhance_cost(target, material, rate):
     if SHOP_FREE:
         return base
     v = lambda x: market_value(target["spid"], x)  # the material is the same player
-    fail = g - 1 if g >= ENHANCE_DROP_FROM else g
+    fail = g - 1 if g >= PLAYER_ENHANCE_DROP_FROM else g
     return max(base, nice_ceil(rate * v(enhance_grade(target, material)) + (1 - rate) * v(fail) - v(g) - v(grade_of(material))))
 
 
@@ -3786,7 +3836,7 @@ def ep_enhance(a, b, boost, guard, query, body):
     add_ep(st, -cost)
     before = grade_of(pa)
     success = random.random() < rate
-    after = enhance_grade(pa, pb) if success else before - 1 if before >= ENHANCE_DROP_FROM else before
+    after = enhance_grade(pa, pb) if success else before - 1 if before >= PLAYER_ENHANCE_DROP_FROM else before
     pa["grade"] = after
     merge_into(team, pa, pb)
     mission_event(st, upgrade=int(after > before))  # a grade up (a +0 material adds none)
@@ -3907,7 +3957,7 @@ def ep_enhance25(a, b, use_point, itemid, event, query, body):
             my_coach(st)["items"].remove(item)
     before = grade_of(pa)
     success = random.random() < rate
-    pa["grade"] = enhance_grade(pa, pb) if success else before - 1 if before >= ENHANCE_DROP_FROM else before
+    pa["grade"] = enhance_grade(pa, pb) if success else before - 1 if before >= PLAYER_ENHANCE_DROP_FROM else before
     merge_into(team, pa, pb)
     mission_event(st, upgrade=int(grade_of(pa) > before))
     grant = 0 if success else need

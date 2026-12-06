@@ -41,7 +41,7 @@ Item saya, Gudang bên dưới là tên màn hình trong game, được giữ ng
   cấp HLV / cầu thủ: EXP sau mỗi trận, cầu thủ LV.1-23 (+1 mọi chỉ số mỗi cấp), HLV LV.1-100.
 - Âm thanh game và nhạc menu EA Trax. `tools/eatrax_song.py` đặt bài hát của bạn lên đầu, nhưng sau đó
   game bị crash sau mỗi trận (xem lỗi đã biết bên dưới).
-- Trang quản trị web tại http://127.0.0.1:8088/ (EP, cầu thủ, gói, quà, quà hằng ngày, thưởng sau trận, cài đặt trận, kinh tế, chat AI, Cửa hàng, nhật ký)
+- Trang quản trị web tại http://127.0.0.1:8088/ (EP, cầu thủ, gói và vật phẩm theo danh mục có ô tìm kiếm, quà, ban huấn luyện, tỉ lệ nâng cấp, quà hằng ngày, thưởng sau trận, cài đặt trận, kinh tế, chat AI, Cửa hàng, nhật ký)
   có chọn ngôn ngữ (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어; trình duyệt
   nhớ lựa chọn.
 - Áo đấu CLB thật trong trận (kit id = `teamid << 5 | type`; kiểu cũ `<< 10` hiện thành ô bàn cờ).
@@ -367,7 +367,7 @@ Chưa làm: chơi online với người khác (xếp hạng PvP, giao hữu, Kin
 
 | File | Vai trò |
 |---|---|
-| `http_config.py` | Backend REST mà client gọi (`https://APSEODESK172`): đăng nhập, tài khoản, HLV, tạo CLB, đội hình, giải đấu, cúp, thị trường, nâng cấp, giao dịch, cửa hàng, vật phẩm, Bag, quà hằng ngày, bảng tĩnh, và `/cdn/` (phục vụ logo và thẻ từ `_cache` của chính client). Dữ liệu lưu ở `gamedata/state.json`. Biến môi trường: `FO3_LANGUAGE` (mặc định `ind`), `FO3_GAME` (thư mục client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES` (tỉ lệ nâng cấp cơ bản theo cấp, vd. `4=60,9=5`). |
+| `http_config.py` | Backend REST mà client gọi (`https://APSEODESK172`): đăng nhập, tài khoản, HLV, tạo CLB, đội hình, giải đấu, cúp, thị trường, nâng cấp, giao dịch, cửa hàng, vật phẩm, Bag, quà hằng ngày, bảng tĩnh, và `/cdn/` (phục vụ logo và thẻ từ `_cache` của chính client). Dữ liệu lưu ở `gamedata/state.json`. Biến môi trường: `FO3_LANGUAGE` (mặc định `ind`), `FO3_GAME` (thư mục client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES` (tỉ lệ nâng cấp cơ bản theo cấp, vd. `4=60,9=5`; các cấp có trong đó được ưu tiên hơn tab Tỉ lệ nâng cấp của trang quản trị). |
 | `messenger.py` | Máy chủ thông báo ở `:28002`. Khung `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`; trả lời `auth`, `ping`, `signon`. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | Trang quản trị (do `http_config.py` khởi động, chỉ truy cập từ máy này, không mật khẩu). Tab Cửa hàng lưu vào `gamedata/shop.json`. Mọi chữ trên trang, kể cả thông báo lỗi, nằm trong các bảng `I18N` ở cuối `admin.py`, mỗi ngôn ngữ một bảng; thêm ngôn ngữ mới chỉ cần thêm một bảng, và `python admin.py` kiểm tra mọi bảng có cùng khóa. |
 | `responses/` | Body JSON cho từng endpoint (`/a/b/c` → `responses/a_b_c.json`, đọc lại ở mỗi yêu cầu). Cấu trúc lấy từ mã AS3 của client. |
