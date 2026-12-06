@@ -2044,7 +2044,8 @@ def main():
         assert [r["position"] for r in d["roles"]] == list(hc.STAFF_SLOTS) and d["max"] == hc.STAFF_MAX
         assert all(r["staff"]["grade"] == 10 and r["staff"]["slot"] == r["slot"] and r["staff"]["status"] == "appointed" for r in d["roles"])
         assert A("staff_add", stfid=4102, grade=3)["added"] == 1
-        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102)
+        # the grade 3 one: "ALL" above may have drawn a 4102 too (1 in 4), and that one is appointed
+        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102 and s["grade"] == 3)
         assert A("staff_appoint", id=gk["id"])["slot"] == hc.STAFF_SLOTS.index("GK") + 1
         assert A("staff_auto")["appointed"] == 1 and A("staff")["roles"][4]["staff"]["grade"] == 10  # the 5-star one is back
         assert refused("staff_add", stfid=4102, grade=11) and refused("staff_add", position="XX", grade=5) and refused("staff_add", stfid=1, grade=5)
