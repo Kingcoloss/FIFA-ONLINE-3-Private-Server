@@ -41,7 +41,7 @@ Item saya, Gudang bên dưới là tên màn hình trong game, được giữ ng
   cấp HLV / cầu thủ: EXP sau mỗi trận, cầu thủ LV.1-23 (+1 mọi chỉ số mỗi cấp), HLV LV.1-100.
 - Âm thanh game và nhạc menu EA Trax. `tools/eatrax_song.py` đặt bài hát của bạn lên đầu, nhưng sau đó
   game bị crash sau mỗi trận (xem lỗi đã biết bên dưới).
-- Trang quản trị web tại http://127.0.0.1:8088/ (EP, cầu thủ, gói, quà, quà hằng ngày, thưởng sau trận, cài đặt trận, kinh tế, chat AI, Cửa hàng, nhật ký)
+- Trang quản trị web tại http://127.0.0.1:8088/ (EP, cầu thủ, gói và vật phẩm theo danh mục có ô tìm kiếm, quà, ban huấn luyện, tỉ lệ nâng cấp, quà hằng ngày, thưởng sau trận, cài đặt trận, kinh tế, chat AI, Cửa hàng, nhật ký)
   có chọn ngôn ngữ (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어; trình duyệt
   nhớ lựa chọn.
 - Áo đấu CLB thật trong trận (kit id = `teamid << 5 | type`; kiểu cũ `<< 10` hiện thành ô bàn cờ).
@@ -162,6 +162,12 @@ Item saya, Gudang bên dưới là tên màn hình trong game, được giữ ng
   xuống, một viên cho thẻ 2017): chọn một cầu thủ và anh ấy nhận EXP đó. Trước đây thiếu các yêu cầu của
   màn hình draft (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) và loại vật phẩm
   viên EXP. Trang admin tạo thêm được cả hai (ô "Draft" của gói, loại vật phẩm "EXP Capsule").
+- **Vật phẩm dùng ngay** (từ FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi bán bảy vật phẩm có tác dụng
+  ngay khi bấm "Gunakan": +1.000 EXP cho mỗi cầu thủ dưới LV.23, +5.000 EXP HLV, 10 lượt mô phỏng
+  League, +50 chỗ cầu thủ vĩnh viễn (tối đa 1.000), và ba vật phẩm chờ lần bán hoặc nâng cấp tiếp theo:
+  bán không mất phí chuyển nhượng (hủy bán thì được trả lại), +20% tỉ lệ nâng cấp (chỉ khi dưới 100%)
+  và nâng cấp thất bại không tụt cấp (phôi vẫn mất). Có thể cộng dồn. Vật phẩm thứ tám, gia hạn hợp
+  đồng +100 trận cho mọi cầu thủ, không được đưa vào: hợp đồng ở đây không bao giờ giảm.
 - **Multiple > Rank: các HLV khác và trận đấu thật** (issue #30): màn hình xếp hạng trước đây dừng ở lỗi UI
   vì máy chủ không gửi hạng đấu, phần thưởng và thành tích ladder. Giờ màn hình mở được, và các HLV ảo lấp
   đầy bảng xếp hạng: top 3 (VS Manager Top) và xếp hạng bạn bè gồm 20 người, mỗi người có tên, câu lạc bộ,
@@ -354,7 +360,9 @@ Chưa làm: chơi online với người khác (xếp hạng PvP, giao hữu, Kin
 4. File hosts (với quyền quản trị): `127.0.0.1 APSEODESK172`.
 5. Build launcher một lần (`launcher/fifalauncher.cs`, lệnh build ghi bên trong), rồi nhấp đúp
    **`play.bat`**: nó mở cửa sổ máy chủ (`python start_all.py` = `http_config.py 443 --tls` +
-   `messenger.py`; đóng cửa sổ đó để dừng máy chủ) và chạy game mà không hiện hộp thoại UAC.
+   `messenger.py`; đóng cửa sổ đó để dừng máy chủ) và chạy game mà không hiện hộp thoại UAC. Nếu cổng của
+   trang quản trị (8088), messenger (28002/28003) hoặc relay PvP (udp 28010) đã bị chương trình khác dùng, máy chủ tự chọn cổng
+   trống kế tiếp và in ra trong cửa sổ đó (443 không đổi được: xung đột ở đó được báo kèm cách `127.0.0.2`).
 
 6. Hoặc làm tay: `python start_all.py`, rồi chạy client với các tham số máy chủ (giống những gì
    `launcher/fifalauncher.exe` và `launch_game.ps1` truyền vào):
@@ -367,7 +375,7 @@ Chưa làm: chơi online với người khác (xếp hạng PvP, giao hữu, Kin
 
 | File | Vai trò |
 |---|---|
-| `http_config.py` | Backend REST mà client gọi (`https://APSEODESK172`): đăng nhập, tài khoản, HLV, tạo CLB, đội hình, giải đấu, cúp, thị trường, nâng cấp, giao dịch, cửa hàng, vật phẩm, Bag, quà hằng ngày, bảng tĩnh, và `/cdn/` (phục vụ logo và thẻ từ `_cache` của chính client). Dữ liệu lưu ở `gamedata/state.json`. Biến môi trường: `FO3_LANGUAGE` (mặc định `ind`), `FO3_GAME` (thư mục client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`. |
+| `http_config.py` | Backend REST mà client gọi (`https://APSEODESK172`): đăng nhập, tài khoản, HLV, tạo CLB, đội hình, giải đấu, cúp, thị trường, nâng cấp, giao dịch, cửa hàng, vật phẩm, Bag, quà hằng ngày, bảng tĩnh, và `/cdn/` (phục vụ logo và thẻ từ `_cache` của chính client). Dữ liệu lưu ở `gamedata/state.json`. Biến môi trường: `FO3_LANGUAGE` (mặc định `ind`), `FO3_GAME` (thư mục client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES` (tỉ lệ nâng cấp cơ bản theo cấp, vd. `4=60,9=5`; các cấp có trong đó được ưu tiên hơn tab Tỉ lệ nâng cấp của trang quản trị). |
 | `messenger.py` | Máy chủ thông báo ở `:28002`. Khung `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`; trả lời `auth`, `ping`, `signon`. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | Trang quản trị (do `http_config.py` khởi động, chỉ truy cập từ máy này, không mật khẩu). Tab Cửa hàng lưu vào `gamedata/shop.json`. Mọi chữ trên trang, kể cả thông báo lỗi, nằm trong các bảng `I18N` ở cuối `admin.py`, mỗi ngôn ngữ một bảng; thêm ngôn ngữ mới chỉ cần thêm một bảng, và `python admin.py` kiểm tra mọi bảng có cùng khóa. |
 | `responses/` | Body JSON cho từng endpoint (`/a/b/c` → `responses/a_b_c.json`, đọc lại ở mỗi yêu cầu). Cấu trúc lấy từ mã AS3 của client. |

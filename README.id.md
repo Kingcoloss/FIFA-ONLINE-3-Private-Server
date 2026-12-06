@@ -39,7 +39,7 @@ Diuji di client asli (UI bahasa Indonesia):
   per level), manager LV.1-100.
 - Suara game dan musik menu EA Trax. `tools/eatrax_song.py` menaruh lagumu sendiri di urutan
   pertama, tapi game lalu crash setelah pertandingan (lihat masalah yang diketahui di bawah).
-- Halaman admin web di http://127.0.0.1:8088/ (EP, pemain, pak, hadiah, hadiah harian, hadiah match, pengaturan match, ekonomi, chat AI, Shop, log)
+- Halaman admin web di http://127.0.0.1:8088/ (EP, pemain, pak dan item per kategori dengan pencarian, hadiah, staff, peluang upgrade, hadiah harian, hadiah match, pengaturan match, ekonomi, chat AI, Shop, log)
   dengan pilihan bahasa (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어;
   browser mengingat pilihannya.
 - Jersey klub asli di pertandingan (kit id = `teamid << 5 | type`; `<< 10` yang lama menghasilkan
@@ -172,6 +172,13 @@ Sudah ditambahkan dan lolos tes, tapi belum dicek di client:
   satu untuk kartu 2017): pilih pemain, dia dapat EXP-nya. Request layar draft
   (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) dan jenis item capsule belum
   ada. Admin page bisa membuat lagi keduanya (isian "Draft" di pak, jenis item "EXP Capsule").
+- **Item langsung aktif** (dari FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi menjual tujuh item yang
+  "Gunakan"-nya langsung bekerja: EXP +1.000 untuk tiap pemain di bawah LV.23, EXP manager +5.000, 10
+  Simulasi Liga, tempat pemain klub +50 untuk selamanya (sampai 1.000), dan tiga yang menunggu
+  penjualan atau upgrade berikutnya: penjualan tanpa biaya transfer (Batal mengembalikannya), peluang
+  upgrade +20% (hanya bila di bawah 100%) dan upgrade gagal yang tidak turun grade (bahannya tetap
+  habis). Bisa ditumpuk. Item kedelapannya, kontrak +100 match untuk tiap pemain, tidak dipakai:
+  kontrak pemain di sini tidak pernah habis.
 - **Multiple > Rank: manajer lain dan pertandingan sungguhan** (issue #30): layar rank sebelumnya
   berhenti di error UI karena server tidak mengirim divisi, hadiah, dan rekor ladder. Sekarang
   layarnya terbuka, dan manajer virtual mengisi peringkatnya: 3 teratas (VS Manager Top) dan
@@ -385,7 +392,9 @@ Belum dikerjakan: main online melawan orang lain (ranked PvP, friendly, King of 
 5. Build launcher sekali (`launcher/fifalauncher.cs`, baris build ada di dalamnya), lalu klik dua
    kali **`play.bat`**: file itu membuka jendela server (`python start_all.py` = `http_config.py 443
    --tls` + `messenger.py`; tutup jendela itu untuk menghentikan server) dan menjalankan game tanpa
-   prompt UAC.
+   prompt UAC. Bila port halaman admin (8088), messenger (28002/28003) atau relay PvP (udp 28010) sudah dipakai program
+   lain, server memakai port bebas berikutnya dan menampilkannya di jendela itu (443 tidak bisa
+   dipindah: bentrokan di sana dilaporkan beserta cara `127.0.0.2`).
 
 6. Atau manual: `python start_all.py`, lalu jalankan client dengan argumen server (yang dikirim
    `launcher/fifalauncher.exe` dan `launch_game.ps1`):
@@ -398,7 +407,7 @@ Belum dikerjakan: main online melawan orang lain (ranked PvP, friendly, King of 
 
 | File | Fungsi |
 |---|---|
-| `http_config.py` | Backend REST yang dipanggil client (`https://APSEODESK172`): login, akun, manager, pembuatan klub, skuad, liga, cup, market, upgrade, trade, shop, item, Bag, hadiah harian, tabel statis, dan `/cdn/` (menyajikan logo dan kartu dari `_cache` milik client). State disimpan di `gamedata/state.json`. Env: `FO3_LANGUAGE` (bawaan `ind`), `FO3_GAME` (folder client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`. |
+| `http_config.py` | Backend REST yang dipanggil client (`https://APSEODESK172`): login, akun, manager, pembuatan klub, skuad, liga, cup, market, upgrade, trade, shop, item, Bag, hadiah harian, tabel statis, dan `/cdn/` (menyajikan logo dan kartu dari `_cache` milik client). State disimpan di `gamedata/state.json`. Env: `FO3_LANGUAGE` (bawaan `ind`), `FO3_GAME` (folder client), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES` (peluang dasar upgrade per grade, mis. `4=60,9=5`; untuk grade yang disebut, mengalahkan tab Peluang upgrade di halaman admin). |
 | `messenger.py` | Server notifikasi di `:28002`. Frame `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`; menjawab `auth`, `ping`, `signon`. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | Halaman admin (dijalankan `http_config.py`, hanya localhost, tanpa password). Tab Shop-nya menyimpan ke `gamedata/shop.json`. Semua kata di halaman itu, termasuk pesan error, ada di tabel `I18N` di akhir `admin.py`, satu per bahasa; bahasa baru cukup satu tabel lagi, dan `python admin.py` mengecek bahwa semua tabel punya key yang sama. |
 | `responses/` | Body JSON per endpoint (`/a/b/c` → `responses/a_b_c.json`, dibaca ulang tiap request). Bentuknya diambil dari kode AS3 client. |

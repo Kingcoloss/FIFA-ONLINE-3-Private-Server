@@ -37,7 +37,7 @@ Tested in the real client (Indonesian UI):
   (+1 to every attribute per level), manager LV.1-100.
 - Game sound and the EA Trax menu music. `tools/eatrax_song.py` puts your own song first in it,
   but the game then crashes after matches (see the known issue below).
-- Admin web page on http://127.0.0.1:8088/ (EP, players, packs, gifts, daily rewards, match rewards, match settings, economy, AI chat, Shop, log)
+- Admin web page on http://127.0.0.1:8088/ (EP, players, packs and items by category with search, gifts, staff, upgrade odds, daily rewards, match rewards, match settings, economy, AI chat, Shop, log)
   with a language switch (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어;
   the browser remembers the choice.
 - Real club kits in matches (kit id = `teamid << 5 | type`; the old `<< 10` gave a checkerboard).
@@ -164,6 +164,12 @@ Added, passing the tests but not yet checked in the client:
   and below, one for 2017 cards): pick a player and he gets the EXP. The draft screen's requests
   (`/item/draftpack/<id>/players/<n>`, `/transfer/price/default/<grade>`) and the capsule item type were
   missing. The admin page makes more of both (a pack's "Draft" field, item type "EXP Capsule").
+- **Instant items** (from FO3 OFFLINE 2.1.8): Shop > Dapat dikonsumsi sells seven items whose
+  "Gunakan" works at once: EXP +1,000 for every player below LV.23, manager EXP +5,000, 10 League
+  Simulations, club places +50 for good (up to 1,000), and three that wait for the next sale or
+  upgrade: a sale with no transfer fee (Batal gives it back), +20% upgrade chance (only when it is
+  under 100%) and a failed upgrade that keeps its grade (the material is still used). They stack.
+  Its eighth item, a +100 match contract for every player, is left out: contracts never run down here.
 - **Multiple > Rank: other managers and real matches** (issue #30): the ranked screen stopped on a UI
   error, as the server sent no divisions, rewards or ladder record. It now opens, and virtual managers
   fill its rankings: the top 3 (VS Manager Top) and a friends ranking of 20, each with a name, a club,
@@ -362,7 +368,9 @@ Not done: online play against other people (ranked PvP, friendly, King of the Hi
 5. Build the launcher once (`launcher/fifalauncher.cs`, build line inside), then double-click
    **`play.bat`**: it opens the server window (`python start_all.py` = `http_config.py 443
    --tls` + `messenger.py`; close that window to stop the server) and starts the game without
-   the UAC prompt.
+   the UAC prompt. If another program already holds the admin page's port (8088), messenger's
+   (28002/28003) or the PvP relay's (udp 28010), the server takes the next free one and prints it in that window (443 cannot
+   move: a clash there is reported with the `127.0.0.2` way round it).
 
 6. By hand instead: `python start_all.py`, then start the client with the server arguments
    (what `launcher/fifalauncher.exe` and `launch_game.ps1` pass):
@@ -375,7 +383,7 @@ Not done: online play against other people (ranked PvP, friendly, King of the Hi
 
 | File | Role |
 |---|---|
-| `http_config.py` | The REST backend the client calls (`https://APSEODESK172`): login, account, coaches, club creation, squad, league, cup, market, upgrade, trades, shop, items, Bag, daily reward, static tables, and `/cdn/` (serves crests and cards from the client's own `_cache`). State lives in `gamedata/state.json`. Env: `FO3_LANGUAGE` (default `ind`), `FO3_GAME` (client folder), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`. |
+| `http_config.py` | The REST backend the client calls (`https://APSEODESK172`): login, account, coaches, club creation, squad, league, cup, market, upgrade, trades, shop, items, Bag, daily reward, static tables, and `/cdn/` (serves crests and cards from the client's own `_cache`). State lives in `gamedata/state.json`. Env: `FO3_LANGUAGE` (default `ind`), `FO3_GAME` (client folder), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES` (upgrade base odds per grade, e.g. `4=60,9=5`; wins over the admin page's Upgrade odds tab for the grades it names). |
 | `messenger.py` | Notification server on `:28002`. Frames `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`; answers `auth`, `ping`, `signon`. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | Admin page (started by `http_config.py`, localhost only, no password). Its Shop tab saves to `gamedata/shop.json`. Every word on it, error messages included, is in the `I18N` tables at the end of `admin.py`, one per language; a new language is one more table, and `python admin.py` checks that every table has the same keys. |
 | `responses/` | Per-endpoint JSON bodies (`/a/b/c` → `responses/a_b_c.json`, re-read on every request). Shapes come from the client's AS3 code. |

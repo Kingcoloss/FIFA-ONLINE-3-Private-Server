@@ -37,7 +37,7 @@
   每场比赛后获得 EXP，球员 LV.1-23（每级所有属性 +1），经理 LV.1-100。
 - 游戏音效和 EA Trax 菜单音乐。`tools/eatrax_song.py` 可以把你自己的歌放到第一首，但之后游戏会在
   比赛结束后崩溃（见下文的已知问题）。
-- 网页管理后台 http://127.0.0.1:8088/（EP、球员、卡包、礼物、每日奖励、比赛奖励、比赛设置、经济、AI 聊天、商城、日志），可切换语言
+- 网页管理后台 http://127.0.0.1:8088/（EP、球员、分类可搜索的卡包与物品、礼物、教练团队、强化概率、每日奖励、比赛奖励、比赛设置、经济、AI 聊天、商城、日志），可切换语言
   （issue #15）：Bahasa Indonesia、English、简体中文、ไทย、Tiếng Việt、한국어；浏览器会记住你的选择。
 - 比赛中显示真实的俱乐部球衣（kit id = `teamid << 5 | type`；旧的 `<< 10` 会显示成棋盘格）。
 - 开启 **team color**（球队加成）时比赛可以踢完下半场（以前赛季加成会在中场时崩溃），之后显示 EXP 和
@@ -137,6 +137,11 @@
   Max = LV.23、一个限 LV.10 及以下、一个限 2017 卡）：选一名球员，他获得这些经验。选秀界面的请求
   （`/item/draftpack/<id>/players/<n>`、`/transfer/price/default/<grade>`）和胶囊道具类型之前都没有。
   管理页面可以再做更多（卡包的 "Draft" 栏位，道具类型 "EXP Capsule"）。
+- **即时生效道具**（来自 FO3 OFFLINE 2.1.8）：Shop > Dapat dikonsumsi 出售七种按 "Gunakan" 即生效的道具：
+  LV.23 以下每名球员经验 +1,000、经理经验 +5,000、10 次联赛模拟、俱乐部球员名额永久 +50（最多 1,000），
+  以及三种用于下一次出售或强化的道具：免转会手续费出售（取消出售会退回）、强化成功率 +20%（仅在低于
+  100% 时）、强化失败不降级（材料卡仍会消耗）。可叠加。其第八种道具"全队合同 +100 场"未加入：本服务器的
+  球员合同不会减少。
 - **Multiple > Rank：其他经理和真实比赛**（issue #30）：排位画面之前因服务器没有发送段位、
   奖励和天梯记录而停在 UI 错误。现在可以打开，排行榜由虚拟经理填满：前 3 名（VS Manager Top）
   和 20 人的好友排名，每人都有名字、俱乐部、段位和战绩，战绩会随着他们一天中的比赛不断变化。起初有 100 人，
@@ -291,7 +296,9 @@
 4. hosts 文件（以管理员身份）：`127.0.0.1 APSEODESK172`。
 5. 编译一次启动器（`launcher/fifalauncher.cs`，编译命令写在文件里），然后双击 **`play.bat`**：它会打开
    服务器窗口（`python start_all.py` = `http_config.py 443 --tls` + `messenger.py`；关闭该窗口即停止
-   服务器），并在不弹出 UAC 提示的情况下启动游戏。
+   服务器），并在不弹出 UAC 提示的情况下启动游戏。如果管理后台（8088）、messenger（28002/28003）或 PvP 中继（udp 28010）的端口已被
+   其他程序占用，服务器会自动改用下一个空闲端口并在该窗口中显示（443 无法更改：冲突时会提示 `127.0.0.2`
+   的解决办法）。
 
 6. 也可以手动：先运行 `python start_all.py`，再用服务器参数启动客户端（即
    `launcher/fifalauncher.exe` 和 `launch_game.ps1` 传入的参数）：
@@ -304,7 +311,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `http_config.py` | 客户端调用的 REST 后端（`https://APSEODESK172`）：登录、账号、经理、创建俱乐部、阵容、联赛、杯赛、市场、强化、交易、商城、物品、Bag、每日奖励、静态表，以及 `/cdn/`（从客户端自己的 `_cache` 提供队徽和球员卡）。数据保存在 `gamedata/state.json`。环境变量：`FO3_LANGUAGE`（默认 `ind`）、`FO3_GAME`（客户端文件夹）、`FO3_ASSETS`、`FO3_HALF_LENGTH`、`FO3_ADMIN_PORT`。 |
+| `http_config.py` | 客户端调用的 REST 后端（`https://APSEODESK172`）：登录、账号、经理、创建俱乐部、阵容、联赛、杯赛、市场、强化、交易、商城、物品、Bag、每日奖励、静态表，以及 `/cdn/`（从客户端自己的 `_cache` 提供队徽和球员卡）。数据保存在 `gamedata/state.json`。环境变量：`FO3_LANGUAGE`（默认 `ind`）、`FO3_GAME`（客户端文件夹）、`FO3_ASSETS`、`FO3_HALF_LENGTH`、`FO3_ADMIN_PORT`、`FO3_ENHANCE_RATES`（各等级强化的基础概率，例如 `4=60,9=5`；所列等级优先于管理页面的强化概率标签）。 |
 | `messenger.py` | 通知服务器，端口 `:28002`。帧格式 `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`；响应 `auth`、`ping`、`signon`。`python messenger.py --selftest`。 |
 | `admin.py` + `admin/index.html` | 管理后台（由 `http_config.py` 启动，仅限本机访问，无密码）。其商城标签页保存到 `gamedata/shop.json`。页面上的所有文字（包括错误信息）都在 `admin.py` 末尾的 `I18N` 表中，每种语言一张表；新增语言只需再加一张表，`python admin.py` 会检查所有表的键是否一致。 |
 | `responses/` | 各接口的 JSON 响应体（`/a/b/c` → `responses/a_b_c.json`，每次请求重新读取）。结构来自客户端的 AS3 代码。 |

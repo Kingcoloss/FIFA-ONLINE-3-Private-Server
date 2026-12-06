@@ -39,7 +39,7 @@ Gudang 등은 게임에 표시되는 화면 이름이라, 게임에서 찾기 �
   감독 / 선수 레벨: 경기마다 EXP, 선수 LV.1-23(레벨당 모든 능력치 +1), 감독 LV.1-100.
 - 게임 사운드와 EA Trax 메뉴 음악. `tools/eatrax_song.py`로 내 노래를 맨 앞에 넣을 수 있지만, 그러면
   경기 후 게임이 튕깁니다(아래 알려진 문제 참고).
-- 웹 관리자 페이지 http://127.0.0.1:8088/ (EP, 선수, 팩, 선물, 출석 보상, 경기 보상, 경기 설정, 경제, AI 채팅, 상점, 로그), 언어 전환 가능
+- 웹 관리자 페이지 http://127.0.0.1:8088/ (EP, 선수, 분류와 검색이 있는 팩·아이템, 선물, 스태프, 강화 확률, 출석 보상, 경기 보상, 경기 설정, 경제, AI 채팅, 상점, 로그), 언어 전환 가능
   (issue #15): Bahasa Indonesia, English, 简体中文, ไทย, Tiếng Việt, 한국어. 브라우저가 선택을 기억합니다.
 - 경기에서 실제 구단 유니폼(kit id = `teamid << 5 | type`, 예전의 `<< 10`은 체크무늬로 나옴).
 - **team color**(팀 컬러)를 켠 상태로 후반전까지 경기가 진행되고(예전에는 시즌 컬러 때문에 하프타임에
@@ -148,6 +148,11 @@ Gudang 등은 게임에 표시되는 화면 이름이라, 게임에서 찾기 �
   판매: 선수를 고르면 그 경험치를 받음. 드래프트 화면의 요청(`/item/draftpack/<id>/players/<n>`,
   `/transfer/price/default/<grade>`)과 캡슐 아이템 종류가 없었음. 관리 페이지에서 둘 다 더 만들 수 있음
   (팩의 "Draft" 항목, 아이템 종류 "EXP Capsule").
+- **즉시 사용 아이템**(FO3 OFFLINE 2.1.8에서 가져옴): Shop > Dapat dikonsumsi에서 "Gunakan"을 누르면 바로
+  효과가 나는 아이템 7종을 판매함: LV.23 미만 모든 선수 경험치 +1,000, 감독 경험치 +5,000, 리그 시뮬레이션
+  10회, 클럽 선수 자리 영구 +50(최대 1,000), 그리고 다음 판매나 강화에 쓰이는 3종: 이적 수수료 없는 판매
+  (판매 취소 시 돌려받음), 강화 확률 +20%(100% 미만일 때만), 강화 실패 시 등급 유지(재료 카드는 소모).
+  중첩 가능. 8번째 아이템인 전 선수 계약 +100경기는 넣지 않음: 이 서버에서는 계약이 줄지 않음.
 - **Multiple > Rank: 다른 감독과 실제 경기**(issue #30): 서버가 디비전, 보상, 래더 기록을 보내지 않아 랭크
   화면이 UI 오류에서 멈췄음. 이제 화면이 열리고 가상 감독들이 순위를 채움: 상위 3명(VS Manager Top)과 친구
   순위 20명. 감독마다 이름, 구단, 디비전, 전적이 있고, 전적은 하루 동안 경기를 치르면서 바뀜. 처음에는
@@ -315,7 +320,9 @@ EALayer3(6.5 MB, `tools/re/ealayer3.py`)로 넣어도, 원본보다 작은 음�
 4. hosts 파일(관리자 권한): `127.0.0.1 APSEODESK172`.
 5. 런처를 한 번 빌드하고(`launcher/fifalauncher.cs`, 빌드 명령은 파일 안에 있음) **`play.bat`**을 더블
    클릭: 서버 창을 열고(`python start_all.py` = `http_config.py 443 --tls` + `messenger.py`, 서버를 멈추려면
-   그 창을 닫기) UAC 창 없이 게임을 실행합니다.
+   그 창을 닫기) UAC 창 없이 게임을 실행합니다. 관리자 페이지(8088), messenger(28002/28003), PvP 릴레이(udp 28010) 포트를 다른
+   프로그램이 쓰고 있으면 서버가 다음 빈 포트를 골라 그 창에 표시합니다(443은 옮길 수 없어 충돌 시
+   `127.0.0.2` 우회 방법과 함께 알려 줍니다).
 
 6. 직접 하려면: `python start_all.py`를 실행한 뒤 서버 인자로 클라이언트를 실행
    (`launcher/fifalauncher.exe`와 `launch_game.ps1`이 넘기는 인자):
@@ -328,7 +335,7 @@ EALayer3(6.5 MB, `tools/re/ealayer3.py`)로 넣어도, 원본보다 작은 음�
 
 | 파일 | 역할 |
 |---|---|
-| `http_config.py` | 클라이언트가 호출하는 REST 백엔드(`https://APSEODESK172`): 로그인, 계정, 감독, 구단 생성, 스쿼드, 리그, 컵, 마켓, 강화, 트레이드, 상점, 아이템, Bag, 출석 보상, 정적 표, `/cdn/`(클라이언트 자체 `_cache`에서 엠블럼과 카드 제공). 데이터는 `gamedata/state.json`에 저장. 환경 변수: `FO3_LANGUAGE`(기본값 `ind`), `FO3_GAME`(클라이언트 폴더), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`. |
+| `http_config.py` | 클라이언트가 호출하는 REST 백엔드(`https://APSEODESK172`): 로그인, 계정, 감독, 구단 생성, 스쿼드, 리그, 컵, 마켓, 강화, 트레이드, 상점, 아이템, Bag, 출석 보상, 정적 표, `/cdn/`(클라이언트 자체 `_cache`에서 엠블럼과 카드 제공). 데이터는 `gamedata/state.json`에 저장. 환경 변수: `FO3_LANGUAGE`(기본값 `ind`), `FO3_GAME`(클라이언트 폴더), `FO3_ASSETS`, `FO3_HALF_LENGTH`, `FO3_ADMIN_PORT`, `FO3_ENHANCE_RATES`(등급별 강화 기본 확률, 예: `4=60,9=5`; 지정한 등급은 관리자 페이지의 강화 확률 탭보다 우선). |
 | `messenger.py` | `:28002`의 알림 서버. 프레임 `<u16 LE len><u16 type=2><Blowfish-CBC(key "kueec", IV 0) of JSON+"\n">`. `auth`, `ping`, `signon`에 응답. `python messenger.py --selftest`. |
 | `admin.py` + `admin/index.html` | 관리자 페이지(`http_config.py`가 시작, 이 PC에서만 접속, 비밀번호 없음). 상점 탭은 `gamedata/shop.json`에 저장. 오류 메시지를 포함한 페이지의 모든 문구는 `admin.py` 끝의 `I18N` 표에 언어마다 하나씩 있음. 새 언어는 표 하나만 추가하면 되고, `python admin.py`가 모든 표의 키가 같은지 검사함. |
 | `responses/` | 엔드포인트별 JSON 본문(`/a/b/c` → `responses/a_b_c.json`, 요청마다 다시 읽음). 구조는 클라이언트의 AS3 코드에서 가져옴. |

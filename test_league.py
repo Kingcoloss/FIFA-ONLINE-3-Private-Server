@@ -34,6 +34,7 @@ def main():
         hc.ECONOMY_FILE = os.path.join(tmp, "economy.json"); hc.ECONOMY = dict(hc.ECONOMY_DEFAULT)  # not the live one
         hc.MATCH_REWARD_FILE = os.path.join(tmp, "match_rewards.json")  # default match rewards; admin test writes here
         hc.MISSIONS_FILE = os.path.join(tmp, "missions.json")  # default missions; admin test writes here
+        hc.ENHANCE_FILE = os.path.join(tmp, "enhance.json"); hc.apply_enhance(copy.deepcopy(hc.ENHANCE_DEFAULT))  # not the live odds
         # the Shop admin and picture parts use files of the FO3 ID client's CDN copy (shop icons,
         # ball 6, a big flag); 3Sea ships none (fo3conf.ASSETS ""), so stand-in files let them test
         # the server's side alone
@@ -447,6 +448,7 @@ def main():
         st = hc._state(); hc.ladder_match(st, {"roomid": 1, "type": "pvp_ladder_mgr", "side": {"right": {}}}); hc._save(st)
         m = st["match"]; user, him = (m["side"][s]["players"][0] for s in ("left", "right"))
         assert m["type"] == "Ladder_MGR_PvP_1v1" and m["id"].isdigit() and user["ip"] and len(user["summary"]["ladderelo"]) == 5
+        assert m["relayServer"]["address"] == f"127.0.0.1:{hc.fo3conf.RELAY_PORT}"  # the port start_all.py picked
         assert "name" not in him and not m["side"]["right"]["ready"] and m["side"]["left"]["club"] == {"clubname": ""}
         assert all(p["rankedcards"] is None for p in m["side"]["left"]["team"]["players"])  # "Pilihan terbaik"
         hc.ladder_squad(m["id"])
@@ -901,6 +903,35 @@ def main():
         rate = lambda t, m: hc.enhance_rate({"grade": t}, {"grade": m})
         assert [round(rate(6, m), 4) for m in (1, 2, 4)] == [0.15, 0.1875, 0.225]
         assert round(rate(9, 2), 4) == 0.022 and rate(2, 1) == 0.81
+        # FO3_ENHANCE_RATES (fo3.local.env) replaces the base odds of the grades it names only
+        os.environ["FO3_ENHANCE_RATES"] = "4=60, 9=5.5"
+        try:
+            odds = hc.fo3conf.enhance_rates(hc.ENHANCE_RATE)
+            assert odds[4] == 0.6 and odds[9] == 0.055 and odds[:4] + odds[5:9] == hc.ENHANCE_RATE[:4] + hc.ENHANCE_RATE[5:9]
+            for bad in ("4=60,4=50", "10=5", "4=101", "4", "4=x"):
+                os.environ["FO3_ENHANCE_RATES"] = bad
+                try:
+                    hc.fo3conf.enhance_rates(hc.ENHANCE_RATE)
+                    raise AssertionError(bad)
+                except ValueError:
+                    pass
+        finally:
+            del os.environ["FO3_ENHANCE_RATES"]
+        assert hc.fo3conf.enhance_rates(hc.ENHANCE_RATE) == hc.ENHANCE_RATE
+        # the admin page's Upgrade odds (gamedata/enhance.json): its rates, drop rule and material
+        # bonus play at once; FO3_ENHANCE_RATES still decides the grades it names
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and hc.PLAYER_ENHANCE_DROP_FROM == hc.ENHANCE_DROP_FROM
+        hc.set_enhance({"rates": [100] * 4 + [50] * 6, "drop_from": 11, "material_bonus": False})
+        assert rate(6, 4) == 0.5 and hc.PLAYER_ENHANCE_DROP_FROM == 11 and hc.load_enhance()["rates"][6] == 50
+        os.environ["FO3_ENHANCE_RATES"] = "6=7"
+        try:
+            hc.apply_enhance(hc.load_enhance())
+            assert rate(6, 4) == 0.07 and rate(5, 4) == 0.5
+        finally:
+            del os.environ["FO3_ENHANCE_RATES"]
+        assert hc.enhance_clean({"rates": [101] * 10, "drop_from": 0, "material_bonus": "on"}) == hc.ENHANCE_DEFAULT
+        hc.set_enhance(hc.ENHANCE_DEFAULT)
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and round(rate(6, 4), 4) == 0.225
         # +0 material (issue #5): a club card adds no grade, so the target keeps its grade at
         # 100% and a +10 may take one; the copy takes its squad slot and joins Tim inti
         st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
@@ -1356,6 +1387,19 @@ def main():
         full = st["teams"][slot]["staffs"]; full += [dict(full[0], _id=hc.new_iid()) for _ in range(hc.STAFF_MAX - len(full))]
         hc._save(st)
         assert call("/staff/recruit/2", {"feetype": "ep"})["reason"] == "ITEM_INVENTORY_ERROR_STAFF_FULL_INFO"
+        # Tambah kapasitas (FO3 OFFLINE 2.1.8): +5 staff for its fee up to STAFF_EXPAND_TOP, then the button goes
+        status = lambda: body(hc.ENDPOINTS["/staff/status/expand"]("", b""))
+        fee = hc.staff_ep(hc.STAFF_EXPAND_EP)
+        assert status() == {"result": True, "expandable": True, "nextmaxcount": hc.STAFF_MAX + 5, "nextfee": fee}
+        ep1 = ep(); got = call("/staff/expand", {})
+        assert got["result"] and got["nextmaxcount"] == hc.STAFF_MAX + 10 and ep() == ep1 - fee
+        assert got["resources"][0]["body"]["team"]["maxstaff"] == hc.STAFF_MAX + 5
+        assert call("/staff/recruit/2", {"feetype": "ep"})["result"]  # room again
+        st = hc._state(); hc.my_coach(st)["ep"] = fee - 1; hc._save(st)
+        assert call("/staff/expand", {}) == {"result": False, "reason": "STAFF_EP_NOTENOUGH"}
+        st = hc._state(); hc.my_coach(st)["ep"] = 10 ** 9; st["teams"][slot]["staffmax"] = hc.STAFF_EXPAND_TOP; hc._save(st)
+        assert not status()["expandable"] and not call("/staff/expand", {})["result"]
+        st = hc._state(); st["teams"][slot].pop("staffmax"); hc._save(st)
         # role frames: a staff in its position's frame boosts that group's starters (MEDICAL: all), as
         # the client's squad lists do, and goes into my match side; out of contract it does neither
         st = hc._state(); raw = st["teams"][slot]
@@ -1671,6 +1715,81 @@ def main():
         assert not use(6004, {"targetid": got["player"]["_id"]})["result"]  # above LV.10
         assert use(6003, {"targetid": opened[0]["_id"]})["result"] and lv(opened[0]["_id"])["level"] == hc.PLAYER_MAX_LEVEL
         assert not use(6001, {"targetid": opened[0]["_id"]})["result"]  # already at the max level
+        # FO3 OFFLINE 2.1.8's instant items (93000101..108; its contract item 106 left out): the box
+        # screen shows the item itself, "Gunakan" works at once or arms the next sale / upgrade
+        saved = copy.deepcopy(hc._state())
+        inst = [i for i in hc.ITEMS if "action" in hc.ITEMS[i][3]]
+        assert inst == [93000101, 93000102, 93000103, 93000104, 93000105, 93000107, 93000108]
+        assert all([a["itemid"] for a in hc.item_def(i)["availables"]] == [i] for i in inst)
+        assert all(hc.item_from(hc.item_to(hc.ITEMS[i])) == hc.ITEMS[i] for i in inst)  # shop.json keeps the effect
+        assert all(hc.shop_worth(i) > 0 for i in inst)
+        for i in inst:
+            assert post("/shop/purchase", {"shopid": i, "productid": i, "bunch": 0})["result"]
+        lv0 = {hc.iid(p): hc.player_levelinfo(p) for p in team()["players"]}
+        got = use(93000101)  # EXP +1.000 for every player below the max level
+        assert got["result"] and got["item"]["itemid"] == 93000101 and got["item"]["staticdata"]["name"] == "Aktif: EXP tim +1.000"
+        for p in team()["players"]:
+            was, now = lv0[hc.iid(p)], hc.player_levelinfo(p)
+            assert now == was if was["level"] == hc.PLAYER_MAX_LEVEL else (now["level"], now["exp"]) > (was["level"], was["exp"])
+        coach_lv = lambda: hc.coach_levelinfo(hc.my_coach(hc._state()))
+        c0 = coach_lv(); assert use(93000102)["result"]
+        c1 = coach_lv(); assert (c1["level"], c1["exp"]) > (c0["level"], c0["exp"])
+        count = lambda itemid: sum(i["remains"] for i in items() if i["itemid"] == itemid)
+        s0 = count(hc.SIM_COUPON); assert use(93000108)["result"] and count(hc.SIM_COUPON) == s0 + 10
+        # Kupon jual tanpa biaya: the next listing pays no fee (also at a new price); Batal gives it back
+        sell = lambda pid, price: body(hc.ep_transfer_offer("", json.dumps({"playerobjectid": str(pid), "price": price}).encode()))
+        offer = lambda pid: next(o for o in hc._state()["offers"] if o["playerobjectid"] == pid)
+        coupons = lambda: hc.my_coach(hc._state()).get("sale_coupon", 0)
+        st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
+        cards = [hc.iid(hc.add_player(t, 88158023, 2)) for _ in range(2)]; hc._save(st)
+        top = hc.sell_band(88158023, 2)[1]
+        assert use(93000103)["result"] and coupons() == 1 and sell(cards[0], top)["result"]
+        o = offer(cards[0])
+        assert o["coupon"] and o["completefee"]["base"] == 0 and hc.sale_net(o) == top and coupons() == 0
+        assert body(hc.route(f"/transfer/offer/from/{o['_id']}")("", json.dumps({"price": top - 1}).encode()))["result"]
+        assert offer(cards[0])["completefee"]["base"] == 0
+        assert body(hc.route(f"/transfer/my/offer/waiting/{o['_id']}")("", b'{"_method": "DELETE"}'))["result"] and coupons() == 1
+        assert sell(cards[0], top)["result"] and sell(cards[1], top)["result"] and coupons() == 0
+        assert offer(cards[1])["completefee"]["base"] == int(top * hc.SALE_FEE) and "coupon" not in offer(cards[1])
+        # Upgrade +20% (a chance under 100%) and Pelindung grade (a failure keeps the grade), each once
+        assert use(93000104)["result"] and use(93000105)["result"]
+        st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
+        tg, mt = (hc.iid(hc.add_player(t, 88158023, g)) for g in (8, 4)); hc._save(st)
+        base = hc.enhance_rate({"grade": 8}, {"grade": 4})
+        preview = lambda: body(hc.route(f"/player/{tg}/enhance/{mt}/preview")("", b""))["probability"]
+        assert preview() == round((base + hc.ENHANCE_ITEM_BOOST) * 100)
+        roll = hc.random.random
+        try:
+            hc.random.random = lambda: 0.999
+            up = body(hc.route(f"/player/{tg}/enhance/{mt}")("", b"{}"))
+            c = hc.my_coach(hc._state())
+            assert not up["success"] and up["grade"] == 8 and c["enhance_boost"] == c["enhance_guard"] == 0
+            st = hc._state(); t = st["teams"][str(hc._default_slot(st))]; mt = hc.iid(hc.add_player(t, 88158023, 4)); hc._save(st)
+            assert preview() == round(base * 100)
+            assert body(hc.route(f"/player/{tg}/enhance/{mt}")("", b"{}"))["grade"] == 7  # unguarded: +8 -> +7
+            st = hc._state(); t = st["teams"][str(hc._default_slot(st))]; mt = hc.iid(hc.add_player(t, 88158023, 4))
+            hc.my_coach(st)["enhance_guard"] = 1; hc._save(st)
+            up = body(hc.route(f"/player/{tg}/enhance2.5/{mt}/0/-1/-1")("", b"{}"))  # Upgrade 2.5: nothing to restore
+            assert not up["success"] and up["grade"] == 7 and "enhance_restore" not in hc._state()
+            assert not hc.my_coach(hc._state())["enhance_guard"]
+        finally:
+            hc.random.random = roll
+        # Kapasitas klub +50: limits.players and firstTeam (not baseplayers) up to 1.000; full packs open
+        limits = lambda: hc.coach_me(hc._state(), hc._default_slot(hc._state()))["limits"]
+        assert limits()["players"] == hc.MAX_PLAYERS and use(93000107)["result"]
+        lim = limits(); assert (lim["players"], lim["firstTeam"], lim["baseplayers"]) == (hc.MAX_PLAYERS + 50,) * 2 + (hc.MAX_PLAYERS,)
+        st = hc._state(); hc.my_coach(st)["clubslots"] = hc.CLUB_SLOTS_TOP - hc.MAX_PLAYERS - 10; hc._save(st)
+        for _ in range(2):
+            assert post("/shop/purchase", {"shopid": 93000107, "productid": 93000107, "bunch": 0})["result"]
+        assert use(93000107)["result"] and limits()["players"] == hc.CLUB_SLOTS_TOP
+        assert not use(93000107)["result"] and count(93000107) == 1  # 1.000 already: it stays
+        st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
+        t["players"] += [dict(t["players"][-1], _id=f"fill{k}") for k in range(hc.MAX_PLAYERS - len(t["players"]))]; hc._save(st)
+        assert post("/shop/purchase", {"shopid": 8223509, "productid": 8223509, "bunch": 0})["result"]
+        assert use(8223509)["result"] and len(team()["players"]) == hc.MAX_PLAYERS + 1
+        st = hc._state(); hc.my_coach(st).pop("clubslots"); hc._save(st)
+        assert use(8223509)["reason"] == "Exceed plyer limit"
+        hc._save(saved)
         # issue #36: clubs (Komunitas > Klub). Founding: the reply feeds /club/me with a string _id
         # and member.grade (Konfirmasi waits for that) and /coach/me with club.clubid; AI clubs to
         # browse and join; managers asking to join mine; members' chat, the board, the records.
@@ -1915,6 +2034,40 @@ def main():
         # the Rank opponents' chat: on/off and language (gamedata/vm_chat.json)
         assert A("vm_chat")["enabled"] and A("vm_chat")["lang"] == "id" and refused("vm_chat_set", enabled=True, lang="xx")
         assert A("vm_chat_set", enabled=False, lang="vi") == hc.vm_chat_cfg() == {"enabled": False, "lang": "vi"}
+        # Staff tab (FO3 OFFLINE 2.1.8's admin has one): add by position, by catalogue or one per role
+        # frame, appoint the best, refill contracts, delete; the club's capacity holds
+        st = hc._state(); tm = hc.my_staff(st)[0]
+        kept = {k: copy.deepcopy(tm[k]) for k in ("staffs", "staffslots", "staffmax") if k in tm}
+        tm["staffs"], tm["staffslots"] = [], [None] * len(hc.STAFF_SLOTS); tm.pop("staffmax", None); hc._save(st)
+        assert A("staff")["staffs"] == [] and A("staff_add", position="ALL", grade=10)["added"] == 7 and A("staff_auto")["appointed"] == 7
+        d = A("staff")
+        assert [r["position"] for r in d["roles"]] == list(hc.STAFF_SLOTS) and d["max"] == hc.STAFF_MAX
+        assert all(r["staff"]["grade"] == 10 and r["staff"]["slot"] == r["slot"] and r["staff"]["status"] == "appointed" for r in d["roles"])
+        assert A("staff_add", stfid=4102, grade=3)["added"] == 1
+        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102)
+        assert A("staff_appoint", id=gk["id"])["slot"] == hc.STAFF_SLOTS.index("GK") + 1
+        assert A("staff_auto")["appointed"] == 1 and A("staff")["roles"][4]["staff"]["grade"] == 10  # the 5-star one is back
+        assert refused("staff_add", stfid=4102, grade=11) and refused("staff_add", position="XX", grade=5) and refused("staff_add", stfid=1, grade=5)
+        A("staff_add", stfid=4901, grade=1)
+        assert refused("staff_appoint", id=next(s for s in A("staff")["staffs"] if s["material"])["id"])
+        st = hc._state(); hc.my_staff(st)[1][0]["life"] = 0; hc._save(st)
+        assert A("staff_refill")["staffs"] == 9 and {s["life"] for s in A("staff")["staffs"]} == {hc.STAFF_LIFE}
+        first = A("staff")["roles"][0]["staff"]["id"]
+        assert A("staff_delete", id=first)["deleted"] == first and A("staff")["roles"][0]["staff"] is None and refused("staff_delete", id=first)
+        st = hc._state(); tm = hc.my_staff(st)[0]; tm["staffmax"] = len(tm["staffs"]) + 6; hc._save(st)
+        assert refused("staff_add", position="ALL", grade=1)  # 7 staff, room for 6
+        assert {s["_id"] for s in hc.staff_working(hc.staff_team(hc.my_staff(hc._state())[0]))} == {r["staff"]["id"] for r in A("staff")["roles"] if r["staff"]}
+        st = hc._state(); tm = hc.my_staff(st)[0]
+        for k in ("staffs", "staffslots", "staffmax"):
+            tm.pop(k, None)
+        tm.update(kept); hc._save(st)
+        # Upgrade odds tab: gamedata/enhance.json through hc.set_enhance
+        assert A("enhance")["effective"] == [round(r * 100, 2) for r in hc.ENHANCE_RATE[:10]] and A("enhance")["env"] == ""
+        assert refused("enhance_set", rates=[50] * 9, drop_from=5) and refused("enhance_set", rates=[101] * 10, drop_from=5)
+        assert refused("enhance_set", rates=[50] * 10, drop_from=12)
+        assert A("enhance_set", rates=[50] * 10, drop_from=6, material_bonus=False)["effective"] == [50] * 10 and hc.PLAYER_ENHANCE_DROP_FROM == 6
+        A("enhance_set", **hc.ENHANCE_DEFAULT)
+        assert hc.PLAYER_ENHANCE_RATE == hc.ENHANCE_RATE and hc.ENHANCE["material_bonus"]
         # issue #33, Info Manager: the record tab draws once /coach/me has createdat, playtime, career and
         # statistics with every object it reads (one missing stopped it at "-")
         me = hc.coach_me(hc._state(), 0)
@@ -2113,7 +2266,7 @@ def main():
                     pa, pb = {"spid": s, "grade": tg}, {"spid": s, "grade": mg}
                     for b in (0, 0.10, 0.35):  # none, the event, the event + Gold + points
                         r = min(1.0, hc.enhance_rate(pa, pb) + (b if mg else 0))
-                        bad = tg - 1 if tg >= hc.ENHANCE_DROP_FROM else tg
+                        bad = tg - 1 if tg >= hc.PLAYER_ENHANCE_DROP_FROM else tg
                         out = r * net(s, hc.enhance_grade(pa, pb)) + (1 - r) * net(s, bad)
                         assert out <= hc.market_value(s, tg) + hc.market_value(s, mg) + hc.enhance_cost(pa, pb, r), (s, tg, mg, b)
         hc.SHOP_FREE = True
@@ -2129,7 +2282,7 @@ def main():
         v1 = body(hc.route(f"/player/{hc.iid(t4)}/enhance/{hc.iid(m1)}/preview")("", b""))  # +4 with a +1: 50%
         assert v1["enhancepay"] == hc.enhance_cost(t4, m1, 0.5) > max(1000, hc.sig3(hc.card_price(s, 4) // 50)), v1
         pv = body(hc.route(f"/player/{hc.iid(tg)}/enhance2.5/{hc.iid(mt)}/preview/0/-1/-1")("", b""))
-        assert pv["enhancepay"] == hc.enhance_cost(tg, mt, hc.enhance25_rate(tg, mt, False, None, "-1"))
+        assert pv["enhancepay"] == hc.enhance_cost(tg, mt, hc.enhance25_rate(hc._state(), tg, mt, False, None, "-1"))
         roll = hc.random.random
         try:
             hc.random.random = lambda: 0.999
@@ -2188,6 +2341,9 @@ def main():
                 f.write(b"<html>404</html>")  # a damaged pack: served as it is, never no reply
             assert hc.client_big(junk, hc.LANG_ENTRY) is None and hc.language_pack(junk) == junk and hc.client_json(junk, "x") == {}
         assert A("summary")["coach"]["ep"] == 1500 and A("summary")["players"] == len(team()["players"])
+        st = hc._state(); hc.my_coach(st)["clubslots"] = 50; hc._save(st)
+        assert A("summary")["max_players"] == hc.MAX_PLAYERS + 50  # after Kapasitas klub +50
+        st = hc._state(); hc.my_coach(st).pop("clubslots"); hc._save(st)
         assert any(r["spid"] == 88158023 and r["ovr"] == 80 for r in A("search", q="Messi")["rows"])
         roster = lambda: {p["id"]: p for p in A("players")["players"]}
         if len(team()["players"]) >= hc.MAX_PLAYERS:  # make room for one
@@ -2267,6 +2423,11 @@ def main():
         assert refused("shop_save", kind="items", itemid=501, **{"def": {**hc.item_to(hc.ITEMS[501]), "icon": "nope"}})
         assert hc.item_def(501)["name"] == "Lucky EP baru"
         A("shop_delete", kind="items", itemid=501); assert hc.item_def(501)["name"] == "Lucky EP"  # back to the original
+        # an instant item (FO3 OFFLINE 2.1.8's) keeps its effect when changed, and has its own category
+        save("items", {**hc.item_to(hc.ITEMS[93000104]), "name": "Upgrade +20% baru"}, itemid=93000104)
+        assert hc.ITEMS[93000104][2:4] == ("ITEM_LOTTERY", {"action": "enhance_boost"}) and hc.item_def(93000104)["name"] == "Upgrade +20% baru"
+        A("shop_delete", kind="items", itemid=93000104)
+        assert {r["itemid"]: r["cats"] for r in A("packs")["items"]}[93000104] == ["cat_instant"]
         assert refused("shop_delete", kind="packs", itemid=newpack)  # still a prize of the box
         A("shop_lists", lists={"new": [newpack, 501], "mp": [box], "chained": [[pkg, 801]]})
         assert hc.SHOP_NEW == (newpack, 501) and hc.MP_SHOP == (box,) and hc.CHAINED == {pkg: (pkg, 801)}
