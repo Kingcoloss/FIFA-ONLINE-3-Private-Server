@@ -88,7 +88,7 @@ issue #44). They come with source and history, so they are a merge, not a port.
 |---|---|---|---|
 | 1 | World Cup mode | not started | |
 | 2 | More cups | not started | |
-| 3 | Staff extras | not started | |
+| 3 | Staff extras | done: the Staff roles tab's capacity button (`GET /staff/status/expand`, which the client called and got `{}`, so the button stayed hidden; `POST /staff/expand`): +5 staff for 100,000 EP (on the Economy tab's player price setting) from 30 up to 100. `/staff/openslot` is not needed: every role frame is open here. The admin staff tools go with the new admin page | |
 | 4 | Consumables | not started | |
 | 5 | Upgrade odds | done: `FO3_ENHANCE_RATES=4=60,9=5` in `fo3.local.env` sets the base odds of the grades it names (the ready patch, applied as is); the Upgrade screen's preview and the roll use them, virtual managers keep the defaults | |
 | 6 | Small endpoints | not started | |

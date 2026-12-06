@@ -1371,6 +1371,19 @@ def main():
         full = st["teams"][slot]["staffs"]; full += [dict(full[0], _id=hc.new_iid()) for _ in range(hc.STAFF_MAX - len(full))]
         hc._save(st)
         assert call("/staff/recruit/2", {"feetype": "ep"})["reason"] == "ITEM_INVENTORY_ERROR_STAFF_FULL_INFO"
+        # Tambah kapasitas (FO3 OFFLINE 2.1.8): +5 staff for its fee up to STAFF_EXPAND_TOP, then the button goes
+        status = lambda: body(hc.ENDPOINTS["/staff/status/expand"]("", b""))
+        fee = hc.staff_ep(hc.STAFF_EXPAND_EP)
+        assert status() == {"result": True, "expandable": True, "nextmaxcount": hc.STAFF_MAX + 5, "nextfee": fee}
+        ep1 = ep(); got = call("/staff/expand", {})
+        assert got["result"] and got["nextmaxcount"] == hc.STAFF_MAX + 10 and ep() == ep1 - fee
+        assert got["resources"][0]["body"]["team"]["maxstaff"] == hc.STAFF_MAX + 5
+        assert call("/staff/recruit/2", {"feetype": "ep"})["result"]  # room again
+        st = hc._state(); hc.my_coach(st)["ep"] = fee - 1; hc._save(st)
+        assert call("/staff/expand", {}) == {"result": False, "reason": "STAFF_EP_NOTENOUGH"}
+        st = hc._state(); hc.my_coach(st)["ep"] = 10 ** 9; st["teams"][slot]["staffmax"] = hc.STAFF_EXPAND_TOP; hc._save(st)
+        assert not status()["expandable"] and not call("/staff/expand", {})["result"]
+        st = hc._state(); st["teams"][slot].pop("staffmax"); hc._save(st)
         # role frames: a staff in its position's frame boosts that group's starters (MEDICAL: all), as
         # the client's squad lists do, and goes into my match side; out of contract it does neither
         st = hc._state(); raw = st["teams"][slot]

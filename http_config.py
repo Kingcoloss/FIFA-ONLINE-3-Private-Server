@@ -5550,6 +5550,8 @@ STAFF_CATALOGUE = {
 }
 STAFF_SLOTS = ("FW", "MF", "DF", "PREMIUM", "GK", "MEDICAL", "FRONT")  # role frames role00..06 (role03: the centre), all open
 STAFF_MAX_GRADE, STAFF_LIFE, STAFF_MAX = 10, 50, 30  # half stars; contract matches (config.max_staff_life); staff a manager keeps
+# "Tambah kapasitas" on the Staff roles tab (FO3 OFFLINE 2.1.8's numbers): +5 staff for 100,000 EP, up to 100
+STAFF_EXPAND_STEP, STAFF_EXPAND_TOP, STAFF_EXPAND_EP = 5, 100, 100_000
 STAFF_GRADEUP = tuple(100 * g for g in range(1, STAFF_MAX_GRADE))  # EXP from grade g to g + 1 (exptable gradeupto)
 # what reaching grade g adds to boosts 1 / 2 / 3 (gradeexpect): boost 1 +1 a grade (1 at 0.5 star,
 # 10 at 5 stars, as the one figure found: a fitness coach's stamina +9 at 4.5 and +10 at 5 stars),
@@ -5649,11 +5651,16 @@ def staff_slots(raw):
     return (list(raw.get("staffslots") or []) + [None] * len(STAFF_SLOTS))[:len(STAFF_SLOTS)]
 
 
+def staff_cap(raw):
+    """How many staff the club may keep: STAFF_MAX, more after Tambah kapasitas (raw staffmax)."""
+    return int(raw.get("staffmax") or STAFF_MAX)
+
+
 def staff_team(raw):
     """The staff fields of my coach.team: staffroles = one entry per role frame of role set 1
     (staffroleidx; nothing in the client switches sets), staffsmc = my matches played (a study is
     done matchcount of them after its mcdate)."""
-    return {"staffs": [staff_out(s) for s in raw.get("staffs") or []], "staffroleidx": 1, "maxstaff": STAFF_MAX,
+    return {"staffs": [staff_out(s) for s in raw.get("staffs") or []], "staffroleidx": 1, "maxstaff": staff_cap(raw),
             "staffroles": [{"roleidx": 1, "slotidx": i + 1, "open": True, "staffid": sid}
                            for i, sid in enumerate(staff_slots(raw))],
             "staffsmc": int(raw.get("staffsmc") or 0)}
@@ -5756,7 +5763,7 @@ def ep_staff_recruit(rid, query, body):
     /coach/me resource comes, and stalls with no way out if a "result: true" brings none."""
     req = json.loads(body or b"{}")
     st = _state(); team, staffs = my_staff(st)
-    if len(staffs) >= STAFF_MAX:
+    if len(staffs) >= staff_cap(team):
         return staff_fail("ITEM_INVENTORY_ERROR_STAFF_FULL_INFO")
     if int(rid) == STAFF_FREE_ID:
         f, k = staff_free_state(team), req.get("eventtype")
@@ -5812,6 +5819,36 @@ def ep_staff_fire(sid, query, body):
     staffs.remove(s)
     _save(st)
     return staff_reply(st)
+
+
+def staff_expand_status(team):
+    """The Staff roles tab's capacity button (initStaffMaxCount): shown and enabled while expandable;
+    its popup offers nextmaxcount for nextfee and checks the EP itself (STAFF_EP_NOTENOUGH)."""
+    cap = staff_cap(team)
+    return {"result": True, "expandable": cap < STAFF_EXPAND_TOP,
+            "nextmaxcount": min(STAFF_EXPAND_TOP, cap + STAFF_EXPAND_STEP), "nextfee": staff_ep(STAFF_EXPAND_EP)}
+
+
+def ep_staff_expand_status(query, body):
+    """GET /staff/status/expand (was {}: the button stayed hidden)."""
+    return _json(staff_expand_status(my_staff(_state())[0]))
+
+
+def ep_staff_expand(query, body):
+    """POST /staff/expand {}: STAFF_EXPAND_STEP more staff for its fee; the tab reads the new
+    maxstaff from the /coach/me resource, then says STAFF_NOTICE_EXPAND_MAXCOUNT."""
+    st = _state(); team, _ = my_staff(st)
+    now = staff_expand_status(team)
+    if not now["expandable"]:
+        return staff_fail("ITEM_USE_ERROR")
+    if my_coach(st).get("ep", START_EP) < now["nextfee"]:
+        return staff_fail("STAFF_EP_NOTENOUGH")
+    add_ep(st, -now["nextfee"])
+    team["staffmax"] = now["nextmaxcount"]
+    _save(st)
+    out = staff_expand_status(team)
+    out.pop("result")
+    return staff_reply(st, **out)
 
 
 def staff_contract_fee(s):
@@ -8825,6 +8862,7 @@ ENDPOINTS.update({
     "/coach/me/level/reward": ep_level_reward, "/static/db/REWARDS/coachlevelup": ep_level_reward_table,
     "/static/db/STAFF": lambda q, b: _json(staff_static()), "/staff/recruit": ep_staff_recruit_list,
     "/staff/recontract/preview": ep_staff_recontract_preview, "/staff/recontract": ep_staff_recontract,
+    "/staff/status/expand": ep_staff_expand_status, "/staff/expand": ep_staff_expand,
     # the Shop's limited stock, polled each minute while it is open (ShopController.onRemainedChange
     # takes an array; {} raised "Kesalahan UI telah terjadi"): nothing is limited here
     "/shop/remained/limited": lambda q, b: _json([]), "/shop/remained/limited/STSHOP": lambda q, b: _json([]),
