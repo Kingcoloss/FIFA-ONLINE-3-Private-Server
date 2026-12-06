@@ -37,6 +37,7 @@ def main():
     results.append(("analyze_capture", step("analyze_capture self-test", ["analyze_capture.py", "--selftest"])))
     results.append(("league", step("league self-test", ["test_league.py"])))
     results.append(("fo4_season", step("fo4_season self-test", [os.path.join("tools", "fo4_season.py"), "selftest"])))
+    results.append(("wc_menu", step("wc_menu self-test", [os.path.join("tools", "wc_menu.py"), "selftest"])))
     results.append(("ports", step("port finder self-test", ["start_all.py", "--ports-selftest"])))
 
     print("\n=== loopback (server + test_client) ===")

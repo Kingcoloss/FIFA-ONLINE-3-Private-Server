@@ -34,6 +34,7 @@ def main():
         hc.ECONOMY_FILE = os.path.join(tmp, "economy.json"); hc.ECONOMY = dict(hc.ECONOMY_DEFAULT)  # not the live one
         hc.MATCH_REWARD_FILE = os.path.join(tmp, "match_rewards.json")  # default match rewards; admin test writes here
         hc.MISSIONS_FILE = os.path.join(tmp, "missions.json")  # default missions; admin test writes here
+        hc.WORLDCUP_FILE = os.path.join(tmp, "worldcup.json"); hc.fo3conf.WORLDCUP = False  # not this PC's switch or env
         hc.ENHANCE_FILE = os.path.join(tmp, "enhance.json"); hc.apply_enhance(copy.deepcopy(hc.ENHANCE_DEFAULT))  # not the live odds
         # the Shop admin and picture parts use files of the FO3 ID client's CDN copy (shop icons,
         # ball 6, a big flag); 3Sea ships none (fo3conf.ASSETS ""), so stand-in files let them test
@@ -893,7 +894,8 @@ def main():
         assert body(hc.route(f"/cup/{cup['_id']}/leave")("", b"{}"))["rewards"] == [{"itemid": 1, "count": 4000}]
         rec = body(hc.ENDPOINTS["/cup/record"]("", b""))["resources"][0]["body"]
         assert (rec["totalchallenges"], rec["totalwins"], rec["totalprize"]) == (3, 2, 164000)
-        # --- World Cup: off unless FO3_WORLDCUP=1; 32 national teams, my team and lineup, third place
+        # --- World Cup: off unless switched on (the admin page, else FO3_WORLDCUP=1); 32 national
+        # teams, my team and lineup, third place
         assert body(hc.ep_cup_list("type=wcpve", b"")) == [] and "worldcup" not in body(hc.ep_account("", b""))["features"]
         assert body(hc.ep_cup_new("", b'{"metaid": 10001, "teamid": 1337}'))["result"] is False
         hc.fo3conf.WORLDCUP = True
@@ -2256,6 +2258,27 @@ def main():
         A("missions_set", enabled=False, lang="id", targets=1, rewards=1)
         assert ach()["achievement"] == [] and "quest" not in body(hc.ep_account("", b""))["features"]["freeroambuttons"]
         A("missions_set", enabled=True, lang="id", targets=1, rewards=1)
+        # the admin page's World Cup tab: its switch wins over FO3_WORLDCUP once saved; the menu
+        # button's state is tools/wc_menu.py status's exit code (0 yes, 1 no, 3 no client)
+        wc_cmd, wc_feat = admin.WC_MENU_CMD, lambda: "worldcup" in body(hc.ep_account("", b""))["features"]
+        try:
+            admin.WC_MENU_CMD = [sys.executable, "-c", "raise SystemExit(1)"]
+            w = A("worldcup")
+            assert (w["on"], w["saved"], w["env"], w["menu"]) == (False, None, False, "no") and not wc_feat()
+            hc.fo3conf.WORLDCUP = True
+            assert A("worldcup")["on"] and wc_feat() and len(body(hc.ep_cup_list("type=wcpve", b""))) == 3
+            assert A("worldcup_set", on=False) == {"on": False} and hc.worldcup_saved() is False
+            assert not wc_feat() and body(hc.ep_cup_list("type=wcpve", b"")) == []
+            assert body(hc.ep_cup_new("", b'{"metaid": 10001, "teamid": 1337}'))["result"] is False
+            hc.fo3conf.WORLDCUP = False
+            assert A("worldcup_set", on=True)["on"] and wc_feat() and len(body(hc.ep_cup_list("type=wcpve", b""))) == 3
+            admin.WC_MENU_CMD = [sys.executable, "-c", "raise SystemExit(0)"]
+            assert A("worldcup")["menu"] == "yes" and A("worldcup")["saved"] is True
+            admin.WC_MENU_CMD = [sys.executable, "-c", "raise SystemExit(3)"]
+            assert A("worldcup")["menu"] == "none"
+            A("worldcup_set", on=False)
+        finally:
+            admin.WC_MENU_CMD, hc.fo3conf.WORLDCUP = wc_cmd, False
         A("ep", set=ep_before)
         # issue #31, pre-match settings: Rank's game setting screen has the steppers (its stadium list is
         # GET /stadium/list, a change is PUT /match/<id>/gamesettings); Liga and Cup only show the values,

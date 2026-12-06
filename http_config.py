@@ -460,7 +460,7 @@ def ep_account(query, body):
     # featuresAt("/friendlymatch"); none = an empty screen): against AI, see room_kind
     acc["features"]["friendlymatch"] = {"quickmatch": {}, "randommatch": {}, "custommatch": {}}
     acc["features"].setdefault("esports", {})["regionalleague"] = {}  # King of the Hill (issue #36)
-    if fo3conf.WORLDCUP:  # Single > World Cup (FO3_WORLDCUP=1): the mode's feature and its menu button
+    if worldcup_on():  # Single > World Cup: the mode's feature and its menu button (tools/wc_menu.py)
         acc["features"]["worldcup"] = {}
         acc["features"].setdefault("mainmenu", {}).setdefault("singlemode", {})["worldcup"] = {}
     return _json(acc)
@@ -2985,7 +2985,7 @@ CUPS = [cup_meta(1, "European Champions Cup", "66", 4, 16, 4, 60000),  # 3 group
 
 def ep_cup_list(query, body):
     # type=wcpve: the World Cup's own list (WCProxy), when it is on (FO3_WORLDCUP)
-    return _json((WORLDCUP_CUPS if fo3conf.WORLDCUP else []) if "type=wcpve" in query else CUPS)
+    return _json((WORLDCUP_CUPS if worldcup_on() else []) if "type=wcpve" in query else CUPS)
 
 
 def cup_meta_of(cup):
@@ -3187,7 +3187,7 @@ def ep_cup_new(query, body):
     """POST /cup/new {metaid, difficulty, teamid, lineup}: a cup with my club, or a World Cup
     with the national team teamid (wc_new_cup)."""
     req = json.loads(body or b"{}")
-    meta = next((m for m in CUPS + (WORLDCUP_CUPS if fo3conf.WORLDCUP else []) if m["metaid"] == int(req.get("metaid") or 0)), None)
+    meta = next((m for m in CUPS + (WORLDCUP_CUPS if worldcup_on() else []) if m["metaid"] == int(req.get("metaid") or 0)), None)
     if meta is None:
         return _json({"result": False, "reason": "invalid metaid"})
     st = _state()
@@ -3308,11 +3308,12 @@ def ep_cup_record(query, body):
 
 
 # --------------------------------------------------------------------------- #
-# Single > World Cup (FO3_WORLDCUP=1 in fo3.local.env; off by default, as in FO3 OFFLINE). The
-# client has the whole mode (WCFrontScreen .. WCRewardScreen; WCProxy / WCController extend the
+# Single > World Cup (the admin page's World Cup tab, else FO3_WORLDCUP=1 in fo3.local.env; off by
+# default, as in FO3 OFFLINE). The client has the whole mode (WCFrontScreen .. WCRewardScreen; WCProxy / WCController extend the
 # cup classes), so a World Cup is a cup above: type "wcpve", 32 national teams in 8 groups, a
 # knock-out from the last 16 with a third-place match, and my national team picked on the
 # creation screen. The teams are our fifadb's national teams; FO3 OFFLINE's wc2014.json is not used.
+# This client build's menu has no World Cup button: tools/wc_menu.py install adds it (by hand, once).
 #   GET /worldcup {pve, pvp, live}: my record and the World Cup I play (ep_worldcup)
 #   GET /static/db/WORLDCUPTEAMS, /static/db/SORTWORLDCUPTEAM: the 32 teams (rank, stars,
 #       confederation) and the creation screen's continent and team wheels
@@ -3321,6 +3322,31 @@ def ep_cup_record(query, body):
 #       /worldcup/reputation/rewards (none here), POST /worldcup/reputation/reward
 # World Cup PvP and Live are not offered (pvp idle, no live matches).
 # --------------------------------------------------------------------------- #
+WORLDCUP_FILE = os.path.join(HERE, "gamedata", "worldcup.json")  # the admin page's switch {"on": bool}
+
+
+def worldcup_saved():
+    """The admin page's World Cup switch, None when it was never saved."""
+    try:
+        with open(WORLDCUP_FILE, encoding="utf-8") as f:
+            on = json.load(f).get("on")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return on if isinstance(on, bool) else None
+
+
+def worldcup_on():
+    """Single > World Cup on: the admin page's switch when saved, else FO3_WORLDCUP."""
+    on = worldcup_saved()
+    return fo3conf.WORLDCUP if on is None else on
+
+
+def set_worldcup(on):
+    os.makedirs(os.path.dirname(WORLDCUP_FILE), exist_ok=True)
+    with open(WORLDCUP_FILE, "w", encoding="utf-8") as f:
+        json.dump({"on": bool(on)}, f)
+
+
 WC_EU, WC_AF, WC_SA, WC_AS, WC_NA = 2, 3, 4, 5, 7  # confederation ids (WCFrontScreen continent map frames 2..7)
 # fifadb's national teams with a full squad, by confederation (Australia plays in Asia)
 NATIONAL_TEAMS = {
