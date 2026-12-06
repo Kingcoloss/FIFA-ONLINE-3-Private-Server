@@ -1,0 +1,29 @@
+{
+  "source_sha256": "a52cadd0909aa0a9ff3434d187857c0c53b21e209d7df0a5a9802e4191ba84b2",
+  "stream_file_offset": "0x3917ef",
+  "stream_va": "0xb8b1ef",
+  "compressed_bytes_consumed": 2456944,
+  "decoded_size": 4096000,
+  "output_base": "0x7a3000",
+  "next_entry": "0x7e8e36",
+  "next_entry_in_output": true,
+  "sha256": "03cb966fbbedbff1fd5f40e459bea58f62a8a10e956b21a85faf8570ca5c643e",
+  "markers": {
+    "current.rev:ascii": [],
+    "current.rev:utf-16le": [],
+    ".rev:ascii": [],
+    ".rev:utf-16le": [],
+    "wininet:ascii": [],
+    "wininet:utf-16le": [],
+    "winhttp:ascii": [],
+    "winhttp:utf-16le": [],
+    "GetProcAddress:ascii": [],
+    "GetProcAddress:utf-16le": [],
+    "LoadLibrary:ascii": [],
+    "LoadLibrary:utf-16le": [],
+    "http://:ascii": [],
+    "http://:utf-16le": [],
+    "https://:ascii": [],
+    "https://:utf-16le": []
+  }
+}

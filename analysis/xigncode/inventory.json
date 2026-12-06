@@ -1,0 +1,340 @@
+[
+  {
+    "file": "x3.xem",
+    "size": 3605360,
+    "sha256": "bab3bc6cdee8be51f53993aa2722d04c5e9121d49a4afae2e79d7774564bfed0",
+    "markers": {
+      "current.rev:ascii": [],
+      "current.rev:utf-16le": [],
+      ".rev:ascii": [],
+      ".rev:utf-16le": [],
+      "patchreal:ascii": [],
+      "patchreal:utf-16le": [],
+      "goplay:ascii": [],
+      "goplay:utf-16le": [],
+      "xigncode:ascii": [
+        "0x1b6ef4",
+        "0x1baa0c",
+        "0x1bc690",
+        "0x1bdbfc",
+        "0x20504d",
+        "0x254080",
+        "0x25408f"
+      ],
+      "xigncode:utf-16le": [
+        "0x2a3fe0",
+        "0x2a4078",
+        "0x2a41e0"
+      ]
+    },
+    "format": "PE32",
+    "machine": "0x14c",
+    "image_base": "0x10000000",
+    "entry_rva": "0xe17bb",
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 1754622,
+        "raw_offset": 1024,
+        "raw_size": 1754624,
+        "entropy": 6.7341
+      },
+      {
+        "name": ".rdata",
+        "rva": 1761280,
+        "virtual_size": 787912,
+        "raw_offset": 1755648,
+        "raw_size": 787968,
+        "entropy": 6.115
+      },
+      {
+        "name": ".data",
+        "rva": 2551808,
+        "virtual_size": 243288,
+        "raw_offset": 2543616,
+        "raw_size": 224768,
+        "entropy": 7.2278
+      },
+      {
+        "name": ".rsrc",
+        "rva": 2797568,
+        "virtual_size": 110752,
+        "raw_offset": 2768384,
+        "raw_size": 111104,
+        "entropy": 7.9869
+      },
+      {
+        "name": ".reloc",
+        "rva": 2912256,
+        "virtual_size": 104064,
+        "raw_offset": 2879488,
+        "raw_size": 104448,
+        "entropy": 6.5967
+      },
+      {
+        "name": ".vlizer",
+        "rva": 3018752,
+        "virtual_size": 2473984,
+        "raw_offset": 2983936,
+        "raw_size": 610881,
+        "entropy": 7.9996
+      }
+    ],
+    "exports": [
+      {
+        "ordinal": 1,
+        "name": null,
+        "rva": "0x1540",
+        "va": "0x10001540",
+        "forwarder": null
+      },
+      {
+        "ordinal": 2,
+        "name": null,
+        "rva": "0x1060",
+        "va": "0x10001060",
+        "forwarder": null
+      },
+      {
+        "ordinal": 3,
+        "name": null,
+        "rva": "0x1070",
+        "va": "0x10001070",
+        "forwarder": null
+      },
+      {
+        "ordinal": 4,
+        "name": null,
+        "rva": "0x1600",
+        "va": "0x10001600",
+        "forwarder": null
+      },
+      {
+        "ordinal": 99,
+        "name": null,
+        "rva": "0x2a9058",
+        "va": "0x102a9058",
+        "forwarder": null
+      }
+    ],
+    "certificate_table": {
+      "file_offset": "0x36da48",
+      "size": 10536
+    }
+  },
+  {
+    "file": "xcorona.xem",
+    "size": 7056896,
+    "sha256": "4aa8e4c0ecd44e075ec6db02425a936059e78436b1feace6c8534f23fd11cb48",
+    "markers": {
+      "current.rev:ascii": [],
+      "current.rev:utf-16le": [],
+      ".rev:ascii": [],
+      ".rev:utf-16le": [],
+      "patchreal:ascii": [],
+      "patchreal:utf-16le": [],
+      "goplay:ascii": [],
+      "goplay:utf-16le": [],
+      "xigncode:ascii": [
+        "0x2b778",
+        "0x2b787"
+      ],
+      "xigncode:utf-16le": [
+        "0x3bf664",
+        "0x3bf6fc",
+        "0x3bf884",
+        "0x61d088",
+        "0x61d120",
+        "0x61d298"
+      ]
+    },
+    "format": "PE32",
+    "machine": "0x14c",
+    "image_base": "0x10000000",
+    "entry_rva": "0x7aa5",
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 151014,
+        "raw_offset": 1024,
+        "raw_size": 151040,
+        "entropy": 6.6272
+      },
+      {
+        "name": ".rdata",
+        "rva": 155648,
+        "virtual_size": 34010,
+        "raw_offset": 152064,
+        "raw_size": 34304,
+        "entropy": 5.1393
+      },
+      {
+        "name": ".data",
+        "rva": 192512,
+        "virtual_size": 5576,
+        "raw_offset": 186368,
+        "raw_size": 3072,
+        "entropy": 3.1269
+      },
+      {
+        "name": ".rsrc",
+        "rva": 200704,
+        "virtual_size": 6222012,
+        "raw_offset": 189440,
+        "raw_size": 6222336,
+        "entropy": 7.9911
+      },
+      {
+        "name": ".reloc",
+        "rva": 6426624,
+        "virtual_size": 6352,
+        "raw_offset": 6411776,
+        "raw_size": 6656,
+        "entropy": 6.4624
+      },
+      {
+        "name": ".vlizer",
+        "rva": 6434816,
+        "virtual_size": 2695168,
+        "raw_offset": 6418432,
+        "raw_size": 627923,
+        "entropy": 7.9996
+      }
+    ],
+    "exports": [
+      {
+        "ordinal": 1,
+        "name": null,
+        "rva": "0x33d0",
+        "va": "0x100033d0",
+        "forwarder": null
+      }
+    ],
+    "certificate_table": {
+      "file_offset": "0x6b84d8",
+      "size": 10536
+    }
+  },
+  {
+    "file": "xcorona_x64.xem",
+    "size": 7481576,
+    "sha256": "4c5cf9b85fb0b4b9518df837f4d12243881b294353b874bc13a4449dc65ee507",
+    "markers": {
+      "current.rev:ascii": [],
+      "current.rev:utf-16le": [],
+      ".rev:ascii": [],
+      ".rev:utf-16le": [],
+      "patchreal:ascii": [],
+      "patchreal:utf-16le": [],
+      "goplay:ascii": [],
+      "goplay:utf-16le": [],
+      "xigncode:ascii": [
+        "0x32064",
+        "0x32073"
+      ],
+      "xigncode:utf-16le": [
+        "0x3c9c64",
+        "0x3c9cfc",
+        "0x3c9e84",
+        "0x627688",
+        "0x627720",
+        "0x627898"
+      ]
+    },
+    "format": "PE32+",
+    "machine": "0x8664",
+    "image_base": "0x180000000",
+    "entry_rva": "0x7fe4",
+    "sections": [
+      {
+        "name": ".text",
+        "rva": 4096,
+        "virtual_size": 164464,
+        "raw_offset": 1024,
+        "raw_size": 164864,
+        "entropy": 6.4722
+      },
+      {
+        "name": ".rdata",
+        "rva": 172032,
+        "virtual_size": 53202,
+        "raw_offset": 165888,
+        "raw_size": 53248,
+        "entropy": 4.9863
+      },
+      {
+        "name": ".data",
+        "rva": 225280,
+        "virtual_size": 8192,
+        "raw_offset": 219136,
+        "raw_size": 4096,
+        "entropy": 2.6066
+      },
+      {
+        "name": ".pdata",
+        "rva": 233472,
+        "virtual_size": 8448,
+        "raw_offset": 223232,
+        "raw_size": 8704,
+        "entropy": 5.3265
+      },
+      {
+        "name": ".rsrc",
+        "rva": 245760,
+        "virtual_size": 6222012,
+        "raw_offset": 231936,
+        "raw_size": 6222336,
+        "entropy": 7.9911
+      },
+      {
+        "name": ".reloc",
+        "rva": 6471680,
+        "virtual_size": 1708,
+        "raw_offset": 6454272,
+        "raw_size": 2048,
+        "entropy": 5.0201
+      },
+      {
+        "name": ".vlizer",
+        "rva": 6475776,
+        "virtual_size": 4308992,
+        "raw_offset": 6456320,
+        "raw_size": 1014715,
+        "entropy": 7.9998
+      }
+    ],
+    "exports": [
+      {
+        "ordinal": 1,
+        "name": null,
+        "rva": "0x37c0",
+        "va": "0x1800037c0",
+        "forwarder": null
+      }
+    ],
+    "certificate_table": {
+      "file_offset": "0x71ffc0",
+      "size": 10536
+    }
+  },
+  {
+    "file": "xnina.xem",
+    "size": 1417216,
+    "sha256": "00e7ef9b39996596022b1e365f14aa18a3c5a4e4819fad062eecb1c7dbf7fa09",
+    "markers": {
+      "current.rev:ascii": [],
+      "current.rev:utf-16le": [],
+      ".rev:ascii": [],
+      ".rev:utf-16le": [],
+      "patchreal:ascii": [],
+      "patchreal:utf-16le": [],
+      "goplay:ascii": [],
+      "goplay:utf-16le": [],
+      "xigncode:ascii": [],
+      "xigncode:utf-16le": []
+    },
+    "format": "not a DOS/PE image"
+  }
+]

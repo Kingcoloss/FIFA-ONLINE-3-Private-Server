@@ -1,0 +1,82 @@
+2026-11-25 16:38:41 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/ghidra_12.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-25 16:38:41 INFO  (LoggingInitialization) Using log file: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\ghidra.log  
+2026-11-25 16:38:41 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-25 16:38:42 INFO  (Preferences) Loading user preferences: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\runtime\settings\kanganapong.s-ghidra\ghidra_12.2_PUBLIC\preferences  
+2026-11-25 16:38:42 INFO  (ClassSearcher) Searching for classes...  
+2026-11-25 16:38:43 INFO  (ClassSearcher) Class search complete (1037 ms)  
+2026-11-25 16:38:43 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-25 16:38:43 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-25 16:38:43 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-11-25 16:38:43 INFO  (DefaultTrustManagerFactory) Loaded 48 trusted CA certificates from the OS trust store.  
+2026-11-25 16:38:43 INFO  (DefaultTrustManagerFactory) Loaded 106 trusted CA certificates from the Java default trust store.  
+2026-11-25 16:38:44 INFO  (AnalyzeHeadless) Headless startup complete (3729 ms)  
+2026-11-25 16:38:44 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-11-25 16:38:44 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\Swift\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\ghidra_12.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts  
+2026-11-25 16:38:44 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-11-25 16:38:44 INFO  (HeadlessAnalyzer) Opening existing project: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\runtime\projects\Xigncode_20261124  
+2026-11-25 16:38:44 INFO  (HeadlessProject) Opening project: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\runtime\projects\Xigncode_20261124  
+2026-11-25 16:38:51 DEBUG (SleighLanguage) Took 361ms (0ms inside lock) to initialize language C:\ghidra_12.2_PUBLIC\Ghidra\Processors\x86\data\languages\x86.slaspec -> C:\ghidra_12.2_PUBLIC\Ghidra\Processors\x86\data\languages\x86.sla  
+2026-11-25 16:38:52 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /BINS_155_1033.bin  
+2026-11-25 16:38:53 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:38:56 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:38:56 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\BINS_155_1033.bin.revision-search.txt  
+2026-11-25 16:38:56 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /BINS_155_1033.bin  
+2026-11-25 16:38:56 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /host-themida-stage1.bin  
+2026-11-25 16:38:56 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:38:59 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:00 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\host-themida-stage1.bin.revision-search.txt  
+2026-11-25 16:39:00 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /host-themida-stage1.bin  
+2026-11-25 16:39:00 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /xcorona.xem  
+2026-11-25 16:39:00 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:02 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:05 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\xcorona.xem.revision-search.txt  
+2026-11-25 16:39:05 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /xcorona.xem  
+2026-11-25 16:39:05 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /host-full-stage1-view.bin  
+2026-11-25 16:39:06 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:08 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:09 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\host-full-stage1-view.bin.revision-search.txt  
+2026-11-25 16:39:09 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /host-full-stage1-view.bin  
+2026-11-25 16:39:09 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /x3.xem  
+2026-11-25 16:39:09 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:11 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:23 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\x3.xem.revision-search.txt  
+2026-11-25 16:39:23 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /x3.xem  
+2026-11-25 16:39:23 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /xst.xem.analysis.pe  
+2026-11-25 16:39:23 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:25 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:31 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\xst.xem.analysis.pe.revision-search.txt  
+2026-11-25 16:39:33 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /xst.xem.analysis.pe  
+2026-11-25 16:39:34 DEBUG (SleighLanguage) Took 585ms (0ms inside lock) to initialize language C:\ghidra_12.2_PUBLIC\Ghidra\Processors\x86\data\languages\x86-64.slaspec -> C:\ghidra_12.2_PUBLIC\Ghidra\Processors\x86\data\languages\x86-64.sla  
+2026-11-25 16:39:34 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /xcorona_x64.xem  
+2026-11-25 16:39:34 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:35 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:36 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\xcorona_x64.xem.revision-search.txt  
+2026-11-25 16:39:36 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /xcorona_x64.xem  
+2026-11-25 16:39:36 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /xup.xem.analysis.pe  
+2026-11-25 16:39:36 INFO  (HeadlessAnalyzer) REPORT: Execute script: FindRevisionStrings.java 'C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings' 'VMware' 'VMWare' 'VMwareVMware' 'VirtualBox' 'VBox' 'Parallels' 'Microsoft Hv' 'QEMU' 'KVMKVMKVM' 'VMXh' 'E0191003' 'e0191003' 'xhunter' 'xhunter1.sys' 'x3b:: iex' 'IsWow64Process'   
+2026-11-25 16:39:37 INFO  (HeadlessAnalyzer) SCRIPT: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\FindRevisionStrings.java  
+2026-11-25 16:39:38 INFO  (GhidraScript) FindRevisionStrings.java> Revision evidence written: C:\MyProjects\FIFA-ONLINE-3-Private-Server\analysis\xigncode\vm-analysis\encoded-strings\xup.xem.analysis.pe.revision-search.txt  
+2026-11-25 16:39:38 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /xup.xem.analysis.pe  

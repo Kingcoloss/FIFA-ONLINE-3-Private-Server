@@ -1,0 +1,42 @@
+[
+  {
+    "name": "xdna.xem",
+    "size": 5513,
+    "sectors": 2,
+    "allocation_sector": 2,
+    "stored_md5": "8522d031031d57dcff8bb2d45f8317e8",
+    "md5_verified": true,
+    "sha256": "4f2affcd99c2d0fb8cd6c96bc5b43a46cef8d29ed154d8bc3ac32b8a379bb8fb",
+    "magic_hex": "46494641"
+  },
+  {
+    "name": "splash.xem",
+    "size": 106419,
+    "sectors": 26,
+    "allocation_sector": 5,
+    "stored_md5": "1aabd2b91b55342d7696c1115683bbfd",
+    "md5_verified": true,
+    "sha256": "88f256b12a28e60290205ad264b8e429302546863a6ac66e526b9580913325c0",
+    "magic_hex": "424deab8"
+  },
+  {
+    "name": "xup.xem",
+    "size": 84640,
+    "sectors": 21,
+    "allocation_sector": 32,
+    "stored_md5": "6cc8cba66c01bcc503b9b55bd8d4bbbc",
+    "md5_verified": true,
+    "sha256": "a76bcd373e43a9dd1637c3c29906dbb060e2a260d6bd60bbe66c10bb64a4e050",
+    "magic_hex": "4c6f6d78"
+  },
+  {
+    "name": "xst.xem",
+    "size": 1191304,
+    "sectors": 291,
+    "allocation_sector": 54,
+    "stored_md5": "e32ec95cc5fd0ad2c28f3d87e2656649",
+    "md5_verified": true,
+    "sha256": "06d4561c12f2a7bd811edaf85b0c7e3f35c1edde47b59db51e1d4b7654c20f8d",
+    "magic_hex": "4c6f6d78"
+  }
+]

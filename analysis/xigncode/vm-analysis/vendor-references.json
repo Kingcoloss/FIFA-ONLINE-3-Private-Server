@@ -1,0 +1,80 @@
+[
+  {
+    "file": "x3.xem",
+    "string": "VMWare, Inc.",
+    "string_va": "0x1021d394",
+    "pointer_references": [
+      {
+        "file_offset": "0x2925f4",
+        "va": "0x102945f4",
+        "preceding_8_bytes": "4cd321100f0e0000",
+        "following_8_bytes": "100e0000b4d32110"
+      }
+    ]
+  },
+  {
+    "file": "x3.xem",
+    "string": "Parallels, Inc.",
+    "string_va": "0x1023a1b8",
+    "pointer_references": [
+      {
+        "file_offset": "0x29b6e4",
+        "va": "0x1029d6e4",
+        "preceding_8_bytes": "a4a123103a200000",
+        "following_8_bytes": "3b20000098a22310"
+      }
+    ]
+  },
+  {
+    "file": "x3.xem",
+    "string": "LG Innotek Co., Ltd.",
+    "string_va": "0x10236024",
+    "pointer_references": [
+      {
+        "file_offset": "0x29a0b4",
+        "va": "0x1029c0b4",
+        "preceding_8_bytes": "00602310741d0000",
+        "following_8_bytes": "751d00003c602310"
+      }
+    ]
+  },
+  {
+    "file": "xst.xem.analysis.pe",
+    "string": "VMWare, Inc.",
+    "string_va": "0x1023a088",
+    "pointer_references": [
+      {
+        "file_offset": "0x280e3c",
+        "va": "0x1028203c",
+        "preceding_8_bytes": "40a023100f0e0000",
+        "following_8_bytes": "100e0000a8a02310"
+      }
+    ]
+  },
+  {
+    "file": "xst.xem.analysis.pe",
+    "string": "Parallels, Inc.",
+    "string_va": "0x10215c54",
+    "pointer_references": [
+      {
+        "file_offset": "0x289f2c",
+        "va": "0x1028b12c",
+        "preceding_8_bytes": "405c21103a200000",
+        "following_8_bytes": "3b200000645c2110"
+      }
+    ]
+  },
+  {
+    "file": "xst.xem.analysis.pe",
+    "string": "LG Innotek Co., Ltd.",
+    "string_va": "0x102119d4",
+    "pointer_references": [
+      {
+        "file_offset": "0x2888fc",
+        "va": "0x10289afc",
+        "preceding_8_bytes": "b0192110741d0000",
+        "following_8_bytes": "751d0000ec192110"
+      }
+    ]
+  }
+]

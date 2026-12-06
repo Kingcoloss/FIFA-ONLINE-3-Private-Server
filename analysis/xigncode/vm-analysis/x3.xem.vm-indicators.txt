@@ -1,0 +1,317 @@
+Program x3.xem sha256=bab3bc6cdee8be51f53993aa2722d04c5e9121d49a4afae2e79d7774564bfed0
+Instructions are from the static listing; presence alone does not prove a VM rejection path.
+CPU 100e17c3 OUT 0xe6,EAX function=entry
+  100e17a3 PUSH dword ptr [EBP + 0x10]
+  100e17a6 MOV ECX,ESI
+  100e17a8 PUSH dword ptr [EBP + 0xc]
+  100e17ab PUSH dword ptr [EBP + 0x8]
+  100e17ae CALL dword ptr [0x101ae5d8]
+  100e17b4 CALL ESI
+  100e17b6 POP ESI
+  100e17b7 POP EBP
+  100e17b8 RET 0xc
+  100e17bb CALL 0x102e102c
+  100e17c0 ADC dword ptr [EAX],EBP
+  100e17c2 XLAT EBX
+  100e17c3 OUT 0xe6,EAX
+  100e17c5 JP 0x100e17c2
+  100e17c7 SBB byte ptr [EDI],BH
+  100e17c9 CMP dword ptr [ESI + 0x656629b4],0x36
+  100e17d0 SALC
+  100e17d1 IMUL EDX,ECX,-0x341813ed
+  100e17d7 POP ES
+  100e17d8 MOV CH,0x0
+  100e17de PUSH EBP
+  100e17df MOV EBP,ESP
+  100e17e1 PUSH 0x0
+  100e17e3 CALL dword ptr [0x101ae3ac]
+  100e17e9 PUSH dword ptr [EBP + 0x8]
+  100e17ec CALL dword ptr [0x101ae3b0]
+  100e17f2 PUSH 0xc0000409
+  100e17f7 CALL dword ptr [0x101ae3a8]
+  100e17fd PUSH EAX
+  100e17fe CALL dword ptr [0x101ae3a4]
+  100e1804 POP EBP
+  100e1805 RET
+  100e1806 PUSH EBP
+  100e1807 MOV EBP,ESP
+CPU 100e208c CPUID function=___isa_available_init
+  100e2064 CALL 0x101748f5
+  100e2069 TEST EAX,EAX
+  100e206b JZ 0x100e21dd
+  100e2071 AND dword ptr [EBP + -0x10],0x0
+  100e2075 XOR EAX,EAX
+  100e2077 OR dword ptr [0x1026f010],0x2
+  100e207e XOR ECX,ECX
+  100e2080 PUSH ESI
+  100e2081 PUSH EDI
+  100e2082 MOV dword ptr [0x102a5fe0],EBX
+  100e2088 LEA EDI,[EBP + -0x24]
+  100e208b PUSH EBX
+  100e208c CPUID
+  100e208e MOV ESI,EBX
+  100e2090 POP EBX
+  100e2091 MOV dword ptr [EDI],EAX
+  100e2093 MOV dword ptr [EDI + 0x4],ESI
+  100e2096 MOV dword ptr [EDI + 0x8],ECX
+  100e2099 XOR ECX,ECX
+  100e209b MOV dword ptr [EDI + 0xc],EDX
+  100e209e MOV EAX,dword ptr [EBP + -0x24]
+  100e20a1 MOV EDI,dword ptr [EBP + -0x20]
+  100e20a4 MOV dword ptr [EBP + -0xc],EAX
+  100e20a7 XOR EDI,0x756e6547
+  100e20ad MOV EAX,dword ptr [EBP + -0x18]
+  100e20b0 XOR EAX,0x49656e69
+  100e20b5 MOV dword ptr [EBP + -0x8],EAX
+  100e20b8 MOV EAX,dword ptr [EBP + -0x1c]
+  100e20bb XOR EAX,0x6c65746e
+  100e20c0 MOV dword ptr [EBP + -0x4],EAX
+  100e20c3 XOR EAX,EAX
+  100e20c5 INC EAX
+  100e20c6 PUSH EBX
+  100e20c7 CPUID
+CPU 100e20c7 CPUID function=___isa_available_init
+  100e20a1 MOV EDI,dword ptr [EBP + -0x20]
+  100e20a4 MOV dword ptr [EBP + -0xc],EAX
+  100e20a7 XOR EDI,0x756e6547
+  100e20ad MOV EAX,dword ptr [EBP + -0x18]
+  100e20b0 XOR EAX,0x49656e69
+  100e20b5 MOV dword ptr [EBP + -0x8],EAX
+  100e20b8 MOV EAX,dword ptr [EBP + -0x1c]
+  100e20bb XOR EAX,0x6c65746e
+  100e20c0 MOV dword ptr [EBP + -0x4],EAX
+  100e20c3 XOR EAX,EAX
+  100e20c5 INC EAX
+  100e20c6 PUSH EBX
+  100e20c7 CPUID
+  100e20c9 MOV ESI,EBX
+  100e20cb POP EBX
+  100e20cc LEA EBX,[EBP + -0x24]
+  100e20cf MOV dword ptr [EBX],EAX
+  100e20d1 MOV EAX,dword ptr [EBP + -0x4]
+  100e20d4 OR EAX,dword ptr [EBP + -0x8]
+  100e20d7 OR EAX,EDI
+  100e20d9 MOV dword ptr [EBX + 0x4],ESI
+  100e20dc MOV dword ptr [EBX + 0x8],ECX
+  100e20df MOV dword ptr [EBX + 0xc],EDX
+  100e20e2 JNZ 0x100e2127
+  100e20e4 MOV EAX,dword ptr [EBP + -0x24]
+  100e20e7 AND EAX,0xfff3ff0
+  100e20ec CMP EAX,0x106c0
+  100e20f1 JZ 0x100e2116
+  100e20f3 CMP EAX,0x20660
+  100e20f8 JZ 0x100e2116
+  100e20fa CMP EAX,0x20670
+  100e20ff JZ 0x100e2116
+  100e2101 CMP EAX,0x30650
+  100e2106 JZ 0x100e2116
+CPU 100e213f CPUID function=___isa_available_init
+  100e211c OR EDI,0x1
+  100e211f MOV dword ptr [0x102a5fe4],EDI
+  100e2125 JMP 0x100e212d
+  100e2127 MOV EDI,dword ptr [0x102a5fe4]
+  100e212d CMP dword ptr [EBP + -0xc],0x7
+  100e2131 MOV EAX,dword ptr [EBP + -0x1c]
+  100e2134 MOV dword ptr [EBP + -0x4],EAX
+  100e2137 JL 0x100e216b
+  100e2139 PUSH 0x7
+  100e213b POP EAX
+  100e213c XOR ECX,ECX
+  100e213e PUSH EBX
+  100e213f CPUID
+  100e2141 MOV ESI,EBX
+  100e2143 POP EBX
+  100e2144 LEA EBX,[EBP + -0x24]
+  100e2147 MOV dword ptr [EBX],EAX
+  100e2149 MOV EAX,dword ptr [EBP + -0x4]
+  100e214c MOV dword ptr [EBX + 0x4],ESI
+  100e214f MOV dword ptr [EBX + 0x8],ECX
+  100e2152 MOV dword ptr [EBX + 0xc],EDX
+  100e2155 MOV EBX,dword ptr [EBP + -0x20]
+  100e2158 TEST EBX,0x200
+  100e215e JZ 0x100e216e
+  100e2160 OR EDI,0x2
+  100e2163 MOV dword ptr [0x102a5fe4],EDI
+  100e2169 JMP 0x100e216e
+  100e216b MOV EBX,dword ptr [EBP + -0x10]
+  100e216e POP EDI
+  100e216f POP ESI
+  100e2170 TEST EAX,0x100000
+  100e2175 JZ 0x100e21dd
+  100e2177 OR dword ptr [0x1026f010],0x4
+  100e217e MOV dword ptr [0x102a5fe0],0x2
+CPU 10119c34 RDTSC function=FUN_10119c30
+  10119c25 POP EBX
+  10119c26 POP EBP
+  10119c27 RET
+  10119c28 MOV EAX,EDI
+  10119c2a POP EDI
+  10119c2b POP ESI
+  10119c2c POP EBX
+  10119c2d POP EBP
+  10119c2e RET
+  10119c30 PUSH EBP
+  10119c31 MOV EBP,ESP
+  10119c33 PUSH ECX
+  10119c34 RDTSC
+  10119c36 MOV dword ptr [EBP + -0x4],EAX
+  10119c39 MOV EAX,dword ptr [EBP + -0x4]
+  10119c3c MOV ESP,EBP
+  10119c3e POP EBP
+  10119c3f RET
+  10119c40 PUSH EBP
+  10119c41 MOV EBP,ESP
+  10119c43 PUSH dword ptr [EBP + 0x14]
+  10119c46 PUSH 0x0
+  10119c48 PUSH dword ptr [EBP + 0x10]
+  10119c4b PUSH dword ptr [EBP + 0xc]
+  10119c4e PUSH dword ptr [EBP + 0x8]
+  10119c51 CALL 0x10007a29
+  10119c56 MOV ECX,dword ptr [EAX]
+  10119c58 PUSH dword ptr [EAX + 0x4]
+  10119c5b OR ECX,0x2
+  10119c5e PUSH ECX
+  10119c5f CALL 0x100e9945
+  10119c64 OR ECX,0xffffffff
+  10119c67 ADD ESP,0x1c
+  10119c6a TEST EAX,EAX
+CPU 10325434 IN AL,0x31 function=?
+  10325417 XCHG EAX,EBX
+  10325418 CMP byte ptr [EDX + EBP*0x4],AL
+  1032541b TEST dword ptr [EDI + EAX*0x4 + 0x683f6f73],EDX
+  10325422 MOV DH,CL
+  10325424 POP EDX
+  10325425 CLI
+  10325426 WAIT
+  10325427 POP EDX
+  10325428 XOR EDI,EBP
+  1032542a SBB byte ptr [EDI + 0x26],BL
+  1032542d MOV AL,[0x6cb7b461]
+  10325432 POPFD
+  10325434 IN AL,0x31
+  10325436 ADC byte ptr [EDX],0xdb
+  10325439 OUT 0x3d,EAX
+  1032543c PUSHFD
+  1032543d MOVSD ES:EDI,ESI
+  1032543e XOR EAX,0x8896af94
+  10325443 ADD EAX,0x8176e767
+  10325448 IRETD
+  10325476 JA 0x10325405
+  10325478 XOR EAX,0xdce8ede6
+  1032547d FMUL ST4
+  1032547f ADD dword ptr [ESI],ESP
+  10325481 OUTSB DX,ESI
+  10325482 MOV EDX,0x442b5c5
+  10325487 INTO
+  10325488 PUSH DS
+  10325489 DAA
+  1032548a XOR dword ptr [EBX],EAX
+  1032548c PUSHFD
+  1032548d XCHG dword ptr [ESI + 0x4b3991b2],EDX
+  10325493 TEST dword ptr [EDX],0x89a51fdf
+  10325499 STOSB ES:EDI
+CPU 10325439 OUT 0x3d,EAX function=?
+  1032541b TEST dword ptr [EDI + EAX*0x4 + 0x683f6f73],EDX
+  10325422 MOV DH,CL
+  10325424 POP EDX
+  10325425 CLI
+  10325426 WAIT
+  10325427 POP EDX
+  10325428 XOR EDI,EBP
+  1032542a SBB byte ptr [EDI + 0x26],BL
+  1032542d MOV AL,[0x6cb7b461]
+  10325432 POPFD
+  10325434 IN AL,0x31
+  10325436 ADC byte ptr [EDX],0xdb
+  10325439 OUT 0x3d,EAX
+  1032543c PUSHFD
+  1032543d MOVSD ES:EDI,ESI
+  1032543e XOR EAX,0x8896af94
+  10325443 ADD EAX,0x8176e767
+  10325448 IRETD
+  10325476 JA 0x10325405
+  10325478 XOR EAX,0xdce8ede6
+  1032547d FMUL ST4
+  1032547f ADD dword ptr [ESI],ESP
+  10325481 OUTSB DX,ESI
+  10325482 MOV EDX,0x442b5c5
+  10325487 INTO
+  10325488 PUSH DS
+  10325489 DAA
+  1032548a XOR dword ptr [EBX],EAX
+  1032548c PUSHFD
+  1032548d XCHG dword ptr [ESI + 0x4b3991b2],EDX
+  10325493 TEST dword ptr [EDX],0x89a51fdf
+  10325499 STOSB ES:EDI
+  1032549a INT3
+COUNTS {CPUID=3, IN=1, OUT=2, RDTSC=1}
+
+FUNCTION 100e204b ___isa_available_init
+CALLER 100e1b9d
+CALLER 100e1c6d
+
+/* WARNING: Removing unreachable block (ram,0x100e20c7) */
+/* WARNING: Removing unreachable block (ram,0x100e208c) */
+/* WARNING: Removing unreachable block (ram,0x100e213f) */
+/* Library Function - Single Match
+    ___isa_available_init
+   
+   Library: Visual Studio 2017 Release */
+
+undefined4 ___isa_available_init(void)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  int iVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  BOOL BVar6;
+  uint uVar7;
+  uint uVar8;
+  uint in_XCR0;
+  
+  DAT_102a5fe0 = 0;
+  DAT_1026f010 = DAT_1026f010 | 1;
+  BVar6 = IsProcessorFeaturePresent(10);
+  uVar5 = DAT_1026f010;
+  if (BVar6 != 0) {
+    DAT_1026f010 = DAT_1026f010 | 2;
+    DAT_102a5fe0 = 1;
+    piVar1 = (int *)cpuid_basic_info(0);
+    puVar2 = (uint *)cpuid_Version_info(1);
+    uVar8 = puVar2[3];
+    if (((piVar1[3] == 0x6c65746e && piVar1[2] == 0x49656e69) && piVar1[1] == 0x756e6547) &&
+       (((((uVar7 = *puVar2 & 0xfff3ff0, uVar7 == 0x106c0 || (uVar7 == 0x20660)) ||
+          (uVar7 == 0x20670)) || ((uVar7 == 0x30650 || (uVar7 == 0x30660)))) || (uVar7 == 0x30670)))
+       ) {
+      DAT_102a5fe4 = DAT_102a5fe4 | 1;
+    }
+    if (*piVar1 < 7) {
+      uVar7 = 0;
+    }
+    else {
+      iVar3 = cpuid_Extended_Feature_Enumeration_info(7);
+      uVar7 = *(uint *)(iVar3 + 4);
+      if ((uVar7 & 0x200) != 0) {
+        DAT_102a5fe4 = DAT_102a5fe4 | 2;
+      }
+    }
+    if ((uVar8 & 0x100000) != 0) {
+      DAT_1026f010 = uVar5 | 6;
+      DAT_102a5fe0 = 2;
+      if ((((uVar8 & 0x8000000) != 0) && ((uVar8 & 0x10000000) != 0)) &&
+         (uVar4 = xinuse(0), (in_XCR0 & (uint)uVar4 & 6) == 6)) {
+        DAT_1026f010 = uVar5 | 0xe;
+        DAT_102a5fe0 = 3;
+        if ((uVar7 & 0x20) != 0) {
+          DAT_1026f010 = uVar5 | 0x2e;
+          DAT_102a5fe0 = 5;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+

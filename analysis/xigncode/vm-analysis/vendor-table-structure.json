@@ -1,0 +1,23 @@
+{
+  "file": "x3.xem",
+  "start_raw": "0x28d6e0",
+  "start_va": "0x1028f6e0",
+  "entries": 10978,
+  "terminator_raw": "0x2a2df0",
+  "terminator_vid": 0,
+  "strictly_increasing": true,
+  "selected": [
+    {
+      "vid": "0xe0f",
+      "name": "VMWare, Inc."
+    },
+    {
+      "vid": "0x1d74",
+      "name": "LG Innotek Co., Ltd."
+    },
+    {
+      "vid": "0x203a",
+      "name": "Parallels, Inc."
+    }
+  ]
+}

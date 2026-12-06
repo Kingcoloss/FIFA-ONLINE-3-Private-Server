@@ -1,0 +1,239 @@
+Program xcorona_x64.xem sha256=4c5cf9b85fb0b4b9518df837f4d12243881b294353b874bc13a4449dc65ee507
+Instructions are from the static listing; presence alone does not prove a VM rejection path.
+CPU 1800089ca CPUID function=__isa_available_init
+  18000899b RET
+  18000899c RET 0x0
+  1800089a0 MOV qword ptr [RSP + 0x10],RBX
+  1800089a5 MOV qword ptr [RSP + 0x18],RBP
+  1800089aa PUSH RSI
+  1800089ab PUSH RDI
+  1800089ac PUSH R14
+  1800089ae SUB RSP,0x10
+  1800089b2 XOR ECX,ECX
+  1800089b4 MOV dword ptr [0x18003701c],0x2
+  1800089be XOR EAX,EAX
+  1800089c0 MOV dword ptr [0x180037018],0x1
+  1800089ca CPUID
+  1800089cc MOV R10D,ECX
+  1800089cf MOV R9D,EDX
+  1800089d2 XOR ECX,0x444d4163
+  1800089d8 XOR EDX,0x69746e65
+  1800089de MOV EBP,EBX
+  1800089e0 XOR R11D,R11D
+  1800089e3 XOR EBP,0x68747541
+  1800089e9 MOV R8D,EBX
+  1800089ec OR EBP,EDX
+  1800089ee MOV R14D,EAX
+  1800089f1 OR EBP,ECX
+  1800089f3 XOR R9D,0x49656e69
+  1800089fa XOR R8D,0x756e6547
+  180008a01 LEA EAX,[R11 + 0x1]
+  180008a05 XOR ECX,ECX
+  180008a07 XOR R10D,0x6c65746e
+  180008a0e CPUID
+  180008a10 OR R8D,R9D
+  180008a13 MOV dword ptr [RSP],EAX
+  180008a16 OR R8D,R10D
+  180008a19 MOV dword ptr [RSP + 0x4],EBX
+CPU 180008a0e CPUID function=__isa_available_init
+  1800089de MOV EBP,EBX
+  1800089e0 XOR R11D,R11D
+  1800089e3 XOR EBP,0x68747541
+  1800089e9 MOV R8D,EBX
+  1800089ec OR EBP,EDX
+  1800089ee MOV R14D,EAX
+  1800089f1 OR EBP,ECX
+  1800089f3 XOR R9D,0x49656e69
+  1800089fa XOR R8D,0x756e6547
+  180008a01 LEA EAX,[R11 + 0x1]
+  180008a05 XOR ECX,ECX
+  180008a07 XOR R10D,0x6c65746e
+  180008a0e CPUID
+  180008a10 OR R8D,R9D
+  180008a13 MOV dword ptr [RSP],EAX
+  180008a16 OR R8D,R10D
+  180008a19 MOV dword ptr [RSP + 0x4],EBX
+  180008a1d MOV ESI,ECX
+  180008a1f MOV dword ptr [RSP + 0x8],ECX
+  180008a23 MOV EDI,EAX
+  180008a25 MOV dword ptr [RSP + 0xc],EDX
+  180008a29 JNZ 0x180008a7b
+  180008a2b OR qword ptr [0x180037020],-0x1
+  180008a33 AND EAX,0xfff3ff0
+  180008a38 CMP EAX,0x106c0
+  180008a3d JZ 0x180008a67
+  180008a3f CMP EAX,0x20660
+  180008a44 JZ 0x180008a67
+  180008a46 CMP EAX,0x20670
+  180008a4b JZ 0x180008a67
+  180008a4d ADD EAX,0xfffcf9b0
+  180008a52 CMP EAX,0x20
+  180008a55 JA 0x180008a7b
+  180008a57 MOV RCX,0x100010001
+CPU 180008aab CPUID function=__isa_available_init
+  180008a7b MOV R8D,dword ptr [0x1800383ec]
+  180008a82 TEST EBP,EBP
+  180008a84 JNZ 0x180008a9f
+  180008a86 AND EDI,0xff00f00
+  180008a8c CMP EDI,0x601100
+  180008a92 JC 0x180008a9f
+  180008a94 OR R8D,0x4
+  180008a98 MOV dword ptr [0x1800383ec],R8D
+  180008a9f MOV EAX,0x7
+  180008aa4 CMP R14D,EAX
+  180008aa7 JL 0x180008ad0
+  180008aa9 XOR ECX,ECX
+  180008aab CPUID
+  180008aad MOV dword ptr [RSP],EAX
+  180008ab0 MOV R11D,EBX
+  180008ab3 MOV dword ptr [RSP + 0x4],EBX
+  180008ab7 MOV dword ptr [RSP + 0x8],ECX
+  180008abb MOV dword ptr [RSP + 0xc],EDX
+  180008abf BT EBX,0x9
+  180008ac3 JNC 0x180008ad0
+  180008ac5 OR R8D,0x2
+  180008ac9 MOV dword ptr [0x1800383ec],R8D
+  180008ad0 BT ESI,0x14
+  180008ad4 JNC 0x180008b44
+  180008ad6 MOV dword ptr [0x180037018],0x2
+  180008ae0 MOV dword ptr [0x18003701c],0x6
+  180008aea BT ESI,0x1b
+  180008aee JNC 0x180008b44
+  180008af0 BT ESI,0x1c
+  180008af4 JNC 0x180008b44
+  180008af6 XOR ECX,ECX
+  180008af8 XGETBV
+  180008afb SHL RDX,0x20
+  180008aff OR RDX,RAX
+CPU 180027e09 CPUID function=__acrt_initialize_fma3
+  180027dd8 RET
+  180027ddc BTS ECX,0x16
+  180027de0 MOV dword ptr [RSP + 0x8],ECX
+  180027de4 MOVSS XMM0,dword ptr [RSP + 0x8]
+  180027dea RET
+  180027df0 PUSH RBX
+  180027df2 SUB RSP,0x10
+  180027df6 XOR R8D,R8D
+  180027df9 XOR ECX,ECX
+  180027dfb MOV dword ptr [0x180038f9c],R8D
+  180027e02 LEA R9D,[R8 + 0x1]
+  180027e06 MOV EAX,R9D
+  180027e09 CPUID
+  180027e0b MOV dword ptr [RSP],EAX
+  180027e0e MOV EAX,0x18001000
+  180027e13 MOV dword ptr [RSP + 0x8],ECX
+  180027e17 AND ECX,EAX
+  180027e19 MOV dword ptr [RSP + 0x4],EBX
+  180027e1d MOV dword ptr [RSP + 0xc],EDX
+  180027e21 CMP ECX,EAX
+  180027e23 JNZ 0x180027e51
+  180027e25 XOR ECX,ECX
+  180027e27 XGETBV
+  180027e2a SHL RDX,0x20
+  180027e2e OR RDX,RAX
+  180027e31 MOV qword ptr [RSP + 0x20],RDX
+  180027e36 MOV RAX,qword ptr [RSP + 0x20]
+  180027e3b MOV R8D,dword ptr [0x180038f9c]
+  180027e42 AND AL,0x6
+  180027e44 CMP AL,0x6
+  180027e46 CMOVZ R8D,R9D
+  180027e4a MOV dword ptr [0x180038f9c],R8D
+  180027e51 MOV dword ptr [0x180038fa0],R8D
+  180027e58 XOR EAX,EAX
+COUNTS {CPUID=4}
+
+FUNCTION 1800089a0 __isa_available_init
+CALLER 180008495
+CALLER 1800085d5
+
+/* WARNING: Removing unreachable block (ram,0x000180008aab) */
+/* WARNING: Removing unreachable block (ram,0x000180008a0e) */
+/* WARNING: Removing unreachable block (ram,0x0001800089ca) */
+/* Library Function - Single Match
+    __isa_available_init
+   
+   Library: Visual Studio 2017 Release */
+
+undefined8 __isa_available_init(void)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  longlong lVar3;
+  uint uVar4;
+  undefined8 uVar5;
+  uint uVar6;
+  uint uVar7;
+  byte in_XCR0;
+  
+  DAT_18003701c = 2;
+  DAT_180037018 = 1;
+  piVar1 = (int *)cpuid_basic_info(0);
+  uVar7 = 0;
+  puVar2 = (uint *)cpuid_Version_info(1);
+  uVar4 = puVar2[3];
+  if ((piVar1[1] == 0x756e6547 && piVar1[2] == 0x49656e69) && piVar1[3] == 0x6c65746e) {
+    DAT_180037020 = 0xffffffffffffffff;
+    uVar6 = *puVar2 & 0xfff3ff0;
+    if ((((uVar6 == 0x106c0) || (uVar6 == 0x20660)) || (uVar6 == 0x20670)) ||
+       ((uVar6 - 0x30650 < 0x21 &&
+        ((0x100010001U >> ((ulonglong)(uVar6 - 0x30650) & 0x3f) & 1) != 0)))) {
+      DAT_1800383ec = DAT_1800383ec | 1;
+    }
+  }
+  if (((piVar1[1] == 0x68747541 && piVar1[2] == 0x69746e65) && piVar1[3] == 0x444d4163) &&
+     (0x6010ff < (*puVar2 & 0xff00f00))) {
+    DAT_1800383ec = DAT_1800383ec | 4;
+  }
+  if (6 < *piVar1) {
+    lVar3 = cpuid_Extended_Feature_Enumeration_info(7);
+    uVar7 = *(uint *)(lVar3 + 4);
+    if ((uVar7 >> 9 & 1) != 0) {
+      DAT_1800383ec = DAT_1800383ec | 2;
+    }
+  }
+  if ((uVar4 >> 0x14 & 1) != 0) {
+    DAT_180037018 = 2;
+    DAT_18003701c = 6;
+    if ((((uVar4 >> 0x1b & 1) != 0) && ((uVar4 >> 0x1c & 1) != 0)) &&
+       (uVar5 = xinuse(0), (in_XCR0 & (byte)uVar5 & 6) == 6)) {
+      DAT_180037018 = 3;
+      DAT_18003701c = 0xe;
+      if ((uVar7 & 0x20) != 0) {
+        DAT_180037018 = 5;
+        DAT_18003701c = 0x2e;
+      }
+    }
+  }
+  return 0;
+}
+
+
+
+FUNCTION 180027df0 __acrt_initialize_fma3
+CALLER 18002a3a0
+
+/* WARNING: Removing unreachable block (ram,0x000180027e09) */
+/* Library Function - Single Match
+    __acrt_initialize_fma3
+   
+   Libraries: Visual Studio 2015 Release, Visual Studio 2017 Release, Visual Studio 2019 Release */
+
+undefined8 __acrt_initialize_fma3(void)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  byte in_XCR0;
+  
+  DAT_180038f9c = 0;
+  lVar1 = cpuid_Version_info(1);
+  if ((*(uint *)(lVar1 + 0xc) & 0x18001000) == 0x18001000) {
+    uVar2 = xinuse(0);
+    DAT_180038f9c = (uint)((in_XCR0 & (byte)uVar2 & 6) == 6);
+  }
+  DAT_180038fa0 = DAT_180038f9c;
+  return 0;
+}
+
+

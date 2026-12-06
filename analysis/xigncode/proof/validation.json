@@ -1,0 +1,33 @@
+{
+  "source_sha256_unchanged": {
+    "x3.xem": true,
+    "xcorona.xem": true,
+    "xcorona_x64.xem": true,
+    "xnina.xem": true
+  },
+  "decoded_stage_sha256": "03cb966fbbedbff1fd5f40e459bea58f62a8a10e956b21a85faf8570ca5c643e",
+  "first_dispatch_destinations": [
+    "7a4f57",
+    "7a4f57"
+  ],
+  "strict_stop_counts": [
+    "313777",
+    "313777"
+  ],
+  "clock_api_stop_counts": [
+    "730742",
+    "730742"
+  ],
+  "clock_module_arguments": [
+    "kernel32.dll",
+    "kernel32.dll"
+  ],
+  "distinct_import_stop_markers": [
+    "70001000",
+    "71001000"
+  ],
+  "unknown_memory_faults_in_completed_models": false,
+  "current_rev_http_caller_proven": false,
+  "patch_created": false,
+  "native_xigncode_or_game_launched": false
+}

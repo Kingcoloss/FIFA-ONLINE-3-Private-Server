@@ -1,0 +1,432 @@
+
+FUNCTION 007e8e36 offline_stage1_entry
+  007e8e36 PUSH EBP
+  007e8e37 JMP 0x007a5e3e
+EDGE 007e8e36 -> 007a5e3e FUN_007a5e3e
+
+void offline_stage1_entry(void)
+
+{
+  FUN_007a5e3e();
+  return;
+}
+
+
+
+FUNCTION 007a5e3e FUN_007a5e3e
+  007a5e3e CALL 0x009435ea
+  007a5e43 JMP 0x007e8e3c
+EDGE 007a5e3e -> 007e8e3c FUN_007e8e3c
+EDGE 007a5e3e -> 009435ea FUN_009435ea
+
+void FUN_007a5e3e(void)
+
+{
+  FUN_009435ea();
+  FUN_007e8e3c();
+  return;
+}
+
+
+
+FUNCTION 007e8e3c FUN_007e8e3c
+  007e8e3c POP EBP
+  007e8e3d JMP 0x007fcbcf
+EDGE 007e8e3c -> 007fcbcf FUN_007fcbcf
+
+void FUN_007e8e3c(void)
+
+{
+  FUN_007fcbcf();
+  return;
+}
+
+
+
+FUNCTION 009435ea FUN_009435ea
+  009435ea JMP 0x007e8e3c
+EDGE 009435ea -> 007e8e3c FUN_007e8e3c
+
+void FUN_009435ea(void)
+
+{
+  FUN_007fcbcf();
+  return;
+}
+
+
+
+FUNCTION 007fcbcf FUN_007fcbcf
+  007fcbcf SUB EBP,0x2e43
+  007fcbd5 JMP 0x007a4bd4
+EDGE 007fcbcf -> 007a4bd4 FUN_007a4bd4
+
+void FUN_007fcbcf(void)
+
+{
+  FUN_007a4bd4();
+  return;
+}
+
+
+
+FUNCTION 007a4bd4 FUN_007a4bd4
+  007a4bd4 CALL 0x008c281e
+  007a4bd9 JMP 0x008dcd07
+EDGE 007a4bd4 -> 008c281e thunk_FUN_008dcd07
+EDGE 007a4bd4 -> 008dcd07 FUN_008dcd07
+
+void FUN_007a4bd4(void)
+
+{
+  thunk_FUN_008dcd07();
+  FUN_008dcd07();
+  return;
+}
+
+
+
+FUNCTION 008c281e thunk_FUN_008dcd07
+  008c281e JMP 0x008dcd07
+EDGE 008c281e -> 008dcd07 FUN_008dcd07
+
+void thunk_FUN_008dcd07(void)
+
+{
+  FUN_007a4bde();
+  return;
+}
+
+
+
+FUNCTION 008dcd07 FUN_008dcd07
+  008dcd07 POP EAX
+  008dcd08 JMP 0x007a4bde
+  00924e23 MOV EAX,EAX
+  00924e25 JMP 0x00952403
+EDGE 008dcd07 -> 007a4bde FUN_007a4bde
+EDGE 008dcd07 -> 00952403 FUN_00952403
+
+void FUN_008dcd07(void)
+
+{
+  FUN_007a4bde();
+  return;
+}
+
+
+
+FUNCTION 007a4bde FUN_007a4bde
+  007a4bde SUB EAX,0x3a4bd9
+  007a4be3 JMP 0x007fb34c
+EDGE 007a4bde -> 007fb34c FUN_007fb34c
+
+void FUN_007a4bde(void)
+
+{
+  FUN_007fb34c();
+  return;
+}
+
+
+
+FUNCTION 00952403 FUN_00952403
+  00952403 JMP 0x007d0cdc
+EDGE 00952403 -> 007d0cdc thunk_FUN_007e43b4
+
+/* WARNING: Unable to track spacebase fully for stack */
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffe8 : 0x007e4429 */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void FUN_00952403(void)
+
+{
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  FUN_0094628d();
+  return;
+}
+
+
+
+FUNCTION 007fb34c FUN_007fb34c
+  007fb34c JMP 0x00934d28
+EDGE 007fb34c -> 00934d28 FUN_00934d28
+
+void FUN_007fb34c(void)
+
+{
+  FUN_00952403();
+  return;
+}
+
+
+
+FUNCTION 007d0cdc thunk_FUN_007e43b4
+  007d0cdc JMP 0x007e43b4
+EDGE 007d0cdc -> 007e43b4 FUN_007e43b4
+
+/* WARNING: Unable to track spacebase fully for stack */
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffe8 : 0x007e4429 */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void thunk_FUN_007e43b4(void)
+
+{
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  FUN_0094628d();
+  return;
+}
+
+
+
+FUNCTION 00934d28 FUN_00934d28
+  00934d28 JMP 0x00924e23
+
+void FUN_00934d28(void)
+
+{
+  FUN_00952403();
+  return;
+}
+
+
+
+FUNCTION 007e43b4 FUN_007e43b4
+  007e43b4 PUSHFD
+  007e43b5 PUSH ECX
+  007e43b6 MOV dword ptr [ESP],EBX
+  007e43b9 MOV dword ptr [ESP],EAX
+  007e43bc MOV dword ptr [ESP],EBX
+  007e43bf PUSH EAX
+  007e43c0 MOV EAX,0x89
+  007e43c5 MOV dword ptr [ESP + 0x4],EAX
+  007e43c9 POP EAX
+  007e43ca PUSH 0x319d0f31
+  007e43cf MOV dword ptr [ESP],EBP
+  007e43d2 PUSH EDX
+  007e43d3 MOV dword ptr [ESP],EBX
+  007e43d6 MOV EBX,0x542955
+  007e43db MOV dword ptr [ESP + 0x4],EBX
+  007e43df MOV EBX,dword ptr [ESP]
+  007e43e2 ADD ESP,0x4
+  007e43e5 PUSH EAX
+  007e43e6 MOV EAX,ESP
+  007e43e8 ADD EAX,0x4
+  007e43ed SUB EAX,0x4
+  007e43f2 PUSH EAX
+  007e43f3 PUSH dword ptr [ESP + 0x4]
+  007e43f7 MOV EAX,dword ptr [ESP]
+  007e43fa ADD ESP,0x4
+  007e4400 POP dword ptr [ESP]
+  007e4403 POP ESP
+  007e4404 MOV dword ptr [ESP],EDX
+  007e4407 MOV dword ptr [ESP],EAX
+  007e440a PUSH ECX
+EDGE 007e43b4 -> 0094628d FUN_0094628d
+
+/* WARNING: Unable to track spacebase fully for stack */
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffe8 : 0x007e4429 */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void FUN_007e43b4(void)
+
+{
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  FUN_0094628d();
+  return;
+}
+
+
+
+FUNCTION 0094628d FUN_0094628d
+  0094628d PUSH 0xc2f2a13
+  00946292 MOV dword ptr [ESP],EDI
+  00946295 PUSH EBX
+  00946296 MOV EBX,0x1c1f1a86
+  0094629b MOV dword ptr [ESP + 0x4],EBX
+  0094629f MOV EBX,dword ptr [ESP]
+  009462a2 ADD ESP,0x4
+  009462a8 MOV dword ptr [ESP],EAX
+  009462ab PUSH EBP
+  009462ac PUSH ESP
+  009462ad POP EBP
+  009462ae PUSH ECX
+  009462af MOV ECX,0x3bee2ad8
+  009462b4 NOT ECX
+  009462b6 DEC ECX
+  009462b7 ADD ECX,0x7dbf13f7
+  009462bd INC ECX
+  009462be SUB ECX,0x798b4ce7
+  009462c4 ADD ECX,0x37ba63cd
+  009462ca ADD EBP,ECX
+  009462cc POP ECX
+  009462cd SUB EBP,0x4
+  009462d0 XCHG dword ptr [ESP],EBP
+  009462d3 MOV ESP,dword ptr [ESP]
+  009462d6 MOV dword ptr [ESP],ECX
+  009462d9 PUSH EAX
+  009462da MOV dword ptr [ESP],EDX
+  009462dd MOV EDX,ESP
+  009462df ADD EDX,0x4
+  009462e5 SUB EDX,0x4
+COMPUTED_FLOW 00946949 JMP dword ptr [EAX]
+
+/* WARNING (jumptable): Unable to track spacebase fully for stack */
+/* WARNING: Unable to track spacebase fully for stack */
+/* WARNING: Heritage AFTER dead removal. Example location: s0xffffffe0 : 0x00946368 */
+/* WARNING: Removing unreachable block (ram,0x009465f9) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+
+void FUN_0094628d(undefined4 param_1,int param_2)
+
+{
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  undefined4 *puVar3;
+  int *piVar4;
+  int iVar5;
+  undefined *puVar6;
+  int iVar7;
+  undefined4 *puVar8;
+  undefined4 unaff_ESI;
+  undefined4 unaff_EDI;
+  bool bVar9;
+  undefined1 auStack_ac [128];
+  undefined4 *****local_c;
+  
+  LOCK();
+  UNLOCK();
+  local_c = &local_c;
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  do {
+    LOCK();
+    bVar9 = DAT_007eb823 == 0;
+    if (bVar9) {
+      DAT_007eb823 = 1;
+    }
+    UNLOCK();
+  } while (!bVar9);
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  DAT_007eb835 = 0x400000;
+  DAT_007eb7b4 = 0x400000;
+  puVar8 = (undefined4 *)(auStack_ac + 0x8c);
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  LOCK();
+  UNLOCK();
+  DAT_007eb7f8 = param_2 + 0x400000;
+  puVar3 = &DAT_009575fd;
+  LOCK();
+  UNLOCK();
+  puVar6 = PTR_DAT_007eb812;
+  if ((undefined4 *)PTR_DAT_007eb812 != &DAT_009575fd) {
+    LOCK();
+    piVar4 = &DAT_009575fd;
+    UNLOCK();
+    iVar5 = 0x400000;
+    puVar8 = (undefined4 *)(auStack_ac + 0x84);
+    for (iVar7 = 0x50b; iVar7 != 0; iVar7 = iVar7 + -1) {
+      puVar8[-1] = puVar6;
+      puVar8[-2] = iVar5;
+      puVar8[-3] = unaff_ESI;
+      unaff_ESI = puVar8[-3];
+      iVar5 = puVar8[-2];
+      *piVar4 = *piVar4 + iVar5;
+      uVar1 = puVar8[-1];
+      puVar8[-1] = &DAT_007eb796;
+      puVar8[-1] = iVar7;
+      piVar4 = piVar4 + 1;
+      puVar8[-2] = 0x7caa3a3;
+      puVar8[-2] = puVar8[-1];
+      LOCK();
+      iVar7 = puVar8[-2];
+      puVar8[-2] = puVar8;
+      UNLOCK();
+      puVar8 = (undefined4 *)puVar8[-2];
+      *(undefined4 *)((int)puVar8 + -4) = uVar1;
+      *(undefined4 *)((int)puVar8 + -8) = 0x1a53fcee;
+      *(undefined4 *)((int)puVar8 + -8) = unaff_EDI;
+      unaff_EDI = *(undefined4 *)((int)puVar8 + -8);
+      puVar6 = *(undefined **)((int)puVar8 + -4);
+    }
+    puVar8[-1] = *puVar8;
+    puVar8[-2] = puVar8[-1];
+    puVar3 = (undefined4 *)puVar8[-2];
+    puVar8[-1] = 0;
+    LOCK();
+    puVar8[-1] = puVar8 + 1;
+    UNLOCK();
+    puVar8 = (undefined4 *)puVar8[-1];
+    puVar8[-1] = *puVar8;
+    iVar7 = puVar8[-1];
+    puVar8[-1] = 0x2846a992;
+    puVar8[-1] = unaff_EDI;
+    puVar8[-2] = puVar8 + 1;
+    puVar8[-3] = puVar8[-1];
+    puVar8[-1] = puVar8[-2];
+    iVar5 = puVar8[-1];
+    *(undefined4 *)(iVar5 + -4) = puVar8[-3];
+    LOCK();
+    *(int *)(iVar5 + -4) = iVar5 + -4;
+    UNLOCK();
+    puVar2 = *(undefined4 **)(iVar5 + -4);
+    *puVar2 = puVar3;
+    puVar8 = puVar2 + 1;
+    *(undefined4 *)(&DAT_007eb796 + iVar7) = *puVar2;
+  }
+  *(undefined4 *)((int)puVar8 + -4) = *(undefined4 *)((int)puVar8 + 0x24);
+  *(undefined4 *)((int)puVar8 + -8) = *(undefined4 *)((int)puVar8 + -4);
+  iVar7 = *(int *)((int)puVar8 + -8);
+  *(undefined **)((int)puVar8 + -8) = puVar6;
+  *(uint *)((int)puVar8 + -8) =
+       *(uint *)((int)puVar8 + -8) ^ (uint)puVar8 ^ *(uint *)((int)puVar8 + -8);
+  iVar5 = *(int *)((int)puVar8 + -8);
+  *(undefined4 *)(iVar5 + -4) = unaff_ESI;
+  *(undefined4 *)(iVar5 + -8) = 0x7cff48c6;
+                    /* WARNING: Could not recover jumptable at 0x00946949. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)puVar3 + (iVar7 * 4 - *(int *)(iVar5 + -8)) + 0x7cff48c6))();
+  return;
+}
+
+
+VISITED_FUNCTIONS 15
+QUEUED_FUNCTIONS_AT_LIMIT 0
+COMPUTED_FLOW_COUNT 1

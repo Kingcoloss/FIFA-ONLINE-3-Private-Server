@@ -1,5 +1,8 @@
 # Running the server with the 3Sea client
 
+_Updated 2026-12-06. Status: login, lobby and a full VS COM match work; Rank (Ladder PvP)
+matches quit after 5 minutes, fix under test (see "Open defects")._
+
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
 (`FO3_SEA_STREAM`, Blaze CVER 20200217), so most of the server applies as it is. The points
@@ -93,6 +96,7 @@ The zip is EA's data out of the game client, like the fifaaddict pictures alread
 | 443 | https `APSEODESK172` (built into `fifazf.exe`, cannot move) | bind address `FO3_HTTP_BIND` |
 | 28002, 28003 | messenger TCP, its UDP push port (the next one) | `FO3_MESSENGER_PORT` |
 | 8088 | admin page | `FO3_ADMIN_PORT` (0 = off) |
+| 28010 (udp) | PvP relay for Rank / Friendly matches (`tools/re/relay_emu.py`, started by `start_all.py`, log `captures\relay.log`) | fixed: `relayServer` in `ladder_match` |
 
 `start_all.py` (what `play.bat` runs) checks these first. When another program already holds
 the admin page's or messenger's port, it takes the next free one (up to 100 further) and
@@ -106,14 +110,34 @@ address: hosts entry `127.0.0.2 APSEODESK172` and `set FO3_HTTP_BIND=127.0.0.2` 
 This still fails if that program holds 443 on every address (`0.0.0.0`), as some Windows
 services do; then that program has to stop while you play.
 
-## Not known yet
+## Open defects
 
-These need the real client and are checked in Phase 0:
+| Defect | Status (2026-12-06) | Evidence |
+|---|---|---|
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fix under test: `start_all.py` now runs a relay on udp 28010 | below |
+| Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
-- whether 3Sea's `fifazf.exe` calls `APSEODESK172` like the FO3 ID one;
-- whether the client takes its Thai strings from the loose JSON when the server has no
-  `language_tha.big` to send;
-- whether region `TH` is what the client expects in `/info/server/config`.
+**Rank match closes after 5 minutes.** Three Rank matches (2026-12-05 16:18, 22:45 and
+2026-12-06 10:25) all ended in the first half exactly 300 s after the server pushed the match
+(stage `matched`), whatever happened on the pitch. Each time the client sent the telemetry
+`MATCH_USERCLOSE_ABNORMAL_CONNECTION` (state `BE_MATCH`) and `CLIENT_CLOSE`, the messenger
+`safeout`, and the game's normal shutdown path ran (the same `Cleanup` call as a normal exit);
+there was no server traceback and no crash. So it is not the VM: the client chose to leave on a
+timer. The ladder match is the PvP type, whose native session is given the relay
+`127.0.0.1:28010` (`forceRelay`), and nothing listened there; the client pings the relay
+(packet type 0x4005, `tools/re/relay_emu.py`) and the pong marks the relay connected. The fix
+under test answers those pings. `captures\relay.log` then shows whether the client sends to
+the relay at all (`first packet` line). If a Rank match still ends at 5 minutes, run
+`python tools\re\dbwin.py captures\dbwin.log` during the match for the client's own debug
+output. The `ConnectionResetError` in `messenger.py` and the `ConnectionAbortedError` in
+`admin.py` in the same log are side effects (the client or a browser tab closing a socket).
+
+## Checked in Phase 0 (2026-11-08)
+
+- 3Sea's `fifazf.exe` calls `APSEODESK172` like the FO3 ID one, and region `TH` in
+  `/info/server/config` is accepted (login and lobby work).
+- Not checked yet: whether the client takes its Thai strings from the loose JSON when the
+  server has no `language_tha.big` to send.
 
 Known gaps: 3Sea ships no CDN cache, so crests, faces, staff pictures and league logos are the
 game's placeholders until the admin page's Aset tab fetches them from fifaaddict.com into this

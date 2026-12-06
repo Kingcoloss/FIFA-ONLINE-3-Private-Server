@@ -130,6 +130,8 @@ def main(port, log):
         if len(data) < 24 or checksum(data[2:]) != int.from_bytes(data[:2], "little"):
             note(f"{addr} bad {data.hex()}"); continue
         m = parse(decrypt(data))
+        if addr not in clients:  # the first packet from a client: proof the match session uses the relay
+            note(f"{addr} first packet: src {m['src']} dst {m['dst']} mid {m['mid']} type {m['type']:#06x}")
         c = clients.setdefault(addr, Client())
         if m["type"] not in (0x4005, 0x4006):
             note(f"{addr} <- src {m['src']} dst {m['dst']} mid {m['mid']} rseq {m['rseq']} ack {m['ack']} "

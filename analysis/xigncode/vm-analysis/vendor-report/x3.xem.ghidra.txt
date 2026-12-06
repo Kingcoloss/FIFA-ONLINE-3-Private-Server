@@ -1,0 +1,5973 @@
+Program: x3.xem
+Language: x86:LE:32:default
+Image base: 10000000
+Executable SHA256: bab3bc6cdee8be51f53993aa2722d04c5e9121d49a4afae2e79d7774564bfed0
+BLOCK Headers 10000000-100003ff exec=false
+BLOCK .text 10001000-101adfff exec=true
+BLOCK .rdata 101ae000-1026efff exec=false
+BLOCK .data 1026f000-102aafff exec=false
+BLOCK .rsrc 102ab000-102c6fff exec=false
+BLOCK .reloc 102c7000-102e0fff exec=false
+BLOCK .vlizer 102e1000-1053cfff exec=true
+BLOCK tdb ffdff000-ffdfffff exec=false
+ENTRY 10001540 [FUN_10001540]
+ENTRY 10001060 [FUN_10001060]
+ENTRY 10001070 [FUN_10001070]
+ENTRY 10001600 [FUN_10001600]
+ENTRY 102a9058 [EXT_102a9058]
+ENTRY 100e17bb [entry]
+IMPORT KERNEL32.DLL::GetCurrentThreadId
+IMPORT KERNEL32.DLL::GetSystemTimeAsFileTime
+IMPORT KERNEL32.DLL::InitializeSListHead
+IMPORT KERNEL32.DLL::IsDebuggerPresent
+IMPORT KERNEL32.DLL::GetStartupInfoW
+IMPORT KERNEL32.DLL::GetSystemDirectoryW
+IMPORT KERNEL32.DLL::ResumeThread
+IMPORT KERNEL32.DLL::ExitThread
+IMPORT KERNEL32.DLL::GetSystemDirectoryA
+IMPORT KERNEL32.DLL::LoadLibraryA
+IMPORT KERNEL32.DLL::LoadLibraryW
+IMPORT KERNEL32.DLL::HeapFree
+IMPORT KERNEL32.DLL::HeapAlloc
+IMPORT KERNEL32.DLL::GetProcessHeap
+IMPORT KERNEL32.DLL::VirtualFree
+IMPORT KERNEL32.DLL::MultiByteToWideChar
+IMPORT KERNEL32.DLL::WideCharToMultiByte
+IMPORT KERNEL32.DLL::VirtualQuery
+IMPORT KERNEL32.DLL::Sleep
+IMPORT KERNEL32.DLL::GetVolumeInformationW
+IMPORT KERNEL32.DLL::EnterCriticalSection
+IMPORT KERNEL32.DLL::LeaveCriticalSection
+IMPORT KERNEL32.DLL::InitializeCriticalSection
+IMPORT KERNEL32.DLL::WaitForSingleObject
+IMPORT KERNEL32.DLL::SuspendThread
+IMPORT KERNEL32.DLL::CreateEventW
+IMPORT KERNEL32.DLL::SetEvent
+IMPORT KERNEL32.DLL::InterlockedExchangeAdd
+IMPORT KERNEL32.DLL::RaiseException
+IMPORT KERNEL32.DLL::GetSystemInfo
+IMPORT KERNEL32.DLL::CreateThread
+IMPORT KERNEL32.DLL::ResetEvent
+IMPORT KERNEL32.DLL::QueueUserAPC
+IMPORT KERNEL32.DLL::GetProcAddress
+IMPORT KERNEL32.DLL::DeleteCriticalSection
+IMPORT KERNEL32.DLL::SleepEx
+IMPORT KERNEL32.DLL::GetThreadTimes
+IMPORT KERNEL32.DLL::GetSystemTime
+IMPORT KERNEL32.DLL::GetTickCount
+IMPORT KERNEL32.DLL::OpenThread
+IMPORT KERNEL32.DLL::lstrlenW
+IMPORT KERNEL32.DLL::lstrcmpW
+IMPORT KERNEL32.DLL::VirtualProtect
+IMPORT KERNEL32.DLL::GetFullPathNameW
+IMPORT KERNEL32.DLL::OutputDebugStringA
+IMPORT KERNEL32.DLL::SetFilePointer
+IMPORT KERNEL32.DLL::CreateMutexW
+IMPORT KERNEL32.DLL::lstrlenA
+IMPORT KERNEL32.DLL::ReleaseMutex
+IMPORT KERNEL32.DLL::GetVersion
+IMPORT KERNEL32.DLL::OutputDebugStringW
+IMPORT KERNEL32.DLL::SetFilePointerEx
+IMPORT KERNEL32.DLL::FreeLibrary
+IMPORT KERNEL32.DLL::SystemTimeToTzSpecificLocalTime
+IMPORT KERNEL32.DLL::QueryDosDeviceW
+IMPORT KERNEL32.DLL::GetLogicalDriveStringsW
+IMPORT KERNEL32.DLL::CreateFileA
+IMPORT KERNEL32.DLL::GetWindowsDirectoryW
+IMPORT KERNEL32.DLL::GetModuleFileNameA
+IMPORT KERNEL32.DLL::GetModuleFileNameW
+IMPORT KERNEL32.DLL::GetTempPathA
+IMPORT KERNEL32.DLL::GetStdHandle
+IMPORT KERNEL32.DLL::IsBadReadPtr
+IMPORT KERNEL32.DLL::VirtualAlloc
+IMPORT KERNEL32.DLL::GetThreadContext
+IMPORT KERNEL32.DLL::FlushInstructionCache
+IMPORT KERNEL32.DLL::SetThreadContext
+IMPORT KERNEL32.DLL::SizeofResource
+IMPORT KERNEL32.DLL::FindResourceA
+IMPORT KERNEL32.DLL::FindResourceExA
+IMPORT KERNEL32.DLL::LockResource
+IMPORT KERNEL32.DLL::FindResourceExW
+IMPORT KERNEL32.DLL::LoadResource
+IMPORT KERNEL32.DLL::FindResourceW
+IMPORT KERNEL32.DLL::SetEnvironmentVariableW
+IMPORT KERNEL32.DLL::GetEnvironmentVariableW
+IMPORT KERNEL32.DLL::IsProcessorFeaturePresent
+IMPORT KERNEL32.DLL::DuplicateHandle
+IMPORT KERNEL32.DLL::OpenProcess
+IMPORT KERNEL32.DLL::ReadProcessMemory
+IMPORT KERNEL32.DLL::TerminateThread
+IMPORT KERNEL32.DLL::ExitProcess
+IMPORT KERNEL32.DLL::CreateRemoteThread
+IMPORT KERNEL32.DLL::InterlockedDecrement
+IMPORT KERNEL32.DLL::FreeResource
+IMPORT KERNEL32.DLL::CreateToolhelp32Snapshot
+IMPORT KERNEL32.DLL::Module32FirstW
+IMPORT KERNEL32.DLL::CreateProcessW
+IMPORT KERNEL32.DLL::OpenEventW
+IMPORT KERNEL32.DLL::OpenFileMappingW
+IMPORT KERNEL32.DLL::UnmapViewOfFile
+IMPORT KERNEL32.DLL::MapViewOfFile
+IMPORT KERNEL32.DLL::CreateFileMappingW
+IMPORT KERNEL32.DLL::GetCurrentProcessId
+IMPORT KERNEL32.DLL::SetFileAttributesW
+IMPORT KERNEL32.DLL::GetFileAttributesExW
+IMPORT KERNEL32.DLL::SetFileAttributesA
+IMPORT KERNEL32.DLL::LocalFree
+IMPORT KERNEL32.DLL::HeapCreate
+IMPORT KERNEL32.DLL::HeapDestroy
+IMPORT KERNEL32.DLL::DeleteFileW
+IMPORT KERNEL32.DLL::WaitForMultipleObjects
+IMPORT KERNEL32.DLL::SetThreadPriority
+IMPORT KERNEL32.DLL::Thread32Next
+IMPORT KERNEL32.DLL::Thread32First
+IMPORT KERNEL32.DLL::GetThreadPriority
+IMPORT KERNEL32.DLL::GetLongPathNameW
+IMPORT KERNEL32.DLL::InitializeCriticalSectionAndSpinCount
+IMPORT KERNEL32.DLL::GetTempPathW
+IMPORT KERNEL32.DLL::GetCurrentDirectoryW
+IMPORT KERNEL32.DLL::FindFirstFileW
+IMPORT KERNEL32.DLL::SearchPathW
+IMPORT KERNEL32.DLL::FindNextFileW
+IMPORT KERNEL32.DLL::FindClose
+IMPORT KERNEL32.DLL::LocalAlloc
+IMPORT KERNEL32.DLL::GetModuleHandleA
+IMPORT KERNEL32.DLL::IsWow64Process
+IMPORT KERNEL32.DLL::TlsSetValue
+IMPORT KERNEL32.DLL::TlsAlloc
+IMPORT KERNEL32.DLL::TlsGetValue
+IMPORT KERNEL32.DLL::TlsFree
+IMPORT KERNEL32.DLL::GetEnvironmentVariableA
+IMPORT KERNEL32.DLL::LoadLibraryExA
+IMPORT KERNEL32.DLL::LoadLibraryExW
+IMPORT KERNEL32.DLL::InterlockedPushEntrySList
+IMPORT KERNEL32.DLL::InterlockedPopEntrySList
+IMPORT KERNEL32.DLL::DeviceIoControl
+IMPORT KERNEL32.DLL::CancelIo
+IMPORT KERNEL32.DLL::GetDriveTypeW
+IMPORT KERNEL32.DLL::FormatMessageA
+IMPORT KERNEL32.DLL::ExpandEnvironmentStringsA
+IMPORT KERNEL32.DLL::RtlUnwind
+IMPORT KERNEL32.DLL::InterlockedFlushSList
+IMPORT KERNEL32.DLL::EncodePointer
+IMPORT KERNEL32.DLL::GetModuleHandleExW
+IMPORT KERNEL32.DLL::QueryPerformanceFrequency
+IMPORT KERNEL32.DLL::CreateProcessA
+IMPORT KERNEL32.DLL::GetDateFormatW
+IMPORT KERNEL32.DLL::GetTimeFormatW
+IMPORT KERNEL32.DLL::CompareStringW
+IMPORT KERNEL32.DLL::LCMapStringW
+IMPORT KERNEL32.DLL::GetLocaleInfoW
+IMPORT KERNEL32.DLL::IsValidLocale
+IMPORT KERNEL32.DLL::GetUserDefaultLCID
+IMPORT KERNEL32.DLL::EnumSystemLocalesW
+IMPORT KERNEL32.DLL::FindFirstFileExA
+IMPORT KERNEL32.DLL::FindNextFileA
+IMPORT KERNEL32.DLL::IsValidCodePage
+IMPORT KERNEL32.DLL::GetACP
+IMPORT KERNEL32.DLL::GetOEMCP
+IMPORT KERNEL32.DLL::GetCPInfo
+IMPORT KERNEL32.DLL::GetCommandLineA
+IMPORT KERNEL32.DLL::GetCommandLineW
+IMPORT KERNEL32.DLL::GetEnvironmentStringsW
+IMPORT KERNEL32.DLL::FreeEnvironmentStringsW
+IMPORT KERNEL32.DLL::SetEnvironmentVariableA
+IMPORT KERNEL32.DLL::GetFileType
+IMPORT KERNEL32.DLL::GetStringTypeW
+IMPORT KERNEL32.DLL::FlushFileBuffers
+IMPORT KERNEL32.DLL::GetConsoleCP
+IMPORT KERNEL32.DLL::GetConsoleMode
+IMPORT KERNEL32.DLL::ReadConsoleW
+IMPORT KERNEL32.DLL::HeapReAlloc
+IMPORT KERNEL32.DLL::GetTimeZoneInformation
+IMPORT KERNEL32.DLL::GetExitCodeProcess
+IMPORT KERNEL32.DLL::CreatePipe
+IMPORT KERNEL32.DLL::MoveFileExW
+IMPORT KERNEL32.DLL::HeapSize
+IMPORT KERNEL32.DLL::SetStdHandle
+IMPORT KERNEL32.DLL::WriteConsoleW
+IMPORT KERNEL32.DLL::SetEndOfFile
+IMPORT KERNEL32.DLL::DecodePointer
+IMPORT KERNEL32.DLL::PeekNamedPipe
+IMPORT KERNEL32.DLL::FormatMessageW
+IMPORT KERNEL32.DLL::VerSetConditionMask
+IMPORT KERNEL32.DLL::VerifyVersionInfoA
+IMPORT KERNEL32.DLL::MoveFileExA
+IMPORT KERNEL32.DLL::TerminateProcess
+IMPORT KERNEL32.DLL::GetCurrentProcess
+IMPORT KERNEL32.DLL::SetUnhandledExceptionFilter
+IMPORT KERNEL32.DLL::UnhandledExceptionFilter
+IMPORT KERNEL32.DLL::IsBadWritePtr
+IMPORT KERNEL32.DLL::QueryPerformanceCounter
+IMPORT KERNEL32.DLL::SwitchToThread
+IMPORT KERNEL32.DLL::FileTimeToSystemTime
+IMPORT KERNEL32.DLL::GetVersionExA
+IMPORT KERNEL32.DLL::GetWindowsDirectoryA
+IMPORT KERNEL32.DLL::InterlockedIncrement
+IMPORT KERNEL32.DLL::GetModuleHandleW
+IMPORT KERNEL32.DLL::GetFileSize
+IMPORT KERNEL32.DLL::CloseHandle
+IMPORT KERNEL32.DLL::GetFileAttributesW
+IMPORT KERNEL32.DLL::CreateFileW
+IMPORT KERNEL32.DLL::InterlockedCompareExchange
+IMPORT KERNEL32.DLL::WriteFile
+IMPORT KERNEL32.DLL::InterlockedExchange
+IMPORT KERNEL32.DLL::ReadFile
+IMPORT KERNEL32.DLL::DisableThreadLibraryCalls
+IMPORT KERNEL32.DLL::GetLastError
+IMPORT KERNEL32.DLL::WriteProcessMemory
+IMPORT KERNEL32.DLL::SetLastError
+IMPORT WS2_32.DLL::setsockopt
+IMPORT WS2_32.DLL::WSAIoctl
+IMPORT WS2_32.DLL::ntohl
+IMPORT WS2_32.DLL::bind
+IMPORT WS2_32.DLL::getpeername
+IMPORT WS2_32.DLL::getsockopt
+IMPORT WS2_32.DLL::WSAWaitForMultipleEvents
+IMPORT WS2_32.DLL::recv
+IMPORT WS2_32.DLL::WSASetLastError
+IMPORT WS2_32.DLL::accept
+IMPORT WS2_32.DLL::listen
+IMPORT WS2_32.DLL::recvfrom
+IMPORT WS2_32.DLL::sendto
+IMPORT WS2_32.DLL::htonl
+IMPORT WS2_32.DLL::WSAResetEvent
+IMPORT WS2_32.DLL::WSAEventSelect
+IMPORT WS2_32.DLL::WSAEnumNetworkEvents
+IMPORT WS2_32.DLL::WSACreateEvent
+IMPORT WS2_32.DLL::WSACloseEvent
+IMPORT WS2_32.DLL::send
+IMPORT WS2_32.DLL::WSCEnumProtocols
+IMPORT WS2_32.DLL::WSCGetProviderPath
+IMPORT WS2_32.DLL::__WSAFDIsSet
+IMPORT WS2_32.DLL::closesocket
+IMPORT WS2_32.DLL::select
+IMPORT WS2_32.DLL::shutdown
+IMPORT WS2_32.DLL::inet_addr
+IMPORT WS2_32.DLL::getsockname
+IMPORT WS2_32.DLL::ntohs
+IMPORT WS2_32.DLL::gethostname
+IMPORT WS2_32.DLL::socket
+IMPORT WS2_32.DLL::connect
+IMPORT WS2_32.DLL::htons
+IMPORT WS2_32.DLL::ioctlsocket
+IMPORT WS2_32.DLL::WSACleanup
+IMPORT WS2_32.DLL::gethostbyname
+IMPORT WS2_32.DLL::WSAStartup
+IMPORT WS2_32.DLL::inet_ntoa
+IMPORT WS2_32.DLL::WSAGetLastError
+IMPORT IPHLPAPI.DLL::GetNetworkParams
+IMPORT RPCRT4.DLL::UuidCreate
+IMPORT SETUPAPI.DLL::CM_Get_Device_IDW
+IMPORT SETUPAPI.DLL::SetupDiDestroyDeviceInfoList
+IMPORT SETUPAPI.DLL::SetupDiEnumDeviceInterfaces
+IMPORT SETUPAPI.DLL::SetupDiEnumDeviceInfo
+IMPORT SETUPAPI.DLL::SetupDiGetClassDevsW
+IMPORT SETUPAPI.DLL::SetupDiGetDeviceInterfaceDetailW
+IMPORT SETUPAPI.DLL::CM_Get_DevNode_Status
+IMPORT SETUPAPI.DLL::SetupDiCreateDeviceInfoList
+IMPORT SETUPAPI.DLL::SetupDiGetDeviceRegistryPropertyW
+IMPORT SETUPAPI.DLL::SetupDiGetDeviceInstanceIdW
+IMPORT SETUPAPI.DLL::SetupDiOpenDeviceInfoW
+IMPORT SETUPAPI.DLL::CM_Get_Parent
+IMPORT USER32.DLL::GetClientRect
+IMPORT USER32.DLL::EnumWindows
+IMPORT USER32.DLL::GetForegroundWindow
+IMPORT USER32.DLL::GetWindowTextW
+IMPORT USER32.DLL::ClientToScreen
+IMPORT USER32.DLL::IsWindowUnicode
+IMPORT USER32.DLL::GetClassNameW
+IMPORT USER32.DLL::GetWindowLongA
+IMPORT USER32.DLL::GetClassLongA
+IMPORT USER32.DLL::IsWindow
+IMPORT USER32.DLL::SendMessageTimeoutW
+IMPORT USER32.DLL::GetWindow
+IMPORT USER32.DLL::IsIconic
+IMPORT USER32.DLL::SendMessageW
+IMPORT USER32.DLL::FindWindowW
+IMPORT USER32.DLL::WaitForInputIdle
+IMPORT USER32.DLL::IsWindowVisible
+IMPORT USER32.DLL::IsGUIThread
+IMPORT USER32.DLL::GetClassLongW
+IMPORT USER32.DLL::GetWindowThreadProcessId
+IMPORT USER32.DLL::GetDesktopWindow
+IMPORT USER32.DLL::GetWindowLongW
+IMPORT USER32.DLL::CharLowerW
+IMPORT USER32.DLL::CreateWindowExW
+IMPORT GDI32.DLL::BitBlt
+IMPORT ADVAPI32.DLL::CryptCreateHash
+IMPORT ADVAPI32.DLL::RegQueryValueExW
+IMPORT ADVAPI32.DLL::RegOpenKeyW
+IMPORT ADVAPI32.DLL::RegCloseKey
+IMPORT ADVAPI32.DLL::OpenServiceA
+IMPORT ADVAPI32.DLL::OpenServiceW
+IMPORT ADVAPI32.DLL::ChangeServiceConfigW
+IMPORT ADVAPI32.DLL::RegCreateKeyW
+IMPORT ADVAPI32.DLL::StartServiceW
+IMPORT ADVAPI32.DLL::RegSetValueExW
+IMPORT ADVAPI32.DLL::ControlService
+IMPORT ADVAPI32.DLL::OpenSCManagerW
+IMPORT ADVAPI32.DLL::CloseServiceHandle
+IMPORT ADVAPI32.DLL::RegQueryValueExA
+IMPORT ADVAPI32.DLL::RegOpenKeyExA
+IMPORT ADVAPI32.DLL::RegEnumKeyExA
+IMPORT ADVAPI32.DLL::CreateServiceW
+IMPORT ADVAPI32.DLL::GetTokenInformation
+IMPORT ADVAPI32.DLL::AddAccessAllowedAce
+IMPORT ADVAPI32.DLL::LsaNtStatusToWinError
+IMPORT ADVAPI32.DLL::SetKernelObjectSecurity
+IMPORT ADVAPI32.DLL::GetKernelObjectSecurity
+IMPORT ADVAPI32.DLL::InitializeAcl
+IMPORT ADVAPI32.DLL::SetEntriesInAclW
+IMPORT ADVAPI32.DLL::CryptDestroyHash
+IMPORT ADVAPI32.DLL::CryptHashData
+IMPORT ADVAPI32.DLL::AllocateAndInitializeSid
+IMPORT ADVAPI32.DLL::CryptGetHashParam
+IMPORT ADVAPI32.DLL::CryptGenRandom
+IMPORT ADVAPI32.DLL::CryptReleaseContext
+IMPORT ADVAPI32.DLL::CryptAcquireContextA
+IMPORT ADVAPI32.DLL::RegEnumValueW
+IMPORT ADVAPI32.DLL::InitializeSecurityDescriptor
+IMPORT ADVAPI32.DLL::OpenProcessToken
+IMPORT ADVAPI32.DLL::RegEnumKeyW
+IMPORT ADVAPI32.DLL::RegQueryInfoKeyW
+IMPORT ADVAPI32.DLL::RegQueryValueW
+IMPORT ADVAPI32.DLL::RegSetValueW
+IMPORT ADVAPI32.DLL::LookupPrivilegeValueW
+IMPORT ADVAPI32.DLL::AdjustTokenPrivileges
+IMPORT ADVAPI32.DLL::QueryAllTracesW
+IMPORT ADVAPI32.DLL::SetFileSecurityW
+IMPORT ADVAPI32.DLL::EqualSid
+IMPORT ADVAPI32.DLL::GetSidSubAuthorityCount
+IMPORT ADVAPI32.DLL::LookupPrivilegeValueA
+IMPORT ADVAPI32.DLL::GetSidSubAuthority
+IMPORT ADVAPI32.DLL::ConvertSidToStringSidW
+IMPORT ADVAPI32.DLL::LookupAccountSidW
+IMPORT ADVAPI32.DLL::QueryServiceStatusEx
+IMPORT ADVAPI32.DLL::SetSecurityDescriptorDacl
+IMPORT ADVAPI32.DLL::FreeSid
+IMPORT SHELL32.DLL::ShellExecuteExW
+IMPORT SHELL32.DLL::SHBindToParent
+IMPORT SHELL32.DLL::SHGetDataFromIDListW
+IMPORT SHELL32.DLL::SHGetSpecialFolderPathW
+IMPORT SHELL32.DLL::SHGetFolderPathW
+IMPORT SHELL32.DLL::SHGetPathFromIDListW
+IMPORT OLE32.DLL::StringFromGUID2
+IMPORT OLEAUT32.DLL::SafeArrayUnaccessData
+IMPORT OLEAUT32.DLL::SafeArrayAccessData
+IMPORT OLEAUT32.DLL::VariantClear
+IMPORT OLEAUT32.DLL::SafeArrayGetLBound
+IMPORT OLEAUT32.DLL::SafeArrayGetUBound
+IMPORT OLEAUT32.DLL::SafeArrayDestroy
+IMPORT OLEAUT32.DLL::SysFreeString
+IMPORT OLEAUT32.DLL::SysAllocString
+IMPORT WLDAP32.DLL::ber_free
+IMPORT WLDAP32.DLL::ldap_memfree
+IMPORT WLDAP32.DLL::ldap_get_dn
+IMPORT WLDAP32.DLL::ldap_value_free_len
+IMPORT WLDAP32.DLL::ldap_get_values_len
+IMPORT WLDAP32.DLL::ldap_next_attribute
+IMPORT WLDAP32.DLL::ldap_first_attribute
+IMPORT WLDAP32.DLL::ldap_next_entry
+IMPORT WLDAP32.DLL::ldap_first_entry
+IMPORT WLDAP32.DLL::ldap_err2string
+IMPORT WLDAP32.DLL::ldap_msgfree
+IMPORT WLDAP32.DLL::ldap_search_s
+IMPORT WLDAP32.DLL::ldap_simple_bind_s
+IMPORT WLDAP32.DLL::ldap_set_option
+IMPORT WLDAP32.DLL::ldap_unbind_s
+IMPORT WLDAP32.DLL::ldap_sslinit
+IMPORT WLDAP32.DLL::ldap_init
+FORMAT_MAGIC 1004f0af MOV dword ptr [EDX],0x7473754d FUN_1004eaf6
+FORMAT_MAGIC 1004f7b9 CMP dword ptr [ESI + 0x8],0x7473754d FUN_1004f7ab
+FORMAT_MAGIC 1004fb17 MOV EAX,0x7473754d FUN_1004fa8f
+FORMAT_MAGIC 1004fb52 CMP dword ptr [EBX],0x7473754d FUN_1004fa8f
+FORMAT_MAGIC 1004fd16 MOV EAX,0x7473754d FUN_1004fc6e
+FORMAT_MAGIC 1007d800 MOV dword ptr [EBP + -0x28],0x614e6458 ?
+FORMAT_MAGIC 100b24ce CMP dword ptr [EBX],0x786d6f4c FUN_100b24ba
+WORD_STORE_COUNT 96
+STRING 101b84e8 D:\repo\rel\xigncode-neo\third_party\mbedtls\library\ssl_tls.c
+  XREF 1011aa38 DATA FUN_1011a8b0
+  XREF 1011aab8 DATA FUN_1011aa90
+  XREF 1011ab86 DATA FUN_1011aa90
+  XREF 1011ac09 DATA FUN_1011abc0
+  XREF 1011ad81 DATA FUN_1011ad50
+  XREF 1011ada4 DATA FUN_1011ad50
+  XREF 1011ae10 DATA FUN_1011ad50
+  XREF 1011af22 DATA FUN_1011af10
+  XREF 1011afe5 DATA FUN_1011af10
+  XREF 1011b083 DATA FUN_1011af10
+  XREF 1011b09d DATA FUN_1011af10
+  XREF 1011b02d DATA FUN_1011af10
+  XREF 1011a3d3 DATA FUN_1011a3b0
+  XREF 1011a473 DATA FUN_1011a3b0
+  XREF 1011a623 DATA FUN_1011a3b0
+  XREF 1011a660 DATA FUN_1011a3b0
+  XREF 1011a4b9 DATA FUN_1011a3b0
+  XREF 1011a505 DATA FUN_1011a3b0
+  XREF 1011a51d DATA FUN_1011a3b0
+  XREF 1011a554 DATA FUN_1011a3b0
+  XREF 1011a692 DATA FUN_1011a3b0
+  XREF 1011a6d9 DATA FUN_1011a6c0
+  XREF 1011a7e5 DATA FUN_1011a6c0
+  XREF 1011b984 DATA FUN_1011b910
+  XREF 1011b9f9 DATA FUN_1011b910
+  XREF 1011ba14 DATA FUN_1011b910
+  XREF 1011ba34 DATA FUN_1011b910
+  XREF 1011bac2 DATA FUN_1011ba80
+  XREF 1011b0d1 DATA FUN_1011b0c0
+  XREF 1011b11b DATA FUN_1011b0c0
+STRING 101bc000 D:\repo\rel\xigncode-neo\third_party\mbedtls\library\ssl_msg.c
+  XREF 1011eae2 DATA FUN_1011eac0
+  XREF 1011eb2e DATA FUN_1011eb00
+  XREF 1011ebf9 DATA FUN_1011eb00
+  XREF 1011f428 DATA FUN_1011eb00
+  XREF 1011f107 DATA FUN_1011eb00
+  XREF 1011f3ea DATA FUN_1011eb00
+  XREF 1011ecc2 DATA FUN_1011eb00
+  XREF 1011ed06 DATA FUN_1011eb00
+  XREF 1011ed6e DATA FUN_1011eb00
+  XREF 1011ed8f DATA FUN_1011eb00
+  XREF 1011edc3 DATA FUN_1011eb00
+  XREF 1011ee26 DATA FUN_1011eb00
+  XREF 1011eed4 DATA FUN_1011eb00
+  XREF 1011ef10 DATA FUN_1011eb00
+  XREF 1011f202 DATA FUN_1011eb00
+  XREF 1011f247 DATA FUN_1011eb00
+  XREF 1011f2e6 DATA FUN_1011eb00
+  XREF 1011f30c DATA FUN_1011eb00
+  XREF 1011f335 DATA FUN_1011eb00
+  XREF 1011f395 DATA FUN_1011eb00
+  XREF 10122ed2 DATA FUN_10122dc0
+  XREF 10122ff9 DATA FUN_10122f90
+  XREF 1012301f DATA FUN_10122f90
+  XREF 101230b7 DATA FUN_10122f90
+  XREF 101230f3 DATA FUN_10122f90
+  XREF 10123199 DATA FUN_10122f90
+  XREF 101232a9 DATA FUN_10122f90
+  XREF 101232d0 DATA FUN_10122f90
+  XREF 1012331d DATA FUN_10122f90
+  XREF 101231c1 DATA FUN_10122f90
+STRING 101bdc84 D:\repo\rel\xigncode-neo\third_party\mbedtls\library\ssl_cli.c
+  XREF 10126874 DATA FUN_10126860
+  XREF 1012689d DATA FUN_10126860
+  XREF 101268e8 DATA FUN_10126860
+  XREF 1012696a DATA FUN_10126860
+  XREF 101269c1 DATA FUN_10126860
+  XREF 10126a12 DATA FUN_10126860
+  XREF 10126aba DATA FUN_10126860
+  XREF 10126adb DATA FUN_10126860
+  XREF 10126b2e DATA FUN_10126860
+  XREF 10126c2b DATA FUN_10126860
+  XREF 10126c99 DATA FUN_10126860
+  XREF 10126cb9 DATA FUN_10126860
+  XREF 10126d06 DATA FUN_10126860
+  XREF 10126d44 DATA FUN_10126860
+  XREF 10126d67 DATA FUN_10126860
+  XREF 10126dc3 DATA FUN_10126860
+  XREF 10126e92 DATA FUN_10126860
+  XREF 10126f2d DATA FUN_10126860
+  XREF 10127020 DATA FUN_10126860
+  XREF 10127110 DATA FUN_10126860
+  XREF 1012724d DATA FUN_10126860
+  XREF 101272a7 DATA FUN_10126860
+  XREF 10127301 DATA FUN_10126860
+  XREF 10127366 DATA FUN_10126860
+  XREF 1012748b DATA FUN_10126860
+  XREF 101274e6 DATA FUN_10126860
+  XREF 10127519 DATA FUN_10126860
+  XREF 1012767c DATA FUN_10126860
+  XREF 101275f2 DATA FUN_10126860
+  XREF 10126e5c DATA FUN_10126860
+STRING 101bf1f0 D:\repo\rel\xigncode-neo\third_party\mbedtls\library\ssl_srv.c
+  XREF 1012a86e DATA FUN_1012a860
+  XREF 1012a88d DATA FUN_1012a860
+  XREF 1012a8cd DATA FUN_1012a860
+  XREF 1012a932 DATA FUN_1012a860
+  XREF 1012a974 DATA FUN_1012a860
+  XREF 1012a99e DATA FUN_1012a860
+  XREF 1012aa12 DATA FUN_1012a9d0
+  XREF 1012aa30 DATA FUN_1012a9d0
+  XREF 1012aa63 DATA FUN_1012a9d0
+  XREF 1012ab18 DATA FUN_1012a9d0
+  XREF 1012ab5e DATA FUN_1012a9d0
+  XREF 1012adcf DATA FUN_1012ab80
+  XREF 1012b0cc DATA FUN_1012ab80
+  XREF 1012aeac DATA FUN_1012ab80
+  XREF 1012af15 DATA FUN_1012ab80
+  XREF 1012af86 DATA FUN_1012ab80
+  XREF 1012aff6 DATA FUN_1012ab80
+  XREF 1012b05e DATA FUN_1012ab80
+  XREF 1012af45 DATA FUN_1012ab80
+  XREF 1012ac54 DATA FUN_1012ab80
+  XREF 1012acee DATA FUN_1012ab80
+  XREF 1012ad0c DATA FUN_1012ab80
+  XREF 1012ad2a DATA FUN_1012ab80
+  XREF 1012ad4b DATA FUN_1012ab80
+  XREF 1012ae11 DATA FUN_1012ab80
+  XREF 1012a4ed DATA FUN_1012a4b0
+  XREF 1012a5e5 DATA FUN_1012a4b0
+  XREF 1012a5ab DATA FUN_1012a4b0
+  XREF 1012a6a7 DATA FUN_1012a600
+  XREF 1012a82c DATA FUN_1012a600
+STRING 101cedf8 Excess found in a read: excess = %zu, size = %I64d, maxdownload = %I64d, bytecount = %I64d
+  XREF 10141e56 DATA FUN_10141ae0
+STRING 101cfd10 The entire document is already downloaded
+  XREF 101480de DATA FUN_10148070
+STRING 101d2154 Found %I64d bytes to download
+  XREF 1015966a DATA FUN_101595b0
+STRING 101d2dd8 File already completely downloaded
+  XREF 1015ef26 DATA FUN_1015ee10
+STRING 101d2ec4 Maxdownload = %I64d
+  XREF 1015e15f DATA FUN_1015dfd0
+STRING 101d3164 partial download completed, closing connection
+  XREF 1015c903 DATA FUN_1015c5c0
+STRING 101d5d98 Couldn't resume download
+  XREF 1016e5ba DATA FUN_1016e4e0
+STRING 1020664c \xigncode-system.log
+  XREF 10029991 DATA FUN_10029926
+STRING 10206700 KiUserExceptionDispatcher
+  XREF 1002b095 DATA FUN_1002b019
+STRING 102ab1e0 XIGNCODE3 SYSTEM
+STRING 102ab278 XIGNCODE3 SYSTEM
+STRING 102ab3e0 XIGNCODE3 SYSTEM
+FUNCTION_COUNT 11419
+
+FUNCTION 100d6830 FUN_100d6830
+CALLER 100d666c
+100d6830 PUSH 0x144
+100d6835 MOV EAX,0x101ad0e7
+100d683a CALL 0x101760fe
+100d683f MOV dword ptr [EBP + 0xfffffeb4],ECX
+100d6845 MOV EAX,dword ptr [EBP + 0x8]
+100d6848 XOR EBX,EBX
+100d684a INC EBX
+100d684b MOV dword ptr [EBP + 0xfffffec8],EAX
+100d6851 MOV dword ptr [EBP + 0xfffffed0],EBX
+100d6857 CMP dword ptr [EBP + 0xc],EBX
+100d685a JC 0x100d6c54
+100d6860 AND dword ptr [EBP + 0xfffffecc],0x0
+100d6867 AND dword ptr [EBP + -0x4],0x0
+100d686b MOV EDX,EAX
+100d686d PUSH EBX
+100d686e LEA ECX,[EBP + 0xfffffecc]
+100d6874 CALL 0x100d6699
+100d6879 POP ECX
+100d687a TEST EAX,EAX
+100d687c JNS 0x100d689f
+100d687e OR dword ptr [EBP + -0x4],0xffffffff
+100d6882 CMP dword ptr [EBP + 0xfffffecc],0x0
+100d6889 JZ 0x100d6c3e
+100d688f PUSH dword ptr [EBP + 0xfffffecc]
+100d6895 CALL 0x10175db9
+100d689a JMP 0x100d6c3d
+100d689f LEA ECX,[EBP + 0xfffffed8]
+100d68a5 CALL 0x100d6c5c
+100d68aa MOV byte ptr [EBP + -0x4],0x1
+100d68ae XOR EDI,EDI
+100d68b0 MOV ESI,dword ptr [EBP + 0xfffffecc]
+100d68b6 MOV dword ptr [EBP + 0xfffffed4],EDI
+100d68bc CMP dword ptr [ESI + 0x1f],EDI
+100d68bf JZ 0x100d6925
+100d68c1 AND dword ptr [EBP + -0x70],EDI
+100d68c4 XOR EAX,EAX
+100d68c6 AND dword ptr [EBP + -0x6c],EDI
+100d68c9 AND dword ptr [EBP + -0x70],EDI
+100d68cc MOV dword ptr [EBP + -0x6c],0x7
+100d68d3 MOV word ptr [EBP + -0x80],AX
+100d68d7 MOV byte ptr [EBP + -0x4],0x2
+100d68db LEA EAX,[EBP + -0x80]
+100d68de PUSH EBX
+100d68df PUSH dword ptr [EBP + 0xfffffec8]
+100d68e5 PUSH EAX
+100d68e6 CALL 0x100d6ee8
+100d68eb TEST EAX,EAX
+100d68ed JS 0x100d6919
+100d68ef CMP dword ptr [EBP + -0x70],0x100
+100d68f6 JA 0x100d6919
+
+/* WARNING: Function: __EH_prolog3_GS replaced with injection: EH_prolog3 */
+
+void __thiscall FUN_100d6830(int param_1,undefined4 param_2,uint param_3)
+
+{
+  uint uVar1;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *pbVar2;
+  int iVar3;
+  undefined4 ***pppuVar4;
+  undefined4 extraout_ECX;
+  undefined4 extraout_ECX_00;
+  undefined4 uVar5;
+  undefined4 ***pppuVar6;
+  undefined4 ***pppuVar7;
+  short *psVar8;
+  short sVar9;
+  void *pvVar10;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *pbVar11;
+  uint uVar12;
+  void *_Memory;
+  void *_Memory_00;
+  void *local_14c;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *local_148;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *local_144;
+  int local_140;
+  undefined4 local_13c;
+  void *local_138;
+  uint local_134;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *local_130;
+  basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> local_12c [144];
+  undefined2 local_9c [8];
+  uint local_8c;
+  undefined4 local_88;
+  undefined2 local_84 [8];
+  uint local_74;
+  undefined4 local_70;
+  uint local_6c;
+  int local_68;
+  undefined2 local_64 [8];
+  undefined4 local_54;
+  undefined4 local_50;
+  undefined4 ***local_4c [4];
+  int local_3c;
+  uint local_38;
+  undefined2 local_34;
+  undefined2 local_30;
+  undefined4 local_20;
+  undefined4 local_1c;
+  short local_18;
+  uint local_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0x144;
+  local_8 = 0x100d683f;
+  local_13c = param_2;
+  local_134 = 1;
+  if (param_3 != 0) {
+    do {
+      uVar12 = local_134;
+      local_138 = (void *)0x0;
+      local_8 = 0;
+      iVar3 = FUN_100d6699(local_134);
+      if (iVar3 < 0) {
+        local_8 = 0xffffffff;
+        if (local_138 != (void *)0x0) {
+          FID_conflict__free(local_138);
+        }
+      }
+      else {
+        FUN_100d6c5c();
+        _Memory = local_138;
+        uVar1 = local_8 >> 8;
+        local_8 = local_8 & 0xffffff00;
+        local_130 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+                    0x0;
+        uVar5 = extraout_ECX;
+        if (*(int *)((int)local_138 + 0x1f) != 0) {
+          local_74 = 0;
+          local_70 = 7;
+          local_84[0] = 0;
+          local_8 = CONCAT31((int3)uVar1,2);
+          iVar3 = FUN_100d6ee8(local_84,local_13c,uVar12);
+          if ((-1 < iVar3) && (local_74 < 0x101)) {
+            iVar3 = FUN_100d76c4(local_12c,local_84);
+            local_130 = local_12c;
+            if (iVar3 < 0) {
+              local_130 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                           *)0x0;
+            }
+          }
+          local_8 = CONCAT31(local_8._1_3_,1);
+          FUN_1001717e();
+          uVar5 = extraout_ECX_00;
+        }
+        local_14c = (void *)0x0;
+        local_8._0_1_ = 3;
+        pvVar10 = (void *)0x0;
+        if ((*(int *)((int)_Memory + 0x1f) == 1) &&
+           (iVar3 = FUN_100d6f9b(&local_14c,local_13c,local_134,uVar5), -1 < iVar3)) {
+          pvVar10 = local_14c;
+        }
+        _Memory_00 = local_14c;
+        local_148 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+                    0x0;
+        local_144 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+                    0x0;
+        local_140 = 0;
+        local_8._0_1_ = 4;
+        if ((pvVar10 != (void *)0x0) &&
+           (iVar3 = FUN_100d70c5((int)_Memory + 4,(int)pvVar10 + 0xc), iVar3 != 0)) {
+          FUN_100d713d(&local_148,local_13c,local_134,(int)_Memory + 4,(int)pvVar10 + 0xc);
+        }
+        if (*(char *)((int)_Memory + 0x18) != '\0') {
+          local_8c = 0;
+          local_88 = 7;
+          local_9c[0] = 0;
+          local_8 = CONCAT31(local_8._1_3_,5);
+          iVar3 = FUN_100d6e21(local_9c,local_13c,local_134);
+          if ((-1 < iVar3) && (local_8c < 0x101)) {
+            FUN_100d65ba(local_9c);
+          }
+          local_8._0_1_ = 4;
+          FUN_1001717e();
+        }
+        if (pvVar10 != (void *)0x0) {
+          local_54 = 0;
+          local_50 = 7;
+          local_64[0] = 0;
+          local_3c = 0;
+          local_38 = 7;
+          local_4c[0] = (undefined4 ***)((uint)local_4c[0] & 0xffff0000);
+          local_20 = 0;
+          local_1c = 7;
+          local_30 = 0;
+          local_8 = CONCAT31(local_8._1_3_,9);
+          local_6c = local_134;
+          if (*(char *)((int)_Memory + 0x17) == '\x03') {
+            local_68 = (uint)*(byte *)((int)pvVar10 + 0x14) << 3;
+          }
+          else {
+            local_68 = (uint)*(byte *)((int)pvVar10 + 0x14) * 2;
+          }
+          if (local_130 !=
+              (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)0x0) {
+            std::basic_string<char,std::char_traits<char>,std::allocator<char>_>::operator=
+                      ((basic_string<char,std::char_traits<char>,std::allocator<char>_> *)local_64,
+                       local_130);
+          }
+          local_34 = *(undefined2 *)((int)_Memory + 0xe);
+          local_130 = local_148;
+          if (local_148 != local_144) {
+            do {
+              if (*local_130 ==
+                  *(basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)
+                   ((int)_Memory + 0x13)) {
+                pppuVar6 = local_4c;
+                if (7 < local_38) {
+                  pppuVar6 = local_4c[0];
+                }
+                pppuVar7 = local_4c;
+                if (7 < local_38) {
+                  pppuVar7 = local_4c[0];
+                }
+                pppuVar4 = local_4c;
+                if (7 < local_38) {
+                  pppuVar4 = local_4c[0];
+                }
+                FUN_100171ac((int)pppuVar7 - (int)pppuVar4 >> 1,
+                             (int)pppuVar6 + (local_3c * 2 - (int)pppuVar7) >> 1,
+                             *(undefined4 *)(local_130 + 0x10),
+                             (uint)(*(int *)(local_130 + 8) - *(int *)(local_130 + 4)) >> 1);
+                break;
+              }
+              local_130 = local_130 + 0x14;
+            } while (local_130 != local_144);
+          }
+          local_18 = *(short *)((int)_Memory + 0xc);
+          if ((local_18 != 0) && (psVar8 = &DAT_1028f6e0, DAT_1028f6e0 != 0)) {
+            sVar9 = DAT_1028f6e0;
+            do {
+              if (sVar9 == local_18) {
+                FUN_10028a21(local_18);
+                break;
+              }
+              psVar8 = psVar8 + 4;
+              sVar9 = *psVar8;
+            } while (sVar9 != 0);
+          }
+          if (*(int *)(param_1 + 8) == *(int *)(param_1 + 4)) {
+            FUN_100d7c4b(*(int *)(param_1 + 4),&local_6c);
+          }
+          else {
+            FUN_100d7bd0();
+            *(int *)(param_1 + 4) = *(int *)(param_1 + 4) + 0x58;
+          }
+          local_8._0_1_ = 4;
+          FUN_100b6ef2();
+        }
+        pbVar2 = local_144;
+        local_8._0_1_ = 3;
+        if (local_148 !=
+            (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_> *)0x0) {
+          pbVar11 = local_148;
+          if (local_148 != local_144) {
+            do {
+              local_8._0_1_ = 3;
+              FUN_10006620();
+              pbVar11 = pbVar11 + 0x14;
+            } while (pbVar11 != pbVar2);
+            _Memory = local_138;
+            _Memory_00 = local_14c;
+          }
+          std::_Deallocate<8,0>(local_148,((local_140 - (int)local_148) / 0x14) * 0x14);
+          local_148 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                       *)0x0;
+          local_144 = (basic_string<char,struct_std::char_traits<char>,class_std::allocator<char>_>
+                       *)0x0;
+          local_140 = 0;
+        }
+        local_8._0_1_ = 1;
+        if (_Memory_00 != (void *)0x0) {
+          FID_conflict__free(_Memory_00);
+        }
+        local_8 = (uint)local_8._1_3_ << 8;
+        FUN_100d6cf2();
+        local_8 = 0xffffffff;
+        FID_conflict__free(_Memory);
+        uVar12 = local_134;
+      }
+      local_134 = uVar12 + 1;
+    } while (local_134 <= param_3);
+  }
+  FUN_101760a8();
+  return;
+}
+
+
+
+FUNCTION 10028a21 FUN_10028a21
+CALLER 10029393
+CALLER 1002e615
+CALLER 100b1f00
+CALLER 100d6b5a
+10028a21 PUSH 0xc
+10028a23 MOV EAX,0x101a0e9c
+10028a28 CALL 0x101760ca
+10028a2d MOV EAX,EDX
+10028a2f MOV dword ptr [EBP + -0x10],EAX
+10028a32 MOV dword ptr [EBP + -0x14],ECX
+10028a35 XOR ESI,ESI
+10028a37 PUSH ESI
+10028a38 PUSH ESI
+10028a39 PUSH -0x1
+10028a3b PUSH EAX
+10028a3c PUSH ESI
+10028a3d PUSH ESI
+10028a3e CALL dword ptr [0x101ae11c]
+10028a44 MOV EBX,EAX
+10028a46 TEST EBX,EBX
+10028a48 JNZ 0x10028a51
+10028a4a MOV EAX,0xe001000a
+10028a4f JMP 0x10028aa6
+10028a51 XOR ECX,ECX
+10028a53 PUSH 0x2
+10028a55 POP EDX
+10028a56 MUL EDX
+10028a58 SETO CL
+10028a5b NEG ECX
+10028a5d OR ECX,EAX
+10028a5f PUSH ECX
+10028a60 CALL 0x10175dbe
+10028a65 MOV EDI,EAX
+10028a67 POP ECX
+10028a68 MOV dword ptr [EBP + -0x18],EDI
+10028a6b MOV dword ptr [EBP + -0x4],ESI
+10028a6e PUSH EBX
+10028a6f PUSH EDI
+10028a70 PUSH -0x1
+10028a72 PUSH dword ptr [EBP + -0x10]
+10028a75 PUSH ESI
+10028a76 PUSH ESI
+10028a77 CALL dword ptr [0x101ae11c]
+10028a7d TEST EAX,EAX
+10028a7f JZ 0x10028a90
+10028a81 CMP EAX,EBX
+10028a83 JG 0x10028a90
+10028a85 MOV ECX,dword ptr [EBP + -0x14]
+10028a88 PUSH EDI
+10028a89 CALL 0x1001efd8
+10028a8e JMP 0x10028a95
+10028a90 MOV ESI,0xe001000a
+10028a95 OR dword ptr [EBP + -0x4],0xffffffff
+10028a99 TEST EDI,EDI
+
+/* WARNING: Function: __EH_prolog3 replaced with injection: EH_prolog3 */
+/* WARNING: Function: __EH_epilog3 replaced with injection: EH_epilog3 */
+
+undefined4 __fastcall
+FUN_10028a21(basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *param_1,
+            LPCSTR param_2)
+
+{
+  uint cchWideChar;
+  LPWSTR lpWideCharStr;
+  int iVar1;
+  undefined4 uVar2;
+  
+  uVar2 = 0;
+  cchWideChar = MultiByteToWideChar(0,0,param_2,-1,(LPWSTR)0x0,0);
+  if (cchWideChar == 0) {
+    uVar2 = 0xe001000a;
+  }
+  else {
+    lpWideCharStr =
+         (LPWSTR)FUN_10175dbe(-(uint)((int)((ulonglong)cchWideChar * 2 >> 0x20) != 0) |
+                              (uint)((ulonglong)cchWideChar * 2));
+    iVar1 = MultiByteToWideChar(0,0,param_2,-1,lpWideCharStr,cchWideChar);
+    if ((iVar1 == 0) || ((int)cchWideChar < iVar1)) {
+      uVar2 = 0xe001000a;
+    }
+    else {
+      std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_>::assign
+                (param_1,lpWideCharStr);
+    }
+    if (lpWideCharStr != (LPWSTR)0x0) {
+      FID_conflict__free(lpWideCharStr);
+    }
+  }
+  return uVar2;
+}
+
+
+
+FUNCTION 10118950 FUN_10118950
+CALLER 1010b01d
+10118950 PUSH EBP
+10118951 MOV EBP,ESP
+10118953 CALL 0x10119c30
+10118958 CMP dword ptr [EBP + 0x10],0x4
+1011895c MOV EDX,EAX
+1011895e MOV ECX,dword ptr [EBP + 0x14]
+10118961 MOV dword ptr [ECX],0x0
+10118967 JC 0x10118974
+10118969 MOV EAX,dword ptr [EBP + 0xc]
+1011896c MOV dword ptr [EAX],EDX
+1011896e MOV dword ptr [ECX],0x4
+10118974 XOR EAX,EAX
+10118976 POP EBP
+10118977 RET
+
+undefined4 FUN_10118950(undefined4 param_1,undefined4 *param_2,uint param_3,undefined4 *param_4)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = FUN_10119c30();
+  *param_4 = 0;
+  if (3 < param_3) {
+    *param_2 = uVar1;
+    *param_4 = 4;
+  }
+  return 0;
+}
+
+
+
+FUNCTION 10001540 FUN_10001540
+CALLER 1026c5b8
+CALLER Entry Point
+10001540 PUSH EBP
+10001541 MOV EBP,ESP
+10001543 MOV EDX,dword ptr [0x102a904c]
+10001549 TEST EDX,EDX
+1000154b JNZ 0x10001575
+1000154d PUSH EDX
+1000154e PUSH EDX
+1000154f PUSH dword ptr [0x102a9050]
+10001555 CALL 0x10001080
+1000155a TEST EAX,EAX
+1000155c JS 0x100015fa
+10001562 MOV EDX,dword ptr [0x102a904c]
+10001568 TEST EDX,EDX
+1000156a JNZ 0x10001575
+1000156c MOV EAX,0xe0010001
+10001571 POP EBP
+10001572 RET 0x8
+10001575 MOV ECX,dword ptr [EBP + 0xc]
+10001578 CMP ECX,0x1
+1000157b JNZ 0x1000158c
+1000157d MOV EAX,dword ptr [EBP + 0x8]
+10001580 MOV dword ptr [EAX],0x100013f0
+10001586 XOR EAX,EAX
+10001588 POP EBP
+10001589 RET 0x8
+1000158c CMP ECX,0x1f
+1000158f JNZ 0x100015a0
+10001591 MOV EAX,dword ptr [EBP + 0x8]
+10001594 MOV dword ptr [EAX],0x100011e0
+1000159a XOR EAX,EAX
+1000159c POP EBP
+1000159d RET 0x8
+100015a0 CMP ECX,0x1b
+100015a3 JNZ 0x100015b4
+100015a5 MOV EAX,dword ptr [EBP + 0x8]
+100015a8 MOV dword ptr [EAX],0x100011c0
+100015ae XOR EAX,EAX
+100015b0 POP EBP
+100015b1 RET 0x8
+100015b4 CMP ECX,0x16
+100015b7 JNZ 0x100015c8
+100015b9 MOV EAX,dword ptr [EBP + 0x8]
+100015bc MOV dword ptr [EAX],0x10001470
+100015c2 XOR EAX,EAX
+100015c4 POP EBP
+100015c5 RET 0x8
+100015c8 CMP ECX,0x1e
+100015cb JNZ 0x100015dc
+100015cd MOV EAX,dword ptr [EBP + 0x8]
+100015d0 MOV dword ptr [EAX],0x100014d0
+
+int FUN_10001540(undefined4 *param_1,int param_2)
+
+{
+  int iVar1;
+  
+                    /* 0x1540  1   */
+  if (DAT_102a904c == (int *)0x0) {
+    iVar1 = FUN_10001080(DAT_102a9050,0,0);
+    if (iVar1 < 0) {
+      return iVar1;
+    }
+    if (DAT_102a904c == (int *)0x0) {
+      return -0x1ffeffff;
+    }
+  }
+  if (param_2 == 1) {
+    *param_1 = FUN_100013f0;
+    return 0;
+  }
+  if (param_2 == 0x1f) {
+    *param_1 = FUN_100011e0;
+    return 0;
+  }
+  if (param_2 == 0x1b) {
+    *param_1 = &DAT_100011c0;
+    return 0;
+  }
+  if (param_2 == 0x16) {
+    *param_1 = FUN_10001470;
+    return 0;
+  }
+  if (param_2 == 0x1e) {
+    *param_1 = FUN_100014d0;
+    return 0;
+  }
+  if (param_2 == 0x1a) {
+    *param_1 = FUN_10001490;
+    return 0;
+  }
+  iVar1 = (**(code **)(*DAT_102a904c + 0x1c))(DAT_102a904c,param_1,param_2);
+  return iVar1;
+}
+
+
+
+FUNCTION 10001060 FUN_10001060
+CALLER 1026c5bc
+CALLER Entry Point
+CALLER 102076dc
+CALLER 10207da8
+CALLER 1020c49c
+10001060 MOV EAX,0xe0010001
+10001065 RET 0x8
+
+undefined4 FUN_10001060(void)
+
+{
+                    /* 0x1060  2   */
+  return 0xe0010001;
+}
+
+
+
+FUNCTION 10001070 FUN_10001070
+CALLER 1026c5c0
+CALLER Entry Point
+CALLER 10205978
+CALLER 10205b40
+CALLER 10205954
+CALLER 102076c0
+CALLER 10207dbc
+10001070 MOV EAX,0xe0010001
+10001075 RET 0xc
+
+undefined4 FUN_10001070(void)
+
+{
+                    /* 0x1070  3   */
+  return 0xe0010001;
+}
+
+
+
+FUNCTION 10001600 FUN_10001600
+CALLER 1026c5c4
+CALLER Entry Point
+10001600 PUSH EBP
+10001601 MOV EBP,ESP
+10001603 PUSH ESI
+10001604 MOV ESI,dword ptr [EBP + 0xc]
+10001607 CMP ESI,0x23
+1000160a JNZ 0x1000161c
+1000160c MOV EAX,dword ptr [EBP + 0x8]
+1000160f POP ESI
+10001610 MOV dword ptr [EAX],0x10001520
+10001616 XOR EAX,EAX
+10001618 POP EBP
+10001619 RET 0x8
+1000161c CMP ESI,0x22
+1000161f JNZ 0x10001631
+10001621 MOV EAX,dword ptr [EBP + 0x8]
+10001624 POP ESI
+10001625 MOV dword ptr [EAX],0x10001080
+1000162b XOR EAX,EAX
+1000162d POP EBP
+1000162e RET 0x8
+10001631 CMP ESI,0x24
+10001634 JNZ 0x10001646
+10001636 MOV EAX,dword ptr [EBP + 0x8]
+10001639 POP ESI
+1000163a MOV dword ptr [EAX],0x10001100
+10001640 XOR EAX,EAX
+10001642 POP EBP
+10001643 RET 0x8
+10001646 CMP ESI,0x25
+10001649 JNZ 0x1000165b
+1000164b MOV EAX,dword ptr [EBP + 0x8]
+1000164e POP ESI
+1000164f MOV dword ptr [EAX],0x10001130
+10001655 XOR EAX,EAX
+10001657 POP EBP
+10001658 RET 0x8
+1000165b MOV ECX,dword ptr [0x102a904c]
+10001661 TEST ECX,ECX
+10001663 JNZ 0x1000168e
+10001665 PUSH ECX
+10001666 PUSH ECX
+10001667 PUSH dword ptr [0x102a9050]
+1000166d CALL 0x10001080
+10001672 TEST EAX,EAX
+10001674 JS 0x10001716
+1000167a MOV ECX,dword ptr [0x102a904c]
+10001680 TEST ECX,ECX
+10001682 JNZ 0x1000168e
+10001684 MOV EAX,0xe0010001
+10001689 POP ESI
+
+int FUN_10001600(undefined4 *param_1,int param_2)
+
+{
+  int iVar1;
+  
+                    /* 0x1600  4   */
+  if (param_2 == 0x23) {
+    *param_1 = FUN_10001520;
+    return 0;
+  }
+  if (param_2 == 0x22) {
+    *param_1 = FUN_10001080;
+    return 0;
+  }
+  if (param_2 == 0x24) {
+    *param_1 = FUN_10001100;
+    return 0;
+  }
+  if (param_2 == 0x25) {
+    *param_1 = FUN_10001130;
+    return 0;
+  }
+  if (DAT_102a904c == (int *)0x0) {
+    iVar1 = FUN_10001080(DAT_102a9050,0,0);
+    if (iVar1 < 0) {
+      return iVar1;
+    }
+    if (DAT_102a904c == (int *)0x0) {
+      return -0x1ffeffff;
+    }
+  }
+  if (param_2 == 1) {
+    *param_1 = FUN_100013f0;
+    return 0;
+  }
+  if (param_2 == 0x1f) {
+    *param_1 = FUN_100011e0;
+    return 0;
+  }
+  if (param_2 == 0x1b) {
+    *param_1 = &DAT_100011c0;
+    return 0;
+  }
+  if (param_2 == 0x16) {
+    *param_1 = FUN_10001470;
+    return 0;
+  }
+  if (param_2 == 0x1e) {
+    *param_1 = FUN_100014d0;
+    return 0;
+  }
+  if (param_2 == 0x1a) {
+    *param_1 = FUN_10001490;
+    return 0;
+  }
+  iVar1 = (**(code **)(*DAT_102a904c + 0x1c))(DAT_102a904c,param_1,param_2);
+  return iVar1;
+}
+
+
+
+FUNCTION 100e17bb entry
+CALLER 10000150
+CALLER Entry Point
+100e17bb CALL 0x102e102c
+100e17c0 ADC dword ptr [EAX],EBP
+100e17c2 XLAT EBX
+100e17c3 OUT 0xe6,EAX
+100e17c5 JP 0x100e17c2
+100e17c7 SBB byte ptr [EDI],BH
+100e17c9 CMP dword ptr [ESI + 0x656629b4],0x36
+100e17d0 SALC
+100e17d1 IMUL EDX,ECX,-0x341813ed
+100e17d7 POP ES
+100e17d8 MOV CH,0x0
+
+void entry(void)
+
+{
+  uint uVar3;
+  uint uVar2;
+  uint uVar1;
+  uint *puVar4;
+  HANDLE hProcess;
+  int unaff_EBX;
+  uint unaff_EBP;
+  char *unaff_EDI;
+  byte in_CF;
+  _EXCEPTION_POINTERS *in_stack_00000024;
+  
+  puVar4 = (uint *)FUN_102e102c();
+  uVar1 = *puVar4;
+  uVar2 = *puVar4;
+  *puVar4 = uVar2 + unaff_EBP + (uint)in_CF;
+  uVar3 = *puVar4;
+  do {
+    puVar4 = (uint *)CONCAT31((int3)((uint)puVar4 >> 8),
+                              *(undefined1 *)(unaff_EBX + ((uint)puVar4 & 0xff)));
+    out(0xe6,puVar4);
+  } while ((POPCOUNT(uVar3 & 0xff) & 1U) == 0);
+  *unaff_EDI = (*unaff_EDI - (char)((uint)unaff_EBX >> 8)) -
+               (CARRY4(uVar1,unaff_EBP) || CARRY4(uVar2 + unaff_EBP,(uint)in_CF));
+  SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER)0x0);
+  UnhandledExceptionFilter(in_stack_00000024);
+  hProcess = GetCurrentProcess();
+  TerminateProcess(hProcess,0xc0000409);
+  return;
+}
+
+
+
+FUNCTION 1004eaf6 FUN_1004eaf6
+CALLER 1004f25c
+CALLER 1004f279
+1004eaf6 PUSH 0x2b8
+1004eafb MOV EAX,0x101a510e
+1004eb00 CALL 0x101760fe
+1004eb05 MOV ESI,ECX
+1004eb07 AND dword ptr [EBP + 0xfffffd60],0x0
+1004eb0e MOV EAX,dword ptr [EBP + 0x10]
+1004eb11 MOV dword ptr [ESI + 0x1f60],EAX
+1004eb17 MOV dword ptr [EBP + 0xfffffd8c],0xde06
+1004eb21 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb27 XOR EAX,0x7b
+1004eb2a MOV EBX,dword ptr [EBP + 0x8]
+1004eb2d MOV word ptr [EBP + 0xfffffd90],AX
+1004eb34 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb3a INC EAX
+1004eb3b XOR EAX,0x31
+1004eb3e MOV word ptr [EBP + 0xfffffd92],AX
+1004eb45 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb4b ADD EAX,0x2
+1004eb4e XOR EAX,0x43
+1004eb51 MOV word ptr [EBP + 0xfffffd94],AX
+1004eb58 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb5e ADD EAX,0x3
+1004eb61 XOR EAX,0x37
+1004eb64 MOV word ptr [EBP + 0xfffffd96],AX
+1004eb6b MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb71 ADD EAX,0x4
+1004eb74 XOR EAX,0x39
+1004eb77 MOV word ptr [EBP + 0xfffffd98],AX
+1004eb7e MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb84 ADD EAX,0x5
+1004eb87 XOR EAX,0x41
+1004eb8a MOV word ptr [EBP + 0xfffffd9a],AX
+1004eb91 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004eb97 ADD EAX,0x6
+1004eb9a XOR EAX,0x43
+1004eb9d MOV word ptr [EBP + 0xfffffd9c],AX
+1004eba4 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004ebaa ADD EAX,0x7
+1004ebad XOR EAX,0x31
+1004ebb0 MOV word ptr [EBP + 0xfffffd9e],AX
+1004ebb7 MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004ebbd ADD EAX,0x8
+1004ebc0 XOR EAX,0x41
+1004ebc3 MOV word ptr [EBP + 0xfffffda0],AX
+1004ebca MOV EAX,dword ptr [EBP + 0xfffffd8c]
+1004ebd0 ADD EAX,0x9
+1004ebd3 PUSH 0x2d
+1004ebd5 POP ECX
+1004ebd6 XOR EAX,ECX
+1004ebd8 MOV word ptr [EBP + 0xfffffda2],AX
+
+/* WARNING: Function: __EH_prolog3_GS replaced with injection: EH_prolog3 */
+/* WARNING: Removing unreachable block (ram,0x1004f181) */
+
+void __thiscall FUN_1004eaf6(int param_1,wchar_t *param_2,int param_3,undefined4 param_4)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  int iVar3;
+  wchar_t ****_Str2;
+  undefined4 *puVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  undefined4 extraout_ECX;
+  uint uVar7;
+  char local_2c8;
+  char local_2c0;
+  undefined4 *local_2b4;
+  wchar_t ****local_2a0 [4];
+  size_t local_290;
+  uint local_28c;
+  wchar_t local_288 [8];
+  undefined4 local_278;
+  ushort local_274 [44];
+  undefined1 local_21c [532];
+  undefined4 local_8;
+  undefined4 uStack_4;
+  
+  uStack_4 = 0x2b8;
+  local_8 = 0x1004eb05;
+  *(undefined4 *)(param_1 + 0x1f60) = param_4;
+  local_278 = 0xde06;
+  local_274[0] = 0xde7d;
+  local_274[1] = 0xde36;
+  local_274[2] = 0xde4b;
+  local_274[3] = 0xde3e;
+  local_274[4] = 0xde33;
+  local_274[5] = 0xde4a;
+  local_274[6] = 0xde4f;
+  local_274[7] = 0xde3c;
+  local_274[8] = 0xde4f;
+  local_274[9] = 0xde22;
+  local_274[10] = 0xde28;
+  local_274[0xb] = 0xde26;
+  local_274[0xc] = 0xde20;
+  local_274[0xd] = 0xde55;
+  local_274[0xe] = 0xde39;
+  local_274[0xf] = 0xde21;
+  local_274[0x10] = 0xde75;
+  local_274[0x11] = 0xde73;
+  local_274[0x12] = 0xde7d;
+  local_274[0x13] = 0xde34;
+  local_274[0x14] = 0xde23;
+  local_274[0x15] = 0xde2f;
+  local_274[0x16] = 0xde2b;
+  local_274[0x17] = 0xde2f;
+  local_274[0x18] = 0xde33;
+  local_274[0x19] = 0xde3a;
+  local_274[0x1a] = 0xde10;
+  local_274[0x1b] = 0xde19;
+  local_274[0x1c] = 0xde5a;
+  local_274[0x1d] = 0xde0e;
+  local_274[0x1e] = 0xde16;
+  local_274[0x1f] = 0xde1d;
+  local_274[0x20] = 0xde60;
+  local_274[0x21] = 0xde12;
+  local_274[0x22] = 0xde1f;
+  local_274[0x23] = 0xde1d;
+  local_274[0x24] = 0xde13;
+  local_274[0x25] = 0xde13;
+  local_274[0x26] = 0xde1d;
+  local_274[0x27] = 0xde1b;
+  local_274[0x28] = 0xde17;
+  local_274[0x29] = 0xde1d;
+  local_274[0x2a] = 0xde4d;
+  uVar7 = 0;
+  do {
+    local_274[uVar7] = (short)uVar7 + 0xde06U ^ local_274[uVar7];
+    uVar7 = uVar7 + 1;
+  } while (uVar7 < 0x2b);
+  local_274[0x2b] = 0;
+  uVar2 = FUN_100169a7(param_2);
+  FUN_10007d26(local_21c,0x208,local_274,uVar2);
+  iVar3 = FUN_1004e54c();
+  if (iVar3 < 0) goto LAB_1004f1a3;
+  FUN_10051bd4();
+  local_8 = 1;
+  iVar3 = FUN_10051b82(*(undefined4 *)(param_1 + 0x1f5c),extraout_ECX);
+  if (-1 < iVar3) {
+    builtin_wcsncpy(local_288,L"yqyF;;",7);
+    uVar7 = 0;
+    do {
+      local_288[uVar7] = local_288[uVar7] + L'\xfff4';
+      uVar7 = uVar7 + 1;
+    } while (uVar7 < 6);
+    std::basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_>::
+    basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_>
+              ((basic_string<wchar_t,std::char_traits<wchar_t>,std::allocator<wchar_t>_> *)local_2a0
+               ,local_288);
+    local_8._0_1_ = 2;
+    _Str2 = (wchar_t ****)local_2a0;
+    if (7 < local_28c) {
+      _Str2 = local_2a0[0];
+    }
+    iVar3 = _wcsncmp(param_2,(wchar_t *)_Str2,local_290);
+    if (iVar3 == 0) {
+      puVar4 = (undefined4 *)FUN_10051c21();
+      local_8._0_1_ = 3;
+      uVar2 = *puVar4;
+      *puVar4 = 0;
+      puVar4 = *(undefined4 **)(param_1 + 0x1f58);
+      *(undefined4 *)(param_1 + 0x1f58) = uVar2;
+      if (puVar4 != (undefined4 *)0x0) {
+        (**(code **)*puVar4)(1);
+      }
+      local_8._0_1_ = 2;
+      if (local_2b4 != (undefined4 *)0x0) {
+        (**(code **)*local_2b4)(1);
+      }
+    }
+    else {
+      local_8._0_1_ = 4;
+      puVar5 = (undefined4 *)FUN_100e143a(8);
+      *puVar5 = &PTR_FUN_1020771c;
+      puVar5[1] = 0xffffffff;
+      *puVar5 = &PTR_FUN_102076bc;
+      local_8._0_1_ = 4;
+      puVar4 = *(undefined4 **)(param_1 + 0x1f58);
+      *(undefined4 **)(param_1 + 0x1f58) = puVar5;
+      if (puVar4 != (undefined4 *)0x0) {
+        (**(code **)*puVar4)(1);
+      }
+      local_8._0_1_ = 2;
+      SetFileAttributesW(param_2,0x80);
+    }
+    FUN_10051c8a();
+    local_8 = CONCAT31(local_8._1_3_,7);
+    piVar1 = *(int **)(param_1 + 0x1f58);
+    if (param_3 == 0) {
+      iVar3 = (**(code **)(*piVar1 + 0xc))(piVar1,param_2,0);
+      if (-1 < iVar3) {
+        iVar3 = FUN_1004fa8f();
+        if (iVar3 < 0) {
+          if ((*(int *)(param_1 + 0x1f60) == 0) && (iVar6 = FUN_10050492(), -1 < iVar6)) {
+            iVar3 = FUN_1004fa8f();
+          }
+          if (iVar3 < 0) goto LAB_1004f14c;
+        }
+        iVar3 = FUN_1004f7ab();
+LAB_1004f136:
+        if (-1 < iVar3) {
+          local_2c0 = '\x01';
+          local_2c8 = '\x01';
+        }
+      }
+    }
+    else {
+      iVar3 = (**(code **)(*piVar1 + 0xc))(piVar1,param_2,1);
+      if (-1 < iVar3) {
+        *(undefined4 *)(param_1 + 8) = 0x7473754d;
+        puVar4 = (undefined4 *)(param_1 + 0x48);
+        *(undefined4 *)(param_1 + 0x14) = 0;
+        *(undefined4 *)(param_1 + 0x10) = 0;
+        *(undefined4 *)(param_1 + 0xc) = 0;
+        iVar3 = 0x20;
+        puVar5 = (undefined4 *)(param_1 + 0x8a0);
+        do {
+          puVar5[-2] = 0;
+          *puVar5 = 0;
+          puVar5[-1] = 0;
+          *puVar4 = 0;
+          puVar4 = puVar4 + 0x11;
+          iVar3 = iVar3 + -1;
+          puVar5 = puVar5 + 3;
+        } while (iVar3 != 0);
+        uVar2 = FUN_10016941((undefined4 *)(param_1 + 8),0xa10);
+        *(undefined4 *)(param_1 + 0xc) = uVar2;
+        *(undefined4 *)(param_1 + 0xc24) = 0x78747241;
+        *(undefined4 *)(param_1 + 0xc20) = 1;
+        *(undefined4 *)(param_1 + 0xc18) = 0;
+        *(undefined4 *)(param_1 + 0xc1c) = 0;
+        uVar2 = FUN_10016941(param_1 + 0xa18,0x210);
+        *(undefined4 *)(param_1 + 0xc1c) = uVar2;
+        iVar3 = FUN_1004f91d();
+        if (-1 < iVar3) {
+          iVar3 = FUN_1004fdea();
+          goto LAB_1004f136;
+        }
+      }
+    }
+LAB_1004f14c:
+    local_8._0_1_ = 2;
+    if (local_2c0 == '\0') {
+      FUN_1005211c();
+    }
+    local_8 = CONCAT31(local_8._1_3_,1);
+    FUN_1001717e();
+  }
+  local_8 = 0xffffffff;
+  if (local_2c8 == '\0') {
+    FUN_1005217c();
+  }
+LAB_1004f1a3:
+  FUN_101760a8();
+  return;
+}
+
+
+
+FUNCTION 1004f7ab FUN_1004f7ab
+CALLER 1004ea8b
+CALLER 1004f1ed
+1004f7ab PUSH 0x34
+1004f7ad MOV EAX,0x101a5204
+1004f7b2 CALL 0x101760ca
+1004f7b7 MOV ESI,ECX
+1004f7b9 CMP dword ptr [ESI + 0x8],0x7473754d
+1004f7c0 JZ 0x1004f7cc
+1004f7c2 MOV EAX,0xe00103ee
+1004f7c7 JMP 0x1004f917
+1004f7cc MOV EBX,0x14801
+1004f7d1 CMP dword ptr [ESI + 0x10],EBX
+1004f7d4 JBE 0x1004f7e0
+1004f7d6 MOV EAX,0xe00103ef
+1004f7db JMP 0x1004f917
+1004f7e0 CMP dword ptr [ESI + 0x14],EBX
+1004f7e3 JBE 0x1004f7ef
+1004f7e5 MOV EAX,0xe00103f0
+1004f7ea JMP 0x1004f917
+1004f7ef PUSH EBX
+1004f7f0 CALL 0x10175dbe
+1004f7f5 MOV EDI,EAX
+1004f7f7 POP ECX
+1004f7f8 TEST EDI,EDI
+1004f7fa JZ 0x1004f80b
+1004f7fc PUSH EBX
+1004f7fd XOR EBX,EBX
+1004f7ff PUSH EBX
+1004f800 PUSH EDI
+1004f801 CALL 0x100e2920
+1004f806 ADD ESP,0xc
+1004f809 JMP 0x1004f80f
+1004f80b XOR EBX,EBX
+1004f80d MOV EDI,EBX
+1004f80f MOV dword ptr [EBP + -0x14],EDI
+1004f812 MOV dword ptr [EBP + -0x4],EBX
+1004f815 MOV dword ptr [EBP + -0x40],0x10206170
+1004f81c MOV byte ptr [EBP + -0x4],0x1
+1004f820 MOV dword ptr [EBP + -0x40],0x102075f8
+1004f827 MOV dword ptr [EBP + -0x3c],EBX
+1004f82a MOV dword ptr [EBP + -0x38],EDI
+1004f82d MOV dword ptr [EBP + -0x34],ESI
+1004f830 MOV byte ptr [EBP + -0x4],0x2
+1004f834 LEA EDX,[EBP + -0x40]
+1004f837 MOV ECX,ESI
+1004f839 CALL 0x100514c6
+1004f83e MOV EAX,dword ptr [EBP + -0x3c]
+1004f841 TEST EAX,EAX
+1004f843 JNS 0x1004f84c
+1004f845 MOV ESI,EAX
+1004f847 JMP 0x1004f8fc
+1004f84c MOV dword ptr [EBP + -0x30],0x10206170
+
+/* WARNING: Function: __EH_prolog3 replaced with injection: EH_prolog3 */
+/* WARNING: Function: __EH_epilog3 replaced with injection: EH_epilog3 */
+/* WARNING: Removing unreachable block (ram,0x1004f87c) */
+/* WARNING: Removing unreachable block (ram,0x1004f8ad) */
+/* WARNING: Removing unreachable block (ram,0x1004f845) */
+
+undefined4 __fastcall FUN_1004f7ab(int param_1)
+
+{
+  undefined4 uVar1;
+  void *_Dst;
+  int iVar2;
+  
+  if (*(int *)(param_1 + 8) == 0x7473754d) {
+    if (*(uint *)(param_1 + 0x10) < 0x14802) {
+      if (*(uint *)(param_1 + 0x14) < 0x14802) {
+        _Dst = (void *)FUN_10175dbe(0x14801);
+        if (_Dst == (void *)0x0) {
+          _Dst = (void *)0x0;
+        }
+        else {
+          _memset(_Dst,0,0x14801);
+        }
+        FUN_100514c6();
+        FUN_10051533();
+        FUN_100514c6();
+        iVar2 = FUN_10016941(param_1 + 8,0xa10);
+        if (iVar2 == 0) {
+          iVar2 = FUN_10016941(param_1 + 0xa18,0x210);
+          uVar1 = 0xe00103f2;
+          if (iVar2 == 0) {
+            uVar1 = 0;
+          }
+        }
+        else {
+          uVar1 = 0xe00103f2;
+        }
+        if (_Dst != (void *)0x0) {
+          FID_conflict__free(_Dst);
+        }
+      }
+      else {
+        uVar1 = 0xe00103f0;
+      }
+    }
+    else {
+      uVar1 = 0xe00103ef;
+    }
+  }
+  else {
+    uVar1 = 0xe00103ee;
+  }
+  return uVar1;
+}
+
+
+
+FUNCTION 1004fa8f FUN_1004fa8f
+CALLER 1004ea7e
+CALLER 1004f1ba
+CALLER 1004f1dc
+1004fa8f PUSH EBP
+1004fa90 MOV EBP,ESP
+1004fa92 PUSH ECX
+1004fa93 PUSH EBX
+1004fa94 PUSH ESI
+1004fa95 MOV ESI,ECX
+1004fa97 PUSH EDI
+1004fa98 MOV EAX,dword ptr [ESI + 0x1f58]
+1004fa9e PUSH dword ptr [ESI + 0x1f60]
+1004faa4 PUSH 0x0
+1004faa6 MOV EDX,dword ptr [EAX]
+1004faa8 PUSH EAX
+1004faa9 CALL dword ptr [EDX + 0x1c]
+1004faac MOV ECX,dword ptr [ESI + 0x1f58]
+1004fab2 LEA EDX,[EBP + -0x4]
+1004fab5 PUSH EDX
+1004fab6 PUSH 0xa10
+1004fabb LEA EBX,[ESI + 0x8]
+1004fabe MOV EAX,dword ptr [ECX]
+1004fac0 PUSH EBX
+1004fac1 PUSH ECX
+1004fac2 CALL dword ptr [EAX + 0x14]
+1004fac5 TEST EAX,EAX
+1004fac7 JS 0x1004fbc4
+1004facd MOV ECX,dword ptr [ESI + 0x1f58]
+1004fad3 LEA EDI,[EBP + -0x4]
+1004fad6 PUSH EDI
+1004fad7 PUSH 0x210
+1004fadc LEA EDX,[ESI + 0xa18]
+1004fae2 MOV EAX,dword ptr [ECX]
+1004fae4 PUSH EDX
+1004fae5 PUSH ECX
+1004fae6 CALL dword ptr [EAX + 0x14]
+1004fae9 TEST EAX,EAX
+1004faeb JS 0x1004fbc4
+1004faf1 MOV ECX,dword ptr [ESI + 0x1f58]
+1004faf7 LEA EDX,[EBP + -0x4]
+1004fafa PUSH EDX
+1004fafb PUSH 0x330
+1004fb00 LEA EDI,[ESI + 0xc28]
+1004fb06 MOV EAX,dword ptr [ECX]
+1004fb08 PUSH EDI
+1004fb09 PUSH ECX
+1004fb0a CALL dword ptr [EAX + 0x14]
+1004fb0d TEST EAX,EAX
+1004fb0f JS 0x1004fbc4
+1004fb15 MOV ECX,EBX
+1004fb17 MOV EAX,0x7473754d
+1004fb1c MOV EDX,0x284
+1004fb21 XOR dword ptr [ECX],EAX
+
+int __fastcall FUN_1004fa8f(int param_1)
+
+{
+  uint *puVar1;
+  int iVar2;
+  uint uVar3;
+  undefined4 uVar4;
+  int iVar5;
+  uint *puVar6;
+  uint *puVar7;
+  int local_8;
+  
+  local_8 = param_1;
+  (**(code **)(**(int **)(param_1 + 0x1f58) + 0x1c))
+            (*(int **)(param_1 + 0x1f58),0,*(undefined4 *)(param_1 + 0x1f60));
+  puVar1 = (uint *)(param_1 + 8);
+  iVar2 = (**(code **)(**(int **)(param_1 + 0x1f58) + 0x14))
+                    (*(int **)(param_1 + 0x1f58),puVar1,0xa10,&local_8);
+  if ((-1 < iVar2) &&
+     (iVar2 = (**(code **)(**(int **)(param_1 + 0x1f58) + 0x14))
+                        (*(int **)(param_1 + 0x1f58),param_1 + 0xa18,0x210,&local_8), -1 < iVar2)) {
+    puVar7 = (uint *)(param_1 + 0xc28);
+    iVar2 = (**(code **)(**(int **)(param_1 + 0x1f58) + 0x14))
+                      (*(int **)(param_1 + 0x1f58),puVar7,0x330,&local_8);
+    if (-1 < iVar2) {
+      uVar3 = 0x7473754d;
+      iVar2 = 0x284;
+      puVar6 = puVar1;
+      do {
+        *puVar6 = *puVar6 ^ uVar3;
+        uVar3 = uVar3 + 1;
+        puVar6 = puVar6 + 1;
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != 0);
+      puVar6 = (uint *)(param_1 + 0xa18);
+      iVar2 = 0x84;
+      do {
+        *puVar6 = *puVar6 ^ uVar3;
+        uVar3 = uVar3 + 1;
+        puVar6 = puVar6 + 1;
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != 0);
+      iVar2 = 0xcc;
+      do {
+        *puVar7 = *puVar7 ^ uVar3;
+        uVar3 = uVar3 + 1;
+        puVar7 = puVar7 + 1;
+        iVar2 = iVar2 + -1;
+      } while (iVar2 != 0);
+      if ((*puVar1 != 0x7473754d) || (iVar2 = FUN_10016941(puVar1,0xa10), iVar2 != 0)) {
+        return -0x1ffeffff;
+      }
+      if (*(int *)(param_1 + 0xc24) != 0x78747241) {
+        *(undefined4 *)(param_1 + 0xc18) = 0;
+        *(undefined4 *)(param_1 + 0xc1c) = 0;
+        *(undefined4 *)(param_1 + 0xc24) = 0x78747241;
+        *(undefined4 *)(param_1 + 0xc20) = 1;
+        uVar4 = FUN_10016941(param_1 + 0xa18,0x210);
+        *(undefined4 *)(param_1 + 0xc1c) = uVar4;
+      }
+      iVar5 = FUN_1004fa1d();
+      iVar2 = 0;
+      if (iVar5 < 0) {
+        iVar2 = iVar5;
+      }
+      return iVar2;
+    }
+  }
+  return -0x1ffefffb;
+}
+
+
+
+FUNCTION 1004fc6e FUN_1004fc6e
+CALLER 1004fdf4
+1004fc6e PUSH EBP
+1004fc6f MOV EBP,ESP
+1004fc71 SUB ESP,0xf5c
+1004fc77 MOV EAX,[0x1026f004]
+1004fc7c XOR EAX,EBP
+1004fc7e MOV dword ptr [EBP + -0x4],EAX
+1004fc81 PUSH EBX
+1004fc82 MOV EBX,ECX
+1004fc84 LEA EAX,[EBP + 0xfffff0a8]
+1004fc8a PUSH ESI
+1004fc8b PUSH EDI
+1004fc8c MOV ECX,0x284
+1004fc91 LEA EDI,[EBP + 0xfffff0a8]
+1004fc97 LEA ESI,[EBX + 0x8]
+1004fc9a MOVSD.REP ES:EDI,ESI
+1004fc9c LEA ESI,[EBX + 0xa18]
+1004fca2 MOV ECX,0x84
+1004fca7 LEA EDI,[EBP + 0xfffffde8]
+1004fcad MOVSD.REP ES:EDI,ESI
+1004fcaf LEA ESI,[EBX + 0xc28]
+1004fcb5 MOV ECX,0xcc
+1004fcba LEA EDI,[EBP + 0xfffffab8]
+1004fcc0 MOVSD.REP ES:EDI,ESI
+1004fcc2 PUSH 0xa10
+1004fcc7 XOR ESI,ESI
+1004fcc9 PUSH EAX
+1004fcca MOV dword ptr [EBP + 0xfffff0ac],ESI
+1004fcd0 CALL 0x10016941
+1004fcd5 MOV dword ptr [EBP + 0xfffff0ac],EAX
+1004fcdb MOV EDI,0x210
+1004fce0 PUSH EDI
+1004fce1 LEA EAX,[EBP + 0xfffffde8]
+1004fce7 MOV dword ptr [EBP + -0x14],ESI
+1004fcea PUSH EAX
+1004fceb CALL 0x10016941
+1004fcf0 MOV dword ptr [EBP + -0x14],EAX
+1004fcf3 LEA EAX,[EBP + 0xfffffab8]
+1004fcf9 PUSH 0x330
+1004fcfe PUSH EAX
+1004fcff MOV dword ptr [EBP + 0xfffffac0],ESI
+1004fd05 CALL 0x10016941
+1004fd0a MOV dword ptr [EBP + 0xfffffac0],EAX
+1004fd10 LEA ECX,[EBP + 0xfffff0a8]
+1004fd16 MOV EAX,0x7473754d
+1004fd1b LEA EDX,[EDI + 0x74]
+1004fd1e XOR dword ptr [ECX],EAX
+1004fd20 INC EAX
+1004fd21 LEA ECX,[ECX + 0x4]
+1004fd24 SUB EDX,0x1
+1004fd27 JNZ 0x1004fd1e
+
+void __fastcall FUN_1004fc6e(int param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint *puVar3;
+  uint *puVar4;
+  undefined1 local_f60 [4];
+  uint local_f5c [644];
+  uint local_54c [204];
+  uint local_21c [129];
+  undefined4 local_18;
+  uint local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_21c + 0x86);
+  puVar3 = (uint *)(param_1 + 8);
+  puVar4 = local_f5c;
+  for (iVar2 = 0x284; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *puVar4 = *puVar3;
+    puVar3 = puVar3 + 1;
+    puVar4 = puVar4 + 1;
+  }
+  puVar3 = (uint *)(param_1 + 0xa18);
+  puVar4 = local_21c;
+  for (iVar2 = 0x84; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *puVar4 = *puVar3;
+    puVar3 = puVar3 + 1;
+    puVar4 = puVar4 + 1;
+  }
+  puVar3 = (uint *)(param_1 + 0xc28);
+  puVar4 = local_54c;
+  for (iVar2 = 0xcc; iVar2 != 0; iVar2 = iVar2 + -1) {
+    *puVar4 = *puVar3;
+    puVar3 = puVar3 + 1;
+    puVar4 = puVar4 + 1;
+  }
+  local_f5c[1] = 0;
+  local_f5c[1] = FUN_10016941(local_f5c,0xa10);
+  local_18 = 0;
+  local_18 = FUN_10016941(local_21c,0x210);
+  local_54c[2] = 0;
+  local_54c[2] = FUN_10016941(local_54c,0x330);
+  puVar3 = local_f5c;
+  uVar1 = 0x7473754d;
+  iVar2 = 0x284;
+  do {
+    *puVar3 = *puVar3 ^ uVar1;
+    uVar1 = uVar1 + 1;
+    puVar3 = puVar3 + 1;
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
+  puVar3 = local_21c;
+  iVar2 = 0x84;
+  do {
+    *puVar3 = *puVar3 ^ uVar1;
+    uVar1 = uVar1 + 1;
+    puVar3 = puVar3 + 1;
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
+  puVar3 = local_54c;
+  iVar2 = 0xcc;
+  do {
+    *puVar3 = *puVar3 ^ uVar1;
+    uVar1 = uVar1 + 1;
+    puVar3 = puVar3 + 1;
+    iVar2 = iVar2 + -1;
+  } while (iVar2 != 0);
+  (**(code **)(**(int **)(param_1 + 0x1f58) + 0x1c))
+            (*(int **)(param_1 + 0x1f58),0,*(undefined4 *)(param_1 + 0x1f60));
+  uVar1 = (**(code **)(**(int **)(param_1 + 0x1f58) + 0x18))
+                    (*(int **)(param_1 + 0x1f58),local_f5c,0xa10,local_f60);
+  if (((uVar1 & 0x80000000) == 0) &&
+     (uVar1 = (**(code **)(**(int **)(param_1 + 0x1f58) + 0x18))
+                        (*(int **)(param_1 + 0x1f58),local_21c,0x210,local_f60),
+     (uVar1 & 0x80000000) == 0)) {
+    (**(code **)(**(int **)(param_1 + 0x1f58) + 0x18))
+              (*(int **)(param_1 + 0x1f58),local_54c,0x330,local_f60);
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_21c + 0x86));
+  return;
+}
+
+
+
+FUNCTION 100b24ba FUN_100b24ba
+CALLER 100b31fa
+CALLER 100b327f
+100b24ba PUSH 0x60
+100b24bc MOV EAX,0x101ab67b
+100b24c1 CALL 0x101760ca
+100b24c6 MOV EDX,ECX
+100b24c8 MOV dword ptr [EBP + -0x14],EDX
+100b24cb MOV EBX,dword ptr [EBP + 0xc]
+100b24ce CMP dword ptr [EBX],0x786d6f4c
+100b24d4 JZ 0x100b24dd
+100b24d6 XOR EAX,EAX
+100b24d8 JMP 0x100b27b6
+100b24dd MOV ECX,dword ptr [EBX + 0x8]
+100b24e0 MOV EAX,dword ptr [EBX + 0xc]
+100b24e3 ADD ECX,0x2d
+100b24e6 ADD EAX,ECX
+100b24e8 MOV dword ptr [EBP + -0x2c],0x10206db4
+100b24ef XOR ECX,ECX
+100b24f1 MOV dword ptr [EBP + -0x4],ECX
+100b24f4 MOV dword ptr [EBP + -0x2c],0x10206e40
+100b24fb MOV dword ptr [EBP + -0x1c],ECX
+100b24fe MOV dword ptr [EBP + -0x28],ECX
+100b2501 MOV dword ptr [EBP + -0x24],ECX
+100b2504 MOV dword ptr [EBP + -0x4],0x1
+100b250b PUSH 0x4
+100b250d PUSH 0x3000
+100b2512 PUSH EAX
+100b2513 PUSH ECX
+100b2514 PUSH dword ptr [EDX + 0x68]
+100b2517 LEA ECX,[EBP + -0x2c]
+100b251a CALL 0x100396b2
+100b251f TEST AL,AL
+100b2521 JZ 0x100b27a6
+100b2527 MOV EDI,dword ptr [EBP + -0x28]
+100b252a LEA EAX,[EBX + 0x2d]
+100b252d PUSH 0xb
+100b252f POP ECX
+100b2530 MOV ESI,EBX
+100b2532 MOVSD.REP ES:EDI,ESI
+100b2534 MOVSB ES:EDI,ESI
+100b2535 PUSH dword ptr [EBX + 0x10]
+100b2538 MOV ECX,dword ptr [EBX + 0x8]
+100b253b ADD ECX,dword ptr [EBX + 0xc]
+100b253e MOV EDI,dword ptr [EBP + -0x28]
+100b2541 PUSH EAX
+100b2542 PUSH ECX
+100b2543 MOV ECX,dword ptr [EBP + -0x14]
+100b2546 ADD EDI,0x2d
+100b2549 PUSH EDI
+100b254a PUSH EBX
+100b254b MOV dword ptr [EBP + -0x10],EDI
+100b254e CALL 0x100b2147
+
+/* WARNING: Function: __EH_prolog3 replaced with injection: EH_prolog3 */
+/* WARNING: Function: __EH_epilog3 replaced with injection: EH_epilog3 */
+
+undefined4 __thiscall FUN_100b24ba(int param_1,int param_2,int *param_3)
+
+{
+  undefined4 *puVar1;
+  int iVar2;
+  int *piVar3;
+  int *piVar4;
+  char cVar5;
+  uint uVar6;
+  int iVar7;
+  uint uVar8;
+  int *piVar9;
+  int iVar10;
+  int **ppiVar11;
+  undefined4 uVar12;
+  int *piVar13;
+  uint *puVar14;
+  undefined4 *puVar15;
+  bool bVar16;
+  int *local_70 [16];
+  undefined **local_30;
+  int *local_2c;
+  undefined4 local_28;
+  undefined4 local_20;
+  int local_1c;
+  int local_18;
+  uint *local_14;
+  undefined4 local_8;
+  undefined4 uStack_4;
+  
+  piVar3 = param_3;
+  iVar2 = param_2;
+  uStack_4 = 0x60;
+  if (*param_3 != 0x786d6f4c) {
+    return 0;
+  }
+  local_30 = &PTR_FUN_10206e40;
+  local_20 = 0;
+  local_2c = (int *)0x0;
+  local_28 = 0;
+  local_8 = 1;
+  local_18 = param_1;
+  cVar5 = FUN_100396b2(*(undefined4 *)(param_1 + 0x68),0,param_3[3] + param_3[2] + 0x2d,0x3000,4);
+  piVar4 = local_2c;
+  if (cVar5 != '\0') {
+    piVar9 = param_3;
+    piVar13 = local_2c;
+    for (iVar7 = 0xb; iVar7 != 0; iVar7 = iVar7 + -1) {
+      *piVar13 = *piVar9;
+      piVar9 = piVar9 + 1;
+      piVar13 = piVar13 + 1;
+    }
+    *(char *)piVar13 = (char)*piVar9;
+    puVar14 = (uint *)((int)local_2c + 0x2d);
+    local_14 = puVar14;
+    FUN_100b2147(param_3,puVar14,param_3[2] + param_3[3],(undefined1 *)((int)param_3 + 0x2d),
+                 param_3[4]);
+    local_1c = (uint)*(ushort *)((int)piVar4 + 0x41) + (int)puVar14;
+    if (*puVar14 == 0x4550) {
+      param_2 = 0;
+      *(int *)(iVar2 + 0xb4) = param_3[7];
+      iVar10 = param_3[3] + 0x1000 + *(int *)((int)piVar4 + 0x7d);
+      iVar7 = FUN_10013a88(iVar10);
+      if (-1 < iVar7) {
+        *(int *)(iVar2 + 0x50) = local_18;
+        bVar16 = *(int *)(iVar2 + 0xb0) == 0;
+        *(int *)(iVar2 + 0x4c) = iVar10;
+        iVar7 = 0xe000;
+        if (bVar16) {
+          iVar7 = param_2;
+        }
+        *(undefined4 *)(iVar2 + 0x48) = 0;
+        iVar10 = iVar7 + 0x1000;
+        if (bVar16) {
+          iVar10 = iVar7;
+        }
+        FUN_100a2a9a(puVar14,iVar7);
+        local_70[0] = (int *)0x905a4d;
+        local_70[5] = (int *)0x0;
+        puVar1 = (undefined4 *)(iVar10 + 0x1000);
+        local_70[7] = (int *)0x0;
+        local_70[8] = (int *)0x0;
+        local_70[9] = (int *)0x0;
+        local_70[10] = (int *)0x0;
+        local_70[0xb] = (int *)0x0;
+        local_70[0xc] = (int *)0x0;
+        local_70[0xd] = (int *)0x0;
+        local_70[0xe] = (int *)0x0;
+        *(undefined4 **)(iVar2 + 0x44) = puVar1;
+        local_70[1] = (int *)0x3;
+        local_70[2] = (int *)0x4;
+        local_70[3] = (int *)0xffff;
+        local_70[4] = (int *)0xb8;
+        local_70[6] = (int *)0x40;
+        local_70[0xf] = (int *)0xe0;
+        ppiVar11 = local_70;
+        puVar15 = puVar1;
+        for (iVar7 = 0x10; iVar7 != 0; iVar7 = iVar7 + -1) {
+          *puVar15 = *ppiVar11;
+          ppiVar11 = ppiVar11 + 1;
+          puVar15 = puVar15 + 1;
+        }
+        FUN_100e2a80(*(int *)(iVar10 + 0x103c) + (int)puVar1,(undefined1 *)((int)local_2c + 0x2d),
+                     param_3[1] + -0x2d);
+        puVar14 = local_14;
+        if (param_3[3] == 0) {
+          *(undefined4 *)(iVar2 + 0x54) = 0;
+          *(undefined4 *)(iVar2 + 0x58) = 0;
+        }
+        else {
+          iVar7 = *(int *)(iVar2 + 0x44) + local_14[0x14];
+          *(int *)(iVar2 + 0x54) = iVar7;
+          *(int *)(iVar2 + 0x58) = param_3[3];
+          FUN_100e2a80(iVar7,param_3[2] + (int)local_14,param_3[3]);
+        }
+        param_3 = (int *)(uint)*(ushort *)((int)puVar14 + 6);
+        puVar14 = (uint *)FUN_10175dbe(-(uint)(0xfffffffb < (uint)((int)param_3 * 0x10)) |
+                                       (int)param_3 * 0x10 + 4U);
+        if (puVar14 == (uint *)0x0) {
+          puVar14 = (uint *)0x0;
+        }
+        else {
+          *puVar14 = (uint)param_3;
+          puVar14 = puVar14 + 1;
+          _eh_vector_constructor_iterator_(puVar14,0x10,(uint)param_3,FUN_100b27be,FUN_100a9c6e);
+        }
+        iVar7 = *(int *)(iVar2 + 0x5c);
+        *(uint **)(iVar2 + 0x5c) = puVar14;
+        if (iVar7 != 0) {
+          FUN_100a9c11(iVar7);
+          puVar14 = *(uint **)(iVar2 + 0x5c);
+        }
+        *(undefined4 *)(iVar2 + 0xdc) = 0;
+        *(undefined4 *)(iVar2 + 0xd8) = 0;
+        *(undefined4 *)(iVar2 + 0xe4) = 0;
+        *(undefined4 *)(iVar2 + 0xe0) = 0;
+        if (param_3 != (int *)0x0) {
+          local_14 = (uint *)(local_1c + 0x20);
+          do {
+            uVar8 = *(int *)(iVar2 + 0x44) + local_14[1];
+            *puVar14 = uVar8;
+            puVar14[1] = *local_14;
+            uVar6 = local_14[2];
+            if (uVar6 != 0) {
+              if (*local_14 < uVar6) {
+                uVar6 = *local_14;
+              }
+              FUN_100e2a80(uVar8,(undefined1 *)(local_14[3] + piVar3[5] + (int)local_2c),uVar6);
+              if ((local_14[7] & 0x20000000) == 0) {
+                if (((local_14[7] & 0x80000040) == 0x40) && (*(int *)(iVar2 + 0xe0) == 0)) {
+                  *(uint *)(iVar2 + 0xe0) = *puVar14;
+                  *(uint *)(iVar2 + 0xe4) = uVar6;
+                }
+              }
+              else if (*(int *)(iVar2 + 0xd8) == 0) {
+                *(uint *)(iVar2 + 0xd8) = *puVar14;
+                *(uint *)(iVar2 + 0xdc) = uVar6;
+              }
+            }
+            local_14 = local_14 + 10;
+            puVar14 = puVar14 + 4;
+            param_3 = (int *)((int)param_3 - 1);
+          } while (param_3 != (int *)0x0);
+        }
+        uVar12 = 1;
+        goto LAB_100b27a8;
+      }
+    }
+  }
+  uVar12 = 0;
+LAB_100b27a8:
+  local_8 = 0xffffffff;
+  FUN_10039616();
+  return uVar12;
+}
+
+
+
+FUNCTION 1011a8b0 FUN_1011a8b0
+CALLER 101262ae
+CALLER 1012afaa
+1011a8b0 PUSH EBP
+1011a8b1 MOV EBP,ESP
+1011a8b3 SUB ESP,0xc0
+1011a8b9 MOV EAX,[0x1026f004]
+1011a8be XOR EAX,EBP
+1011a8c0 MOV dword ptr [EBP + -0x4],EAX
+1011a8c3 MOV EAX,dword ptr [EBP + 0xc]
+1011a8c6 MOV dword ptr [EBP + 0xffffff40],EAX
+1011a8cc MOV EAX,dword ptr [EBP + 0x10]
+1011a8cf PUSH ESI
+1011a8d0 MOV dword ptr [EBP + 0xffffff44],EAX
+1011a8d6 LEA EAX,[EBP + -0x5c]
+1011a8d9 PUSH EDI
+1011a8da MOV EDI,dword ptr [EBP + 0x8]
+1011a8dd PUSH EAX
+1011a8de CALL 0x1010aa00
+1011a8e3 LEA EAX,[EBP + 0xffffff48]
+1011a8e9 PUSH EAX
+1011a8ea CALL 0x10114680
+1011a8ef LEA EAX,[EBP + -0x5c]
+1011a8f2 PUSH EAX
+1011a8f3 CALL 0x1010ab00
+1011a8f8 MOV ESI,EAX
+1011a8fa ADD ESP,0xc
+1011a8fd TEST ESI,ESI
+1011a8ff JZ 0x1011a911
+1011a901 PUSH ESI
+1011a902 PUSH 0x101b8edc
+1011a907 PUSH 0x1d29
+1011a90c JMP 0x1011aa38
+1011a911 MOV EAX,dword ptr [EDI + 0x44]
+1011a914 ADD EAX,0x468
+1011a919 PUSH 0x40
+1011a91b PUSH EAX
+1011a91c LEA EAX,[EBP + -0x5c]
+1011a91f PUSH EAX
+1011a920 CALL 0x1010ab50
+1011a925 MOV ESI,EAX
+1011a927 ADD ESP,0xc
+1011a92a TEST ESI,ESI
+1011a92c JZ 0x1011a93e
+1011a92e PUSH ESI
+1011a92f PUSH 0x101b8ef4
+1011a934 PUSH 0x1d2f
+1011a939 JMP 0x1011aa38
+1011a93e PUSH dword ptr [EBP + 0x14]
+1011a941 LEA EAX,[EBP + -0x5c]
+1011a944 PUSH dword ptr [EBP + 0xffffff44]
+1011a94a PUSH EAX
+1011a94b CALL 0x1010ab50
+
+void FUN_1011a8b0(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  char *pcVar3;
+  undefined1 local_bc [92];
+  undefined1 local_60 [88];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_60 + 0x5c);
+  FUN_1010aa00(local_60);
+  FUN_10114680(local_bc);
+  iVar1 = FUN_1010ab00(local_60);
+  if (iVar1 == 0) {
+    iVar1 = FUN_1010ab50(local_60,*(int *)(param_1 + 0x44) + 0x468,0x40);
+    if (iVar1 == 0) {
+      iVar1 = FUN_1010ab50(local_60,param_3,param_4);
+      if (iVar1 == 0) {
+        iVar1 = FUN_1010a8b0(local_60,param_2);
+        if (iVar1 == 0) {
+          iVar1 = FUN_10114740(local_bc);
+          if (iVar1 == 0) {
+            iVar1 = FUN_10115f30(local_bc,*(int *)(param_1 + 0x44) + 0x468,0x40);
+            if (iVar1 == 0) {
+              iVar1 = FUN_10115f30(local_bc,param_3,param_4);
+              if (iVar1 == 0) {
+                iVar1 = FUN_10115d30(local_bc,param_2 + 0x10);
+                if (iVar1 == 0) goto LAB_1011aa48;
+                pcVar3 = "mbedtls_sha1_finish_ret";
+                uVar2 = 0x1d51;
+              }
+              else {
+                pcVar3 = "mbedtls_sha1_update_ret";
+                uVar2 = 0x1d4b;
+              }
+            }
+            else {
+              pcVar3 = "mbedtls_sha1_update_ret";
+              uVar2 = 0x1d45;
+            }
+          }
+          else {
+            pcVar3 = "mbedtls_sha1_starts_ret";
+            uVar2 = 0x1d3f;
+          }
+        }
+        else {
+          pcVar3 = "mbedtls_md5_finish_ret";
+          uVar2 = 0x1d39;
+        }
+      }
+      else {
+        pcVar3 = "mbedtls_md5_update_ret";
+        uVar2 = 0x1d34;
+      }
+    }
+    else {
+      pcVar3 = "mbedtls_md5_update_ret";
+      uVar2 = 0x1d2f;
+    }
+  }
+  else {
+    pcVar3 = "mbedtls_md5_starts_ret";
+    uVar2 = 0x1d29;
+  }
+  FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               uVar2,pcVar3,iVar1);
+LAB_1011aa48:
+  FUN_1010a9e0(local_60);
+  FUN_10114660(local_bc);
+  if (iVar1 != 0) {
+    FUN_101219b0(param_1,2,0x50);
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_60 + 0x5c));
+  return;
+}
+
+
+
+FUNCTION 1011aa90 FUN_1011aa90
+CALLER 101262db
+CALLER 1012afd5
+1011aa90 PUSH EBP
+1011aa91 MOV EBP,ESP
+1011aa93 SUB ESP,0xc
+1011aa96 PUSH ESI
+1011aa97 PUSH EDI
+1011aa98 PUSH dword ptr [EBP + 0x1c]
+1011aa9b CALL 0x10109c60
+1011aaa0 MOV ESI,EAX
+1011aaa2 PUSH ESI
+1011aaa3 CALL 0x10109790
+1011aaa8 MOV ECX,dword ptr [EBP + 0x10]
+1011aaab MOV EDI,dword ptr [EBP + 0x8]
+1011aaae PUSH 0x101b8f70
+1011aab3 PUSH 0x1daf
+1011aab8 PUSH 0x101b84e8
+1011aabd MOVZX EDX,AL
+1011aac0 PUSH 0x3
+1011aac2 PUSH EDI
+1011aac3 MOV dword ptr [ECX],EDX
+1011aac5 CALL 0x1012c770
+1011aaca LEA EAX,[EBP + -0xc]
+1011aacd PUSH EAX
+1011aace CALL 0x10109cd0
+1011aad3 PUSH 0x0
+1011aad5 LEA EAX,[EBP + -0xc]
+1011aad8 PUSH ESI
+1011aad9 PUSH EAX
+1011aada CALL 0x10109d00
+1011aadf MOV ESI,EAX
+1011aae1 ADD ESP,0x2c
+1011aae4 TEST ESI,ESI
+1011aae6 JZ 0x1011aaf8
+1011aae8 PUSH ESI
+1011aae9 PUSH 0x101b85c0
+1011aaee PUSH 0x1dbc
+1011aaf3 JMP 0x1011ab86
+1011aaf8 LEA EAX,[EBP + -0xc]
+1011aafb PUSH EAX
+1011aafc CALL 0x10109e30
+1011ab01 MOV ESI,EAX
+1011ab03 ADD ESP,0x4
+1011ab06 TEST ESI,ESI
+1011ab08 JZ 0x1011ab17
+1011ab0a PUSH ESI
+1011ab0b PUSH 0x101b8fb4
+1011ab10 PUSH 0x1dc1
+1011ab15 JMP 0x1011ab86
+1011ab17 MOV EAX,dword ptr [EDI + 0x44]
+1011ab1a ADD EAX,0x468
+1011ab1f PUSH 0x40
+
+int FUN_1011aa90(int param_1,undefined4 param_2,uint *param_3,undefined4 param_4,undefined4 param_5,
+                undefined4 param_6)
+
+{
+  undefined4 uVar1;
+  uint uVar2;
+  int iVar3;
+  char *pcVar4;
+  undefined1 local_10 [12];
+  
+  uVar1 = FUN_10109c60(param_6);
+  uVar2 = FUN_10109790(uVar1);
+  *param_3 = uVar2 & 0xff;
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0x1daf,"Perform mbedtls-based computation of digest of ServerKeyExchange");
+  FUN_10109cd0(local_10);
+  iVar3 = FUN_10109d00(local_10,uVar1,0);
+  if (iVar3 == 0) {
+    iVar3 = FUN_10109e30(local_10);
+    if (iVar3 == 0) {
+      iVar3 = FUN_10109ee0(local_10,*(int *)(param_1 + 0x44) + 0x468,0x40);
+      if (iVar3 == 0) {
+        iVar3 = FUN_10109ee0(local_10,param_4,param_5);
+        if (iVar3 == 0) {
+          iVar3 = FUN_10109630(local_10,param_2);
+          if (iVar3 == 0) goto LAB_1011ab96;
+          pcVar4 = "mbedtls_md_finish";
+          uVar1 = 0x1dd0;
+        }
+        else {
+          pcVar4 = "mbedtls_md_update";
+          uVar1 = 0x1dcb;
+        }
+      }
+      else {
+        pcVar4 = "mbedtls_md_update";
+        uVar1 = 0x1dc6;
+      }
+    }
+    else {
+      pcVar4 = "mbedtls_md_starts";
+      uVar1 = 0x1dc1;
+    }
+  }
+  else {
+    pcVar4 = "mbedtls_md_setup";
+    uVar1 = 0x1dbc;
+  }
+  FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               uVar1,pcVar4,iVar3);
+LAB_1011ab96:
+  FUN_101096d0(local_10);
+  if (iVar3 != 0) {
+    FUN_101219b0(param_1,2,0x50);
+  }
+  return iVar3;
+}
+
+
+
+FUNCTION 1011abc0 FUN_1011abc0
+CALLER 10124219
+1011abc0 PUSH EBP
+1011abc1 MOV EBP,ESP
+1011abc3 PUSH EBX
+1011abc4 MOV EBX,dword ptr [EBP + 0x8]
+1011abc7 PUSH ESI
+1011abc8 PUSH EDI
+1011abc9 PUSH EBX
+1011abca MOV ESI,0x4000
+1011abcf CALL 0x1011ac40
+1011abd4 CMP EAX,ESI
+1011abd6 PUSH EBX
+1011abd7 CMOVC ESI,EAX
+1011abda CALL 0x1011a840
+1011abdf ADD ESP,0x8
+1011abe2 TEST EAX,EAX
+1011abe4 JZ 0x1011ac2a
+1011abe6 PUSH EBX
+1011abe7 CALL 0x1011a840
+1011abec PUSH EBX
+1011abed MOV EDI,EAX
+1011abef CALL 0x10120920
+1011abf4 ADD ESP,0x8
+1011abf7 TEST EAX,EAX
+1011abf9 JS 0x1011ac2c
+1011abfb CMP EDI,EAX
+1011abfd JA 0x1011ac23
+1011abff PUSH 0x101b8dcc
+1011ac04 PUSH 0x1420
+1011ac09 PUSH 0x101b84e8
+1011ac0e PUSH 0x1
+1011ac10 PUSH EBX
+1011ac11 CALL 0x1012c770
+1011ac16 ADD ESP,0x14
+1011ac19 MOV EAX,0xffff8f80
+1011ac1e POP EDI
+1011ac1f POP ESI
+1011ac20 POP EBX
+1011ac21 POP EBP
+1011ac22 RET
+1011ac23 SUB EDI,EAX
+1011ac25 CMP ESI,EDI
+1011ac27 CMOVA ESI,EDI
+1011ac2a MOV EAX,ESI
+1011ac2c POP EDI
+1011ac2d POP ESI
+1011ac2e POP EBX
+1011ac2f POP EBP
+1011ac30 RET
+
+uint FUN_1011abc0(undefined4 param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  
+  uVar1 = FUN_1011ac40(param_1);
+  uVar4 = 0x4000;
+  if (uVar1 < 0x4000) {
+    uVar4 = uVar1;
+  }
+  iVar2 = FUN_1011a840(param_1);
+  if (iVar2 != 0) {
+    uVar1 = FUN_1011a840(param_1);
+    uVar3 = FUN_10120920(param_1);
+    if ((int)uVar3 < 0) {
+      return uVar3;
+    }
+    if (uVar1 <= uVar3) {
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x1420,"MTU too low for record expansion");
+      return 0xffff8f80;
+    }
+    if (uVar1 - uVar3 < uVar4) {
+      uVar4 = uVar1 - uVar3;
+    }
+  }
+  return uVar4;
+}
+
+
+
+FUNCTION 1011ad50 FUN_1011ad50
+CALLER 1011b9e0
+CALLER 1011ba4d
+CALLER 1011c270
+CALLER 1012104e
+CALLER 10121db6
+CALLER 10170012
+1011ad50 PUSH EBP
+1011ad51 MOV EBP,ESP
+1011ad53 PUSH ESI
+1011ad54 MOV ESI,dword ptr [EBP + 0x8]
+1011ad57 PUSH EDI
+1011ad58 XOR EDI,EDI
+1011ad5a TEST ESI,ESI
+1011ad5c JZ 0x1011ad91
+1011ad5e MOV EAX,dword ptr [ESI]
+1011ad60 TEST EAX,EAX
+1011ad62 JZ 0x1011ad91
+1011ad64 TEST byte ptr [EAX + 0xd0],0x2
+1011ad6b JZ 0x1011ad9a
+1011ad6d CMP dword ptr [ESI + 0x5c],EDI
+1011ad70 JZ 0x1011ad77
+1011ad72 CMP dword ptr [ESI + 0x60],EDI
+1011ad75 JNZ 0x1011ad9a
+1011ad77 PUSH 0x101b8df0
+1011ad7c PUSH 0x16ad
+1011ad81 PUSH 0x101b84e8
+1011ad86 PUSH 0x1
+1011ad88 PUSH ESI
+1011ad89 CALL 0x1012c770
+1011ad8e ADD ESP,0x14
+1011ad91 POP EDI
+1011ad92 MOV EAX,0xffff8f00
+1011ad97 POP ESI
+1011ad98 POP EBP
+1011ad99 RET
+1011ad9a PUSH 0x101b8e24
+1011ad9f PUSH 0x16b2
+1011ada4 PUSH 0x101b84e8
+1011ada9 PUSH 0x2
+1011adab PUSH ESI
+1011adac CALL 0x1012c770
+1011adb1 ADD ESP,0x14
+1011adb4 CMP dword ptr [ESI + 0x4],0x10
+1011adb8 JZ 0x1011ae06
+1011adba NOP word ptr [EAX + EAX*0x1]
+1011adc0 MOV EAX,dword ptr [ESI]
+1011adc2 MOV EDI,0xffff8f80
+1011adc7 TEST EAX,EAX
+1011adc9 JZ 0x1011ae01
+1011adcb TEST byte ptr [EAX + 0xd0],0x1
+1011add2 JNZ 0x1011adea
+1011add4 PUSH ESI
+1011add5 CALL 0x10124330
+1011adda MOV EDI,EAX
+1011addc ADD ESP,0x4
+1011addf MOV EAX,dword ptr [ESI]
+
+int FUN_1011ad50(int *param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = 0;
+  if ((param_1 != (int *)0x0) && (*param_1 != 0)) {
+    if (((*(byte *)(*param_1 + 0xd0) & 2) == 0) || ((param_1[0x17] != 0 && (param_1[0x18] != 0)))) {
+      FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x16b2,"=> handshake");
+      if (param_1[1] != 0x10) {
+        while (*param_1 != 0) {
+          if (((*(byte *)(*param_1 + 0xd0) & 1) != 0) ||
+             (iVar1 = FUN_10124330(param_1), (*(byte *)(*param_1 + 0xd0) & 1) != 0)) {
+            iVar1 = FUN_10127da0(param_1);
+          }
+          if ((iVar1 != 0) || (param_1[1] == 0x10)) goto LAB_1011ae06;
+        }
+        iVar1 = -0x7100;
+      }
+LAB_1011ae06:
+      FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x16bd,"<= handshake");
+      return iVar1;
+    }
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x16ad,"You must use mbedtls_ssl_set_timer_cb() for DTLS");
+  }
+  return -0x7100;
+}
+
+
+
+FUNCTION 1011af10 FUN_1011af10
+CALLER 10128120
+CALLER 101245cb
+1011af10 PUSH EBP
+1011af11 MOV EBP,ESP
+1011af13 PUSH EBX
+1011af14 PUSH ESI
+1011af15 MOV ESI,dword ptr [EBP + 0x8]
+1011af18 PUSH 0x101b8c64
+1011af1d PUSH 0xd39
+1011af22 PUSH 0x101b84e8
+1011af27 MOV EAX,dword ptr [ESI + 0x44]
+1011af2a PUSH 0x3
+1011af2c PUSH ESI
+1011af2d MOV EBX,dword ptr [EAX + 0x8cc]
+1011af33 CALL 0x1012c770
+1011af38 ADD ESP,0x14
+1011af3b CMP dword ptr [ESI + 0x8],0x1
+1011af3f JNZ 0x1011af4f
+1011af41 MOV dword ptr [ESI + 0x8],0x2
+1011af48 MOV dword ptr [ESI + 0xc],0x0
+1011af4f MOV EAX,dword ptr [ESI + 0x3c]
+1011af52 TEST EAX,EAX
+1011af54 JZ 0x1011afae
+1011af56 MOV ECX,dword ptr [ESI + 0x40]
+1011af59 MOV EAX,dword ptr [EAX + 0x80]
+1011af5f PUSH EDI
+1011af60 MOV dword ptr [ECX + 0x80],EAX
+1011af66 MOV EDI,dword ptr [ESI + 0x3c]
+1011af69 TEST EDI,EDI
+1011af6b JZ 0x1011afa2
+1011af6d MOV EAX,dword ptr [EDI + 0x64]
+1011af70 TEST EAX,EAX
+1011af72 JZ 0x1011af8c
+1011af74 PUSH EAX
+1011af75 CALL 0x1012ca10
+1011af7a PUSH dword ptr [EDI + 0x64]
+1011af7d CALL 0x100e59dc
+1011af82 ADD ESP,0x8
+1011af85 MOV dword ptr [EDI + 0x64],0x0
+1011af8c PUSH dword ptr [EDI + 0x6c]
+1011af8f CALL 0x100e59dc
+1011af94 PUSH 0x88
+1011af99 PUSH EDI
+1011af9a CALL 0x10112580
+1011af9f ADD ESP,0xc
+1011afa2 PUSH dword ptr [ESI + 0x3c]
+1011afa5 CALL 0x100e59dc
+1011afaa ADD ESP,0x4
+1011afad POP EDI
+1011afae MOV ECX,dword ptr [ESI]
+1011afb0 MOV EAX,dword ptr [ESI + 0x40]
+1011afb3 MOV dword ptr [ESI + 0x3c],EAX
+
+void FUN_1011af10(int *param_1)
+
+{
+  int iVar1;
+  code *pcVar2;
+  int iVar3;
+  undefined4 uVar4;
+  char *pcVar5;
+  
+  iVar3 = *(int *)(param_1[0x11] + 0x8cc);
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0xd39,"=> handshake wrapup");
+  if (param_1[2] == 1) {
+    param_1[2] = 2;
+    param_1[3] = 0;
+  }
+  if (param_1[0xf] != 0) {
+    *(undefined4 *)(param_1[0x10] + 0x80) = *(undefined4 *)(param_1[0xf] + 0x80);
+    iVar1 = param_1[0xf];
+    if (iVar1 != 0) {
+      if (*(int *)(iVar1 + 100) != 0) {
+        FUN_1012ca10(*(int *)(iVar1 + 100));
+        FID_conflict__free(*(void **)(iVar1 + 100));
+        *(undefined4 *)(iVar1 + 100) = 0;
+      }
+      FID_conflict__free(*(void **)(iVar1 + 0x6c));
+      FUN_10112580(iVar1,0x88);
+    }
+    FID_conflict__free((void *)param_1[0xf]);
+  }
+  iVar1 = param_1[0x10];
+  param_1[0xf] = iVar1;
+  param_1[0x10] = 0;
+  pcVar2 = *(code **)(*param_1 + 0x24);
+  if (((pcVar2 != (code *)0x0) && (*(int *)(iVar1 + 0x10) != 0)) && (iVar3 == 0)) {
+    iVar3 = (*pcVar2)(*(undefined4 *)(*param_1 + 0x28),iVar1);
+    if (iVar3 != 0) {
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0xd5c,"cache did not store session");
+    }
+  }
+  if (((*(byte *)(*param_1 + 0xd0) & 2) == 0) || (*(int *)(param_1[0x11] + 0x1f0) == 0)) {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0xd1e,"=> handshake wrapup: final free");
+    FUN_1011ae30(param_1);
+    FID_conflict__free((void *)param_1[0x11]);
+    param_1[0x11] = 0;
+    if (param_1[0x14] != 0) {
+      FUN_10121b70(param_1[0x14]);
+      FID_conflict__free((void *)param_1[0x14]);
+    }
+    pcVar5 = "<= handshake wrapup: final free";
+    param_1[0x14] = param_1[0x15];
+    uVar4 = 0xd32;
+    param_1[0x15] = 0;
+  }
+  else {
+    FUN_10121b30(param_1,0);
+    uVar4 = 0xd68;
+    pcVar5 = "skip freeing handshake and transform";
+  }
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               uVar4,pcVar5);
+  param_1[1] = param_1[1] + 1;
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0xd70,"<= handshake wrapup");
+  return;
+}
+
+
+
+FUNCTION 1011a3b0 FUN_1011a3b0
+CALLER 101253df
+CALLER 101265e9
+CALLER 1012b890
+CALLER 1012a463
+1011a3b0 PUSH EBP
+1011a3b1 MOV EBP,ESP
+1011a3b3 SUB ESP,0x50
+1011a3b6 MOV EAX,[0x1026f004]
+1011a3bb XOR EAX,EBP
+1011a3bd MOV dword ptr [EBP + -0x4],EAX
+1011a3c0 PUSH EBX
+1011a3c1 PUSH ESI
+1011a3c2 MOV ESI,dword ptr [EBP + 0x8]
+1011a3c5 PUSH EDI
+1011a3c6 PUSH 0x101b86dc
+1011a3cb PUSH 0x673
+1011a3d0 MOV EAX,dword ptr [ESI + 0x44]
+1011a3d3 PUSH 0x101b84e8
+1011a3d8 PUSH 0x2
+1011a3da PUSH ESI
+1011a3db MOV EBX,dword ptr [EAX + 0x460]
+1011a3e1 CALL 0x1012c770
+1011a3e6 MOV EDI,dword ptr [ESI + 0x44]
+1011a3e9 ADD ESP,0x14
+1011a3ec CMP dword ptr [ESI + 0x14],0x3
+1011a3f0 JGE 0x1011a403
+1011a3f2 MOV EAX,0x1011c7a0
+1011a3f7 MOV ECX,0x1011cb80
+1011a3fc MOV EDX,0x1011dfc0
+1011a401 JMP 0x1011a42f
+1011a403 JNZ 0x1011a683
+1011a409 CMP dword ptr [EBX + 0xc],0x7
+1011a40d JNZ 0x1011a420
+1011a40f MOV EAX,0x1011ca50
+1011a414 MOV ECX,0x1011cd20
+1011a419 MOV EDX,0x1011e510
+1011a41e JMP 0x1011a42f
+1011a420 MOV EAX,0x1011c920
+1011a425 MOV ECX,0x1011cc70
+1011a42a MOV EDX,0x1011e4e0
+1011a42f MOV dword ptr [EDI + 0x45c],EDX
+1011a435 MOV EDX,0x101b8594
+1011a43a MOV dword ptr [EDI + 0x454],ECX
+1011a440 MOV ECX,0x40
+1011a445 MOV dword ptr [EDI + 0x458],EAX
+1011a44b MOV EDI,dword ptr [ESI + 0x44]
+1011a44e MOV EBX,dword ptr [ESI + 0x40]
+1011a451 ADD EBX,0x34
+1011a454 MOV dword ptr [EBP + -0x48],ECX
+1011a457 CMP dword ptr [EDI + 0x8cc],0x0
+1011a45e LEA EAX,[EDI + 0x468]
+1011a464 MOV dword ptr [EBP + -0x4c],EAX
+1011a467 JZ 0x1011a488
+1011a469 PUSH 0x101b8668
+
+void FUN_1011a3b0(int *param_1)
+
+{
+  int iVar1;
+  code *pcVar2;
+  int iVar3;
+  int iVar4;
+  code *pcVar5;
+  code *pcVar6;
+  char *pcVar7;
+  undefined4 *local_50;
+  undefined4 local_4c;
+  undefined4 local_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 local_18;
+  undefined4 uStack_14;
+  undefined4 uStack_10;
+  undefined4 uStack_c;
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (int)register0x00000010 - 4U;
+  iVar4 = *(int *)(param_1[0x11] + 0x460);
+  FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0x673,"=> derive keys");
+  iVar3 = param_1[0x11];
+  if (param_1[5] < 3) {
+    pcVar2 = FUN_1011c7a0;
+    pcVar5 = FUN_1011cb80;
+    pcVar6 = FUN_1011dfc0;
+  }
+  else {
+    if (param_1[5] != 3) {
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x67b,"ssl_set_handshake_prfs",0xffff9400);
+      __security_check_cookie(local_8 ^ (int)register0x00000010 - 4U);
+      return;
+    }
+    if (*(int *)(iVar4 + 0xc) == 7) {
+      pcVar2 = FUN_1011ca50;
+      pcVar5 = FUN_1011cd20;
+      pcVar6 = FUN_1011e510;
+    }
+    else {
+      pcVar2 = FUN_1011c920;
+      pcVar5 = FUN_1011cc70;
+      pcVar6 = FUN_1011e4e0;
+    }
+  }
+  *(code **)(iVar3 + 0x45c) = pcVar6;
+  pcVar7 = "master secret";
+  *(code **)(iVar3 + 0x454) = pcVar5;
+  *(code **)(iVar3 + 0x458) = pcVar2;
+  iVar4 = param_1[0x11];
+  iVar3 = param_1[0x10];
+  local_4c = 0x40;
+  local_50 = (undefined4 *)(iVar4 + 0x468);
+  if (*(int *)(iVar4 + 0x8cc) == 0) {
+    if (*(int *)(iVar4 + 0x8e0) == 1) {
+      local_50 = &local_38;
+      (**(code **)(iVar4 + 0x454))(param_1,&local_38,&local_4c);
+      FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x622,"session hash for extended master secret",&local_38,local_4c);
+      pcVar7 = "extended master secret";
+    }
+    iVar1 = iVar4 + 0x4a8;
+    iVar3 = (**(code **)(iVar4 + 0x45c))
+                      (iVar1,*(undefined4 *)(iVar4 + 0x464),pcVar7,local_50,local_4c,iVar3 + 0x34,
+                       0x30);
+    if (iVar3 != 0) {
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x65e,&DAT_101b857c,iVar3);
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x685,"ssl_compute_master",iVar3);
+      __security_check_cookie(local_8 ^ (int)register0x00000010 - 4U);
+      return;
+    }
+    FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x664,"premaster secret",iVar1,*(undefined4 *)(iVar4 + 0x464));
+    FUN_10112580(iVar1,0x424);
+  }
+  else {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x616,"no premaster (session resumed)");
+  }
+  iVar4 = param_1[0x11];
+  local_48 = *(undefined4 *)(iVar4 + 0x468);
+  uStack_44 = *(undefined4 *)(iVar4 + 0x46c);
+  uStack_40 = *(undefined4 *)(iVar4 + 0x470);
+  uStack_3c = *(undefined4 *)(iVar4 + 0x474);
+  local_38 = *(undefined4 *)(iVar4 + 0x478);
+  uStack_34 = *(undefined4 *)(iVar4 + 0x47c);
+  uStack_30 = *(undefined4 *)(iVar4 + 0x480);
+  uStack_2c = *(undefined4 *)(iVar4 + 0x484);
+  local_28 = *(undefined4 *)(iVar4 + 0x488);
+  uStack_24 = *(undefined4 *)(iVar4 + 0x48c);
+  uStack_20 = *(undefined4 *)(iVar4 + 0x490);
+  uStack_1c = *(undefined4 *)(iVar4 + 0x494);
+  local_18 = *(undefined4 *)(iVar4 + 0x498);
+  uStack_14 = *(undefined4 *)(iVar4 + 0x49c);
+  uStack_10 = *(undefined4 *)(iVar4 + 0x4a0);
+  uStack_c = *(undefined4 *)(iVar4 + 0x4a4);
+  *(undefined4 *)(iVar4 + 0x468) = local_28;
+  *(undefined4 *)(iVar4 + 0x46c) = uStack_24;
+  *(undefined4 *)(iVar4 + 0x470) = uStack_20;
+  *(undefined4 *)(iVar4 + 0x474) = uStack_1c;
+  *(undefined4 *)(iVar4 + 0x478) = local_18;
+  *(undefined4 *)(iVar4 + 0x47c) = uStack_14;
+  *(undefined4 *)(iVar4 + 0x480) = uStack_10;
+  *(undefined4 *)(iVar4 + 0x484) = uStack_c;
+  iVar4 = param_1[0x11];
+  *(undefined4 *)(iVar4 + 0x488) = local_48;
+  *(undefined4 *)(iVar4 + 0x48c) = uStack_44;
+  *(undefined4 *)(iVar4 + 0x490) = uStack_40;
+  *(undefined4 *)(iVar4 + 0x494) = uStack_3c;
+  *(undefined4 *)(iVar4 + 0x498) = local_38;
+  *(undefined4 *)(iVar4 + 0x49c) = uStack_34;
+  *(undefined4 *)(iVar4 + 0x4a0) = uStack_30;
+  *(undefined4 *)(iVar4 + 0x4a4) = uStack_2c;
+  FUN_10112580(&local_48,0x40);
+  iVar4 = param_1[0x10];
+  iVar4 = FUN_1011d720(param_1[0x15],*(undefined4 *)(iVar4 + 8),iVar4 + 0x34,
+                       *(undefined4 *)(iVar4 + 0x80),*(undefined4 *)(iVar4 + 0x7c),
+                       *(undefined4 *)(param_1[0x11] + 0x45c),param_1[0x11] + 0x468,param_1[5],
+                       *(uint *)(*param_1 + 0xd0) & 1,param_1);
+  if (iVar4 == 0) {
+    FUN_10112580(param_1[0x11] + 0x468,0x40);
+    FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x6c2,"<= derive keys");
+    __security_check_cookie(local_8 ^ (int)register0x00000010 - 4U);
+    return;
+  }
+  FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0x6aa,"ssl_populate_transform",iVar4);
+  __security_check_cookie(local_8 ^ (int)register0x00000010 - 4U);
+  return;
+}
+
+
+
+FUNCTION 1011a6c0 FUN_1011a6c0
+CALLER 1016eeb1
+1011a6c0 PUSH EBP
+1011a6c1 MOV EBP,ESP
+1011a6c3 PUSH ESI
+1011a6c4 MOV ESI,dword ptr [EBP + 0x8]
+1011a6c7 TEST ESI,ESI
+1011a6c9 JZ 0x1011a800
+1011a6cf PUSH 0x101b8ecc
+1011a6d4 PUSH 0x1a66
+1011a6d9 PUSH 0x101b84e8
+1011a6de PUSH 0x2
+1011a6e0 PUSH ESI
+1011a6e1 CALL 0x1012c770
+1011a6e6 MOV EAX,dword ptr [ESI + 0xb8]
+1011a6ec ADD ESP,0x14
+1011a6ef TEST EAX,EAX
+1011a6f1 JZ 0x1011a716
+1011a6f3 PUSH 0x414d
+1011a6f8 PUSH EAX
+1011a6f9 CALL 0x10112580
+1011a6fe PUSH dword ptr [ESI + 0xb8]
+1011a704 CALL 0x100e59dc
+1011a709 ADD ESP,0xc
+1011a70c MOV dword ptr [ESI + 0xb8],0x0
+1011a716 MOV EAX,dword ptr [ESI + 0x64]
+1011a719 TEST EAX,EAX
+1011a71b JZ 0x1011a73a
+1011a71d PUSH 0x414d
+1011a722 PUSH EAX
+1011a723 CALL 0x10112580
+1011a728 PUSH dword ptr [ESI + 0x64]
+1011a72b CALL 0x100e59dc
+1011a730 ADD ESP,0xc
+1011a733 MOV dword ptr [ESI + 0x64],0x0
+1011a73a MOV EAX,dword ptr [ESI + 0x50]
+1011a73d TEST EAX,EAX
+1011a73f JZ 0x1011a752
+1011a741 PUSH EAX
+1011a742 CALL 0x10121b70
+1011a747 PUSH dword ptr [ESI + 0x50]
+1011a74a CALL 0x100e59dc
+1011a74f ADD ESP,0x8
+1011a752 CMP dword ptr [ESI + 0x44],0x0
+1011a756 JZ 0x1011a789
+1011a758 PUSH ESI
+1011a759 CALL 0x1011ae30
+1011a75e PUSH dword ptr [ESI + 0x54]
+1011a761 CALL 0x10121b70
+1011a766 PUSH dword ptr [ESI + 0x40]
+1011a769 CALL 0x1011bc20
+1011a76e PUSH dword ptr [ESI + 0x44]
+
+void FUN_1011a6c0(int param_1)
+
+{
+  char cVar1;
+  char *pcVar2;
+  char *pcVar3;
+  
+  if (param_1 != 0) {
+    FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x1a66,"=> free");
+    if (*(int *)(param_1 + 0xb8) != 0) {
+      FUN_10112580(*(int *)(param_1 + 0xb8),0x414d);
+      FID_conflict__free(*(void **)(param_1 + 0xb8));
+      *(undefined4 *)(param_1 + 0xb8) = 0;
+    }
+    if (*(int *)(param_1 + 100) != 0) {
+      FUN_10112580(*(int *)(param_1 + 100),0x414d);
+      FID_conflict__free(*(void **)(param_1 + 100));
+      *(undefined4 *)(param_1 + 100) = 0;
+    }
+    if (*(int *)(param_1 + 0x50) != 0) {
+      FUN_10121b70(*(int *)(param_1 + 0x50));
+      FID_conflict__free(*(void **)(param_1 + 0x50));
+    }
+    if (*(int *)(param_1 + 0x44) != 0) {
+      FUN_1011ae30(param_1);
+      FUN_10121b70(*(undefined4 *)(param_1 + 0x54));
+      FUN_1011bc20(*(undefined4 *)(param_1 + 0x40));
+      FID_conflict__free(*(void **)(param_1 + 0x44));
+      FID_conflict__free(*(void **)(param_1 + 0x54));
+      FID_conflict__free(*(void **)(param_1 + 0x40));
+    }
+    if (*(int *)(param_1 + 0x3c) != 0) {
+      FUN_1011bc20(*(int *)(param_1 + 0x3c));
+      FID_conflict__free(*(void **)(param_1 + 0x3c));
+    }
+    pcVar2 = *(char **)(param_1 + 0xec);
+    if (pcVar2 != (char *)0x0) {
+      pcVar3 = pcVar2;
+      do {
+        cVar1 = *pcVar3;
+        pcVar3 = pcVar3 + 1;
+      } while (cVar1 != '\0');
+      FUN_10112580(pcVar2,(int)pcVar3 - (int)(pcVar2 + 1));
+      FID_conflict__free(*(void **)(param_1 + 0xec));
+    }
+    FID_conflict__free(*(void **)(param_1 + 0xf4));
+    FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x1ab5,"<= free");
+    FUN_10112580(param_1,0x120);
+  }
+  return;
+}
+
+
+
+FUNCTION 1011b910 FUN_1011b910
+CALLER 10122ee0
+1011b910 PUSH EBP
+1011b911 MOV EBP,ESP
+1011b913 PUSH ESI
+1011b914 MOV ESI,dword ptr [EBP + 0x8]
+1011b917 PUSH EDI
+1011b918 TEST ESI,ESI
+1011b91a JZ 0x1011ba68
+1011b920 MOV EAX,dword ptr [ESI]
+1011b922 TEST EAX,EAX
+1011b924 JZ 0x1011ba68
+1011b92a TEST byte ptr [EAX + 0xd0],0x1
+1011b931 JZ 0x1011b966
+1011b933 CMP dword ptr [ESI + 0x4],0x10
+1011b937 JNZ 0x1011ba68
+1011b93d CMP dword ptr [ESI + 0xd8],0x0
+1011b944 MOV dword ptr [ESI + 0x8],0x3
+1011b94b PUSH ESI
+1011b94c JZ 0x1011b95a
+1011b94e CALL 0x10120790
+1011b953 ADD ESP,0x4
+1011b956 POP EDI
+1011b957 POP ESI
+1011b958 POP EBP
+1011b959 RET
+1011b95a CALL 0x1011df30
+1011b95f ADD ESP,0x4
+1011b962 POP EDI
+1011b963 POP ESI
+1011b964 POP EBP
+1011b965 RET
+1011b966 CMP dword ptr [ESI + 0x8],0x1
+1011b96a JZ 0x1011ba4c
+1011b970 CMP dword ptr [ESI + 0x4],0x10
+1011b974 JNZ 0x1011ba68
+1011b97a PUSH 0x101b8e74
+1011b97f PUSH 0x16ea
+1011b984 PUSH 0x101b84e8
+1011b989 PUSH 0x2
+1011b98b PUSH ESI
+1011b98c CALL 0x1012c770
+1011b991 PUSH ESI
+1011b992 CALL 0x1011ce20
+1011b997 MOV EDI,EAX
+1011b999 ADD ESP,0x18
+1011b99c TEST EDI,EDI
+1011b99e JNZ 0x1011ba09
+1011b9a0 MOV EAX,dword ptr [ESI]
+1011b9a2 MOV ECX,dword ptr [EAX + 0xd0]
+1011b9a8 TEST CL,0x2
+1011b9ab JZ 0x1011b9d1
+
+int FUN_1011b910(int *param_1)
+
+{
+  int iVar1;
+  undefined4 uVar2;
+  char *pcVar3;
+  
+  if ((param_1 == (int *)0x0) || (*param_1 == 0)) {
+    return -0x7100;
+  }
+  if ((*(byte *)(*param_1 + 0xd0) & 1) != 0) {
+    if (param_1[1] != 0x10) {
+      return -0x7100;
+    }
+    param_1[2] = 3;
+    if (param_1[0x36] == 0) {
+      iVar1 = FUN_1011df30(param_1);
+      return iVar1;
+    }
+    iVar1 = FUN_10120790();
+    return iVar1;
+  }
+  if (param_1[2] == 1) {
+    iVar1 = FUN_1011ad50(param_1);
+    if (iVar1 == 0) {
+      return 0;
+    }
+    pcVar3 = "mbedtls_ssl_handshake";
+    uVar2 = 0x173a;
+  }
+  else {
+    if (param_1[1] != 0x10) {
+      return -0x7100;
+    }
+    FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+                 0x16ea,"=> renegotiate");
+    iVar1 = FUN_1011ce20(param_1);
+    if (iVar1 == 0) {
+      if (((*(uint *)(*param_1 + 0xd0) & 2) != 0) && (param_1[2] == 3)) {
+        if ((*(uint *)(*param_1 + 0xd0) & 1) == 0) {
+          *(undefined4 *)(param_1[0x11] + 0x1dc) = 1;
+        }
+        else {
+          *(undefined4 *)(param_1[0x11] + 0x1d8) = 1;
+        }
+      }
+      param_1[1] = 0;
+      param_1[2] = 1;
+      iVar1 = FUN_1011ad50(param_1);
+      if (iVar1 == 0) {
+        FUN_1012c770(param_1,2,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",0x1705,
+                     "<= renegotiate");
+        return 0;
+      }
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x1701,"mbedtls_ssl_handshake",iVar1);
+    }
+    pcVar3 = "mbedtls_ssl_start_renegotiation";
+    uVar2 = 0x1732;
+  }
+  FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               uVar2,pcVar3,iVar1);
+  return iVar1;
+}
+
+
+
+FUNCTION 1011ba80 FUN_1011ba80
+CALLER 10120218
+CALLER 101212a8
+1011ba80 PUSH EBP
+1011ba81 MOV EBP,ESP
+1011ba83 PUSH ESI
+1011ba84 MOV ESI,dword ptr [EBP + 0x8]
+1011ba87 MOV ECX,dword ptr [ESI]
+1011ba89 CMP dword ptr [ECX + 0xb8],0x0
+1011ba90 JGE 0x1011bad7
+1011ba92 MOV EAX,dword ptr [ECX + 0xb4]
+1011ba98 XOR EDX,EDX
+1011ba9a DIV dword ptr [ECX + 0xb0]
+1011baa0 MOV CL,0x1
+1011baa2 ADD EAX,0x1
+1011baa5 JZ 0x1011baad
+1011baa7 INC CL
+1011baa9 SHR EAX,0x1
+1011baab JNZ 0x1011baa7
+1011baad INC dword ptr [ESI + 0xc]
+1011bab0 MOVZX EAX,CL
+1011bab3 CMP dword ptr [ESI + 0xc],EAX
+1011bab6 JLE 0x1011bad7
+1011bab8 PUSH 0x101b87ec
+1011babd PUSH 0x814
+1011bac2 PUSH 0x101b84e8
+1011bac7 PUSH 0x2
+1011bac9 PUSH ESI
+1011baca CALL 0x1012c770
+1011bacf ADD ESP,0x14
+1011bad2 XOR EAX,EAX
+1011bad4 POP ESI
+1011bad5 POP EBP
+1011bad6 RET
+1011bad7 PUSH ESI
+1011bad8 CALL 0x1011df30
+1011badd ADD ESP,0x4
+1011bae0 POP ESI
+1011bae1 POP EBP
+1011bae2 RET
+
+undefined4 FUN_1011ba80(int *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  byte bVar4;
+  
+  iVar1 = *param_1;
+  if (*(int *)(iVar1 + 0xb8) < 0) {
+    bVar4 = 1;
+    for (uVar2 = *(uint *)(iVar1 + 0xb4) / *(uint *)(iVar1 + 0xb0) + 1; uVar2 != 0;
+        uVar2 = uVar2 >> 1) {
+      bVar4 = bVar4 + 1;
+    }
+    param_1[3] = param_1[3] + 1;
+    if ((int)(uint)bVar4 < param_1[3]) {
+      FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c"
+                   ,0x814,"no longer retransmitting hello request");
+      return 0;
+    }
+  }
+  uVar3 = FUN_1011df30(param_1);
+  return uVar3;
+}
+
+
+
+FUNCTION 1011b0c0 FUN_1011b0c0
+CALLER 10120bd7
+1011b0c0 PUSH EBP
+1011b0c1 MOV EBP,ESP
+1011b0c3 PUSH ESI
+1011b0c4 MOV ESI,dword ptr [EBP + 0x8]
+1011b0c7 PUSH 0x101b8c24
+1011b0cc PUSH 0xd1e
+1011b0d1 PUSH 0x101b84e8
+1011b0d6 PUSH 0x3
+1011b0d8 PUSH ESI
+1011b0d9 CALL 0x1012c770
+1011b0de PUSH ESI
+1011b0df CALL 0x1011ae30
+1011b0e4 PUSH dword ptr [ESI + 0x44]
+1011b0e7 CALL 0x100e59dc
+1011b0ec MOV EAX,dword ptr [ESI + 0x50]
+1011b0ef ADD ESP,0x1c
+1011b0f2 MOV dword ptr [ESI + 0x44],0x0
+1011b0f9 TEST EAX,EAX
+1011b0fb JZ 0x1011b10e
+1011b0fd PUSH EAX
+1011b0fe CALL 0x10121b70
+1011b103 PUSH dword ptr [ESI + 0x50]
+1011b106 CALL 0x100e59dc
+1011b10b ADD ESP,0x8
+1011b10e MOV EAX,dword ptr [ESI + 0x54]
+1011b111 PUSH 0x101b8c44
+1011b116 PUSH 0xd32
+1011b11b PUSH 0x101b84e8
+1011b120 PUSH 0x3
+1011b122 PUSH ESI
+1011b123 MOV dword ptr [ESI + 0x50],EAX
+1011b126 MOV dword ptr [ESI + 0x54],0x0
+1011b12d CALL 0x1012c770
+1011b132 ADD ESP,0x14
+1011b135 POP ESI
+1011b136 POP EBP
+1011b137 RET
+
+void FUN_1011b0c0(int param_1)
+
+{
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0xd1e,"=> handshake wrapup: final free");
+  FUN_1011ae30(param_1);
+  FID_conflict__free(*(void **)(param_1 + 0x44));
+  *(undefined4 *)(param_1 + 0x44) = 0;
+  if (*(int *)(param_1 + 0x50) != 0) {
+    FUN_10121b70(*(int *)(param_1 + 0x50));
+    FID_conflict__free(*(void **)(param_1 + 0x50));
+  }
+  *(undefined4 *)(param_1 + 0x50) = *(undefined4 *)(param_1 + 0x54);
+  *(undefined4 *)(param_1 + 0x54) = 0;
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_tls.c",
+               0xd32,"<= handshake wrapup: final free");
+  return;
+}
+
+
+
+FUNCTION 1011eac0 FUN_1011eac0
+CALLER 10120042
+1011eac0 PUSH EBP
+1011eac1 MOV EBP,ESP
+1011eac3 PUSH ESI
+1011eac4 MOV ESI,dword ptr [EBP + 0x8]
+1011eac7 MOV EAX,dword ptr [ESI + 0x60]
+1011eaca TEST EAX,EAX
+1011eacc JZ 0x1011eaf8
+1011eace PUSH dword ptr [ESI + 0x58]
+1011ead1 CALL EAX
+1011ead3 ADD ESP,0x4
+1011ead6 CMP EAX,0x2
+1011ead9 JNZ 0x1011eaf8
+1011eadb PUSH 0x101bc040
+1011eae0 PUSH 0x56
+1011eae2 PUSH 0x101bc000
+1011eae7 PUSH 0x3
+1011eae9 PUSH ESI
+1011eaea CALL 0x1012c770
+1011eaef ADD ESP,0x14
+1011eaf2 OR EAX,0xffffffff
+1011eaf5 POP ESI
+1011eaf6 POP EBP
+1011eaf7 RET
+1011eaf8 XOR EAX,EAX
+1011eafa POP ESI
+1011eafb POP EBP
+1011eafc RET
+
+undefined4 FUN_1011eac0(int param_1)
+
+{
+  int iVar1;
+  
+  if (*(code **)(param_1 + 0x60) != (code *)0x0) {
+    iVar1 = (**(code **)(param_1 + 0x60))(*(undefined4 *)(param_1 + 0x58));
+    if (iVar1 == 2) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                   ,0x56,"timer expired");
+      return 0xffffffff;
+    }
+  }
+  return 0;
+}
+
+
+
+FUNCTION 1011eb00 FUN_1011eb00
+CALLER 10123eb3
+1011eb00 PUSH EBP
+1011eb01 MOV EBP,ESP
+1011eb03 SUB ESP,0x108
+1011eb09 MOV EAX,[0x1026f004]
+1011eb0e XOR EAX,EBP
+1011eb10 MOV dword ptr [EBP + -0x4],EAX
+1011eb13 MOV EAX,dword ptr [EBP + 0x8]
+1011eb16 PUSH EBX
+1011eb17 MOV EBX,dword ptr [EBP + 0xc]
+1011eb1a PUSH ESI
+1011eb1b PUSH EDI
+1011eb1c MOV EDI,dword ptr [EBP + 0x10]
+1011eb1f MOV ESI,0x1
+1011eb24 PUSH 0x101bc35c
+1011eb29 PUSH 0x518
+1011eb2e PUSH 0x101bc000
+1011eb33 PUSH 0x2
+1011eb35 PUSH EAX
+1011eb36 MOV dword ptr [EBP + 0xfffffef8],EBX
+1011eb3c MOV dword ptr [EBP + 0xfffffefc],EDI
+1011eb42 MOV dword ptr [EBP + 0xffffff2c],EAX
+1011eb48 MOV dword ptr [EBP + 0xffffff1c],0x0
+1011eb52 MOV dword ptr [EBP + 0xffffff20],ESI
+1011eb58 CALL 0x1012c770
+1011eb5d ADD ESP,0x14
+1011eb60 TEST EDI,EDI
+1011eb62 JZ 0x1011f41e
+1011eb68 CMP dword ptr [EDI + 0xc],0x0
+1011eb6c JZ 0x1011f41e
+1011eb72 MOV EAX,dword ptr [EDI + 0x10]
+1011eb75 MOV EDX,dword ptr [EDI + 0x14]
+1011eb78 CMP EAX,EDX
+1011eb7a JC 0x1011f41e
+1011eb80 MOV ECX,dword ptr [EDI + 0x18]
+1011eb83 SUB EAX,EDX
+1011eb85 CMP EAX,ECX
+1011eb87 JC 0x1011f41e
+1011eb8d ADD EDX,dword ptr [EDI + 0xc]
+1011eb90 MOV EAX,dword ptr [EBX + 0x90]
+1011eb96 MOV dword ptr [EBP + 0xffffff24],EDX
+1011eb9c TEST EAX,EAX
+1011eb9e JZ 0x1011f412
+1011eba4 MOV EAX,dword ptr [EAX + 0x4]
+1011eba7 MOV dword ptr [EBP + 0xffffff00],0x100
+1011ebb1 CMP EAX,0x7
+1011ebb4 JNZ 0x1011ec42
+1011ebba LEA EAX,[EBP + 0xffffff10]
+1011ebc0 MOV dword ptr [EBP + 0xffffff18],0x0
+1011ebca PUSH EAX
+1011ebcb PUSH EDX
+
+void FUN_1011eb00(undefined4 param_1,int param_2,int param_3)
+
+{
+  byte *pbVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  undefined4 uVar8;
+  char *pcVar9;
+  uint local_104;
+  uint local_100;
+  uint local_f4;
+  undefined4 local_f0;
+  uint local_ec;
+  uint local_e8;
+  uint local_e4;
+  int local_e0;
+  uint local_dc;
+  undefined4 local_d8;
+  undefined1 local_d4 [48];
+  undefined1 local_a4 [48];
+  undefined1 local_74 [48];
+  undefined1 local_44 [48];
+  undefined1 local_14 [12];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_14 + 0x10);
+  uVar6 = 1;
+  local_d8 = param_1;
+  local_e8 = 0;
+  local_e4 = 1;
+  FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+               0x518,"=> decrypt buf");
+  if ((param_3 != 0) && (*(int *)(param_3 + 0xc) != 0)) {
+    uVar5 = *(uint *)(param_3 + 0x14);
+    if ((uVar5 <= *(uint *)(param_3 + 0x10)) &&
+       (uVar7 = *(uint *)(param_3 + 0x18), uVar7 <= *(uint *)(param_3 + 0x10) - uVar5)) {
+      local_e0 = uVar5 + *(int *)(param_3 + 0xc);
+      if (*(int *)(param_2 + 0x90) == 0) {
+LAB_1011f412:
+        pcVar9 = "should never happen";
+        uVar8 = 0x6c4;
+        goto LAB_1011f435;
+      }
+      iVar4 = *(int *)(*(int *)(param_2 + 0x90) + 4);
+      local_104 = 0x100;
+      if (iVar4 == 7) {
+        local_ec = 0;
+        local_e8 = FUN_10180af0(param_2 + 0x90,param_2 + 0x24,*(undefined4 *)(param_2 + 4),local_e0,
+                                uVar7,local_e0,&local_f4);
+        if (local_e8 != 0) {
+          FUN_1012c820(local_d8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x53a
+                       ,"mbedtls_cipher_crypt",local_e8);
+          __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+          return;
+        }
+        uVar5 = *(uint *)(param_3 + 0x18);
+        local_e8 = 0;
+        if (uVar5 != local_f4) {
+          pcVar9 = "should never happen";
+          uVar8 = 0x540;
+          goto LAB_1011f435;
+        }
+LAB_1011f07e:
+        *(uint *)(param_3 + 0x18) = uVar5 - *(int *)(param_2 + 0xc);
+        FUN_10122f00(local_44,&local_f0,param_3,*(undefined4 *)(param_2 + 0xd0));
+        if (*(int *)(param_2 + 0xd0) < 1) {
+          pcVar9 = "should never happen";
+          uVar8 = 0x718;
+          goto LAB_1011f435;
+        }
+        local_e8 = local_ec + *(int *)(param_3 + 0x18);
+        uVar7 = -(uint)(0x100 < local_e8) & local_e8 - 0x100;
+        iVar3 = FUN_1011e7c0(param_2 + 0x40,local_44,local_f0,local_e0,*(int *)(param_3 + 0x18),
+                             uVar7,local_e8,local_a4);
+        iVar4 = local_e0;
+        uVar5 = local_e8;
+        if (iVar3 != 0) {
+          FUN_1012c820(local_d8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x70b
+                       ,"mbedtls_ssl_cf_hmac",iVar3);
+          __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+          return;
+        }
+        uVar8 = *(undefined4 *)(param_2 + 0xc);
+        uVar2 = *(undefined4 *)(param_3 + 0x18);
+        if (uVar7 <= local_e8) {
+          do {
+            FUN_1011e970(local_d4,uVar7 + iVar4,uVar8,uVar7,uVar2);
+            uVar7 = uVar7 + 1;
+          } while (uVar7 <= uVar5);
+          uVar8 = *(undefined4 *)(param_2 + 0xc);
+          uVar6 = local_e4;
+        }
+        iVar4 = FUN_10121960(local_d4,local_a4,uVar8);
+        if (iVar4 != 0) {
+          uVar6 = 0;
+        }
+        uVar7 = 1;
+      }
+      else {
+        if (((iVar4 == 6) || (iVar4 == 8)) || (iVar4 == 10)) {
+          if (*(int *)(param_2 + 4) == *(int *)(param_2 + 8)) {
+            iVar4 = param_3;
+LAB_1011f28b:
+            uVar6 = *(uint *)(param_2 + 0x10);
+            if (uVar6 <= uVar7) {
+              *(uint *)(param_3 + 0x18) = uVar7 - uVar6;
+              FUN_10122cd0(local_14,0xc,param_2 + 0x24,*(undefined4 *)(param_2 + 8),iVar4,8);
+              FUN_10122f00(local_44,&local_f0,param_3,*(undefined4 *)(param_2 + 0xd0));
+              FUN_1012c010(local_d8,4,
+                           "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                           0x58a,"additional data used for AEAD",local_44,local_f0);
+              FUN_1012c010(local_d8,4,
+                           "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                           0x592,"IV used",local_14,*(undefined4 *)(param_2 + 4));
+              FUN_1012c010(local_d8,4,
+                           "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                           0x594,"TAG used",*(int *)(param_3 + 0x18) + local_e0,
+                           *(undefined4 *)(param_2 + 0x10));
+              iVar4 = FUN_10180a50(param_2 + 0x90,local_14,*(undefined4 *)(param_2 + 4),local_44,
+                                   local_f0,local_e0,
+                                   *(int *)(param_3 + 0x18) + *(int *)(param_2 + 0x10),local_e0,
+                                   (*(int *)(param_3 + 0x10) - local_e0) + *(int *)(param_3 + 0xc),
+                                   &local_f4,*(int *)(param_2 + 0x10));
+              if (iVar4 != 0) {
+                FUN_1012c820(local_d8,1,
+                             "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                             ,0x5a0,"mbedtls_cipher_auth_decrypt",iVar4);
+                if (iVar4 != -0x6300) {
+                  __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+                  return;
+                }
+                goto LAB_1011f25c;
+              }
+              if (local_f4 == *(uint *)(param_3 + 0x18)) goto LAB_1011f3e0;
+              pcVar9 = "should never happen";
+              uVar8 = 0x5ac;
+              goto LAB_1011f435;
+            }
+            pcVar9 = "msglen (%zu) < taglen (%zu) ";
+            uVar8 = 0x575;
+          }
+          else {
+            if (7 < uVar7) {
+              *(int *)(param_3 + 0x14) = *(int *)(param_3 + 0x14) + 8;
+              uVar7 = uVar7 - 8;
+              *(uint *)(param_3 + 0x18) = uVar7;
+              iVar4 = local_e0;
+              local_e0 = local_e0 + 8;
+              goto LAB_1011f28b;
+            }
+            uVar6 = 8;
+            pcVar9 = "msglen (%zu ) < explicit_iv_len (%zu) ";
+            uVar8 = 0x561;
+          }
+          FUN_1012c770(local_d8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",uVar8
+                       ,pcVar9,uVar7,uVar6);
+          goto LAB_1011f25c;
+        }
+        if (iVar4 != 2) goto LAB_1011f412;
+        local_e4 = *(uint *)(param_2 + 4);
+        local_dc = 0;
+        if (1 < *(int *)(param_2 + 0xd0)) {
+          local_dc = local_e4;
+        }
+        if ((uVar7 < local_dc + local_e4) || (uVar7 < local_dc + 1 + *(int *)(param_2 + 0xc))) {
+          FUN_1012c770(local_d8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x5df
+                       ,"msglen (%zu) < max( ivlen(%zu), maclen (%zu) + 1 ) ( + expl IV )",uVar7,
+                       local_e4,*(int *)(param_2 + 0xc));
+          __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+          return;
+        }
+        if (*(int *)(param_2 + 0x4c) == 1) {
+          FUN_1012c770(local_d8,3,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x5eb
+                       ,"using encrypt then mac");
+          *(int *)(param_3 + 0x18) = *(int *)(param_3 + 0x18) - *(int *)(param_2 + 0xc);
+          FUN_10122f00(local_44,&local_f0,param_3,*(undefined4 *)(param_2 + 0xd0));
+          uVar8 = local_f0;
+          FUN_1012c010(local_d8,4,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x5fd
+                       ,"MAC\'d meta-data",local_44,local_f0);
+          iVar4 = param_2 + 0x40;
+          FUN_10109c30(iVar4,local_44,uVar8);
+          iVar3 = local_e0;
+          FUN_10109c30(iVar4,local_e0,*(undefined4 *)(param_3 + 0x18));
+          FUN_10109930(iVar4,local_74);
+          FUN_101099e0(iVar4);
+          uVar8 = local_d8;
+          FUN_1012c010(local_d8,4,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x606
+                       ,"message  mac",*(int *)(param_3 + 0x18) + iVar3,
+                       *(undefined4 *)(param_2 + 0xc));
+          FUN_1012c010(uVar8,4,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x608
+                       ,"expected mac",local_74,*(undefined4 *)(param_2 + 0xc));
+          iVar4 = FUN_10121960(*(int *)(param_3 + 0x18) + local_e0,local_74,
+                               *(undefined4 *)(param_2 + 0xc));
+          if (iVar4 != 0) {
+            FUN_1012c770(uVar8,1,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                         0x60e,"message mac does not match");
+            __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+            return;
+          }
+          local_e4 = *(uint *)(param_2 + 4);
+          uVar7 = *(uint *)(param_3 + 0x18);
+          local_e8 = 1;
+        }
+        else {
+          uVar8 = local_d8;
+        }
+        if (uVar7 % local_e4 != 0) {
+          FUN_1012c770(uVar8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x620
+                       ,"msglen (%zu) %% ivlen (%zu) != 0",uVar7,local_e4);
+          __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+          return;
+        }
+        if (*(int *)(param_2 + 0xd0) < 2) {
+          uVar6 = local_e4;
+        }
+        else {
+          FUN_100e2a80(param_2 + 0x24,local_e0,local_e4);
+          iVar4 = *(int *)(param_2 + 4);
+          *(int *)(param_3 + 0x14) = *(int *)(param_3 + 0x14) + iVar4;
+          local_e0 = local_e0 + iVar4;
+          *(int *)(param_3 + 0x18) = *(int *)(param_3 + 0x18) - *(int *)(param_2 + 4);
+          uVar7 = *(uint *)(param_3 + 0x18);
+          uVar6 = *(uint *)(param_2 + 4);
+        }
+        local_dc = FUN_10180af0(param_2 + 0x90,param_2 + 0x24,uVar6,local_e0,uVar7,local_e0,
+                                &local_f4);
+        if (local_dc != 0) {
+          FUN_1012c820(local_d8,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x639
+                       ,"mbedtls_cipher_crypt",local_dc);
+          __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+          return;
+        }
+        uVar5 = *(uint *)(param_3 + 0x18);
+        if (uVar5 != local_f4) {
+          pcVar9 = "should never happen";
+          uVar8 = 0x640;
+          local_dc = 0;
+          goto LAB_1011f435;
+        }
+        local_dc = *(int *)(param_2 + 0xd0);
+        if ((int)local_dc < 2) {
+          FUN_100e2a80(param_2 + 0x24,param_2 + 0xb8,*(undefined4 *)(param_2 + 4));
+          local_dc = *(int *)(param_2 + 0xd0);
+          uVar5 = *(uint *)(param_3 + 0x18);
+        }
+        uVar6 = (uint)*(byte *)((uVar5 - 1) + local_e0);
+        iVar4 = uVar5 - uVar6;
+        if (local_e8 != 1) {
+          iVar4 = iVar4 - *(int *)(param_2 + 0xc);
+        }
+        local_e4 = 0xffffffff - (iVar4 + -1 >> 0x1f);
+        uVar6 = local_e4 & uVar6;
+        local_ec = uVar6 + 1;
+        if ((int)local_dc < 1) {
+          pcVar9 = "should never happen";
+          uVar8 = 0x6b7;
+          goto LAB_1011f435;
+        }
+        local_dc = uVar5 - local_ec;
+        if (uVar5 < 0x101) {
+          local_104 = uVar5;
+        }
+        local_100 = 0;
+        local_104 = uVar5 - local_104;
+        if (local_104 < uVar5) {
+          iVar4 = local_104 - local_dc;
+          local_dc = local_e0 + local_dc;
+          do {
+            pbVar1 = (byte *)(local_dc + iVar4);
+            local_104 = local_104 + 1;
+            iVar3 = iVar4 >> 0x1f;
+            iVar4 = iVar4 + 1;
+            uVar5 = *(uint *)(param_3 + 0x18);
+            local_100 = local_100 + (~-(uVar6 ^ *pbVar1) >> 0x1f & 0xffffffffU - iVar3);
+          } while (local_104 < uVar5);
+        }
+        else {
+          local_100 = 0;
+        }
+        uVar6 = local_e4 & ~(-(local_100 ^ local_ec) | local_100 ^ local_ec) >> 0x1f;
+        local_ec = local_ec & -uVar6;
+        uVar5 = uVar5 - local_ec;
+        *(uint *)(param_3 + 0x18) = uVar5;
+        uVar7 = local_e8;
+        local_e4 = uVar6;
+        if (local_e8 == 0) goto LAB_1011f07e;
+      }
+      if (uVar6 == 0) {
+LAB_1011f25c:
+        __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+        return;
+      }
+      if (uVar7 == 1) {
+LAB_1011f3e0:
+        FUN_1012c770(local_d8,2,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x750,
+                     "<= decrypt buf");
+        __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+        return;
+      }
+      pcVar9 = "should never happen";
+      uVar8 = 0x736;
+      goto LAB_1011f435;
+    }
+  }
+  pcVar9 = "bad record structure provided to decrypt_buf";
+  uVar8 = 0x51e;
+LAB_1011f435:
+  FUN_1012c770(local_d8,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+               uVar8,pcVar9);
+  __security_check_cookie(local_8 ^ (uint)(local_14 + 0x10));
+  return;
+}
+
+
+
+FUNCTION 10122dc0 FUN_10122dc0
+CALLER 10121021
+CALLER 10121d94
+10122dc0 PUSH EBP
+10122dc1 MOV EBP,ESP
+10122dc3 PUSH ECX
+10122dc4 MOV EAX,dword ptr [EBP + 0x8]
+10122dc7 PUSH EBX
+10122dc8 PUSH ESI
+10122dc9 PUSH EDI
+10122dca MOV ESI,dword ptr [EAX]
+10122dcc MOV ECX,dword ptr [ESI + 0xd0]
+10122dd2 MOV EBX,ECX
+10122dd4 AND EBX,0x2
+10122dd7 CMP dword ptr [EAX + 0x4],0x10
+10122ddb MOV dword ptr [EBP + -0x4],EBX
+10122dde JNZ 0x10122eef
+10122de4 CMP dword ptr [EAX + 0x8],0x3
+10122de8 JZ 0x10122eef
+10122dee TEST ECX,0x4000
+10122df4 JZ 0x10122eef
+10122dfa MOV ECX,dword ptr [EAX + 0x68]
+10122dfd MOV EDX,0x8
+10122e02 ADD ESI,0xbc
+10122e08 SUB EDX,EBX
+10122e0a ADD ESI,EBX
+10122e0c ADD ECX,EBX
+10122e0e MOV EBX,EDX
+10122e10 MOV EDI,ESI
+10122e12 SUB EBX,0x4
+10122e15 JC 0x10122e28
+10122e17 MOV EAX,dword ptr [ECX]
+10122e19 CMP EAX,dword ptr [EDI]
+10122e1b JNZ 0x10122e2d
+10122e1d ADD ECX,0x4
+10122e20 ADD EDI,0x4
+10122e23 SUB EBX,0x4
+10122e26 JNC 0x10122e17
+10122e28 CMP EBX,-0x4
+10122e2b JZ 0x10122e61
+10122e2d MOV AL,byte ptr [ECX]
+10122e2f CMP AL,byte ptr [EDI]
+10122e31 JNZ 0x10122e5a
+10122e33 CMP EBX,-0x3
+10122e36 JZ 0x10122e61
+10122e38 MOV AL,byte ptr [ECX + 0x1]
+10122e3b CMP AL,byte ptr [EDI + 0x1]
+10122e3e JNZ 0x10122e5a
+10122e40 CMP EBX,-0x2
+10122e43 JZ 0x10122e61
+10122e45 MOV AL,byte ptr [ECX + 0x2]
+10122e48 CMP AL,byte ptr [EDI + 0x2]
+10122e4b JNZ 0x10122e5a
+
+undefined4 FUN_10122dc0(int *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
+  byte *pbVar4;
+  uint uVar5;
+  uint uVar6;
+  uint uVar7;
+  byte *pbVar8;
+  byte *pbVar9;
+  bool bVar10;
+  
+  uVar7 = *(uint *)(*param_1 + 0xd0);
+  uVar6 = uVar7 & 2;
+  if (param_1[1] != 0x10) {
+    return 0;
+  }
+  if (param_1[2] == 3) {
+    return 0;
+  }
+  if ((uVar7 & 0x4000) == 0) {
+    return 0;
+  }
+  iVar1 = -uVar6;
+  pbVar8 = (byte *)(*param_1 + 0xbc + uVar6);
+  pbVar4 = (byte *)(param_1[0x1a] + uVar6);
+  pbVar9 = pbVar8;
+  uVar5 = iVar1 + 4;
+  uVar7 = iVar1 + 8U;
+  while (uVar2 = uVar5, 3 < uVar7) {
+    if (*(int *)pbVar4 != *(int *)pbVar9) goto LAB_10122e2d;
+    pbVar4 = pbVar4 + 4;
+    pbVar9 = pbVar9 + 4;
+    uVar5 = uVar2 - 4;
+    uVar7 = uVar2;
+  }
+  if (uVar2 == 0xfffffffc) {
+LAB_10122e61:
+    uVar7 = 0;
+  }
+  else {
+LAB_10122e2d:
+    bVar10 = *pbVar4 < *pbVar9;
+    if ((*pbVar4 == *pbVar9) &&
+       ((uVar2 == 0xfffffffd ||
+        ((bVar10 = pbVar4[1] < pbVar9[1], pbVar4[1] == pbVar9[1] &&
+         ((uVar2 == 0xfffffffe ||
+          ((bVar10 = pbVar4[2] < pbVar9[2], pbVar4[2] == pbVar9[2] &&
+           ((uVar2 == 0xffffffff || (bVar10 = pbVar4[3] < pbVar9[3], pbVar4[3] == pbVar9[3])))))))))
+        ))) goto LAB_10122e61;
+    uVar7 = -(uint)bVar10 | 1;
+  }
+  pbVar9 = (byte *)((int)param_1 + uVar6 + 0xdc);
+  uVar6 = iVar1 + 4;
+  uVar5 = iVar1 + 8U;
+  while (uVar2 = uVar6, 3 < uVar5) {
+    if (*(int *)pbVar9 != *(int *)pbVar8) goto LAB_10122e8a;
+    pbVar9 = pbVar9 + 4;
+    pbVar8 = pbVar8 + 4;
+    uVar6 = uVar2 - 4;
+    uVar5 = uVar2;
+  }
+  if (uVar2 != 0xfffffffc) {
+LAB_10122e8a:
+    bVar10 = *pbVar9 < *pbVar8;
+    if ((*pbVar9 != *pbVar8) ||
+       ((uVar2 != 0xfffffffd &&
+        ((bVar10 = pbVar9[1] < pbVar8[1], pbVar9[1] != pbVar8[1] ||
+         ((uVar2 != 0xfffffffe &&
+          ((bVar10 = pbVar9[2] < pbVar8[2], pbVar9[2] != pbVar8[2] ||
+           ((uVar2 != 0xffffffff && (bVar10 = pbVar9[3] < pbVar8[3], pbVar9[3] != pbVar8[3])))))))))
+        ))) {
+      uVar6 = -(uint)bVar10 | 1;
+      goto LAB_10122ec0;
+    }
+  }
+  uVar6 = 0;
+LAB_10122ec0:
+  if (((int)uVar7 < 1) && ((int)uVar6 < 1)) {
+    return 0;
+  }
+  FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+               0x1556,"record counter limit reached: renegotiate");
+  uVar3 = FUN_1011b910(param_1);
+  return uVar3;
+}
+
+
+
+FUNCTION 10122f90 FUN_10122f90
+CALLER 101214f3
+10122f90 PUSH EBP
+10122f91 MOV EBP,ESP
+10122f93 SUB ESP,0x24
+10122f96 MOV EAX,[0x1026f004]
+10122f9b XOR EAX,EBP
+10122f9d MOV dword ptr [EBP + -0x4],EAX
+10122fa0 PUSH EBX
+10122fa1 PUSH ESI
+10122fa2 MOV ESI,dword ptr [EBP + 0x8]
+10122fa5 PUSH EDI
+10122fa6 MOV EAX,dword ptr [ESI]
+10122fa8 TEST byte ptr [EAX + 0xd0],0x2
+10122faf JZ 0x101230c7
+10122fb5 MOV EAX,dword ptr [ESI + 0x44]
+10122fb8 TEST EAX,EAX
+10122fba JZ 0x101230c7
+10122fc0 MOV EBX,dword ptr [EAX + 0x244]
+10122fc6 MOV EDI,dword ptr [EAX + 0x248]
+10122fcc MOV EAX,dword ptr [EAX + 0x24c]
+10122fd2 MOV dword ptr [EBP + -0x24],EAX
+10122fd5 TEST EBX,EBX
+10122fd7 JZ 0x101230c7
+10122fdd MOV EAX,dword ptr [ESI + 0x88]
+10122fe3 CMP EAX,dword ptr [ESI + 0x90]
+10122fe9 JA 0x101230c7
+10122fef PUSH 0x101bd5b8
+10122ff4 PUSH 0x11fd
+10122ff9 PUSH 0x101bc000
+10122ffe PUSH 0x2
+10123000 PUSH ESI
+10123001 CALL 0x1012c770
+10123006 MOVZX EAX,word ptr [ESI + 0x8c]
+1012300d ADD ESP,0x14
+10123010 CMP dword ptr [EBP + -0x24],EAX
+10123013 JZ 0x10123031
+10123015 PUSH 0x101bd5d4
+1012301a PUSH 0x1201
+1012301f PUSH 0x101bc000
+10123024 PUSH 0x2
+10123026 PUSH ESI
+10123027 CALL 0x1012c770
+1012302c ADD ESP,0x14
+1012302f JMP 0x101230ad
+10123031 PUSH 0x101bd5fc
+10123036 PUSH 0x1205
+1012303b PUSH 0x101bc000
+10123040 PUSH 0x2
+10123042 PUSH ESI
+10123043 CALL 0x1012c770
+10123048 MOV EAX,dword ptr [ESI + 0x64]
+
+void FUN_10122f90(int *param_1)
+
+{
+  uint uVar1;
+  int iVar2;
+  int iVar3;
+  uint uVar4;
+  char *pcVar5;
+  undefined4 uVar6;
+  undefined1 local_24 [8];
+  byte local_1c;
+  int local_18;
+  uint local_14;
+  int local_10;
+  int local_c;
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_24 + 0x20);
+  if (((*(byte *)(*param_1 + 0xd0) & 2) != 0) && (iVar2 = param_1[0x11], iVar2 != 0)) {
+    iVar3 = *(int *)(iVar2 + 0x244);
+    uVar4 = *(uint *)(iVar2 + 0x248);
+    uVar1 = *(uint *)(iVar2 + 0x24c);
+    if ((iVar3 != 0) && ((uint)param_1[0x22] <= (uint)param_1[0x24])) {
+      FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                   ,0x11fd,"=> ssl_load_buffered_record");
+      if (uVar1 == *(ushort *)(param_1 + 0x23)) {
+        FUN_1012c770(param_1,2,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x1205,
+                     "Found buffered record from current epoch - load");
+        if ((param_1[0x19] - param_1[0x1b]) + 0x414dU < uVar4) {
+          FUN_1012c770(param_1,1,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                       0x120a,"should never happen");
+          __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+          return;
+        }
+        FUN_100e2a80(param_1[0x1b],iVar3,uVar4);
+        param_1[0x22] = uVar4;
+        param_1[0x24] = 0;
+        FUN_10122f50(param_1);
+      }
+      else {
+        FUN_1012c770(param_1,2,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x1201,
+                     "Buffered record not from current epoch.");
+      }
+      FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                   ,0x1215,"<= ssl_load_buffered_record");
+    }
+  }
+  iVar2 = FUN_1011fee0(param_1,(*(uint *)(*param_1 + 0xd0) & 2) << 2 | 5);
+  if (iVar2 == 0) {
+    iVar2 = FUN_10123b10(param_1,param_1[0x1b],param_1[0x22],local_24);
+    uVar4 = *(uint *)(*param_1 + 0xd0) & 2;
+    if (iVar2 != 0) {
+      if (uVar4 == 0) goto LAB_101234d5;
+      if (iVar2 == -0x6480) {
+        iVar2 = param_1[0x11];
+        if (((iVar2 != 0) && (local_1c == 0x16)) && (*(int *)(iVar2 + 0x244) == 0)) {
+          if (0x8000U - *(int *)(iVar2 + 0x20c) < local_14) {
+            FUN_1012c770(param_1,2,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                         0x1234,
+                         "Buffering of future epoch record of size %zu would exceed the compile-time limit %zu (already %zu bytes buffered) -- ignore\n"
+                         ,local_14,0x8000,*(int *)(iVar2 + 0x20c));
+          }
+          else {
+            FUN_1012c770(param_1,2,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                         0x123a,"Buffer record from epoch %u",*(ushort *)(param_1 + 0x23) + 1);
+            FUN_1012c010(param_1,3,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                         0x123b,"Buffered record",local_18,local_14);
+            *(uint *)(iVar2 + 0x24c) = *(ushort *)(param_1 + 0x23) + 1;
+            *(uint *)(iVar2 + 0x248) = local_14;
+            iVar3 = FUN_100ea2ca(1,local_14);
+            *(int *)(iVar2 + 0x244) = iVar3;
+            if (iVar3 != 0) {
+              FUN_100e2a80(iVar3,local_18,local_14);
+              *(int *)(iVar2 + 0x20c) = *(int *)(iVar2 + 0x20c) + local_14;
+            }
+          }
+        }
+      }
+      else if (iVar2 != -0x6700) {
+        param_1[0x24] = 0;
+        uVar6 = 0x12a1;
+        param_1[0x22] = 0;
+        pcVar5 = "discarding invalid record (header)";
+        goto LAB_1012331d;
+      }
+      FUN_10121c90(param_1);
+      param_1[0x1e] = param_1[0x1c] + 2;
+      param_1[0x1d] = param_1[0x1c] + 2;
+      param_1[0x21] = local_c;
+      param_1[0x20] = (uint)local_1c;
+      if ((((CONCAT11(*(undefined1 *)param_1[0x1a],((undefined1 *)param_1[0x1a])[1]) == 0) &&
+           ((*(byte *)(*param_1 + 0xd0) & 1) != 0)) &&
+          ((param_1[1] == 0x10 && ((local_1c == 0x16 && (0xd < (uint)param_1[0x22])))))) &&
+         (*(char *)(param_1[0x19] + 0xd) == '\x01')) {
+        FUN_1012c770(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0xf15,
+                     "possible client reconnect from the same port");
+        iVar2 = FUN_10123610(param_1);
+      }
+      else {
+        iVar2 = 0;
+      }
+      FUN_1012c820(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                   ,0x128f,"ssl_check_client_reconnect",iVar2);
+      if (iVar2 != 0) goto LAB_10123103;
+      pcVar5 = "discarding unexpected record (header)";
+      param_1[0x24] = local_14;
+      uVar6 = 0x1298;
+      goto LAB_1012331d;
+    }
+    if (uVar4 == 0) {
+      iVar2 = FUN_1011fee0(param_1,local_14);
+      if (iVar2 != 0) {
+        uVar6 = 0x12c1;
+        goto LAB_101230f3;
+      }
+      param_1[0x22] = 0;
+    }
+    else {
+      param_1[0x24] = local_14;
+      if (local_14 < (uint)param_1[0x22]) {
+        FUN_1012c770(param_1,3,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x12b5,
+                     "more than one record within datagram");
+      }
+    }
+    iVar2 = FUN_10123e70(param_1,local_24);
+    if (iVar2 == 0) {
+      FUN_10121c90(param_1);
+      param_1[0x1d] = param_1[0x1c] + 2;
+      param_1[0x20] = (uint)local_1c;
+      *(byte *)param_1[0x1b] = local_1c;
+      param_1[0x1e] = local_10 + local_18;
+      param_1[0x21] = local_c;
+      *(char *)param_1[0x1c] = (char)((uint)local_c >> 8);
+      *(undefined1 *)(param_1[0x1c] + 1) = (undefined1)local_c;
+LAB_101234d5:
+      __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+      return;
+    }
+    iVar3 = *param_1;
+    if (iVar2 == -0x7180) {
+      if ((*(uint *)(iVar3 + 0xd0) & 2) == 0) {
+        FUN_101219b0(param_1,2,0x14);
+        __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+        return;
+      }
+      if ((param_1[1] == 0xb) || (param_1[1] == 0xd)) {
+        FUN_101219b0(param_1,2,0x14);
+        __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+        return;
+      }
+      if ((*(int *)(iVar3 + 0xc4) != 0) &&
+         (param_1[6] = param_1[6] + 1, *(uint *)(iVar3 + 0xc4) <= (uint)param_1[6])) {
+        FUN_1012c770(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",0x12e9,
+                     "too many records with bad MAC");
+        __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+        return;
+      }
+      pcVar5 = "discarding invalid record (mac)";
+      param_1[0x24] = 0;
+      param_1[0x22] = 0;
+      uVar6 = 0x12f4;
+LAB_1012331d:
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c"
+                   ,uVar6,pcVar5);
+      __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+      return;
+    }
+  }
+  else {
+    uVar6 = 0x126a;
+LAB_101230f3:
+    FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_msg.c",
+                 uVar6,"mbedtls_ssl_fetch_input",iVar2);
+  }
+LAB_10123103:
+  __security_check_cookie(local_8 ^ (uint)(local_24 + 0x20));
+  return;
+}
+
+
+
+FUNCTION 10126860 FUN_10126860
+CALLER 101243e3
+10126860 PUSH EBP
+10126861 MOV EBP,ESP
+10126863 SUB ESP,0x24
+10126866 PUSH EDI
+10126867 MOV EDI,dword ptr [EBP + 0x8]
+1012686a PUSH 0x101bdf98
+1012686f PUSH 0x3e1
+10126874 PUSH 0x101bdc84
+10126879 PUSH 0x2
+1012687b PUSH EDI
+1012687c MOV dword ptr [EBP + -0x14],0x0
+10126883 CALL 0x1012c770
+10126888 MOV EDX,dword ptr [EDI]
+1012688a ADD ESP,0x14
+1012688d CMP dword ptr [EDX + 0x18],0x0
+10126891 JNZ 0x101268b7
+10126893 PUSH 0x101bdfb0
+10126898 PUSH 0x3e5
+1012689d PUSH 0x101bdc84
+101268a2 PUSH 0x1
+101268a4 PUSH EDI
+101268a5 CALL 0x1012c770
+101268aa ADD ESP,0x14
+101268ad MOV EAX,0xffff8c00
+101268b2 POP EDI
+101268b3 MOV ESP,EBP
+101268b5 POP EBP
+101268b6 RET
+101268b7 CMP dword ptr [EDI + 0x8],0x0
+101268bb JNZ 0x101268d1
+101268bd MOVZX EAX,byte ptr [EDX + 0xce]
+101268c4 MOV dword ptr [EDI + 0x10],EAX
+101268c7 MOVZX EAX,byte ptr [EDX + 0xcf]
+101268ce MOV dword ptr [EDI + 0x14],EAX
+101268d1 MOV AL,byte ptr [EDX + 0xcc]
+101268d7 MOV byte ptr [EBP + -0x1],AL
+101268da TEST AL,AL
+101268dc JNZ 0x10126902
+101268de PUSH 0x101bdfc0
+101268e3 PUSH 0x3f4
+101268e8 PUSH 0x101bdc84
+101268ed PUSH 0x1
+101268ef PUSH EDI
+101268f0 CALL 0x1012c770
+101268f5 ADD ESP,0x14
+101268f8 MOV EAX,0xffff8f00
+101268fd POP EDI
+101268fe MOV ESP,EBP
+10126900 POP EBP
+10126901 RET
+
+int FUN_10126860(int *param_1)
+
+{
+  undefined2 *puVar1;
+  undefined1 *puVar2;
+  int iVar3;
+  undefined4 uVar4;
+  int *piVar5;
+  undefined1 uVar6;
+  int iVar7;
+  int iVar8;
+  int *piVar9;
+  undefined2 *puVar10;
+  int iVar11;
+  undefined2 *puVar12;
+  char cVar13;
+  uint uVar14;
+  char *pcVar15;
+  char *pcVar16;
+  undefined2 *puVar17;
+  int *piVar18;
+  byte *pbVar19;
+  undefined2 *puVar20;
+  uint uVar21;
+  undefined4 *puVar22;
+  undefined8 uVar23;
+  __time64_t _Var24;
+  undefined4 uVar25;
+  undefined4 uVar26;
+  uint local_20;
+  uint local_18;
+  uint local_14;
+  
+  piVar5 = param_1;
+  local_18 = 0;
+  FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x3e1,"=> write client hello");
+  iVar3 = *param_1;
+  if (*(int *)(iVar3 + 0x18) == 0) {
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x3e5,"no RNG provided");
+    return -0x7400;
+  }
+  if (param_1[2] == 0) {
+    param_1[4] = (uint)*(byte *)(iVar3 + 0xce);
+    param_1[5] = (uint)*(byte *)(iVar3 + 0xcf);
+  }
+  cVar13 = *(char *)(iVar3 + 0xcc);
+  if (cVar13 == '\0') {
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x3f4,
+                 "configured max major version is invalid, consider using mbedtls_ssl_config_defaults()"
+                );
+    return -0x7100;
+  }
+  iVar3 = param_1[0x33];
+  puVar1 = (undefined2 *)(iVar3 + 0x4000);
+  uVar23 = FUN_10124310(iVar3,puVar1,0x47);
+  iVar7 = (int)((ulonglong)uVar23 >> 0x20);
+  if ((int)uVar23 != 0) {
+    return -0x6a00;
+  }
+  FUN_10122660(cVar13,*(undefined1 *)(iVar7 + 0xcd),*(uint *)(iVar7 + 0xd0) >> 1 & 1,
+               (undefined1 *)(iVar3 + 4));
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x419,"client hello, max version: [%d:%d]",*(undefined1 *)(iVar3 + 4),
+               *(undefined1 *)(iVar3 + 5));
+  iVar7 = param_1[0x11];
+  if (((*(byte *)(*param_1 + 0xd0) & 2) == 0) || (*(int *)(iVar7 + 0x1e0) == 0)) {
+    _Var24 = FID_conflict___time64((__time64_t *)0x0);
+    *(char *)(iVar7 + 0x468) = (char)((ulonglong)_Var24 >> 0x18);
+    *(char *)(iVar7 + 0x469) = (char)((ulonglong)_Var24 >> 0x10);
+    *(char *)(iVar7 + 0x46a) = (char)((ulonglong)_Var24 >> 8);
+    *(char *)(iVar7 + 0x46b) = (char)_Var24;
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x38d,"client hello, current time: %lld",_Var24);
+    iVar7 = (**(code **)(*param_1 + 0x18))(*(undefined4 *)(*param_1 + 0x1c),iVar7 + 0x46c,0x1c);
+    if (iVar7 != 0) {
+      pcVar16 = "ssl_generate_random";
+      uVar25 = 0x41d;
+      goto LAB_1012767c;
+    }
+    iVar7 = param_1[0x11];
+  }
+  uVar25 = *(undefined4 *)(iVar7 + 0x46c);
+  uVar26 = *(undefined4 *)(iVar7 + 0x470);
+  uVar4 = *(undefined4 *)(iVar7 + 0x474);
+  *(undefined4 *)(iVar3 + 6) = *(undefined4 *)(iVar7 + 0x468);
+  *(undefined4 *)(iVar3 + 10) = uVar25;
+  *(undefined4 *)(iVar3 + 0xe) = uVar26;
+  *(undefined4 *)(iVar3 + 0x12) = uVar4;
+  uVar25 = *(undefined4 *)(iVar7 + 0x47c);
+  uVar26 = *(undefined4 *)(iVar7 + 0x480);
+  uVar4 = *(undefined4 *)(iVar7 + 0x484);
+  *(undefined4 *)(iVar3 + 0x16) = *(undefined4 *)(iVar7 + 0x478);
+  *(undefined4 *)(iVar3 + 0x1a) = uVar25;
+  *(undefined4 *)(iVar3 + 0x1e) = uVar26;
+  *(undefined4 *)(iVar3 + 0x22) = uVar4;
+  FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x422,"client hello, random bytes",(undefined4 *)(iVar3 + 6),0x20);
+  iVar7 = param_1[0x10];
+  local_14 = *(uint *)(iVar7 + 0x10);
+  if ((((((0xf < local_14) && (local_14 < 0x21)) && (param_1[2] == 0)) &&
+       (*(int *)(param_1[0x11] + 0x8cc) != 0)) || (local_14 = 0, param_1[2] == 0)) &&
+     ((*(int *)(iVar7 + 0x6c) != 0 && (*(int *)(iVar7 + 0x70) != 0)))) {
+    iVar7 = (**(code **)(*param_1 + 0x18))(*(undefined4 *)(*param_1 + 0x1c),iVar7 + 0x14,0x20);
+    if (iVar7 != 0) {
+      return iVar7;
+    }
+    local_14 = 0x20;
+    *(undefined4 *)(param_1[0x10] + 0x10) = 0x20;
+  }
+  *(char *)(iVar3 + 0x26) = (char)local_14;
+  uVar14 = 0;
+  puVar17 = (undefined2 *)(iVar3 + 0x27);
+  if (local_14 != 0) {
+    do {
+      puVar2 = (undefined1 *)(param_1[0x10] + 0x14 + uVar14);
+      uVar14 = uVar14 + 1;
+      *(undefined1 *)puVar17 = *puVar2;
+      puVar17 = (undefined2 *)((int)puVar17 + 1);
+    } while (uVar14 < local_14);
+  }
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x45e,"client hello, session id len.: %zu",local_14);
+  FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x45f,"client hello, session id",iVar3 + 0x27,local_14);
+  puVar12 = puVar17;
+  if ((*(byte *)(*param_1 + 0xd0) & 2) != 0) {
+    iVar7 = FUN_10124310(puVar17,puVar1,1);
+    if (iVar7 != 0) {
+      return -0x6a00;
+    }
+    puVar12 = (undefined2 *)((int)puVar17 + 1);
+    iVar7 = *(int *)(param_1[0x11] + 0x1e0);
+    if (iVar7 == 0) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x478,"no verify cookie to send");
+      *(undefined1 *)puVar17 = 0;
+    }
+    else {
+      FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x47f,"client hello, cookie",iVar7,*(undefined1 *)(param_1[0x11] + 0x1e4));
+      *(undefined1 *)puVar17 = *(undefined1 *)(param_1[0x11] + 0x1e4);
+      if (puVar1 < puVar12) {
+        return -0x6a00;
+      }
+      uVar14 = (uint)*(byte *)(param_1[0x11] + 0x1e4);
+      if ((uint)((int)puVar1 - (int)puVar12) < uVar14) {
+        return -0x6a00;
+      }
+      FUN_100e2a80(puVar12,*(undefined4 *)(param_1[0x11] + 0x1e0),uVar14);
+      puVar12 = (undefined2 *)((int)puVar12 + (uint)*(byte *)(param_1[0x11] + 0x1e4));
+    }
+  }
+  piVar18 = *(int **)(*param_1 + param_1[5] * 4);
+  local_14 = 0;
+  uVar23 = FUN_10124310(puVar12,puVar1,2);
+  local_20 = (uint)((ulonglong)uVar23 >> 0x20);
+  if ((int)uVar23 != 0) {
+    return -0x6a00;
+  }
+  puVar17 = puVar12 + 1;
+  iVar7 = *piVar18;
+  uVar14 = local_20;
+  if (iVar7 != 0) {
+    piVar9 = piVar18;
+    do {
+      iVar7 = FUN_1011e540(iVar7);
+      iVar8 = FUN_10126530(iVar7,param_1,*(undefined1 *)(*param_1 + 0xcf),
+                           *(undefined1 *)(*param_1 + 0xcd));
+      if (iVar8 == 0) {
+        FUN_1012c770(param_1,3,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",0x4a2,
+                     "client hello, add ciphersuite: %#04x (%s)",*piVar9,*(undefined4 *)(iVar7 + 4))
+        ;
+        uVar14 = FUN_1011e570(iVar7);
+        local_18 = local_18 | uVar14;
+        iVar7 = FUN_10124310(puVar17,puVar1,2);
+        if (iVar7 != 0) {
+          return -0x6a00;
+        }
+        local_14 = local_14 + 1;
+        *(char *)puVar17 = (char)((uint)*piVar9 >> 8);
+        *(char *)((int)puVar17 + 1) = (char)*piVar9;
+        puVar17 = puVar17 + 1;
+      }
+      local_20 = local_20 + 1;
+      piVar9 = piVar18 + local_20;
+      iVar7 = *piVar9;
+      uVar14 = local_14;
+    } while (iVar7 != 0);
+  }
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x4b1,"client hello, got %zu ciphersuites (excluding SCSVs)",uVar14);
+  if (param_1[2] == 0) {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x4ba,"adding EMPTY_RENEGOTIATION_INFO_SCSV");
+    iVar7 = FUN_10124310(puVar17,puVar1,2);
+    if (iVar7 != 0) {
+      return -0x6a00;
+    }
+    *puVar17 = 0xff00;
+    puVar17 = puVar17 + 1;
+    local_14 = local_14 + 1;
+  }
+  if ((*(uint *)(*param_1 + 0xd0) & 0x20000) != 0) {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x4c5,"adding FALLBACK_SCSV");
+    iVar7 = FUN_10124310(puVar17,puVar1,2);
+    if (iVar7 != 0) {
+      return -0x6a00;
+    }
+    *puVar17 = 0x56;
+    puVar17 = puVar17 + 1;
+    local_14 = local_14 + 1;
+  }
+  *(char *)puVar12 = (char)(local_14 >> 7);
+  *(char *)((int)puVar12 + 1) = (char)local_14 * '\x02';
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x4f0,"client hello, compress len.: %d",1);
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               0x4f2,"client hello, compress alg.: %d",0);
+  iVar7 = FUN_10124310(puVar17,puVar1,2);
+  if (iVar7 != 0) {
+    return -0x6a00;
+  }
+  puVar12 = puVar17 + 1;
+  *puVar17 = 1;
+  uVar23 = FUN_10124310(puVar12,puVar1,2);
+  puVar10 = (undefined2 *)((ulonglong)uVar23 >> 0x20);
+  if ((int)uVar23 != 0) {
+    return -0x6a00;
+  }
+  puVar20 = puVar10 + 1;
+  if (param_1[0x3b] == 0) {
+    local_14 = 0;
+  }
+  else {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x6b,"client hello, adding server name extension: %s",param_1[0x3b]);
+    pcVar15 = (char *)param_1[0x3b];
+    pcVar16 = pcVar15 + 1;
+    do {
+      cVar13 = *pcVar15;
+      pcVar15 = pcVar15 + 1;
+    } while (cVar13 != '\0');
+    iVar7 = (int)pcVar15 - (int)pcVar16;
+    if ((puVar1 < puVar20) || (local_14 = iVar7 + 9, (uint)((int)puVar1 - (int)puVar20) < local_14))
+    {
+      pcVar16 = "ssl_write_hostname_ext";
+      uVar25 = 0x501;
+      goto LAB_10126e5c;
+    }
+    *puVar20 = 0;
+    *(char *)(puVar10 + 2) = (char)((uint)(iVar7 + 5) >> 8);
+    cVar13 = (char)iVar7;
+    *(char *)((int)puVar10 + 5) = cVar13 + '\x05';
+    *(char *)(puVar10 + 3) = (char)((uint)(iVar7 + 3) >> 8);
+    *(char *)((int)puVar10 + 7) = cVar13 + '\x03';
+    *(undefined1 *)(puVar10 + 4) = 0;
+    *(char *)((int)puVar10 + 9) = (char)((uint)iVar7 >> 8);
+    *(char *)(puVar10 + 5) = cVar13;
+    FUN_100e2a80((undefined1 *)((int)puVar10 + 0xb),param_1[0x3b],iVar7);
+    puVar10 = puVar12;
+  }
+  iVar7 = 0;
+  puVar20 = (undefined2 *)(local_14 + 2 + (int)puVar10);
+  if (param_1[2] == 1) {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0xb1,"client hello, adding renegotiation extension");
+    if ((puVar1 < puVar20) || ((uint)((int)puVar1 - (int)puVar20) < param_1[0x40] + 5U)) {
+      pcVar16 = "ssl_write_renegotiation_ext";
+      uVar25 = 0x50d;
+      goto LAB_10126e5c;
+    }
+    *puVar20 = 0x1ff;
+    *(undefined1 *)(puVar20 + 1) = 0;
+    *(char *)((int)puVar20 + 3) = (char)param_1[0x40] + '\x01';
+    *(char *)(puVar20 + 2) = (char)param_1[0x40];
+    FUN_100e2a80((undefined1 *)((int)puVar20 + 5),param_1 + 0x41,param_1[0x40]);
+    iVar7 = param_1[0x40] + 5;
+    puVar10 = puVar12;
+  }
+  local_14 = iVar7 + local_14;
+  puVar20 = (undefined2 *)((int)puVar10 + local_14 + 2);
+  if (*(char *)(*param_1 + 0xcd) == '\x03') {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0xe1,"client hello, adding signature_algorithms extension");
+    piVar18 = *(int **)(*param_1 + 0x78);
+    if (piVar18 != (int *)0x0) {
+      iVar7 = *piVar18;
+      piVar9 = piVar18;
+      uVar14 = 0;
+      if (iVar7 != 0) {
+        do {
+          uVar21 = uVar14;
+          uVar14 = uVar21 + 4;
+          if (0xfffe < uVar14) {
+            FUN_1012c770(param_1,3,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                         0xf1,"length in bytes of sig-hash-alg extension too big");
+            goto LAB_1012765f;
+          }
+          piVar9 = piVar9 + 1;
+        } while (*piVar9 != 0);
+        if (uVar14 != 0) {
+          if ((puVar1 < puVar20) || ((uint)((int)puVar1 - (int)puVar20) < uVar21 + 10)) {
+            iVar7 = -0x6a00;
+            pcVar16 = "ssl_write_signature_algorithms_ext";
+            uVar25 = 0x518;
+            goto LAB_1012767c;
+          }
+          iVar8 = 0;
+          do {
+            iVar11 = iVar8;
+            uVar6 = FUN_1011b140(iVar7);
+            *(undefined1 *)((int)puVar20 + iVar11 + 6) = uVar6;
+            *(undefined1 *)((int)puVar20 + iVar11 + 7) = 3;
+            uVar6 = FUN_1011b140(*piVar18);
+            *(undefined1 *)((int)puVar20 + iVar11 + 8) = uVar6;
+            piVar18 = piVar18 + 1;
+            *(undefined1 *)((int)puVar20 + iVar11 + 9) = 1;
+            iVar7 = *piVar18;
+            iVar8 = iVar11 + 4;
+          } while (iVar7 != 0);
+          *puVar20 = 0xd00;
+          *(char *)(puVar20 + 1) = (char)((uint)(iVar11 + 6) >> 8);
+          *(char *)((int)puVar20 + 3) = (char)iVar8 + '\x02';
+          *(char *)(puVar20 + 2) = (char)((uint)iVar8 >> 8);
+          *(char *)((int)puVar20 + 5) = (char)iVar8;
+          local_14 = local_14 + 6 + iVar8;
+          puVar10 = puVar12;
+          goto LAB_10127005;
+        }
+      }
+    }
+LAB_1012765f:
+    iVar7 = -0x5e80;
+    pcVar16 = "ssl_write_signature_algorithms_ext";
+    uVar25 = 0x518;
+    goto LAB_1012767c;
+  }
+LAB_10127005:
+  if (local_18 == 0) {
+LAB_10127145:
+    iVar7 = *param_1;
+    iVar8 = 0;
+    if ((*(uint *)(iVar7 + 0xd0) & 0x380) != 0) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x21e,"client hello, adding max_fragment_length extension");
+      uVar23 = FUN_10124310((undefined1 *)((int)puVar17 + local_14 + 4),puVar1,5);
+      puVar22 = (undefined4 *)((ulonglong)uVar23 >> 0x20);
+      if ((int)uVar23 != 0) {
+        pcVar16 = "ssl_write_max_fragment_length_ext";
+        uVar25 = 0x54b;
+        goto LAB_10126e5c;
+      }
+      *puVar22 = 0x1000100;
+      *(byte *)(puVar22 + 1) = (byte)(*(uint *)(*param_1 + 0xd0) >> 7) & 7;
+      iVar8 = 5;
+      iVar7 = *param_1;
+    }
+    iVar11 = 0;
+    if ((*(uint *)(iVar7 + 0xd0) & 0x8000) != 0) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x240,"client hello, adding truncated_hmac extension");
+      uVar23 = FUN_10124310((undefined1 *)((int)puVar17 + local_14 + iVar8 + 4),puVar1,4);
+      if ((int)uVar23 != 0) {
+        pcVar16 = "ssl_write_truncated_hmac_ext";
+        uVar25 = 0x555;
+        goto LAB_10126e5c;
+      }
+      *(undefined4 *)((ulonglong)uVar23 >> 0x20) = 0x400;
+      iVar11 = 4;
+      iVar7 = *param_1;
+    }
+    iVar11 = local_14 + iVar8 + iVar11;
+    iVar8 = 0;
+    if (((*(uint *)(iVar7 + 0xd0) & 0x400) != 0) && (*(char *)(iVar7 + 0xcd) != '\0')) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x25f,"client hello, adding encrypt_then_mac extension");
+      uVar23 = FUN_10124310((undefined1 *)((int)puVar17 + iVar11 + 4),puVar1,4);
+      if ((int)uVar23 != 0) {
+        pcVar16 = "ssl_write_encrypt_then_mac_ext";
+        uVar25 = 0x55f;
+        goto LAB_10126e5c;
+      }
+      *(undefined4 *)((ulonglong)uVar23 >> 0x20) = 0x1600;
+      iVar8 = 4;
+      iVar7 = *param_1;
+    }
+    iVar11 = iVar11 + iVar8;
+    iVar8 = 0;
+    if (((*(uint *)(iVar7 + 0xd0) & 0x800) != 0) && (*(char *)(iVar7 + 0xcd) != '\0')) {
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c"
+                   ,0x27e,"client hello, adding extended_master_secret extension");
+      uVar23 = FUN_10124310((undefined1 *)((int)puVar17 + iVar11 + 4),puVar1,4);
+      if ((int)uVar23 != 0) {
+        pcVar16 = "ssl_write_extended_ms_ext";
+        uVar25 = 0x569;
+        goto LAB_10126e5c;
+      }
+      *(undefined4 *)((ulonglong)uVar23 >> 0x20) = 0x1700;
+      iVar8 = 4;
+      iVar7 = *param_1;
+    }
+    iVar11 = iVar11 + iVar8;
+    param_1 = (int *)0x0;
+    puVar10 = (undefined2 *)((int)puVar17 + iVar11 + 4);
+    iVar8 = 0;
+    if (*(int *)(iVar7 + 0xa8) != 0) {
+      FUN_1012c770(piVar5,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                   0x2c9,"client hello, adding alpn extension");
+      puVar22 = *(undefined4 **)(*piVar5 + 0xa8);
+      pcVar16 = (char *)*puVar22;
+      if (pcVar16 == (char *)0x0) {
+        param_1 = (int *)0x0;
+      }
+      else {
+        do {
+          pcVar15 = pcVar16 + 1;
+          do {
+            cVar13 = *pcVar16;
+            pcVar16 = pcVar16 + 1;
+          } while (cVar13 != '\0');
+          puVar22 = puVar22 + 1;
+          param_1 = (int *)(pcVar16 + (int)((int)param_1 + (1 - (int)pcVar15)));
+          pcVar16 = (char *)*puVar22;
+        } while (pcVar16 != (char *)0x0);
+      }
+      if ((puVar1 < puVar10) || ((char *)((int)puVar1 - (int)puVar10) < (char *)((int)param_1 + 6)))
+      {
+        pcVar16 = "ssl_write_alpn_ext";
+        uVar25 = 0x573;
+        goto LAB_10126e5c;
+      }
+      *(undefined1 *)puVar10 = 0;
+      *(undefined1 *)((int)puVar10 + 1) = 0x10;
+      pbVar19 = (byte *)(puVar10 + 3);
+      puVar22 = *(undefined4 **)(*piVar5 + 0xa8);
+      pcVar16 = (char *)*puVar22;
+      while (pcVar16 != (char *)0x0) {
+        pcVar15 = pcVar16 + 1;
+        do {
+          cVar13 = *pcVar16;
+          pcVar16 = pcVar16 + 1;
+        } while (cVar13 != '\0');
+        *pbVar19 = (byte)((int)pcVar16 - (int)pcVar15);
+        FUN_100e2a80(pbVar19 + 1,*puVar22,(int)pcVar16 - (int)pcVar15 & 0xff);
+        puVar22 = puVar22 + 1;
+        pbVar19 = pbVar19 + *pbVar19 + 1;
+        pcVar16 = (char *)*puVar22;
+      }
+      iVar8 = (int)pbVar19 - (int)puVar10;
+      *(char *)(puVar10 + 2) = (char)((uint)(iVar8 + -6) >> 8);
+      *(char *)((int)puVar10 + 5) = (char)iVar8 + -6;
+      *(char *)(puVar10 + 1) = (char)((uint)(iVar8 + -4) >> 8);
+      *(char *)((int)puVar10 + 3) = (char)iVar8 + -4;
+    }
+    iVar11 = iVar11 + iVar8;
+    iVar7 = *(int *)(piVar5[0x10] + 0x70);
+    puVar10 = (undefined2 *)((int)puVar17 + iVar11 + 4);
+    uVar14 = 0;
+    if ((*(uint *)(*piVar5 + 0xd0) & 0x10000) != 0) {
+      FUN_1012c770(piVar5,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                   0x29f,"client hello, adding session ticket extension");
+      if ((puVar1 < puVar10) || ((uint)((int)puVar1 - (int)puVar10) < iVar7 + 4U)) {
+        pcVar16 = "ssl_write_session_ticket_ext";
+        uVar25 = 0x587;
+LAB_10126e5c:
+        FUN_1012c820(piVar5,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",uVar25,
+                     pcVar16,0xffff9600);
+        return -0x6a00;
+      }
+      *puVar10 = 0x2300;
+      *(char *)(puVar10 + 1) = (char)((uint)iVar7 >> 8);
+      *(char *)((int)puVar10 + 3) = (char)iVar7;
+      uVar14 = 4;
+      if ((*(int *)(piVar5[0x10] + 0x6c) != 0) && (iVar7 != 0)) {
+        FUN_1012c770(piVar5,3,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",0x2b0,
+                     "sending session ticket of length %zu",iVar7);
+        FUN_100e2a80(puVar10 + 2,*(undefined4 *)(piVar5[0x10] + 0x6c),iVar7);
+        uVar14 = iVar7 + 4U;
+      }
+    }
+    iVar11 = iVar11 + uVar14;
+    FUN_1012c770(piVar5,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x591,"client hello, total extension length: %zu",iVar11);
+    if (iVar11 != 0) {
+      *(char *)puVar12 = (char)((uint)iVar11 >> 8);
+      *(char *)((int)puVar17 + 3) = (char)iVar11;
+      puVar12 = (undefined2 *)((int)puVar17 + iVar11 + 4);
+    }
+    piVar5[0x35] = (int)puVar12 - iVar3;
+    piVar5[0x34] = 0x16;
+    *(undefined1 *)piVar5[0x33] = 1;
+    piVar5[1] = piVar5[1] + 1;
+    if ((*(byte *)(*piVar5 + 0xd0) & 2) != 0) {
+      FUN_10121a90(piVar5);
+    }
+    iVar7 = FUN_10121f20(piVar5);
+    if (iVar7 == 0) {
+      if (((*(byte *)(*piVar5 + 0xd0) & 2) == 0) || (iVar7 = FUN_101203f0(piVar5), iVar7 == 0)) {
+        FUN_1012c770(piVar5,2,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",0x5b6,
+                     "<= write client hello");
+        return 0;
+      }
+      pcVar16 = "mbedtls_ssl_flight_transmit";
+      uVar25 = 0x5b1;
+    }
+    else {
+      pcVar16 = "mbedtls_ssl_write_handshake_msg";
+      uVar25 = 0x5a9;
+    }
+  }
+  else {
+    puVar10 = (undefined2 *)(local_14 + 2 + (int)puVar10);
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                 0x13e,"client hello, adding supported_elliptic_curves extension");
+    piVar18 = *(int **)(*param_1 + 0x7c);
+    if (piVar18 != (int *)0x0) {
+      iVar7 = *piVar18;
+      uVar14 = 0;
+      if (iVar7 != 0) {
+        do {
+          uVar21 = uVar14;
+          iVar7 = FUN_1017ef30(iVar7);
+          if (iVar7 == 0) {
+            pcVar16 = "invalid curve in ssl configuration";
+            uVar26 = 0x14b;
+            uVar25 = 1;
+LAB_101271c2:
+            FUN_1012c770(param_1,uVar25,
+                         "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+                         uVar26,pcVar16);
+            goto LAB_101271cb;
+          }
+          uVar14 = uVar21 + 2;
+          if (0xffff < uVar14) {
+            pcVar16 = "malformed supported_elliptic_curves extension in config";
+            uVar26 = 0x153;
+            uVar25 = 3;
+            goto LAB_101271c2;
+          }
+          iVar7 = piVar18[1];
+          piVar18 = piVar18 + 1;
+        } while (iVar7 != 0);
+        if (uVar14 != 0) {
+          if ((puVar1 < puVar10) || ((uint)((int)puVar1 - (int)puVar10) < uVar21 + 8)) {
+            iVar7 = -0x6a00;
+            pcVar16 = "ssl_write_supported_elliptic_curves_ext";
+            uVar25 = 0x525;
+            goto LAB_1012767c;
+          }
+          iVar8 = 0;
+          piVar18 = *(int **)(*param_1 + 0x7c);
+          iVar7 = *piVar18;
+          while (iVar7 != 0) {
+            iVar7 = FUN_1017ef30(iVar7);
+            piVar18 = piVar18 + 1;
+            *(undefined1 *)((int)puVar10 + iVar8 + 6) = *(undefined1 *)(iVar7 + 5);
+            *(undefined1 *)((int)puVar10 + iVar8 + 7) = *(undefined1 *)(iVar7 + 4);
+            iVar8 = iVar8 + 2;
+            iVar7 = *piVar18;
+          }
+          *puVar10 = 0xa00;
+          *(char *)(puVar10 + 1) = (char)((uint)(iVar8 + 2) >> 8);
+          *(char *)((int)puVar10 + 3) = (char)iVar8 + '\x02';
+          *(char *)(puVar10 + 2) = (char)((uint)iVar8 >> 8);
+          *(char *)((int)puVar10 + 5) = (char)iVar8;
+          iVar8 = local_14 + 6 + iVar8;
+          puVar22 = (undefined4 *)((int)puVar17 + iVar8 + 4);
+          FUN_1012c770(param_1,3,
+                       "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",0x184
+                       ,"client hello, adding supported_point_formats extension");
+          iVar7 = FUN_10124310(puVar22,puVar1,6);
+          if (iVar7 != 0) {
+            pcVar16 = "ssl_write_supported_point_formats_ext";
+            uVar25 = 0x52d;
+            goto LAB_10126e5c;
+          }
+          *puVar22 = 0x2000b00;
+          local_14 = iVar8 + 6;
+          *(undefined2 *)(puVar22 + 1) = 1;
+          goto LAB_10127145;
+        }
+      }
+    }
+LAB_101271cb:
+    iVar7 = -0x5e80;
+    pcVar16 = "ssl_write_supported_elliptic_curves_ext";
+    uVar25 = 0x525;
+  }
+LAB_1012767c:
+  FUN_1012c820(piVar5,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_cli.c",
+               uVar25,pcVar16,iVar7);
+  return iVar7;
+}
+
+
+
+FUNCTION 1012a860 FUN_1012a860
+CALLER 101290d3
+1012a860 PUSH EBP
+1012a861 MOV EBP,ESP
+1012a863 PUSH EDI
+1012a864 MOV EDI,dword ptr [EBP + 0x8]
+1012a867 PUSH 0x101bf1d4
+1012a86c PUSH 0x57
+1012a86e PUSH 0x101bf1f0
+1012a873 PUSH 0x3
+1012a875 PUSH EDI
+1012a876 CALL 0x1012c770
+1012a87b MOV EDX,dword ptr [EBP + 0x10]
+1012a87e ADD ESP,0x14
+1012a881 CMP EDX,0x2
+1012a884 JNC 0x1012a8af
+1012a886 PUSH 0x101bf230
+1012a88b PUSH 0x5b
+1012a88d PUSH 0x101bf1f0
+1012a892 PUSH 0x1
+1012a894 PUSH EDI
+1012a895 CALL 0x1012c770
+1012a89a PUSH 0x32
+1012a89c PUSH 0x2
+1012a89e PUSH EDI
+1012a89f CALL 0x101219b0
+1012a8a4 ADD ESP,0x20
+1012a8a7 MOV EAX,0xffff8700
+1012a8ac POP EDI
+1012a8ad POP EBP
+1012a8ae RET
+1012a8af PUSH ESI
+1012a8b0 MOV ESI,dword ptr [EBP + 0xc]
+1012a8b3 MOVZX ECX,byte ptr [ESI]
+1012a8b6 MOVZX EAX,byte ptr [ESI + 0x1]
+1012a8ba SHL ECX,0x8
+1012a8bd OR ECX,EAX
+1012a8bf LEA EAX,[ECX + 0x2]
+1012a8c2 CMP EAX,EDX
+1012a8c4 JZ 0x1012a8de
+1012a8c6 PUSH 0x101bf230
+1012a8cb PUSH 0x63
+1012a8cd PUSH 0x101bf1f0
+1012a8d2 PUSH 0x1
+1012a8d4 PUSH EDI
+1012a8d5 CALL 0x1012c770
+1012a8da PUSH 0x32
+1012a8dc JMP 0x1012a941
+1012a8de ADD ESI,0x2
+1012a8e1 CMP ECX,0x2
+1012a8e4 JBE 0x1012a920
+1012a8e6 NOP dword ptr [EAX + EAX*0x1]
+
+undefined4 FUN_1012a860(int *param_1,undefined1 *param_2,uint param_3)
+
+{
+  int iVar1;
+  uint uVar2;
+  uint uVar3;
+  char *pcVar4;
+  undefined4 uVar5;
+  
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+               0x57,"parse ServerName extension");
+  if (param_3 < 2) {
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0x5b,"bad client hello message");
+    FUN_101219b0(param_1,2,0x32);
+    return 0xffff8700;
+  }
+  uVar2 = (uint)CONCAT11(*param_2,param_2[1]);
+  if (uVar2 + 2 == param_3) {
+    pcVar4 = param_2 + 2;
+    for (; 2 < uVar2; uVar2 = uVar2 + (-3 - uVar3)) {
+      uVar3 = (uint)CONCAT11(pcVar4[1],pcVar4[2]);
+      if (uVar2 < uVar3 + 3) {
+        FUN_1012c770(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",0x6f,
+                     "bad client hello message");
+        FUN_101219b0(param_1,2,0x32);
+        return 0xffff8700;
+      }
+      if (*pcVar4 == '\0') {
+        iVar1 = (**(code **)(*param_1 + 0x2c))
+                          (*(undefined4 *)(*param_1 + 0x30),param_1,pcVar4 + 3,uVar3);
+        if (iVar1 == 0) {
+          return 0;
+        }
+        FUN_1012c820(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",0x7b,
+                     "ssl_sni_wrapper",iVar1);
+        FUN_101219b0(param_1,2,0x70);
+        return 0xffff8700;
+      }
+      pcVar4 = pcVar4 + uVar3 + 3;
+    }
+    if (uVar2 == 0) {
+      return 0;
+    }
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0x89,"bad client hello message");
+    uVar5 = 0x2f;
+  }
+  else {
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 99,"bad client hello message");
+    uVar5 = 0x32;
+  }
+  FUN_101219b0(param_1,2,uVar5);
+  return 0xffff8700;
+}
+
+
+
+FUNCTION 1012a9d0 FUN_1012a9d0
+CALLER 101282fe
+1012a9d0 PUSH EBP
+1012a9d1 MOV EBP,ESP
+1012a9d3 SUB ESP,0x10
+1012a9d6 PUSH EBX
+1012a9d7 PUSH ESI
+1012a9d8 PUSH EDI
+1012a9d9 PUSH dword ptr [EBP + 0xc]
+1012a9dc XOR EBX,EBX
+1012a9de CALL 0x1011e640
+1012a9e3 MOV EDI,dword ptr [EBP + 0x8]
+1012a9e6 ADD ESP,0x4
+1012a9e9 MOV EDX,EAX
+1012a9eb MOV dword ptr [EBP + -0x4],EDX
+1012a9ee MOV ECX,dword ptr [EDI + 0x44]
+1012a9f1 MOV ESI,dword ptr [ECX + 0x1cc]
+1012a9f7 TEST ESI,ESI
+1012a9f9 JNZ 0x1012aa00
+1012a9fb MOV EAX,dword ptr [EDI]
+1012a9fd MOV ESI,dword ptr [EAX + 0x6c]
+1012aa00 TEST EDX,EDX
+1012aa02 JZ 0x1012ab6e
+1012aa08 PUSH 0x101bf410
+1012aa0d PUSH 0x3b3
+1012aa12 PUSH 0x101bf1f0
+1012aa17 PUSH 0x3
+1012aa19 PUSH EDI
+1012aa1a CALL 0x1012c770
+1012aa1f ADD ESP,0x14
+1012aa22 TEST ESI,ESI
+1012aa24 JNZ 0x1012aa50
+1012aa26 PUSH 0x101bf434
+1012aa2b PUSH 0x3b7
+1012aa30 PUSH 0x101bf1f0
+1012aa35 PUSH 0x3
+1012aa37 PUSH EDI
+1012aa38 CALL 0x1012c770
+1012aa3d ADD ESP,0x14
+1012aa40 POP EDI
+1012aa41 POP ESI
+1012aa42 OR EAX,0xffffffff
+1012aa45 POP EBX
+1012aa46 MOV ESP,EBP
+1012aa48 POP EBP
+1012aa49 RET
+1012aa50 MOV dword ptr [EBP + -0x8],0x0
+1012aa57 PUSH dword ptr [ESI]
+1012aa59 PUSH 0x101bf450
+1012aa5e PUSH 0x3bf
+1012aa63 PUSH 0x101bf1f0
+1012aa68 PUSH 0x3
+
+undefined4 FUN_1012a9d0(int *param_1,undefined4 param_2)
+
+{
+  undefined4 *puVar1;
+  int *piVar2;
+  int iVar3;
+  undefined4 uVar4;
+  char *pcVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  int *piVar8;
+  int *piVar9;
+  undefined4 local_c;
+  int local_8;
+  
+  local_8 = FUN_1011e640(param_2);
+  piVar9 = *(int **)(param_1[0x11] + 0x1cc);
+  if (piVar9 == (int *)0x0) {
+    piVar9 = *(int **)(*param_1 + 0x6c);
+  }
+  if (local_8 == 0) {
+    return 0;
+  }
+  FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+               0x3b3,"ciphersuite requires certificate");
+  piVar8 = (int *)0x0;
+  if (piVar9 == (int *)0x0) {
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0x3b7,"server has no certificate");
+  }
+  else {
+    do {
+      local_c = 0;
+      FUN_1012c240(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,0x3bf,"candidate certificate chain, certificate",*piVar9);
+      iVar3 = FUN_101800b0(*piVar9 + 0xcc,local_8);
+      piVar7 = piVar8;
+      if (iVar3 == 0) {
+        uVar4 = 0x3c3;
+        pcVar5 = "certificate mismatch: key type";
+      }
+      else {
+        iVar3 = FUN_10119cc0(*piVar9,param_2,1,&local_c);
+        if (iVar3 == 0) {
+          if (local_8 == 4) {
+            puVar6 = *(undefined4 **)(param_1[0x11] + 0x1b8);
+            piVar2 = (int *)*puVar6;
+            while (piVar2 != (int *)0x0) {
+              if (*piVar2 == **(int **)(*piVar9 + 0xd0)) goto LAB_1012aaf2;
+              puVar1 = puVar6 + 1;
+              puVar6 = puVar6 + 1;
+              piVar2 = (int *)*puVar1;
+            }
+            uVar4 = 0x3db;
+            pcVar5 = "certificate mismatch: elliptic curve";
+          }
+          else {
+LAB_1012aaf2:
+            if ((2 < param_1[5]) || (*(int *)(*piVar9 + 0x148) == 4)) break;
+            uVar4 = 0x3ec;
+            pcVar5 = "certificate not preferred: sha-2 with pre-TLS 1.2 client";
+            piVar7 = piVar9;
+            if (piVar8 != (int *)0x0) {
+              piVar7 = piVar8;
+            }
+          }
+        }
+        else {
+          uVar4 = 0x3d3;
+          pcVar5 = "certificate mismatch: (extended) key usage extension";
+        }
+      }
+      FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,uVar4,pcVar5);
+      piVar9 = (int *)piVar9[2];
+      piVar8 = piVar7;
+    } while (piVar9 != (int *)0x0);
+    if (piVar9 != (int *)0x0) {
+      piVar8 = piVar9;
+    }
+    if (piVar8 != (int *)0x0) {
+      *(int **)(param_1[0x11] + 0x1c4) = piVar8;
+      FUN_1012c240(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,0x3fd,"selected certificate chain, certificate",
+                   **(undefined4 **)(param_1[0x11] + 0x1c4));
+      return 0;
+    }
+  }
+  return 0xffffffff;
+}
+
+
+
+FUNCTION 1012ab80 FUN_1012ab80
+CALLER 1012bed4
+1012ab80 PUSH EBP
+1012ab81 MOV EBP,ESP
+1012ab83 SUB ESP,0x60
+1012ab86 MOV EAX,[0x1026f004]
+1012ab8b XOR EAX,EBP
+1012ab8d MOV dword ptr [EBP + -0x4],EAX
+1012ab90 MOV EAX,dword ptr [EBP + 0xc]
+1012ab93 PUSH ESI
+1012ab94 MOV ESI,dword ptr [EBP + 0x8]
+1012ab97 MOV dword ptr [EBP + -0x60],EAX
+1012ab9a PUSH EDI
+1012ab9b XOR EDI,EDI
+1012ab9d MOV EAX,dword ptr [ESI + 0x44]
+1012aba0 MOV dword ptr [EBP + -0x48],EDI
+1012aba3 MOV EDX,dword ptr [EAX + 0x460]
+1012aba9 MOV dword ptr [ESI + 0xd4],0x4
+1012abb3 MOV dword ptr [EBP + -0x50],EDX
+1012abb6 MOV EAX,dword ptr [EDX + 0x10]
+1012abb9 CMP EAX,0x6
+1012abbc JZ 0x1012abc3
+1012abbe CMP EAX,0x8
+1012abc1 JNZ 0x1012abec
+1012abc3 MOV EAX,dword ptr [ESI + 0xcc]
+1012abc9 MOV byte ptr [EAX + 0x4],0x0
+1012abcd INC dword ptr [ESI + 0xd4]
+1012abd3 MOV ECX,dword ptr [ESI + 0xd4]
+1012abd9 MOV EAX,dword ptr [ESI + 0xcc]
+1012abdf MOV byte ptr [ECX + EAX*0x1],0x0
+1012abe3 INC dword ptr [ESI + 0xd4]
+1012abe9 MOV EAX,dword ptr [EDX + 0x10]
+1012abec MOV ECX,EAX
+1012abee SUB ECX,0x2
+1012abf1 JZ 0x1012abfc
+1012abf3 SUB ECX,0x4
+1012abf6 JZ 0x1012abfc
+1012abf8 XOR ECX,ECX
+1012abfa JMP 0x1012ac01
+1012abfc MOV ECX,0x1
+1012ac01 TEST ECX,ECX
+1012ac03 JZ 0x1012ad61
+1012ac09 MOV ECX,dword ptr [ESI]
+1012ac0b MOV dword ptr [EBP + -0x54],EDI
+1012ac0e CMP dword ptr [ECX + 0x88],EDI
+1012ac14 JZ 0x1012ae07
+1012ac1a CMP dword ptr [ECX + 0x94],EDI
+1012ac20 JZ 0x1012ae07
+1012ac26 LEA EAX,[ECX + 0x8c]
+1012ac2c PUSH EAX
+1012ac2d LEA EAX,[ECX + 0x80]
+1012ac33 PUSH EAX
+
+void FUN_1012ab80(int *param_1,undefined4 param_2)
+
+{
+  int *piVar1;
+  bool bVar2;
+  undefined1 uVar3;
+  int iVar4;
+  int *piVar5;
+  int iVar6;
+  int iVar7;
+  int *piVar8;
+  undefined4 uVar9;
+  char *pcVar10;
+  int local_5c;
+  int local_58;
+  int local_54;
+  undefined4 local_50;
+  int local_4c;
+  undefined1 local_48 [64];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_48 + 0x44);
+  iVar7 = 0;
+  local_4c = 0;
+  local_54 = *(int *)(param_1[0x11] + 0x460);
+  param_1[0x35] = 4;
+  iVar6 = *(int *)(local_54 + 0x10);
+  if ((iVar6 == 6) || (iVar6 == 8)) {
+    *(undefined1 *)(param_1[0x33] + 4) = 0;
+    param_1[0x35] = param_1[0x35] + 1;
+    *(undefined1 *)(param_1[0x35] + param_1[0x33]) = 0;
+    param_1[0x35] = param_1[0x35] + 1;
+    iVar6 = *(int *)(local_54 + 0x10);
+  }
+  if ((iVar6 == 2) || (iVar6 == 6)) {
+    bVar2 = true;
+  }
+  else {
+    bVar2 = false;
+  }
+  if (bVar2) {
+    iVar7 = *param_1;
+    local_58 = 0;
+    if ((*(int *)(iVar7 + 0x88) == 0) || (*(int *)(iVar7 + 0x94) == 0)) {
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,0xd27,"no DH parameters set");
+      __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+      return;
+    }
+    iVar7 = FUN_10181af0(param_1[0x11] + 8,iVar7 + 0x80,iVar7 + 0x8c);
+    if (iVar7 != 0) {
+      pcVar10 = "mbedtls_dhm_set_group";
+      uVar9 = 0xd38;
+LAB_1012ac54:
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,uVar9,pcVar10,iVar7);
+      __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+      return;
+    }
+    uVar9 = FUN_1010ec80(param_1[0x11] + 0xc,param_1[0x35] + param_1[0x33],&local_58,
+                         *(undefined4 *)(*param_1 + 0x18),*(undefined4 *)(*param_1 + 0x1c));
+    iVar7 = FUN_10181890(param_1[0x11] + 8,uVar9);
+    if (iVar7 != 0) {
+      pcVar10 = "mbedtls_dhm_make_params";
+      uVar9 = 0xd42;
+      goto LAB_1012ac54;
+    }
+    iVar7 = param_1[0x35];
+    param_1[0x35] = local_58 + iVar7;
+    iVar7 = param_1[0x33] + iVar7;
+    local_4c = iVar7;
+    FUN_1012c5b0(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd4c,"DHM: X ",param_1[0x11] + 0x24);
+    FUN_1012c5b0(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd4d,"DHM: P ",param_1[0x11] + 0xc);
+    FUN_1012c5b0(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd4e,"DHM: G ",param_1[0x11] + 0x18);
+    FUN_1012c5b0(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd4f,"DHM: GX",param_1[0x11] + 0x30);
+    iVar6 = *(int *)(local_54 + 0x10);
+  }
+  if ((2 < iVar6) && ((iVar6 < 5 || (iVar6 == 8)))) {
+    local_5c = 0;
+    piVar5 = *(int **)(*param_1 + 0x7c);
+    iVar7 = *piVar5;
+    if (iVar7 == 0) {
+LAB_1012af3b:
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,0xd6f,"no matching curve for ECDHE");
+      __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+      return;
+    }
+    do {
+      piVar8 = *(int **)(param_1[0x11] + 0x1b8);
+      for (piVar1 = (int *)**(int **)(param_1[0x11] + 0x1b8); piVar1 != (int *)0x0;
+          piVar1 = (int *)*piVar1) {
+        if (*piVar1 == iVar7) goto LAB_1012adb8;
+        piVar1 = piVar8 + 1;
+        piVar8 = piVar8 + 1;
+      }
+      iVar7 = piVar5[1];
+      piVar5 = piVar5 + 1;
+    } while (iVar7 != 0);
+LAB_1012adb8:
+    if (*piVar8 == 0) goto LAB_1012af3b;
+    FUN_1012c770(param_1,2,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd73,"ECDHE curve: %s",*(undefined4 *)(*piVar8 + 8));
+    iVar7 = FUN_10181f90(param_1[0x11] + 0x84,*(undefined4 *)*piVar8);
+    if (iVar7 != 0) {
+      pcVar10 = "mbedtls_ecp_group_load";
+      uVar9 = 0xd78;
+      goto LAB_1012b0cc;
+    }
+    iVar7 = FUN_10181dc0(param_1[0x11] + 0x84,&local_5c,param_1[0x33] + param_1[0x35],
+                         0x4000 - param_1[0x35],*(undefined4 *)(*param_1 + 0x18),
+                         *(undefined4 *)(*param_1 + 0x1c));
+    if (iVar7 != 0) {
+      pcVar10 = "mbedtls_ecdh_make_params";
+      uVar9 = 0xd82;
+      goto LAB_1012b0cc;
+    }
+    iVar7 = param_1[0x35];
+    param_1[0x35] = local_5c + iVar7;
+    iVar7 = param_1[0x33] + iVar7;
+    local_4c = iVar7;
+    FUN_1012c8b0(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xd8d,param_1[0x11] + 0x84,0);
+    iVar6 = *(int *)(local_54 + 0x10);
+  }
+  if (iVar6 - 2U < 3) {
+    local_50 = 0;
+    iVar6 = (param_1[0x35] - iVar7) + param_1[0x33];
+    iVar7 = FUN_1011e640(local_54);
+    if (param_1[5] == 3) {
+      if ((iVar7 == 0) || (iVar4 = FUN_1011c1d0(param_1[0x11],iVar7), iVar4 == 0)) {
+        FUN_1012c770(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",0xdb5,
+                     "should never happen");
+        __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+        return;
+      }
+    }
+    else {
+      iVar4 = 0;
+      if (*(int *)(local_54 + 0x10) == 4) {
+        iVar4 = 4;
+      }
+    }
+    FUN_1012c770(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xdcc,"pick hash algorithm %u for signing",iVar4);
+    if (iVar4 == 0) {
+      local_50 = 0x24;
+      iVar6 = FUN_1011a8b0(param_1,local_48,local_4c,iVar6);
+      if (iVar6 != 0) {
+        __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+        return;
+      }
+    }
+    else {
+      iVar6 = FUN_1011aa90(param_1,local_48,&local_50,local_4c,iVar6,iVar4);
+      if (iVar6 != 0) goto LAB_1012b0f1;
+    }
+    FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xdf2,"parameters hash",local_48,local_50);
+    if (param_1[5] == 3) {
+      uVar3 = FUN_1011b140(iVar4);
+      *(undefined1 *)(param_1[0x35] + param_1[0x33]) = uVar3;
+      param_1[0x35] = param_1[0x35] + 1;
+      uVar3 = FUN_1011c160(iVar7);
+      *(undefined1 *)(param_1[0x35] + param_1[0x33]) = uVar3;
+      param_1[0x35] = param_1[0x35] + 1;
+    }
+    iVar7 = FUN_10124650(param_1);
+    if (iVar7 == 0) {
+      FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,0xe2b,"got no private key");
+      __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+      return;
+    }
+    uVar9 = FUN_10124650(param_1,iVar4,local_48,local_50,param_1[0x33] + param_1[0x35] + 2,param_2,
+                         *(undefined4 *)(*param_1 + 0x18),*(undefined4 *)(*param_1 + 0x1c));
+    iVar7 = FUN_10180310(uVar9);
+    if (iVar7 != 0) {
+      pcVar10 = "mbedtls_pk_sign";
+      uVar9 = 0xe3b;
+LAB_1012b0cc:
+      FUN_1012c820(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c"
+                   ,uVar9,pcVar10,iVar7);
+      __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+      return;
+    }
+  }
+LAB_1012b0f1:
+  __security_check_cookie(local_8 ^ (uint)(local_48 + 0x44));
+  return;
+}
+
+
+
+FUNCTION 1012a4b0 FUN_1012a4b0
+CALLER 1012a140
+CALLER 1012a1a6
+CALLER 1012a221
+CALLER 1012a2af
+1012a4b0 PUSH EBP
+1012a4b1 MOV EBP,ESP
+1012a4b3 PUSH ESI
+1012a4b4 MOV ESI,dword ptr [EBP + 0x8]
+1012a4b7 MOV EAX,dword ptr [ESI]
+1012a4b9 CMP dword ptr [EAX + 0x3c],0x0
+1012a4bd JNZ 0x1012a505
+1012a4bf CMP dword ptr [EAX + 0xa4],0x0
+1012a4c6 JZ 0x1012a4e3
+1012a4c8 CMP dword ptr [EAX + 0xa0],0x0
+1012a4cf JZ 0x1012a4e3
+1012a4d1 CMP dword ptr [EAX + 0x98],0x0
+1012a4d8 JZ 0x1012a4e3
+1012a4da CMP dword ptr [EAX + 0x9c],0x0
+1012a4e1 JNZ 0x1012a505
+1012a4e3 PUSH 0x101c0150
+1012a4e8 PUSH 0xfd1
+1012a4ed PUSH 0x101bf1f0
+1012a4f2 PUSH 0x1
+1012a4f4 PUSH ESI
+1012a4f5 CALL 0x1012c770
+1012a4fa ADD ESP,0x14
+1012a4fd MOV EAX,0xffff8a00
+1012a502 POP ESI
+1012a503 POP EBP
+1012a504 RET
+1012a505 MOV EDX,dword ptr [EBP + 0x10]
+1012a508 MOV EAX,EDX
+1012a50a PUSH EBX
+1012a50b MOV EBX,dword ptr [EBP + 0xc]
+1012a50e PUSH EDI
+1012a50f MOV EDI,dword ptr [EBX]
+1012a511 SUB EAX,EDI
+1012a513 CMP EAX,0x2
+1012a516 JGE 0x1012a527
+1012a518 PUSH 0x101c0100
+1012a51d PUSH 0xfda
+1012a522 JMP 0x1012a5e5
+1012a527 MOVZX EAX,byte ptr [EDI]
+1012a52a MOVZX ECX,byte ptr [EDI + 0x1]
+1012a52e SHL AX,0x8
+1012a532 OR CX,AX
+1012a535 MOVZX EAX,CX
+1012a538 LEA ECX,[EDI + 0x2]
+1012a53b MOV dword ptr [EBX],ECX
+1012a53d TEST AX,AX
+1012a540 JZ 0x1012a5db
+1012a546 MOV EDI,EAX
+1012a548 SUB EDX,ECX
+1012a54a CMP EDI,EDX
+
+undefined4 FUN_1012a4b0(int *param_1,int *param_2,int param_3)
+
+{
+  undefined1 uVar1;
+  undefined1 uVar2;
+  undefined1 *puVar3;
+  uint uVar4;
+  int iVar5;
+  undefined4 uVar6;
+  
+  iVar5 = *param_1;
+  if ((*(int *)(iVar5 + 0x3c) == 0) &&
+     ((((*(int *)(iVar5 + 0xa4) == 0 || (*(int *)(iVar5 + 0xa0) == 0)) ||
+       (*(int *)(iVar5 + 0x98) == 0)) || (*(int *)(iVar5 + 0x9c) == 0)))) {
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xfd1,"got no pre-shared key");
+    return 0xffff8a00;
+  }
+  puVar3 = (undefined1 *)*param_2;
+  if (param_3 - (int)puVar3 < 2) {
+    uVar6 = 0xfda;
+LAB_1012a5e5:
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 uVar6,"bad client key exchange message");
+    return 0xffff8400;
+  }
+  uVar1 = *puVar3;
+  uVar2 = puVar3[1];
+  uVar4 = (uint)CONCAT11(uVar1,uVar2);
+  puVar3 = puVar3 + 2;
+  *param_2 = (int)puVar3;
+  if ((CONCAT11(uVar1,uVar2) == 0) || (param_3 - (int)puVar3 < (int)uVar4)) {
+    uVar6 = 0xfe3;
+    goto LAB_1012a5e5;
+  }
+  iVar5 = *param_1;
+  if (*(code **)(iVar5 + 0x3c) == (code *)0x0) {
+    if (uVar4 == *(uint *)(iVar5 + 0xa4)) {
+      iVar5 = FUN_10121960(*(undefined4 *)(iVar5 + 0xa0),puVar3,uVar4);
+      if (iVar5 == 0) goto LAB_1012a594;
+    }
+    iVar5 = -0x6c80;
+  }
+  else {
+    iVar5 = (**(code **)(iVar5 + 0x3c))(*(undefined4 *)(iVar5 + 0x40),param_1,puVar3,uVar4);
+    if (iVar5 != 0) {
+      iVar5 = -0x6c80;
+      goto LAB_1012a596;
+    }
+LAB_1012a594:
+    iVar5 = 0;
+  }
+LAB_1012a596:
+  if (iVar5 == -0x6c80) {
+    FUN_1012c010(param_1,3,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xff9,"Unknown PSK identity",*param_2,uVar4);
+    FUN_101219b0(param_1,2,0x73);
+    return 0xffff9380;
+  }
+  *param_2 = uVar4 + *param_2;
+  return 0;
+}
+
+
+
+FUNCTION 1012a600 FUN_1012a600
+CALLER 1012a1cb
+CALLER 1012a35c
+1012a600 PUSH EBP
+1012a601 MOV EBP,ESP
+1012a603 SUB ESP,0x7c
+1012a606 MOV EAX,[0x1026f004]
+1012a60b XOR EAX,EBP
+1012a60d MOV dword ptr [EBP + -0x4],EAX
+1012a610 MOV EDX,dword ptr [EBP + 0x14]
+1012a613 MOV ECX,dword ptr [EBP + 0xc]
+1012a616 PUSH EBX
+1012a617 PUSH ESI
+1012a618 MOV ESI,dword ptr [EBP + 0x8]
+1012a61b MOV dword ptr [EBP + -0x78],EDX
+1012a61e ADD EDX,0x4a8
+1012a624 PUSH EDI
+1012a625 MOV word ptr [EBP + -0x34],0xffff
+1012a62b MOV EDI,ECX
+1012a62d MOV EAX,dword ptr [ESI + 0x44]
+1012a630 ADD EDX,EAX
+1012a632 MOV dword ptr [EBP + -0x7c],EDX
+1012a635 MOV dword ptr [EBP + -0x74],0x0
+1012a63c TEST EAX,EAX
+1012a63e JZ 0x1012a64e
+1012a640 MOV ECX,dword ptr [EAX + 0x1c4]
+1012a646 TEST ECX,ECX
+1012a648 JZ 0x1012a64e
+1012a64a MOV EDX,dword ptr [ESI]
+1012a64c JMP 0x1012a653
+1012a64e MOV EDX,dword ptr [ESI]
+1012a650 MOV ECX,dword ptr [EDX + 0x6c]
+1012a653 TEST ECX,ECX
+1012a655 JNZ 0x1012a65c
+1012a657 MOV dword ptr [EBP + -0x6c],ECX
+1012a65a JMP 0x1012a662
+1012a65c MOV ECX,dword ptr [ECX + 0x4]
+1012a65f MOV dword ptr [EBP + -0x6c],ECX
+1012a662 TEST EAX,EAX
+1012a664 JZ 0x1012a670
+1012a666 MOV EAX,dword ptr [EAX + 0x1c4]
+1012a66c TEST EAX,EAX
+1012a66e JNZ 0x1012a677
+1012a670 MOV EAX,dword ptr [EDX + 0x6c]
+1012a673 TEST EAX,EAX
+1012a675 JZ 0x1012a679
+1012a677 MOV EAX,dword ptr [EAX]
+1012a679 ADD EAX,0xcc
+1012a67e PUSH EAX
+1012a67f CALL 0x101801c0
+1012a684 ADD ESP,0x4
+1012a687 LEA EBX,[EAX + 0x7]
+1012a68a SHR EBX,0x3
+
+void FUN_1012a600(int *param_1,char *param_2,char *param_3,uint param_4)
+
+{
+  char *pcVar1;
+  int iVar2;
+  byte bVar3;
+  int *piVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  undefined4 uVar8;
+  uint local_78;
+  uint local_74;
+  undefined4 local_70;
+  ushort local_6c [2];
+  byte local_68 [48];
+  byte local_38 [48];
+  undefined4 local_8;
+  
+  local_8 = DAT_1026f004 ^ (uint)(local_38 + 0x34);
+  local_38[0] = 0xff;
+  local_38[1] = 0xff;
+  iVar2 = param_1[0x11];
+  local_78 = 0;
+  if ((iVar2 == 0) || (iVar5 = *(int *)(iVar2 + 0x1c4), iVar5 == 0)) {
+    iVar6 = *param_1;
+    iVar5 = *(int *)(iVar6 + 0x6c);
+  }
+  else {
+    iVar6 = *param_1;
+  }
+  if (iVar5 == 0) {
+    local_70 = 0;
+  }
+  else {
+    local_70 = *(undefined4 *)(iVar5 + 4);
+  }
+  if (((iVar2 != 0) && (piVar4 = *(int **)(iVar2 + 0x1c4), piVar4 != (int *)0x0)) ||
+     (piVar4 = *(int **)(iVar6 + 0x6c), iVar5 = 0, piVar4 != (int *)0x0)) {
+    iVar5 = *piVar4;
+  }
+  iVar5 = FUN_101801c0(iVar5 + 0xcc);
+  uVar7 = iVar5 + 7U >> 3;
+  if (param_1[5] == 0) {
+LAB_1012a6e0:
+    if (param_2 + uVar7 == param_3) {
+      iVar5 = FUN_101800b0(local_70,1);
+      if (iVar5 == 0) {
+        FUN_1012c770(param_1,1,
+                     "D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",0xf5d,
+                     "got no RSA private key");
+        uVar7 = 0xffff8a00;
+      }
+      else {
+        uVar7 = FUN_10180110(local_70,param_2,uVar7,local_38,&local_78,0x30,
+                             *(undefined4 *)(*param_1 + 0x18),*(undefined4 *)(*param_1 + 0x1c));
+      }
+      goto LAB_1012a747;
+    }
+    uVar8 = 0xf39;
+  }
+  else if (param_3 < param_2 + 2) {
+    uVar8 = 0xf2b;
+  }
+  else {
+    pcVar1 = param_2 + 1;
+    if ((*param_2 == (char)(iVar5 + 7U >> 0xb)) && (param_2 = param_2 + 2, *pcVar1 == (char)uVar7))
+    goto LAB_1012a6e0;
+    uVar8 = 0xf31;
+  }
+  FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+               uVar8,"bad client key exchange message");
+  uVar7 = 0xffff8400;
+LAB_1012a747:
+  FUN_10122660(*(undefined4 *)(param_1[0x11] + 0x8d0),*(undefined4 *)(param_1[0x11] + 0x8d4),
+               *(uint *)(*param_1 + 0xd0) >> 1 & 1,local_6c);
+  uVar7 = local_6c[0] & 0xff ^ (uint)local_38[0] | (uint)(local_6c[0] >> 8) ^ (uint)local_38[1] |
+          local_78 ^ 0x30 | uVar7;
+  bVar3 = (char)((byte)(-uVar7 >> 0x18) | (byte)(uVar7 >> 0x18)) >> 7;
+  local_74 = (uint)bVar3;
+  iVar5 = (**(code **)(*param_1 + 0x18))(*(undefined4 *)(*param_1 + 0x1c),local_68,0x30);
+  if (iVar5 == 0) {
+    if ((param_4 < 0x425) && (0x2f < 0x424 - param_4)) {
+      *(undefined4 *)(param_1[0x11] + 0x464) = 0x30;
+      uVar7 = 0;
+      if (*(int *)(param_1[0x11] + 0x464) != 0) {
+        do {
+          *(byte *)(uVar7 + param_4 + 0x4a8 + iVar2) =
+               local_38[uVar7] & ~bVar3 | local_68[uVar7] & (byte)local_74;
+          uVar7 = uVar7 + 1;
+        } while (uVar7 < *(uint *)(param_1[0x11] + 0x464));
+      }
+      __security_check_cookie(local_8 ^ (uint)(local_38 + 0x34));
+      return;
+    }
+    FUN_1012c770(param_1,1,"D:\\repo\\rel\\xigncode-neo\\third_party\\mbedtls\\library\\ssl_srv.c",
+                 0xfb9,"should never happen");
+  }
+  __security_check_cookie(local_8 ^ (uint)(local_38 + 0x34));
+  return;
+}
+
+
+
+FUNCTION 10141ae0 FUN_10141ae0
+CALLER 10141506
+10141ae0 SUB ESP,0x38
+10141ae3 PUSH EBX
+10141ae4 MOV EBX,dword ptr [ESP + 0x40]
+10141ae8 PUSH EBP
+10141ae9 XOR EBP,EBP
+10141aeb MOV dword ptr [ESP + 0x18],0x64
+10141af3 XOR EAX,EAX
+10141af5 MOV dword ptr [ESP + 0x14],EAX
+10141af9 MOV byte ptr [ESP + 0xb],AL
+10141afd MOV EAX,dword ptr [EBX + 0x90c]
+10141b03 MOV dword ptr [ESP + 0x10],EAX
+10141b07 MOV EAX,dword ptr [ESP + 0x54]
+10141b0b PUSH ESI
+10141b0c MOV ESI,dword ptr [ESP + 0x50]
+10141b10 PUSH EDI
+10141b11 MOV byte ptr [EAX],0x0
+10141b14 MOV EAX,dword ptr [ESP + 0x60]
+10141b18 MOV byte ptr [EAX],0x0
+10141b1b NOP dword ptr [EAX + EAX*0x1]
+10141b20 MOV ECX,dword ptr [ESI]
+10141b22 MOV EAX,ECX
+10141b24 MOV EDI,dword ptr [ESI + 0x4]
+10141b27 AND EAX,EDI
+10141b29 MOV EDX,dword ptr [EBX + 0x4f0]
+10141b2f CMP EAX,-0x1
+10141b32 JZ 0x10141b4f
+10141b34 CMP byte ptr [ESI + 0xbc],0x0
+10141b3b JNZ 0x10141b4f
+10141b3d SUB ECX,dword ptr [ESI + 0x10]
+10141b40 SBB EDI,dword ptr [ESI + 0x14]
+10141b43 TEST EDI,EDI
+10141b45 JG 0x10141b4f
+10141b47 JL 0x10141b4d
+10141b49 CMP ECX,EDX
+10141b4b JNC 0x10141b4f
+10141b4d MOV EDX,ECX
+10141b4f MOV EDI,dword ptr [ESP + 0x50]
+10141b53 TEST EDX,EDX
+10141b55 JZ 0x10141b89
+10141b57 LEA EAX,[ESP + 0x14]
+10141b5b PUSH EAX
+10141b5c PUSH EDX
+10141b5d PUSH dword ptr [ESP + 0x20]
+10141b61 PUSH dword ptr [EDI + 0x2b8]
+10141b67 PUSH EBX
+10141b68 CALL 0x1014e480
+10141b6d MOV EBP,EAX
+10141b6f ADD ESP,0x14
+10141b72 CMP EBP,0x51
+10141b75 JZ 0x10142118
+
+int FUN_10141ae0(uint param_1,int param_2,uint *param_3,uint *param_4,char *param_5,
+                undefined1 *param_6)
+
+{
+  code *pcVar1;
+  uint uVar2;
+  uint *puVar3;
+  char cVar4;
+  uint *puVar5;
+  undefined4 uVar6;
+  uint uVar7;
+  uint uVar8;
+  uint uVar9;
+  int iVar10;
+  int iVar11;
+  int iVar12;
+  bool bVar13;
+  char local_35;
+  uint local_34;
+  uint local_30;
+  uint local_2c;
+  int local_28;
+  int iStack_24;
+  undefined1 local_20 [16];
+  undefined1 local_10 [16];
+  
+  puVar3 = param_3;
+  uVar2 = param_1;
+  iVar10 = 0;
+  local_28 = 100;
+  local_2c = 0;
+  local_35 = '\0';
+  local_30 = *(uint *)(param_1 + 0x90c);
+  *param_5 = '\0';
+  *param_6 = 0;
+  do {
+    iVar12 = param_2;
+    uVar8 = *puVar3;
+    uVar7 = *(uint *)(uVar2 + 0x4f0);
+    if (((uVar8 & puVar3[1]) != 0xffffffff) && ((char)puVar3[0x2f] == '\0')) {
+      uVar9 = uVar8 - puVar3[4];
+      iVar11 = (puVar3[1] - puVar3[5]) - (uint)(uVar8 < puVar3[4]);
+      if ((iVar11 < 1) && ((iVar11 < 0 || (uVar9 < uVar7)))) {
+        uVar7 = uVar9;
+      }
+    }
+    if (uVar7 == 0) {
+      local_34 = 0;
+    }
+    else {
+      iVar10 = FUN_1014e480(uVar2,*(undefined4 *)(param_2 + 0x2b8),local_30,uVar7,&local_34);
+      if (iVar10 == 0x51) goto LAB_10142118;
+      if (0 < iVar10) {
+        return iVar10;
+      }
+    }
+    if ((puVar3[4] == 0 && puVar3[5] == 0) &&
+       (FUN_1014d3c0(local_20,uVar2,7), 0 < (int)puVar3[0x22])) {
+      puVar5 = (uint *)FUN_10143460(local_10);
+      uVar8 = puVar5[1];
+      uVar7 = puVar5[2];
+      uVar9 = puVar5[3];
+      puVar3[0x1e] = *puVar5;
+      puVar3[0x1f] = uVar8;
+      puVar3[0x20] = uVar7;
+      puVar3[0x21] = uVar9;
+    }
+    *param_4 = *param_4 | 1;
+    if ((local_34 == 0) && (puVar3[0x28] == 0)) {
+      param_3 = (uint *)CONCAT31(param_3._1_3_,1);
+    }
+    else {
+      param_3 = (uint *)((uint)param_3._1_3_ << 8);
+      if ((int)local_34 < 1) {
+        puVar3[0x1d] = puVar3[0x1d] & 0xfffffffe;
+        goto LAB_10142118;
+      }
+    }
+    *(undefined1 *)(local_34 + local_30) = 0;
+    puVar3[0x18] = local_30;
+    pcVar1 = *(code **)(*(int *)(iVar12 + 0x2a0) + 0x34);
+    if (pcVar1 != (code *)0x0) {
+      iVar10 = (*pcVar1)(uVar2,iVar12,&local_34,&local_35);
+      if (iVar10 != 0) {
+        return iVar10;
+      }
+      iVar10 = 0;
+      if (local_35 != '\0') goto LAB_10142118;
+    }
+    if ((char)puVar3[0x2f] == '\0') {
+LAB_10141cba:
+      if ((0 < (int)local_34) || (cVar4 = '\0', (char)param_3 != '\0')) {
+        if (*(char *)(uVar2 + 0x720) != '\0') {
+          FUN_1014b1d0(iVar12,2);
+          *param_5 = '\x01';
+          return 8;
+        }
+        if (((puVar3[0x28] == 0) && ((char)param_3 == '\0')) &&
+           ((*(uint *)(*(int *)(iVar12 + 0x2a0) + 0x44) & 0x40003) != 0)) {
+          iVar10 = FUN_10148070(uVar2,iVar12,param_5);
+          if (iVar10 != 0) {
+            return iVar10;
+          }
+          iVar10 = 0;
+          if (*param_5 != '\0') {
+            return 0;
+          }
+        }
+        puVar3[0x28] = puVar3[0x28] + 1;
+        if (*(char *)(uVar2 + 0x722) != '\0') {
+          if (puVar3[0x16] == 0) {
+            FUN_1014e290(uVar2,3,puVar3[0x18],local_34);
+          }
+          else {
+            uVar6 = FUN_10145a50(uVar2 + 0x8fc);
+            uVar6 = FUN_10145a60(uVar2 + 0x8fc,uVar6);
+            FUN_1014e290(uVar2,3,uVar6);
+            if (puVar3[0x16] != 1) {
+              iVar12 = param_2;
+              goto LAB_10141d88;
+            }
+            FUN_1014e290(uVar2,3,puVar3[0x18],local_34);
+            iVar12 = param_2;
+          }
+        }
+LAB_10141d88:
+        if (*(char *)((int)puVar3 + 0xc1) != '\0') {
+          iVar11 = FUN_10169740(uVar2,puVar3[0x18],local_34,&local_34,&iStack_24);
+          if (0 < iVar11) {
+            if (iVar11 == 6) {
+              FUN_1014e320(uVar2,"Failed reading the chunked-encoded stream");
+              return iStack_24;
+            }
+            uVar6 = FUN_101696b0(iVar11);
+            FUN_1014e320(uVar2,"%s in chunked-encoding",uVar6);
+            return 0x38;
+          }
+          if (iVar11 == -1) {
+            puVar3[0x1d] = puVar3[0x1d] & 0xfffffffe;
+            if (*(int *)(iVar12 + 0x18) != 0 || *(int *)(iVar12 + 0x1c) != 0) {
+              FUN_1014e3f0(uVar2,"Leftovers after chunking: % I64du bytes",*(int *)(iVar12 + 0x18),
+                           *(int *)(iVar12 + 0x1c));
+            }
+          }
+        }
+        if ((puVar3[0x16] == 1) && (*(char *)((int)puVar3 + 0xbf) == '\0')) {
+          uVar7 = FUN_10145a50(uVar2 + 0x8fc);
+          puVar5 = puVar3 + 4;
+          uVar8 = *puVar5;
+          *puVar5 = *puVar5 + uVar7;
+          puVar3[5] = puVar3[5] + (uint)CARRY4(uVar8,uVar7);
+        }
+        uVar8 = puVar3[2];
+        if ((uVar8 != 0xffffffff) || (puVar3[3] != 0xffffffff)) {
+          uVar7 = puVar3[4];
+          param_1 = local_34 + uVar7;
+          iVar11 = ((int)local_34 >> 0x1f) + puVar3[5] + (uint)CARRY4(local_34,uVar7);
+          if (((int)puVar3[3] <= iVar11) && (((int)puVar3[3] < iVar11 || (uVar8 <= param_1)))) {
+            uVar9 = puVar3[4];
+            local_2c = (uVar7 - uVar8) + local_34;
+            if ((local_2c != 0) && (*(char *)((int)puVar3 + 0xbf) == '\0')) {
+              FUN_1014e3f0(uVar2,
+                           "Excess found in a read: excess = %zu, size = %I64d, maxdownload = %I64d, bytecount = %I64d"
+                           ,local_2c,*puVar3,puVar3[1],uVar8,puVar3[3],uVar9,puVar3[5]);
+              FUN_1014b1d0(iVar12,1);
+              uVar8 = puVar3[2];
+              uVar9 = puVar3[4];
+            }
+            local_34 = uVar8 - uVar9;
+            if ((int)local_34 < 0) {
+              local_34 = 0;
+            }
+            puVar3[0x1d] = puVar3[0x1d] & 0xfffffffe;
+          }
+        }
+        puVar5 = puVar3 + 4;
+        uVar8 = *puVar5;
+        *puVar5 = *puVar5 + local_34;
+        puVar3[5] = puVar3[5] + ((int)local_34 >> 0x1f) + (uint)CARRY4(uVar8,local_34);
+        FUN_1014d120(uVar2,puVar3[4],puVar3[5]);
+        if (*(char *)((int)puVar3 + 0xc1) != '\0') goto LAB_10141faa;
+        if (local_34 == 0) {
+          if (puVar3[0x16] == 0) {
+            cVar4 = '\0';
+            if ((char)param_3 == '\0') goto LAB_10141fae;
+            goto LAB_10141ec4;
+          }
+LAB_10141eca:
+          if (*(char *)((int)puVar3 + 0xbf) == '\0') {
+            uVar9 = FUN_10145a50(uVar2 + 0x8fc);
+            uVar8 = puVar3[2];
+            uVar7 = puVar3[3];
+            if ((((uVar8 & uVar7) == 0xffffffff) || (0 < (int)uVar7)) ||
+               ((uVar7 < 0x80000000 && (uVar9 <= uVar8)))) {
+              uVar8 = uVar9;
+            }
+            uVar6 = FUN_10145a60(uVar2 + 0x8fc);
+            iVar11 = thunk_FUN_1014e900(uVar2,1,uVar6,uVar8);
+            iVar10 = 0;
+            if (iVar11 != 0) {
+              return iVar11;
+            }
+          }
+        }
+        else {
+LAB_10141ec4:
+          if (puVar3[0x16] != 0) goto LAB_10141eca;
+        }
+        if ((int)puVar3[0x16] < 2) {
+          if ((*(char *)(uVar2 + 0x72b) == '\0') && (puVar3[0x24] != 0)) {
+            if ((*(char *)((int)puVar3 + 0xbf) == '\0') && (local_34 != 0)) {
+              iVar10 = FUN_10157d20(uVar2,puVar3[0x24],puVar3[0x18],local_34);
+            }
+          }
+          else if ((*(char *)((int)puVar3 + 0xbf) == '\0') && (local_34 != 0)) {
+            if ((*(uint *)(*(int *)(iVar12 + 0x2a0) + 0x44) & 0xc000) == 0) {
+              iVar10 = thunk_FUN_1014e900(uVar2,1,puVar3[0x18],local_34);
+            }
+            else {
+              iVar10 = FUN_1015a160(uVar2,puVar3[0x18],local_34);
+            }
+          }
+        }
+        puVar3[0x16] = 0;
+        if (iVar10 != 0) {
+          return iVar10;
+        }
+        goto LAB_10141faa;
+      }
+    }
+    else {
+      param_1 = param_1 & 0xffffff00;
+      iVar10 = FUN_10148f00(uVar2,iVar12,&local_34,&param_1);
+      if (iVar10 != 0) {
+        return iVar10;
+      }
+      pcVar1 = *(code **)(*(int *)(iVar12 + 0x2a0) + 0x34);
+      if ((((pcVar1 != (code *)0x0) && ((int)puVar3[3] < 1)) &&
+          (((int)puVar3[3] < 0 || (puVar3[2] == 0)))) && (0 < (int)local_34)) {
+        iVar10 = (*pcVar1)(uVar2,iVar12,&local_34,&local_35);
+        if (iVar10 != 0) {
+          return iVar10;
+        }
+        if (local_35 != '\0') goto LAB_10142118;
+      }
+      iVar10 = 0;
+      if ((char)param_1 != '\0') {
+        if (0 < (int)local_34) {
+          FUN_1014e3f0(uVar2,"Excess found: excess = %zd url = %s (zero-length body)",local_34,
+                       *(undefined4 *)(uVar2 + 0xcb8));
+        }
+        goto LAB_10142118;
+      }
+      if ((char)puVar3[0x2f] == '\0') goto LAB_10141cba;
+LAB_10141faa:
+      cVar4 = (char)param_3;
+    }
+LAB_10141fae:
+    if ((*(int *)(*(int *)(iVar12 + 0x2a0) + 0x34) != 0) && (local_2c != 0)) {
+      local_34 = puVar3[0x18] + local_34;
+      puVar3[0x18] = local_34;
+      if (local_30 + *(int *)(uVar2 + 0x4f0) < local_2c + local_34) {
+        local_34 = (*(int *)(uVar2 + 0x4f0) - local_34) + local_30;
+      }
+      else {
+        local_34 = local_2c;
+      }
+      iVar10 = (**(code **)(*(int *)(iVar12 + 0x2a0) + 0x34))(uVar2,iVar12,&local_34,&local_35);
+      if (iVar10 != 0) {
+        return iVar10;
+      }
+      if (local_35 != '\0') {
+        puVar3[0x1d] = puVar3[0x1d] | 1;
+      }
+      goto LAB_10142118;
+    }
+    uVar8 = puVar3[0x1d];
+    if (cVar4 != '\0') {
+      uVar8 = uVar8 & 0xfffffffe;
+      puVar3[0x1d] = uVar8;
+    }
+    if ((uVar8 & 0x10) != 0) goto LAB_10142118;
+    iVar11 = *(int *)(uVar2 + 0xc);
+    uVar8 = *(uint *)(*(int *)(iVar11 + 0x2a0) + 0x44);
+    if ((uVar8 & 0xc) == 0) {
+      if ((uVar8 & 0x30) == 0) {
+        cVar4 = thunk_FUN_1016f0a0(iVar11,0);
+        goto LAB_1014200e;
+      }
+    }
+    else {
+      cVar4 = thunk_FUN_1016f0a0(iVar11,1);
+LAB_1014200e:
+      if (cVar4 == '\0') goto LAB_10142118;
+    }
+    iVar11 = local_28 + -1;
+    bVar13 = local_28 == 0;
+    local_28 = iVar11;
+    if (bVar13) {
+LAB_10142118:
+      if (local_28 < 1) {
+        *(undefined4 *)(iVar12 + 0x3d4) = 1;
+        *param_6 = 1;
+      }
+      if ((((byte)puVar3[0x1d] & 3) == 2) && (*(char *)(iVar12 + 0x25d) != '\0')) {
+        FUN_1014e3f0(uVar2,"we are done reading and this is set to close, stop send");
+        puVar3[0x1d] = puVar3[0x1d] & 0xfffffffd;
+      }
+      return 0;
+    }
+  } while( true );
+}
+
+
+
+FUNCTION 10148070 FUN_10148070
+CALLER 10141cfc
+10148070 PUSH ESI
+10148071 MOV ESI,dword ptr [ESP + 0x8]
+10148075 PUSH EDI
+10148076 MOV EDI,dword ptr [ESP + 0x10]
+1014807a CMP dword ptr [ESI + 0x128],0x0
+10148081 JZ 0x101480a1
+10148083 CMP byte ptr [EDI + 0x25d],0x0
+1014808a JNZ 0x101480f4
+1014808c PUSH 0x101cfcf4
+10148091 PUSH ESI
+10148092 MOV byte ptr [ESI + 0x13f],0x1
+10148099 CALL 0x1014e3f0
+1014809e ADD ESP,0x8
+101480a1 MOV EDX,dword ptr [ESI + 0xc68]
+101480a7 MOV EAX,EDX
+101480a9 MOV ECX,dword ptr [ESI + 0xc6c]
+101480af OR EAX,ECX
+101480b1 JZ 0x1014811d
+101480b3 CMP byte ptr [ESI + 0x13d],0x0
+101480ba JNZ 0x1014811d
+101480bc CMP dword ptr [ESI + 0xcc0],0x0
+101480c3 JNZ 0x1014811d
+101480c5 CMP byte ptr [ESI + 0x13f],0x0
+101480cc JNZ 0x1014811d
+101480ce CMP dword ptr [ESI + 0x80],EDX
+101480d4 JNZ 0x10148107
+101480d6 CMP dword ptr [ESI + 0x84],ECX
+101480dc JNZ 0x10148107
+101480de PUSH 0x101cfd10
+101480e3 PUSH ESI
+101480e4 CALL 0x1014e3f0
+101480e9 PUSH 0x1
+101480eb PUSH EDI
+101480ec CALL 0x1014b1d0
+101480f1 ADD ESP,0x10
+101480f4 MOV EAX,dword ptr [ESP + 0x14]
+101480f8 AND dword ptr [ESI + 0xf4],0xfffffffe
+101480ff POP EDI
+10148100 POP ESI
+10148101 MOV byte ptr [EAX],0x1
+10148104 XOR EAX,EAX
+10148106 RET
+10148107 PUSH 0x101cfd40
+1014810c PUSH ESI
+1014810d CALL 0x1014e320
+10148112 ADD ESP,0x8
+10148115 MOV EAX,0x21
+1014811a POP EDI
+1014811b POP ESI
+1014811c RET
+
+undefined4 FUN_10148070(int param_1,int param_2,undefined1 *param_3)
+
+{
+  char cVar1;
+  
+  if (*(int *)(param_1 + 0x128) != 0) {
+    if (*(char *)(param_2 + 0x25d) != '\0') goto LAB_101480f4;
+    *(undefined1 *)(param_1 + 0x13f) = 1;
+    FUN_1014e3f0(param_1,"Ignoring the response-body");
+  }
+  if ((((*(int *)(param_1 + 0xc68) == 0 && *(int *)(param_1 + 0xc6c) == 0) ||
+       (*(char *)(param_1 + 0x13d) != '\0')) || (*(int *)(param_1 + 0xcc0) != 0)) ||
+     (*(char *)(param_1 + 0x13f) != '\0')) {
+    if ((*(int *)(param_1 + 0x3e4) != 0) && (*(int *)(param_1 + 0xc60) == 0)) {
+      cVar1 = FUN_10140f50(param_1,*(undefined4 *)(param_1 + 0x118),*(undefined4 *)(param_1 + 0x11c)
+                          );
+      if (cVar1 == '\0') {
+        *param_3 = 1;
+        *(undefined4 *)(param_1 + 0xd68) = 0x130;
+        FUN_1014e3f0(param_1,"Simulate a HTTP 304 response!");
+        FUN_1014b1d0(param_2,1);
+      }
+    }
+    return 0;
+  }
+  if ((*(int *)(param_1 + 0x80) != *(int *)(param_1 + 0xc68)) ||
+     (*(int *)(param_1 + 0x84) != *(int *)(param_1 + 0xc6c))) {
+    FUN_1014e320(param_1,"HTTP server doesn\'t seem to support byte ranges. Cannot resume.");
+    return 0x21;
+  }
+  FUN_1014e3f0(param_1,"The entire document is already downloaded");
+  FUN_1014b1d0(param_2,1);
+LAB_101480f4:
+  *(uint *)(param_1 + 0xf4) = *(uint *)(param_1 + 0xf4) & 0xfffffffe;
+  *param_3 = 1;
+  return 0;
+}
+
+

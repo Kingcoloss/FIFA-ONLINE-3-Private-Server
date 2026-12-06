@@ -1,0 +1,216 @@
+Program xst.xem.analysis.pe sha256=0cd6a5a60c9898c6f05daa4e73080c433d415de81bfd0c3802af29058fdece18
+Instructions are from the static listing; presence alone does not prove a VM rejection path.
+CPU 100e960c CPUID function=___isa_available_init
+  100e95e4 CALL 0x10180e29
+  100e95e9 TEST EAX,EAX
+  100e95eb JZ 0x100e975d
+  100e95f1 AND dword ptr [EBP + -0x10],0x0
+  100e95f5 XOR EAX,EAX
+  100e95f7 OR dword ptr [0x10279080],0x2
+  100e95fe XOR ECX,ECX
+  100e9600 PUSH ESI
+  100e9601 PUSH EDI
+  100e9602 MOV dword ptr [0x102b041c],EBX
+  100e9608 LEA EDI,[EBP + -0x24]
+  100e960b PUSH EBX
+  100e960c CPUID
+  100e960e MOV ESI,EBX
+  100e9610 POP EBX
+  100e9611 MOV dword ptr [EDI],EAX
+  100e9613 MOV dword ptr [EDI + 0x4],ESI
+  100e9616 MOV dword ptr [EDI + 0x8],ECX
+  100e9619 XOR ECX,ECX
+  100e961b MOV dword ptr [EDI + 0xc],EDX
+  100e961e MOV EAX,dword ptr [EBP + -0x24]
+  100e9621 MOV EDI,dword ptr [EBP + -0x20]
+  100e9624 MOV dword ptr [EBP + -0xc],EAX
+  100e9627 XOR EDI,0x756e6547
+  100e962d MOV EAX,dword ptr [EBP + -0x18]
+  100e9630 XOR EAX,0x49656e69
+  100e9635 MOV dword ptr [EBP + -0x8],EAX
+  100e9638 MOV EAX,dword ptr [EBP + -0x1c]
+  100e963b XOR EAX,0x6c65746e
+  100e9640 MOV dword ptr [EBP + -0x4],EAX
+  100e9643 XOR EAX,EAX
+  100e9645 INC EAX
+  100e9646 PUSH EBX
+  100e9647 CPUID
+CPU 100e9647 CPUID function=___isa_available_init
+  100e9621 MOV EDI,dword ptr [EBP + -0x20]
+  100e9624 MOV dword ptr [EBP + -0xc],EAX
+  100e9627 XOR EDI,0x756e6547
+  100e962d MOV EAX,dword ptr [EBP + -0x18]
+  100e9630 XOR EAX,0x49656e69
+  100e9635 MOV dword ptr [EBP + -0x8],EAX
+  100e9638 MOV EAX,dword ptr [EBP + -0x1c]
+  100e963b XOR EAX,0x6c65746e
+  100e9640 MOV dword ptr [EBP + -0x4],EAX
+  100e9643 XOR EAX,EAX
+  100e9645 INC EAX
+  100e9646 PUSH EBX
+  100e9647 CPUID
+  100e9649 MOV ESI,EBX
+  100e964b POP EBX
+  100e964c LEA EBX,[EBP + -0x24]
+  100e964f MOV dword ptr [EBX],EAX
+  100e9651 MOV EAX,dword ptr [EBP + -0x4]
+  100e9654 OR EAX,dword ptr [EBP + -0x8]
+  100e9657 OR EAX,EDI
+  100e9659 MOV dword ptr [EBX + 0x4],ESI
+  100e965c MOV dword ptr [EBX + 0x8],ECX
+  100e965f MOV dword ptr [EBX + 0xc],EDX
+  100e9662 JNZ 0x100e96a7
+  100e9664 MOV EAX,dword ptr [EBP + -0x24]
+  100e9667 AND EAX,0xfff3ff0
+  100e966c CMP EAX,0x106c0
+  100e9671 JZ 0x100e9696
+  100e9673 CMP EAX,0x20660
+  100e9678 JZ 0x100e9696
+  100e967a CMP EAX,0x20670
+  100e967f JZ 0x100e9696
+  100e9681 CMP EAX,0x30650
+  100e9686 JZ 0x100e9696
+CPU 100e96bf CPUID function=___isa_available_init
+  100e969c OR EDI,0x1
+  100e969f MOV dword ptr [0x102b0420],EDI
+  100e96a5 JMP 0x100e96ad
+  100e96a7 MOV EDI,dword ptr [0x102b0420]
+  100e96ad CMP dword ptr [EBP + -0xc],0x7
+  100e96b1 MOV EAX,dword ptr [EBP + -0x1c]
+  100e96b4 MOV dword ptr [EBP + -0x4],EAX
+  100e96b7 JL 0x100e96eb
+  100e96b9 PUSH 0x7
+  100e96bb POP EAX
+  100e96bc XOR ECX,ECX
+  100e96be PUSH EBX
+  100e96bf CPUID
+  100e96c1 MOV ESI,EBX
+  100e96c3 POP EBX
+  100e96c4 LEA EBX,[EBP + -0x24]
+  100e96c7 MOV dword ptr [EBX],EAX
+  100e96c9 MOV EAX,dword ptr [EBP + -0x4]
+  100e96cc MOV dword ptr [EBX + 0x4],ESI
+  100e96cf MOV dword ptr [EBX + 0x8],ECX
+  100e96d2 MOV dword ptr [EBX + 0xc],EDX
+  100e96d5 MOV EBX,dword ptr [EBP + -0x20]
+  100e96d8 TEST EBX,0x200
+  100e96de JZ 0x100e96ee
+  100e96e0 OR EDI,0x2
+  100e96e3 MOV dword ptr [0x102b0420],EDI
+  100e96e9 JMP 0x100e96ee
+  100e96eb MOV EBX,dword ptr [EBP + -0x10]
+  100e96ee POP EDI
+  100e96ef POP ESI
+  100e96f0 TEST EAX,0x100000
+  100e96f5 JZ 0x100e975d
+  100e96f7 OR dword ptr [0x10279080],0x4
+  100e96fe MOV dword ptr [0x102b041c],0x2
+CPU 100fd0b4 RDTSC function=FUN_100fd0b0
+  100fd0a5 POP EBX
+  100fd0a6 POP EBP
+  100fd0a7 RET
+  100fd0a8 MOV EAX,EDI
+  100fd0aa POP EDI
+  100fd0ab POP ESI
+  100fd0ac POP EBX
+  100fd0ad POP EBP
+  100fd0ae RET
+  100fd0b0 PUSH EBP
+  100fd0b1 MOV EBP,ESP
+  100fd0b3 PUSH ECX
+  100fd0b4 RDTSC
+  100fd0b6 MOV dword ptr [EBP + -0x4],EAX
+  100fd0b9 MOV EAX,dword ptr [EBP + -0x4]
+  100fd0bc MOV ESP,EBP
+  100fd0be POP EBP
+  100fd0bf RET
+  100fd0c0 PUSH EBP
+  100fd0c1 MOV EBP,ESP
+  100fd0c3 LEA EAX,[EBP + 0x14]
+  100fd0c6 PUSH EAX
+  100fd0c7 PUSH 0x0
+  100fd0c9 PUSH dword ptr [EBP + 0x10]
+  100fd0cc PUSH dword ptr [EBP + 0xc]
+  100fd0cf PUSH dword ptr [EBP + 0x8]
+  100fd0d2 CALL 0x1000287b
+  100fd0d7 MOV ECX,dword ptr [EAX]
+  100fd0d9 PUSH dword ptr [EAX + 0x4]
+  100fd0dc OR ECX,0x2
+  100fd0df PUSH ECX
+  100fd0e0 CALL 0x1015ee24
+  100fd0e5 OR ECX,0xffffffff
+  100fd0e8 ADD ESP,0x1c
+COUNTS {CPUID=3, RDTSC=1}
+STRING 102119d4 LG Innotek Co., Ltd.
+STRING 10215c54 Parallels, Inc.
+STRING 1023a088 VMWare, Inc.
+
+FUNCTION 100e95cb ___isa_available_init
+CALLER 100e8d11
+CALLER 100e8de1
+
+/* WARNING: Removing unreachable block (ram,0x100e9647) */
+/* WARNING: Removing unreachable block (ram,0x100e960c) */
+/* WARNING: Removing unreachable block (ram,0x100e96bf) */
+/* Library Function - Single Match
+    ___isa_available_init
+   
+   Library: Visual Studio 2017 Release */
+
+undefined4 ___isa_available_init(void)
+
+{
+  int *piVar1;
+  uint *puVar2;
+  int iVar3;
+  undefined8 uVar4;
+  uint uVar5;
+  BOOL BVar6;
+  uint uVar7;
+  uint uVar8;
+  uint in_XCR0;
+  
+  DAT_102b041c = 0;
+  DAT_10279080 = DAT_10279080 | 1;
+  BVar6 = IsProcessorFeaturePresent(10);
+  uVar5 = DAT_10279080;
+  if (BVar6 != 0) {
+    DAT_10279080 = DAT_10279080 | 2;
+    DAT_102b041c = 1;
+    piVar1 = (int *)cpuid_basic_info(0);
+    puVar2 = (uint *)cpuid_Version_info(1);
+    uVar8 = puVar2[3];
+    if (((piVar1[3] == 0x6c65746e && piVar1[2] == 0x49656e69) && piVar1[1] == 0x756e6547) &&
+       (((((uVar7 = *puVar2 & 0xfff3ff0, uVar7 == 0x106c0 || (uVar7 == 0x20660)) ||
+          (uVar7 == 0x20670)) || ((uVar7 == 0x30650 || (uVar7 == 0x30660)))) || (uVar7 == 0x30670)))
+       ) {
+      DAT_102b0420 = DAT_102b0420 | 1;
+    }
+    if (*piVar1 < 7) {
+      uVar7 = 0;
+    }
+    else {
+      iVar3 = cpuid_Extended_Feature_Enumeration_info(7);
+      uVar7 = *(uint *)(iVar3 + 4);
+      if ((uVar7 & 0x200) != 0) {
+        DAT_102b0420 = DAT_102b0420 | 2;
+      }
+    }
+    if ((uVar8 & 0x100000) != 0) {
+      DAT_10279080 = uVar5 | 6;
+      DAT_102b041c = 2;
+      if ((((uVar8 & 0x8000000) != 0) && ((uVar8 & 0x10000000) != 0)) &&
+         (uVar4 = xinuse(0), (in_XCR0 & (uint)uVar4 & 6) == 6)) {
+        DAT_10279080 = uVar5 | 0xe;
+        DAT_102b041c = 3;
+        if ((uVar7 & 0x20) != 0) {
+          DAT_10279080 = uVar5 | 0x2e;
+          DAT_102b041c = 5;
+        }
+      }
+    }
+  }
+  return 0;
+}
+
+

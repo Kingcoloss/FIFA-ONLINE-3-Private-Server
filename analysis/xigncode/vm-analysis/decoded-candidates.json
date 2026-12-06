@@ -1,0 +1,25 @@
+{
+  "driver_device_names": [
+    {
+      "file": "x3.xem.revision-search.txt",
+      "function_va": "10025f1f",
+      "decoded_device": "\\Device\\xhunter1"
+    },
+    {
+      "file": "xst.xem.analysis.pe.revision-search.txt",
+      "function_va": "1004641f",
+      "decoded_device": "\\Device\\xhunter1"
+    }
+  ],
+  "win32_device_name": "\\\\.\\xhunter1",
+  "qemu_false_match": {
+    "file": "xst.xem.analysis.pe",
+    "function_va": "10048440",
+    "store_va": "10048708",
+    "candidate_cipher": "ADD14",
+    "candidate": "QEMU",
+    "actual_cipher": "XOR0x30",
+    "actual_substring": "ockS",
+    "actual_full_api": "ReleaseSRWLockShared"
+  }
+}

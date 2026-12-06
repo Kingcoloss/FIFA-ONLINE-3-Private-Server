@@ -1,0 +1,404 @@
+[
+  {
+    "file": "x3.xem",
+    "sections": [
+      {
+        "name": ".text",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0xe208c",
+          "0xe20c7",
+          "0xe213f"
+        ]
+      },
+      {
+        "name": ".rdata",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x2053e2"
+        ]
+      },
+      {
+        "name": ".data",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x2789fe",
+          "0x287025"
+        ]
+      },
+      {
+        "name": ".rsrc",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x2ba1b6"
+        ]
+      },
+      {
+        "name": ".vlizer",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x2e59d1",
+          "0x2eaa37",
+          "0x30b2ec",
+          "0x30bc6a",
+          "0x315947",
+          "0x33fc29",
+          "0x341e7e",
+          "0x353c22",
+          "0x36220a",
+          "0x363bef",
+          "0x369644",
+          "0x36bf82"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "xcorona.xem",
+    "sections": [
+      {
+        "name": ".text",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x823d",
+          "0x8278",
+          "0x82f0"
+        ]
+      },
+      {
+        "name": ".rsrc",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x3821b",
+          "0x413a9",
+          "0x4831d",
+          "0x56874",
+          "0x5b54a",
+          "0x632b5",
+          "0x6b88f",
+          "0x7f969",
+          "0x8efad",
+          "0x95389",
+          "0x96ca5",
+          "0xa0317",
+          "0xa3251",
+          "0xb661d",
+          "0xbf9f0",
+          "0xc15a2",
+          "0xd35f8",
+          "0xf86a0",
+          "0xf9b17",
+          "0x1018fe",
+          "0x11f2e3",
+          "0x1300f1",
+          "0x138904",
+          "0x1581f0",
+          "0x15ac15",
+          "0x164a95",
+          "0x16c801",
+          "0x177e14",
+          "0x19cc74",
+          "0x1f3280",
+          "0x1fe50d",
+          "0x208e59",
+          "0x229cf7",
+          "0x23e733",
+          "0x253958",
+          "0x25e450",
+          "0x25e8f3",
+          "0x263b47",
+          "0x279b1c",
+          "0x27f525",
+          "0x280285",
+          "0x289921",
+          "0x28f024",
+          "0x29bd41",
+          "0x29ffa7",
+          "0x2a3154",
+          "0x2c8420",
+          "0x2d9c10",
+          "0x2e3d2b",
+          "0x2e4841",
+          "0x2f7641",
+          "0x2fff3d",
+          "0x308ea9",
+          "0x31cd1d",
+          "0x33cb41",
+          "0x340010",
+          "0x369a41",
+          "0x373f69",
+          "0x379dc4",
+          "0x37aaa7",
+          "0x37ca77",
+          "0x3952ce",
+          "0x3ad8ad",
+          "0x3b71dc",
+          "0x3d101b",
+          "0x3da167",
+          "0x3db8ec",
+          "0x3ee5de",
+          "0x3f5794",
+          "0x40c5d9",
+          "0x40ebe6",
+          "0x47752f",
+          "0x48ac0b",
+          "0x49c8ec",
+          "0x4d745e",
+          "0x4d7e5f",
+          "0x4e2c2c",
+          "0x4e9c26",
+          "0x4f8cec",
+          "0x508894",
+          "0x50bcf8",
+          "0x518c04",
+          "0x520791",
+          "0x52734c",
+          "0x52eb54",
+          "0x5386ca",
+          "0x550962",
+          "0x5595ee",
+          "0x565da6",
+          "0x5832ca",
+          "0x58b672",
+          "0x597151",
+          "0x5a146d",
+          "0x5a6d09",
+          "0x5afaf9",
+          "0x5b606a",
+          "0x5c135a",
+          "0x5dc369",
+          "0x5ee15d",
+          "0x5f265b",
+          "0x5f7085",
+          "0x60edc6",
+          "0x6147db",
+          "0x615771"
+        ]
+      },
+      {
+        "name": ".vlizer",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x62b5b6",
+          "0x630557",
+          "0x632d9b",
+          "0x634ccb",
+          "0x64a868",
+          "0x652065",
+          "0x6577ec",
+          "0x657e93",
+          "0x66c0f7",
+          "0x66d23c",
+          "0x672797",
+          "0x6732ca",
+          "0x679f03",
+          "0x683a96",
+          "0x684ca5",
+          "0x6a31be",
+          "0x6a3c7c",
+          "0x6b752b"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "xcorona_x64.xem",
+    "sections": [
+      {
+        "name": ".text",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x89ca",
+          "0x8a0e",
+          "0x8aab",
+          "0x27e09"
+        ]
+      },
+      {
+        "name": ".rdata",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x31969"
+        ]
+      },
+      {
+        "name": ".rsrc",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x4321b",
+          "0x4c3a9",
+          "0x5331d",
+          "0x61874",
+          "0x6654a",
+          "0x6e2b5",
+          "0x7688f",
+          "0x8a969",
+          "0x99fad",
+          "0xa0389",
+          "0xa1ca5",
+          "0xab317",
+          "0xae251",
+          "0xc161d",
+          "0xca9f0",
+          "0xcc5a2",
+          "0xde5f8",
+          "0x1036a0",
+          "0x104b17",
+          "0x10c8fe",
+          "0x12a2e3",
+          "0x13b0f1",
+          "0x143904",
+          "0x1631f0",
+          "0x165c15",
+          "0x16fa95",
+          "0x177801",
+          "0x182e14",
+          "0x1a7c74",
+          "0x1fe280",
+          "0x20950d",
+          "0x213e59",
+          "0x234cf7",
+          "0x249733",
+          "0x25e958",
+          "0x269450",
+          "0x2698f3",
+          "0x26eb47",
+          "0x284b1c",
+          "0x28a525",
+          "0x28b285",
+          "0x294921",
+          "0x29a024",
+          "0x2a6d41",
+          "0x2aafa7",
+          "0x2ae154",
+          "0x2d3420",
+          "0x2e4c10",
+          "0x2eed2b",
+          "0x2ef841",
+          "0x302641",
+          "0x30af3d",
+          "0x313ea9",
+          "0x327d1d",
+          "0x347b41",
+          "0x34b010",
+          "0x374a41",
+          "0x37ef69",
+          "0x384dc4",
+          "0x385aa7",
+          "0x387a77",
+          "0x3a02ce",
+          "0x3b88ad",
+          "0x3c21dc",
+          "0x3dc01b",
+          "0x3e5167",
+          "0x3e68ec",
+          "0x3f95de",
+          "0x400794",
+          "0x4175d9",
+          "0x419be6",
+          "0x48252f",
+          "0x495c0b",
+          "0x4a78ec",
+          "0x4e245e",
+          "0x4e2e5f",
+          "0x4edc2c",
+          "0x4f4c26",
+          "0x503cec",
+          "0x513894",
+          "0x516cf8",
+          "0x523c04",
+          "0x52b791",
+          "0x53234c",
+          "0x539b54",
+          "0x5436ca",
+          "0x55b962",
+          "0x5645ee",
+          "0x570da6",
+          "0x58e2ca",
+          "0x596672",
+          "0x5a2151",
+          "0x5ac46d",
+          "0x5b1d09",
+          "0x5baaf9",
+          "0x5c106a",
+          "0x5cc35a",
+          "0x5e7369",
+          "0x5f915d",
+          "0x5fd65b",
+          "0x602085",
+          "0x619dc6",
+          "0x61f7db",
+          "0x620771"
+        ]
+      },
+      {
+        "name": ".vlizer",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x63a6d7",
+          "0x65ad02",
+          "0x6639d1",
+          "0x68b6d3",
+          "0x695962",
+          "0x699b52",
+          "0x6a0333",
+          "0x6a7b79",
+          "0x6b5076",
+          "0x6c5210",
+          "0x6dcd8d",
+          "0x6e0980",
+          "0x6e50fe",
+          "0x6ef718",
+          "0x6ef97b",
+          "0x701ff6",
+          "0x708c00",
+          "0x70e1fe",
+          "0x7172c2"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "xup.xem.analysis.pe",
+    "sections": [
+      {
+        "name": ".text",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0x16f6d",
+          "0x16fa8",
+          "0x17020"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "xst.xem.analysis.pe",
+    "sections": [
+      {
+        "name": ".text",
+        "executable": true,
+        "raw_cpuid_rvas": [
+          "0xe960c",
+          "0xe9647",
+          "0xe96bf"
+        ]
+      },
+      {
+        "name": ".rdata",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x20c10a"
+        ]
+      },
+      {
+        "name": ".data",
+        "executable": false,
+        "raw_cpuid_rvas": [
+          "0x29b756",
+          "0x2a9d7d"
+        ]
+      }
+    ]
+  }
+]

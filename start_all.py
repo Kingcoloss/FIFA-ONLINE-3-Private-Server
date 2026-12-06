@@ -1,11 +1,12 @@
 """Start the servers the game needs: http_config.py on 443 (https://APSEODESK172, plus the
-admin page on :8088) and messenger.py on :28002.
+admin page on :8088), messenger.py on :28002 and the PvP relay (tools/re/relay_emu.py) on
+udp 28010.
 
-Streams both outputs prefixed, and on Ctrl-C (or --selftest) terminates both so
+Streams their outputs prefixed, and on Ctrl-C (or --selftest) terminates them all so
 nothing is left listening. (It used to also start server.py and a second http_config.py
 on 8080; the client uses neither, and the two http_config.py fought over the admin port.)
 
-A default port that another program already holds moves to the next free one before the two
+A default port that another program already holds moves to the next free one before they
 start (the admin page from 8088, messenger.py from 28002 with its UDP push port next to it); the
 children get the ports through FO3_ADMIN_PORT and FO3_MESSENGER_PORT. 443 is built into
 fifazf.exe and cannot move, so a clash there is only reported, with the 127.0.0.2 way round it.
@@ -146,8 +147,12 @@ def main():
     admin = int(os.environ.get("FO3_ADMIN_PORT") or 0)
     start("http_config.py", ["443", "--tls"])  # https://APSEODESK172 (hardcoded in fifazf.exe)
     start("messenger.py", [])  # FO3_MESSENGER_PORT (28002), address handed out by /info/my/services/messenger/2
+    # the PvP relay a Rank / Friendly match names (http_config ladder_match relayServer 127.0.0.1:28010).
+    # With nothing on this port the 3Sea client quit every Rank match 300 s after it was made
+    # (MATCH_USERCLOSE_ABNORMAL_CONNECTION, 2026-12-05/06); captures/relay.log shows what it sends.
+    start(os.path.join("tools", "re", "relay_emu.py"), ["28010", os.path.join(HERE, "captures", "relay.log")])
     print(f"[start_all] http_config.py (:443 https, admin {f':{admin}' if admin else 'off'}) + messenger.py "
-          f":{os.environ.get('FO3_MESSENGER_PORT')} up. Ctrl-C to stop.")
+          f":{os.environ.get('FO3_MESSENGER_PORT')} + relay (udp 28010) up. Ctrl-C to stop.")
 
     if selftest:
         time.sleep(3)

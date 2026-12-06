@@ -1,0 +1,34 @@
+[
+  {
+    "File": "x3.xem",
+    "Status": "Valid",
+    "Message": "Signature verified.",
+    "Signer": "CN=\"Wellbia.com Co., Ltd.\", O=\"Wellbia.com Co., Ltd.\", L=Geumcheon-gu, S=Seoul, C=KR",
+    "Thumbprint": "571F4FFCA65A901895412C915408DB02138613FC",
+    "FileVersion": "2023.3.27.94"
+  },
+  {
+    "File": "xcorona_x64.xem",
+    "Status": "Valid",
+    "Message": "Signature verified.",
+    "Signer": "CN=\"Wellbia.com Co., Ltd.\", O=\"Wellbia.com Co., Ltd.\", L=Geumcheon-gu, S=Seoul, C=KR",
+    "Thumbprint": "571F4FFCA65A901895412C915408DB02138613FC",
+    "FileVersion": "2023.3.27.94"
+  },
+  {
+    "File": "xcorona.xem",
+    "Status": "Valid",
+    "Message": "Signature verified.",
+    "Signer": "CN=\"Wellbia.com Co., Ltd.\", O=\"Wellbia.com Co., Ltd.\", L=Geumcheon-gu, S=Seoul, C=KR",
+    "Thumbprint": "571F4FFCA65A901895412C915408DB02138613FC",
+    "FileVersion": "2023.3.27.94"
+  },
+  {
+    "File": "xnina.xem",
+    "Status": "UnknownError",
+    "Message": "The form specified for the subject is not one supported or known by the specified trust provider.",
+    "Signer": null,
+    "Thumbprint": null,
+    "FileVersion": null
+  }
+]

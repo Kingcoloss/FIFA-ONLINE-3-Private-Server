@@ -1,0 +1,496 @@
+Program: xup.xem.analysis.pe
+Language: x86:LE:32:default
+Image base: 10000000
+Executable SHA256: 962cc29db0d0bdfc9ad650902d79ee4808d37948f7e4e7931a37eb4ebfbd0c24
+BLOCK Headers 10000000-100003ff exec=false
+BLOCK .text 10001000-10027fff exec=true
+BLOCK .rdata 10028000-10030fff exec=false
+BLOCK .data 10031000-10034fff exec=false
+BLOCK .rsrc 10035000-10035fff exec=false
+BLOCK .reloc 10036000-10037fff exec=false
+ENTRY 10006d70 [FUN_10006d70]
+ENTRY 10016270 [FUN_10016270]
+ENTRY 10007090 [FUN_10007090]
+ENTRY 10007120 [FUN_10007120]
+ENTRY 10007520 [FUN_10007520]
+ENTRY 10016200 [thunk_FUN_1001b427]
+ENTRY 100336d0 [EXT_100336d0]
+ENTRY 100168e5 [entry]
+IMPORT KERNEL32.DLL::ReleaseMutex
+IMPORT KERNEL32.DLL::ResumeThread
+IMPORT KERNEL32.DLL::GetLastError
+IMPORT KERNEL32.DLL::SetEvent
+IMPORT KERNEL32.DLL::TerminateThread
+IMPORT KERNEL32.DLL::QueryPerformanceFrequency
+IMPORT KERNEL32.DLL::CloseHandle
+IMPORT KERNEL32.DLL::GetFileSize
+IMPORT KERNEL32.DLL::GetModuleHandleW
+IMPORT KERNEL32.DLL::GetThreadTimes
+IMPORT KERNEL32.DLL::GetSystemTimeAsFileTime
+IMPORT KERNEL32.DLL::QueryPerformanceCounter
+IMPORT KERNEL32.DLL::CreateEventW
+IMPORT KERNEL32.DLL::WriteConsoleW
+IMPORT KERNEL32.DLL::DecodePointer
+IMPORT KERNEL32.DLL::FlushFileBuffers
+IMPORT KERNEL32.DLL::SetFilePointerEx
+IMPORT KERNEL32.DLL::GetConsoleMode
+IMPORT KERNEL32.DLL::GetConsoleCP
+IMPORT KERNEL32.DLL::CreateFileW
+IMPORT KERNEL32.DLL::HeapReAlloc
+IMPORT KERNEL32.DLL::HeapSize
+IMPORT KERNEL32.DLL::SetStdHandle
+IMPORT KERNEL32.DLL::GetStringTypeW
+IMPORT KERNEL32.DLL::FreeEnvironmentStringsW
+IMPORT KERNEL32.DLL::GetEnvironmentStringsW
+IMPORT KERNEL32.DLL::GetCommandLineW
+IMPORT KERNEL32.DLL::GetCommandLineA
+IMPORT KERNEL32.DLL::GetCPInfo
+IMPORT KERNEL32.DLL::GetOEMCP
+IMPORT KERNEL32.DLL::IsValidCodePage
+IMPORT KERNEL32.DLL::FindNextFileA
+IMPORT KERNEL32.DLL::FindFirstFileExA
+IMPORT KERNEL32.DLL::FindClose
+IMPORT KERNEL32.DLL::LCMapStringW
+IMPORT KERNEL32.DLL::WaitForSingleObject
+IMPORT KERNEL32.DLL::CreateMutexW
+IMPORT KERNEL32.DLL::WaitForMultipleObjects
+IMPORT KERNEL32.DLL::ExpandEnvironmentStringsW
+IMPORT KERNEL32.DLL::SetLastError
+IMPORT KERNEL32.DLL::ReadFile
+IMPORT KERNEL32.DLL::GetTickCount
+IMPORT KERNEL32.DLL::GetProcessHeap
+IMPORT KERNEL32.DLL::HeapAlloc
+IMPORT KERNEL32.DLL::HeapFree
+IMPORT KERNEL32.DLL::WideCharToMultiByte
+IMPORT KERNEL32.DLL::Sleep
+IMPORT KERNEL32.DLL::ExitThread
+IMPORT KERNEL32.DLL::WriteFile
+IMPORT KERNEL32.DLL::SetEnvironmentVariableW
+IMPORT KERNEL32.DLL::UnhandledExceptionFilter
+IMPORT KERNEL32.DLL::SetUnhandledExceptionFilter
+IMPORT KERNEL32.DLL::GetCurrentProcess
+IMPORT KERNEL32.DLL::TerminateProcess
+IMPORT KERNEL32.DLL::IsProcessorFeaturePresent
+IMPORT KERNEL32.DLL::GetCurrentProcessId
+IMPORT KERNEL32.DLL::GetCurrentThreadId
+IMPORT KERNEL32.DLL::InitializeSListHead
+IMPORT KERNEL32.DLL::IsDebuggerPresent
+IMPORT KERNEL32.DLL::GetStartupInfoW
+IMPORT KERNEL32.DLL::RtlUnwind
+IMPORT KERNEL32.DLL::InterlockedFlushSList
+IMPORT KERNEL32.DLL::RaiseException
+IMPORT KERNEL32.DLL::EncodePointer
+IMPORT KERNEL32.DLL::EnterCriticalSection
+IMPORT KERNEL32.DLL::LeaveCriticalSection
+IMPORT KERNEL32.DLL::DeleteCriticalSection
+IMPORT KERNEL32.DLL::InitializeCriticalSectionAndSpinCount
+IMPORT KERNEL32.DLL::TlsAlloc
+IMPORT KERNEL32.DLL::TlsGetValue
+IMPORT KERNEL32.DLL::TlsSetValue
+IMPORT KERNEL32.DLL::TlsFree
+IMPORT KERNEL32.DLL::FreeLibrary
+IMPORT KERNEL32.DLL::GetProcAddress
+IMPORT KERNEL32.DLL::LoadLibraryExW
+IMPORT KERNEL32.DLL::ExitProcess
+IMPORT KERNEL32.DLL::GetModuleHandleExW
+IMPORT KERNEL32.DLL::GetModuleFileNameA
+IMPORT KERNEL32.DLL::MultiByteToWideChar
+IMPORT KERNEL32.DLL::GetACP
+IMPORT KERNEL32.DLL::GetStdHandle
+IMPORT KERNEL32.DLL::GetFileType
+IMPORT USER32.DLL::DefWindowProcW
+IMPORT USER32.DLL::SendMessageW
+IMPORT USER32.DLL::SetTimer
+IMPORT USER32.DLL::DrawTextExW
+IMPORT USER32.DLL::SetPropW
+IMPORT USER32.DLL::SetWindowLongW
+IMPORT USER32.DLL::GetClientRect
+IMPORT USER32.DLL::UpdateLayeredWindow
+IMPORT USER32.DLL::KillTimer
+IMPORT USER32.DLL::PostQuitMessage
+IMPORT USER32.DLL::InvalidateRect
+IMPORT USER32.DLL::BeginPaint
+IMPORT USER32.DLL::EndPaint
+IMPORT USER32.DLL::GetMessageW
+IMPORT USER32.DLL::GetWindowLongW
+IMPORT USER32.DLL::CreateWindowExW
+IMPORT USER32.DLL::UnregisterClassW
+IMPORT USER32.DLL::RegisterClassExW
+IMPORT USER32.DLL::ShowWindow
+IMPORT USER32.DLL::IsWindow
+IMPORT USER32.DLL::DispatchMessageW
+IMPORT USER32.DLL::TranslateMessage
+IMPORT USER32.DLL::LoadCursorW
+IMPORT USER32.DLL::SystemParametersInfoW
+IMPORT USER32.DLL::GetDC
+IMPORT USER32.DLL::ReleaseDC
+IMPORT USER32.DLL::LoadImageW
+IMPORT USER32.DLL::PostMessageW
+IMPORT USER32.DLL::FillRect
+IMPORT USER32.DLL::SetRect
+IMPORT USER32.DLL::GetPropW
+IMPORT GDI32.DLL::BitBlt
+IMPORT GDI32.DLL::CreateCompatibleBitmap
+IMPORT GDI32.DLL::SelectObject
+IMPORT GDI32.DLL::CreateCompatibleDC
+IMPORT GDI32.DLL::GetStockObject
+IMPORT GDI32.DLL::DeleteDC
+IMPORT GDI32.DLL::SetTextColor
+IMPORT GDI32.DLL::SetBkMode
+IMPORT GDI32.DLL::SetBkColor
+IMPORT GDI32.DLL::CreateBitmap
+IMPORT GDI32.DLL::GetObjectW
+IMPORT GDI32.DLL::CreateDIBitmap
+IMPORT GDI32.DLL::DeleteObject
+IMPORT GDI32.DLL::CreateSolidBrush
+IMPORT SHELL32.DLL::ShellExecuteW
+STRING 1002ff70 DispatchMessageW
+FUNCTION_COUNT 818
+
+FUNCTION 10006d70 FUN_10006d70
+CALLER 1002f8d8
+CALLER Entry Point
+10006d70 PUSH EBP
+10006d71 MOV EBP,ESP
+10006d73 AND ESP,0xfffffff8
+10006d76 SUB ESP,0xcc0
+10006d7c MOV EAX,[0x10031004]
+10006d81 XOR EAX,ESP
+10006d83 MOV dword ptr [ESP + 0xcbc],EAX
+10006d8a PUSH ESI
+10006d8b MOV ESI,dword ptr [EBP + 0x8]
+10006d8e LEA EAX,[ESP + 0xab4]
+10006d95 PUSH EDI
+10006d96 MOV EDI,dword ptr [EBP + 0xc]
+10006d99 PUSH ESI
+10006d9a PUSH 0x208
+10006d9f PUSH EAX
+10006da0 MOV EAX,[0x100336cc]
+10006da5 MOV EAX,dword ptr [EAX + 0xe8]
+10006dab CALL EAX
+10006dad MOV dword ptr [ESP + 0xc],0xc270
+10006db5 MOV EAX,0xc22c
+10006dba MOV word ptr [ESP + 0x10],AX
+10006dbf MOV ECX,0xc203
+10006dc4 MOV word ptr [ESP + 0x12],CX
+10006dc9 MOV EAX,0xc200
+10006dce MOV word ptr [ESP + 0x14],AX
+10006dd3 MOV EAX,0xc21c
+10006dd8 MOV word ptr [ESP + 0x16],AX
+10006ddd MOV EAX,0xc211
+10006de2 MOV word ptr [ESP + 0x18],AX
+10006de7 MOV EAX,0xc218
+10006dec MOV word ptr [ESP + 0x1a],CX
+10006df1 MOV word ptr [ESP + 0x1c],AX
+10006df6 MOV EAX,0xc25e
+10006dfb MOV word ptr [ESP + 0x1e],AX
+10006e00 MOV EAX,0xc208
+10006e05 MOV word ptr [ESP + 0x20],AX
+10006e0a MOV EAX,0xc215
+10006e0f MOV word ptr [ESP + 0x22],AX
+10006e14 MOV EAX,0xc21d
+10006e19 MOV word ptr [ESP + 0x24],AX
+10006e1e XOR EAX,EAX
+10006e20 MOV word ptr [ESP + 0x26],AX
+10006e25 MOV AX,word ptr [ESP + 0x10]
+10006e2a XOR EAX,EAX
+10006e2c NOP dword ptr [EAX]
+10006e30 MOV CX,word ptr [ESP + EAX*0x2 + 0x10]
+10006e35 MOVZX EDX,CX
+10006e38 MOVZX ECX,word ptr [ESP + 0xc]
+10006e3d XOR EDX,ECX
+10006e3f MOV word ptr [ESP + EAX*0x2 + 0x10],DX
+
+void FUN_10006d70(undefined4 param_1,int *param_2,undefined4 param_3)
+
+{
+  uint uVar1;
+  ushort *puStack_ce0;
+  undefined1 *puStack_cdc;
+  undefined4 uStack_cd8;
+  undefined4 uStack_cd4;
+  undefined2 uStack_cc8;
+  ushort auStack_cc6 [1355];
+  WCHAR aWStack_230 [6];
+  undefined1 auStack_224 [12];
+  undefined1 local_218 [500];
+  uint uStack_24;
+  uint local_c;
+  
+                    /* 0x6d70  1   */
+  local_c = DAT_10031004 ^ (uint)&uStack_cc8;
+  puStack_cdc = local_218;
+  uStack_cd4 = param_1;
+  uStack_cd8 = 0x208;
+  puStack_ce0 = (ushort *)0x10006dad;
+  (**(code **)(DAT_100336cc + 0xe8))();
+  uStack_cc8 = 0xc200;
+  auStack_cc6[0] = 0xc21c;
+  auStack_cc6[1] = 0xc211;
+  auStack_cc6[2] = 0xc203;
+  auStack_cc6[3] = 0xc218;
+  auStack_cc6[4] = 0xc25e;
+  auStack_cc6[5] = 0xc208;
+  auStack_cc6[6] = 0xc215;
+  auStack_cc6[7] = 0xc21d;
+  uVar1 = 0;
+  do {
+    auStack_cc6[uVar1 - 3] = auStack_cc6[uVar1 - 3] ^ 0xc270;
+    uVar1 = uVar1 + 1;
+  } while (uVar1 < 0xb);
+  auStack_cc6[8] = 0;
+  puStack_ce0 = auStack_cc6 + -3;
+  (**(code **)(DAT_100336cc + 0xf0))(auStack_224,0x208);
+  DAT_100336c8 = LoadImageW((HINSTANCE)0x0,aWStack_230,0,0,0,0x50);
+  FUN_10006a30(auStack_cc6 + 3,param_1);
+  FUN_10010810((int)(auStack_cc6 + 3),param_2,param_3,1);
+  DeleteObject(DAT_100336c8);
+  __security_check_cookie(uStack_24 ^ (uint)&puStack_ce0);
+  return;
+}
+
+
+
+FUNCTION 10016270 FUN_10016270
+CALLER 1002f8dc
+CALLER Entry Point
+10016270 MOV EAX,0x82
+10016275 RET
+
+undefined4 FUN_10016270(void)
+
+{
+                    /* 0x16270  2   */
+  return 0x82;
+}
+
+
+
+FUNCTION 10007090 FUN_10007090
+CALLER Entry Point
+10007090 PUSH EBP
+10007091 MOV EBP,ESP
+10007093 AND ESP,0xfffffff8
+10007096 SUB ESP,0xa98
+1000709c MOV EAX,[0x10031004]
+100070a1 XOR EAX,ESP
+100070a3 MOV dword ptr [ESP + 0xa94],EAX
+100070aa MOV ECX,dword ptr [EBP + 0x18]
+100070ad MOV EDX,dword ptr [EBP + 0x14]
+100070b0 ADD ECX,-0x18
+100070b3 ADD ECX,EDX
+100070b5 PUSH ESI
+100070b6 MOV ESI,dword ptr [EBP + 0x8]
+100070b9 PUSH EDI
+100070ba CMP dword ptr [ECX],0x2a3c5928
+100070c0 MOV EDI,dword ptr [EBP + 0xc]
+100070c3 JNZ 0x100070d4
+100070c5 MOV EAX,dword ptr [ECX + 0x4]
+100070c8 SUB EAX,0x1
+100070cb JNZ 0x100070d4
+100070cd PUSH ECX
+100070ce PUSH ECX
+100070cf CALL 0x10006ed0
+100070d4 MOV EDX,ESI
+100070d6 LEA ECX,[ESP + 0x8]
+100070da CALL 0x10006a30
+100070df PUSH 0x1
+100070e1 PUSH dword ptr [EBP + 0x10]
+100070e4 MOV EDX,EDI
+100070e6 LEA ECX,[ESP + 0x10]
+100070ea CALL 0x10010810
+100070ef PUSH dword ptr [0x100336c8]
+100070f5 MOV ESI,EAX
+100070f7 CALL dword ptr [0x10028030]
+100070fd MOV ECX,dword ptr [ESP + 0xa9c]
+10007104 MOV EAX,ESI
+10007106 POP EDI
+10007107 POP ESI
+10007108 XOR ECX,ESP
+1000710a CALL 0x10016424
+1000710f MOV ESP,EBP
+10007111 POP EBP
+10007112 RET 0x14
+
+void FUN_10007090(undefined4 param_1,int *param_2,undefined4 param_3,int param_4,int param_5)
+
+{
+  int *piVar1;
+  undefined1 local_aa0 [2708];
+  uint local_c;
+  
+                    /* 0x7090  12   */
+  local_c = DAT_10031004 ^ (uint)local_aa0;
+  piVar1 = (int *)(param_5 + -0x18 + param_4);
+  if ((*piVar1 == 0x2a3c5928) && (piVar1[1] == 1)) {
+    FUN_10006ed0(piVar1,param_4,piVar1,(int)piVar1);
+  }
+  FUN_10006a30(local_aa0,param_1);
+  FUN_10010810((int)local_aa0,param_2,param_3,1);
+  DeleteObject(DAT_100336c8);
+  __security_check_cookie(local_c ^ (uint)local_aa0);
+  return;
+}
+
+
+
+FUNCTION 10007120 FUN_10007120
+CALLER Entry Point
+10007120 PUSH EBP
+10007121 MOV EBP,ESP
+10007123 AND ESP,0xfffffff8
+10007126 SUB ESP,0xa98
+1000712c MOV EAX,[0x10031004]
+10007131 XOR EAX,ESP
+10007133 MOV dword ptr [ESP + 0xa94],EAX
+1000713a MOV ECX,dword ptr [EBP + 0x18]
+1000713d MOV EDX,dword ptr [EBP + 0x14]
+10007140 ADD ECX,-0x18
+10007143 ADD ECX,EDX
+10007145 PUSH ESI
+10007146 MOV ESI,dword ptr [EBP + 0x8]
+10007149 PUSH EDI
+1000714a CMP dword ptr [ECX],0x2a3c5928
+10007150 MOV EDI,dword ptr [EBP + 0xc]
+10007153 JNZ 0x10007164
+10007155 MOV EAX,dword ptr [ECX + 0x4]
+10007158 SUB EAX,0x1
+1000715b JNZ 0x10007164
+1000715d PUSH ECX
+1000715e PUSH ECX
+1000715f CALL 0x10006ed0
+10007164 MOV EDX,ESI
+10007166 LEA ECX,[ESP + 0x8]
+1000716a CALL 0x10006a30
+1000716f PUSH 0x0
+10007171 PUSH dword ptr [EBP + 0x10]
+10007174 MOV EDX,EDI
+10007176 LEA ECX,[ESP + 0x10]
+1000717a CALL 0x10010810
+1000717f MOV ECX,dword ptr [ESP + 0xa9c]
+10007186 POP EDI
+10007187 POP ESI
+10007188 XOR ECX,ESP
+1000718a CALL 0x10016424
+1000718f MOV ESP,EBP
+10007191 POP EBP
+10007192 RET 0x14
+
+void FUN_10007120(undefined4 param_1,int *param_2,undefined4 param_3,int param_4,int param_5)
+
+{
+  int *piVar1;
+  undefined1 local_aa0 [2708];
+  uint local_c;
+  
+                    /* 0x7120  13   */
+  local_c = DAT_10031004 ^ (uint)local_aa0;
+  piVar1 = (int *)(param_5 + -0x18 + param_4);
+  if ((*piVar1 == 0x2a3c5928) && (piVar1[1] == 1)) {
+    FUN_10006ed0(piVar1,param_4,piVar1,(int)piVar1);
+  }
+  FUN_10006a30(local_aa0,param_1);
+  FUN_10010810((int)local_aa0,param_2,param_3,0);
+  __security_check_cookie(local_c ^ (uint)local_aa0);
+  return;
+}
+
+
+
+FUNCTION 10007520 FUN_10007520
+CALLER Entry Point
+10007520 PUSH EBP
+10007521 MOV EBP,ESP
+10007523 PUSH EDI
+10007524 MOV EDI,dword ptr [EBP + 0x8]
+10007527 MOV ECX,EDI
+10007529 CALL 0x10007250
+1000752e MOV ECX,dword ptr [EBP + 0x18]
+10007531 MOV EDX,dword ptr [EBP + 0x14]
+10007534 ADD ECX,-0x18
+10007537 ADD ECX,EDX
+10007539 CMP dword ptr [ECX],0x2a3c5928
+1000753f JNZ 0x10007550
+10007541 MOV EAX,dword ptr [ECX + 0x4]
+10007544 SUB EAX,0x1
+10007547 JNZ 0x10007550
+10007549 PUSH ECX
+1000754a PUSH ECX
+1000754b CALL 0x10006ed0
+10007550 PUSH dword ptr [EBP + 0x1c]
+10007553 MOV EDX,dword ptr [EBP + 0xc]
+10007556 MOV ECX,EDI
+10007558 PUSH dword ptr [EBP + 0x10]
+1000755b CALL 0x10010810
+10007560 CMP dword ptr [EBP + 0x1c],0x0
+10007564 MOV EDI,EAX
+10007566 JZ 0x10007574
+10007568 PUSH dword ptr [0x100336c8]
+1000756e CALL dword ptr [0x10028030]
+10007574 MOV EAX,EDI
+10007576 POP EDI
+10007577 POP EBP
+10007578 RET 0x18
+
+undefined4
+FUN_10007520(int param_1,int *param_2,undefined4 param_3,int param_4,int param_5,int param_6)
+
+{
+  undefined4 uVar1;
+  int *piVar2;
+  
+                    /* 0x7520  14   */
+  FUN_10007250(param_1);
+  piVar2 = (int *)(param_5 + -0x18 + param_4);
+  if ((*piVar2 == 0x2a3c5928) && (piVar2[1] == 1)) {
+    FUN_10006ed0(piVar2,param_4,piVar2,(int)piVar2);
+  }
+  uVar1 = FUN_10010810(param_1,param_2,param_3,param_6);
+  if (param_6 != 0) {
+    DeleteObject(DAT_100336c8);
+  }
+  return uVar1;
+}
+
+
+
+FUNCTION 10016200 thunk_FUN_1001b427
+CALLER Entry Point
+10016200 JMP 0x1001b427
+
+undefined4 thunk_FUN_1001b427(void)
+
+{
+                    /* 0x16200  17   */
+  return DAT_10031e04;
+}
+
+
+
+FUNCTION 100168e5 entry
+CALLER 10000128
+CALLER Entry Point
+100168e5 PUSH EBP
+100168e6 MOV EBP,ESP
+100168e8 CMP dword ptr [EBP + 0xc],0x1
+100168ec JNZ 0x100168f3
+100168ee CALL 0x100169c7
+100168f3 PUSH dword ptr [EBP + 0x10]
+100168f6 PUSH dword ptr [EBP + 0xc]
+100168f9 PUSH dword ptr [EBP + 0x8]
+100168fc CALL 0x100167b4
+10016901 ADD ESP,0xc
+10016904 POP EBP
+10016905 RET 0xc
+
+void entry(HINSTANCE__ *param_1,ulong param_2,void *param_3)
+
+{
+  if (param_2 == 1) {
+    ___security_init_cookie();
+  }
+  dllmain_dispatch(param_1,param_2,param_3);
+  return;
+}
+
+
