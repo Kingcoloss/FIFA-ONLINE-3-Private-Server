@@ -13,5 +13,6 @@
   "starplayer_price": [1000000000, 100000000, 10000000],
   "best_squad": {"search_limit": 2, "search_limit_on_formation_change": 2, "stamina_threshold": 0,
                  "preferred_pos_score": 3, "preferred_foot_score": 1},
- "club": {"club_pre_members_max": 20, "club_dissolution_time": 60, "club_instant_dissolution_lv": 1}
+ "club": {"club_pre_members_max": 20, "club_dissolution_time": 60, "club_instant_dissolution_lv": 1},
+  "max_weeklyrp": 5000
 }

@@ -852,6 +852,117 @@ def main():
         assert (cr["wins"], cr["draws"], cr["losses"]) == (6, 0, 0) and cr["cupwins"] == [0, 0, 1, 0, 0] and cr["highrecords"]["prize"] == 60000
         rec = body(hc.ENDPOINTS["/cup/record"]("", b""))["resources"][0]["body"]
         assert (rec["totalchallenges"], rec["totalwins"], rec["totalprize"]) == (1, 1, 60000)
+        assert body(hc.route(f"/cup/{cid}/phase/0/reward")("", b"")) == []  # a passed phase gives nothing
+
+        def play_cup(cid, score):
+            """Play my matches of a cup, match n ended score(n) -> (my goals, theirs), until it
+            ends for me: (matches played, the cup)."""
+            n = 0
+            for _ in range(20):
+                g, leg = hc.cup_my_pair(hc._state()["cups"][cid])
+                if leg is not None and "score" not in leg:
+                    m = body(hc.route(f"/cup/{cid}/match")("", b"{}"))["resources"][0]["body"]
+                    home = g["teams"][leg["homeidx"]]["coach"] is not None
+                    me, opp = m["side"]["left"]["team"]["teamid"], m["side"]["right"]["team"]["teamid"]
+                    f, a = score(n)
+                    stats = {"home": {"id": me if home else opp, "score": f if home else a},
+                             "away": {"id": opp if home else me, "score": a if home else f}}
+                    body(hc.route(f"/match/{m['id']}/end")("", json.dumps(stats).encode()))
+                    n += 1
+                cup = body(hc.route(f"/cup/{cid}/next")("", b"{}"))["resources"][0]["body"]
+                if cup.get("finished") or cup["coaches"][0]["state"] != "playing":
+                    return n, cup
+        # --- more cups: 32 clubs in 8 groups then the last 16; 8 clubs in a straight knock-out
+        assert [(m["metaid"], m["matchcount"], m["teamcount_desc"]) for m in body(hc.ep_cup_list("", b""))] == \
+            [(1, 6, 16), (2, 6, 16), (3, 7, 32), (4, 3, 8)]
+        cup = body(hc.ep_cup_new("", b'{"metaid": 3, "difficulty": 0}'))["resources"][0]["body"]
+        assert len(cup["teams"]) == 32 and len(cup["phases"][0]["groups"]) == 8 and (cup["trophy"], cup["skin"]) == ("66", "1")
+        n, cup = play_cup(cup["_id"], lambda i: (2, 0))
+        gs, ko = cup["phases"][0]["groups"], cup["phases"][1]["groups"][0]
+        assert n == 7 and (cup["coaches"][0]["state"], cup["coaches"][0]["rank"]) == ("won", 1)
+        assert [len(r["pairs"]) for r in ko["rounds"]] == [8, 4, 2, 1] and ko["rounds"][0]["shuffle"]
+        # the last 16 as at a World Cup: 1A-2B, 1C-2D, .., then 1B-2A, 1D-2C, ..
+        top = lambda g, rank: next(t["teamid"] for t in gs[g]["teams"] if t["rank"] == rank)
+        assert [t["teamid"] for t in ko["teams"]] == [top(w, 1) if i % 2 == 0 else top(r, 2) for i, (w, r) in enumerate(
+            p for p in [(0, 1), (2, 3), (4, 5), (6, 7), (1, 0), (3, 2), (5, 4), (7, 6)] for _ in range(2))]
+        assert body(hc.route(f"/cup/{cup['_id']}/leave")("", b"{}"))["rewards"] == [{"itemid": 1, "count": 100000}]
+        cup = body(hc.ep_cup_new("", b'{"metaid": 4}'))["resources"][0]["body"]
+        assert len(cup["teams"]) == 8 and [p["system"] for p in cup["phases"]] == ["knock-out"]
+        n, cup = play_cup(cup["_id"], lambda i: (0, 1))  # out in the quarter-final: 20% of the prize
+        assert n == 1 and (cup["coaches"][0]["state"], cup["coaches"][0]["rank"]) == ("eliminated", 8)
+        assert body(hc.route(f"/cup/{cup['_id']}/leave")("", b"{}"))["rewards"] == [{"itemid": 1, "count": 4000}]
+        rec = body(hc.ENDPOINTS["/cup/record"]("", b""))["resources"][0]["body"]
+        assert (rec["totalchallenges"], rec["totalwins"], rec["totalprize"]) == (3, 2, 164000)
+        # --- World Cup: off unless FO3_WORLDCUP=1; 32 national teams, my team and lineup, third place
+        assert body(hc.ep_cup_list("type=wcpve", b"")) == [] and "worldcup" not in body(hc.ep_account("", b""))["features"]
+        assert body(hc.ep_cup_new("", b'{"metaid": 10001, "teamid": 1337}'))["result"] is False
+        hc.fo3conf.WORLDCUP = True
+        try:
+            feats = body(hc.ep_account("", b""))["features"]
+            assert feats["worldcup"] == {} and feats["mainmenu"]["singlemode"]["worldcup"] == {}
+            metas = body(hc.ep_cup_list("type=wcpve", b""))
+            assert [m["metaid"] for m in metas] == [10001, 10002, 10003]
+            assert all(m["type"] == "wcpve" and m["teamselect"] == "authentic" and m["matchcount"] == 7 and len(m["bestrewards"]) == 5 for m in metas)
+            teams = hc.wc_teams(); ids = [t for t, _, _ in teams]
+            pot = {t: p for t, p, _ in teams}; confed = {t: c for t, _, c in teams}
+            assert len(set(ids)) == 32 and set(confed.values()) <= {2, 3, 4, 5, 7} and ids[0] == hc.WC_HOST
+            static = body(hc.ENDPOINTS["/static/db/WORLDCUPTEAMS"]("", b""))
+            assert sorted(s["fifarank"] for s in static.values()) == list(range(1, 33))
+            assert {s["grade"] for s in static.values()} <= set(range(1, 11)) and static[str(ids[0])]["confederation"] == 4
+            sort = body(hc.ENDPOINTS["/static/db/SORTWORLDCUPTEAM"]("", b""))
+            assert sorted(t for v in sort.values() for t in v) == sorted(ids) and all(confed[t] == int(c) for c, v in sort.items() for t in v)
+            # the draws: 2014's groups; by pots (Brazil heads A, a team of each pot a group, Europe 2 at most); random
+            assert hc.wc_draw(10001) == ids
+            for _ in range(5):
+                d = hc.wc_draw(10002)
+                assert d[0] == hc.WC_HOST and sorted(d) == sorted(ids)
+                assert all([pot[t] for t in d[g:g + 4]] == [1, 2, 3, 4] for g in range(0, 32, 4))
+                assert all(max(Counter(confed[t] for t in d[g:g + 4]).values()) <= 2 for g in range(0, 32, 4))
+            assert sorted(hc.wc_draw(10003)) == sorted(ids)
+            # the creation screen's team (Germany): its players, the captain in them, kit, info panel
+            info = body(hc.route("/worldcup/info/authentic/team/1337")("metaid=10001&difficulty=1", b""))
+            spids = [p["spid"] for p in info["team"]["players"]]
+            xi = [s["spid"] for s in info["team"]["squad"]["positions"]]
+            bench = [s for s in spids if s not in xi]
+            assert info["extra"]["captain"] in spids and info["kit"] and info["extra"]["fifarank"] == static["1337"]["fifarank"]
+            # my lineup: the list's first 11 start (bench[0] instead of the squad's last starter)
+            lineup = xi[:-1] + [bench[0], xi[-1]] + bench[1:]
+            req = {"metaid": 10001, "difficulty": 1, "teamid": 1337, "lineup": lineup}
+            assert body(hc.ep_cup_new("", json.dumps(dict(req, teamid=241)).encode()))["result"] is False  # not in it
+            wcup = body(hc.ep_cup_new("", json.dumps(req).encode()))["resources"][0]["body"]
+            wid = wcup["_id"]
+            assert wcup["type"] == "wcpve" and wcup["myteamid"] == 1337 and [t["teamid"] for t in wcup["teams"]] == ids
+            assert [t["teamid"] for t in wcup["teams"] if t["coach"]] == [1337]
+            pve = body(hc.ENDPOINTS["/worldcup"]("", b""))
+            assert pve["pvp"]["openinghour"] and pve["live"] == {"livematch": {}}
+            pve = pve["pve"]
+            assert pve["ongoing"] and (pve["cupid"], pve["team"], pve["group"], pve["confederation"]) == (wid, 1337, 6, 2)
+            assert pve["coach"] == {"state": "playing", "rank": 0} and pve["thirdplace"] is False
+            m = body(hc.route(f"/cup/{wid}/match")("", b"{}"))["resources"][0]["body"]
+            assert m["type"] == "WorldCup_PvE" and m["side"]["left"]["team"]["teamid"] == 1337
+            pos = [s["spid"] for s in m["side"]["left"]["team"]["squad"]["positions"]]  # the 11, then 7 subs
+            assert pos[:11] == xi[:-1] + [bench[0]] and pos[11:] == ([xi[-1]] + bench[1:])[:7]
+            # groups and the last 16 won, the semi-final lost: the third-place match, won
+            third = {}
+
+            def wc_score(i):
+                third[i] = body(hc.ENDPOINTS["/worldcup"]("", b""))["pve"]["thirdplace"]
+                return (0, 1) if i == 5 else (1, 0)
+            n, wcup = play_cup(wid, wc_score)
+            ko = wcup["phases"][1]["groups"][0]
+            assert n == 7 and (wcup["coaches"][0]["state"], wcup["coaches"][0]["rank"]) == ("eliminated", 3)
+            assert [len(r["pairs"]) for r in ko["rounds"]] == [8, 4, 2, 2] and ko["rounds"][-1]["pairs"][1]["tpp"]
+            assert third[6] and not third[5] and hc._state()["match"]["reward"]["players"] == []  # not my club's cards
+            lv = body(hc.route(f"/cup/{wid}/leave")("", b"{}"))  # third: 40% of level 1's 60,000 EP, 50 x 2 RP
+            assert lv["rewards"] == [{"itemid": 1, "count": 24000}, {"itemid": 4, "count": 100}], lv
+            pve = body(hc.ENDPOINTS["/worldcup"]("", b""))["pve"]
+            assert not pve["ongoing"] and (pve["total"], pve["rp"], pve["wonteams"]) == ({"win": 0, "join": 1}, 100, 0)
+            rp = body(hc.ENDPOINTS["/worldcup/rpinfo"]("", b""))["resources"][0]["body"]
+            assert rp == {"accumrp": 100, "weeklyrp": 100}
+            assert body(hc.ENDPOINTS["/worldcup/reputation/reward"]("", b"{}"))["rpinfo"] == rp
+            assert body(hc.ENDPOINTS["/cup/record"]("", b""))["resources"][0]["body"]["totalchallenges"] == 3  # the cups' only
+        finally:
+            hc.fo3conf.WORLDCUP = False
         # --- market: top list, search, buy (EP checked, a new card instance in my players)
         top = body(hc.route("/transfer/top/50")("", b""))
         assert len(top) == 50 and top[0]["price"] >= top[-1]["price"] and top[0]["expandme"] == "player"
@@ -2044,7 +2155,8 @@ def main():
         assert [r["position"] for r in d["roles"]] == list(hc.STAFF_SLOTS) and d["max"] == hc.STAFF_MAX
         assert all(r["staff"]["grade"] == 10 and r["staff"]["slot"] == r["slot"] and r["staff"]["status"] == "appointed" for r in d["roles"])
         assert A("staff_add", stfid=4102, grade=3)["added"] == 1
-        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102)
+        # the grade 3 one: "ALL" above may have drawn a 4102 too (1 in 4), and that one is appointed
+        gk = next(s for s in A("staff")["staffs"] if s["stfid"] == 4102 and s["grade"] == 3)
         assert A("staff_appoint", id=gk["id"])["slot"] == hc.STAFF_SLOTS.index("GK") + 1
         assert A("staff_auto")["appointed"] == 1 and A("staff")["roles"][4]["staff"]["grade"] == 10  # the 5-star one is back
         assert refused("staff_add", stfid=4102, grade=11) and refused("staff_add", position="XX", grade=5) and refused("staff_add", stfid=1, grade=5)

@@ -25,6 +25,7 @@ The settings (each one an environment variable or a fo3.local.env line):
     FO3_ADMIN_PORT      the admin page's port (admin.py; 8088, 0 = no admin page)
     FO3_RELAY_PORT      the PvP relay's udp port (tools/re/relay_emu.py; 28010), named in Rank matches
     FO3_ENHANCE_RATES   player upgrade base odds as grade=percent pairs (4=60,9=5)
+    FO3_WORLDCUP        1 = Single > World Cup in the game's menu (off by default)
 
 The https port stays 443: fifazf.exe has it built in.
 
@@ -196,6 +197,7 @@ MESSENGER_PORT = int(_env("FO3_MESSENGER_PORT", "28002"))
 MESSENGER_PUSH_PORT = MESSENGER_PORT + 1
 ADMIN_PORT = int(_env("FO3_ADMIN_PORT", "8088"))  # the admin page (admin.py); 0 = none
 RELAY_PORT = int(_env("FO3_RELAY_PORT", "28010"))  # the PvP relay (start_all.py runs tools/re/relay_emu.py)
+WORLDCUP = _env("FO3_WORLDCUP", "0") == "1"  # Single > World Cup (http_config.py); FO3 OFFLINE has it off too
 # fifadb tables the client reads for this region and language (TransferUtil, the card names)
 PERM_TABLE = "perm" + REGION.lower()  # permth / permid / ...: licensed, transferable
 NAMES_TABLE = "names" + LANGUAGE  # namestha / namesind / ...
