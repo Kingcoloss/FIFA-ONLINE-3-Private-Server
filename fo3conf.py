@@ -25,7 +25,8 @@ The settings (each one an environment variable or a fo3.local.env line):
     FO3_ADMIN_PORT      the admin page's port (admin.py; 8088, 0 = no admin page)
     FO3_RELAY_PORT      the PvP relay's udp port (tools/re/relay_emu.py; 28010), named in Rank matches
     FO3_ENHANCE_RATES   player upgrade base odds as grade=percent pairs (4=60,9=5)
-    FO3_WORLDCUP        1 = Single > World Cup in the game's menu (off by default)
+    FO3_WORLDCUP        1 = Single > World Cup in the game's menu (off by default; the admin page's
+                        World Cup tab wins once saved; the button needs tools/wc_menu.py install)
 
 The https port stays 443: fifazf.exe has it built in.
 

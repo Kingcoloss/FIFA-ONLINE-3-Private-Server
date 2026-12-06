@@ -215,6 +215,7 @@
   <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.5-1-1.6-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.5 5.8 4.4 0 1.2-1.2 2.2-3 2.2-1.3 0-2.4-.6-2.9-1.6M12 6v1.6M12 16.3V18"/></symbol>
   <symbol id="i-staff" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 20.5h14"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-2.5 2.4-3.8 5.2-3.8 8.5s1.3 6.1 3.8 8.5c2.5-2.4 3.8-5.2 3.8-8.5S14.5 5.9 12 3.5z"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="m3.5 11.5 17-7.5-6.5 17-3-7z"/><path d="m11 14 9.5-10"/></symbol>
 </svg>
 
@@ -235,6 +236,7 @@
     <button role="tab" data-tab="match"><svg class="i"><use href="#i-trophy"/></svg><span data-i18n="nav_match"></span></button>
     <button role="tab" data-tab="prematch"><svg class="i"><use href="#i-weather"/></svg><span data-i18n="nav_prematch"></span></button>
     <button role="tab" data-tab="missions"><svg class="i"><use href="#i-target"/></svg><span data-i18n="nav_missions"></span></button>
+    <button role="tab" data-tab="worldcup"><svg class="i"><use href="#i-globe"/></svg><span data-i18n="nav_worldcup"></span></button>
     <div class="group" data-i18n="nav_group_server"></div>
     <button role="tab" data-tab="chat"><svg class="i"><use href="#i-chat"/></svg><span data-i18n="nav_chat"></span></button>
     <button role="tab" data-tab="notice"><svg class="i"><use href="#i-megaphone"/></svg><span data-i18n="nav_notice"></span></button>
@@ -546,6 +548,18 @@
       </div>
     </section>
 
+    <section id="worldcup" hidden>
+      <div class="page-header"><h2 data-i18n="wc_title"></h2><p class="lead" id="wcLead"></p></div>
+      <p class="note" id="wcMenu"></p>
+      <div class="panel">
+        <div class="row">
+          <label class="check"><input type="checkbox" id="wcOn"> <span data-i18n="wc_on"></span></label>
+          <button class="b primary" id="wcSave" data-i18n="save"></button>
+        </div>
+        <p class="muted" id="wcSource"></p>
+      </div>
+    </section>
+
     <section id="scout" hidden>
       <div class="page-header"><h2 data-i18n="scout_title"></h2><p class="lead" data-i18n="scout_lead"></p></div>
       <div class="panel">
@@ -757,6 +771,14 @@ const loaders = {
     $("#misLang").innerHTML = Object.entries(d.langs).map(([k, v]) => `<option value="${k}"${k === d.lang ? " selected" : ""}>${esc(v)}</option>`).join("");
     $("#misTargets").value = d.targets;
     $("#misRewards").value = d.rewards;
+  },
+  async worldcup() {
+    const d = await api("worldcup");
+    $("#wcLead").textContent = t("wc_lead", d.file);
+    $("#wcOn").checked = d.on;
+    $("#wcSource").textContent = d.saved === null ? t("wc_from_env", d.env ? 1 : 0) : t("wc_from_file");
+    $("#wcMenu").className = d.menu === "yes" ? "muted" : "note";
+    $("#wcMenu").textContent = d.menu === "yes" ? t("wc_menu_yes", d.game) : d.menu === "no" ? t("wc_menu_no", d.game) : t("wc_menu_none", d.game);
   },
   async scout() {
     const s = await api("summary");
@@ -1263,6 +1285,10 @@ $("#misSave").addEventListener("click", () => act(async () => {
                              targets: Number($("#misTargets").value), rewards: Number($("#misRewards").value)});
   await loaders.missions();
 }, t("mis_saved")));
+$("#wcSave").addEventListener("click", () => act(async () => {
+  await api("worldcup_set", {on: $("#wcOn").checked});
+  await loaders.worldcup();
+}, t("wc_saved")));
 // the login notice: the chosen picture fitted (or filled) into the popup's 800x720 box, sent as PNG
 let noticeImg = null;
 function drawNotice() {
