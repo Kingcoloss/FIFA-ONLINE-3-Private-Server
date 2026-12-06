@@ -101,7 +101,7 @@ OWN_ASSETS = os.path.join(HERE, "assets")
 # to the window); the Korean client loads externalAssets/notice/notice.png instead (stretched to
 # 800x720), served from here too. Without a picture the popup stays empty (about:blank).
 NOTICE_IMAGE = os.path.join(HERE, "gamedata", "notice.png")
-ADMIN_PORT = int(os.environ.get("FO3_ADMIN_PORT", "8088"))  # the admin page (admin.py); 0 = none
+ADMIN_PORT = fo3conf.ADMIN_PORT  # FO3_ADMIN_PORT (environment, then fo3.local.env): the admin page; 0 = none
 
 
 def notice_url():

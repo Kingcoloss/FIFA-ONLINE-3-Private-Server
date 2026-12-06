@@ -22,6 +22,7 @@ The settings (each one an environment variable or a fo3.local.env line):
     FO3_HTTP_BIND       the address the https server binds (127.0.0.2 with a hosts entry
                         "127.0.0.2 APSEODESK172" keeps 443 clear of another program on 127.0.0.1)
     FO3_MESSENGER_PORT  messenger.py's TCP port (its UDP push port is the next one)
+    FO3_ADMIN_PORT      the admin page's port (admin.py; 8088, 0 = no admin page)
     FO3_ENHANCE_RATES   player upgrade base odds as grade=percent pairs (4=60,9=5)
 
 The https port stays 443: fifazf.exe has it built in.
@@ -192,6 +193,7 @@ HTTP_BIND = _env("FO3_HTTP_BIND", "0.0.0.0")
 MESSENGER_HOST = "127.0.0.1"
 MESSENGER_PORT = int(_env("FO3_MESSENGER_PORT", "28002"))
 MESSENGER_PUSH_PORT = MESSENGER_PORT + 1
+ADMIN_PORT = int(_env("FO3_ADMIN_PORT", "8088"))  # the admin page (admin.py); 0 = none
 # fifadb tables the client reads for this region and language (TransferUtil, the card names)
 PERM_TABLE = "perm" + REGION.lower()  # permth / permid / ...: licensed, transferable
 NAMES_TABLE = "names" + LANGUAGE  # namestha / namesind / ...

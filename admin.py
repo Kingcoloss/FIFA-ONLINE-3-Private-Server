@@ -1,6 +1,6 @@
 """Admin page for the FO3ID private server: http://127.0.0.1:8088/ (localhost only).
 
-Started by http_config.py in its own thread (env FO3_ADMIN_PORT, default 8088, 0 = off). The
+Started by http_config.py in its own thread (FO3_ADMIN_PORT via fo3conf, default 8088, 0 = off). The
 page (admin/index.html; its words come from the I18N tables at the end of this file, one per
 language, and the page has a language switch) calls the JSON API below, which reads and edits
 gamedata/state.json through http_config's own helpers: EP, players (add / remove / grade / Tim

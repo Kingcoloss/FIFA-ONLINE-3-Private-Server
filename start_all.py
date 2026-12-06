@@ -58,7 +58,7 @@ def pick_ports(env):
     """Set FO3_ADMIN_PORT and FO3_MESSENGER_PORT in `env` to free ports; [(line, ok)] to print."""
     import fo3conf
     out = []
-    admin = int(env.get("FO3_ADMIN_PORT") or 8088)
+    admin = int(env.get("FO3_ADMIN_PORT") or fo3conf.ADMIN_PORT)  # else fo3.local.env's, else 8088
     if admin:  # 0 = no admin page
         p = free_port(admin)
         if p is None:
@@ -99,6 +99,14 @@ def ports_selftest():
         lines = pick_ports(env)
         assert env["FO3_ADMIN_PORT"] != str(held) and any("admin page on" in l for l, _ in lines), (env, lines)
         assert pick_ports({"FO3_ADMIN_PORT": "0"}) is not None
+        import fo3conf  # no FO3_ADMIN_PORT in the environment: the port from fo3.local.env is the start
+        saved, fo3conf.ADMIN_PORT = fo3conf.ADMIN_PORT, held
+        try:
+            env = {}
+            pick_ports(env)
+            assert env["FO3_ADMIN_PORT"] not in ("8088", str(held)) and int(env["FO3_ADMIN_PORT"]) > held, env
+        finally:
+            fo3conf.ADMIN_PORT = saved
     finally:
         tcp.close(); udp.close()
     print("[start_all] ports selftest OK")
