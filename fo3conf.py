@@ -22,6 +22,7 @@ The settings (each one an environment variable or a fo3.local.env line):
     FO3_HTTP_BIND       the address the https server binds (127.0.0.2 with a hosts entry
                         "127.0.0.2 APSEODESK172" keeps 443 clear of another program on 127.0.0.1)
     FO3_MESSENGER_PORT  messenger.py's TCP port (its UDP push port is the next one)
+    FO3_ENHANCE_RATES   player upgrade base odds as grade=percent pairs (4=60,9=5)
 
 The https port stays 443: fifazf.exe has it built in.
 
@@ -84,6 +85,28 @@ _LOCAL = read_local()
 def _env(name, default=""):
     v = os.environ.get(name, "").strip() or _LOCAL.get(name, "").strip()
     return v or default
+
+
+def enhance_rates(defaults):
+    """Apply player upgrade base odds by current grade, with percentages from 0 to 100."""
+    setting = _env("FO3_ENHANCE_RATES")
+    if not setting:
+        return defaults
+    rates = list(defaults)
+    seen = set()
+    for entry in setting.split(","):
+        grade, separator, value = (part.strip() for part in entry.partition("="))
+        if not separator or grade not in "0 1 2 3 4 5 6 7 8 9".split() or grade in seen:
+            raise ValueError(f"FO3_ENHANCE_RATES: invalid or duplicate grade in {entry!r}")
+        try:
+            percent = float(value)
+        except ValueError:
+            raise ValueError(f"FO3_ENHANCE_RATES: invalid percentage in {entry!r}") from None
+        if not 0 <= percent <= 100:
+            raise ValueError(f"FO3_ENHANCE_RATES: percentage must be 0 to 100 in {entry!r}")
+        rates[int(grade)] = percent / 100
+        seen.add(grade)
+    return tuple(rates)
 
 
 def is_client(folder):

@@ -90,7 +90,7 @@ issue #44). They come with source and history, so they are a merge, not a port.
 | 2 | More cups | not started | |
 | 3 | Staff extras | not started | |
 | 4 | Consumables | not started | |
-| 5 | Upgrade odds | not started | |
+| 5 | Upgrade odds | done: `FO3_ENHANCE_RATES=4=60,9=5` in `fo3.local.env` sets the base odds of the grades it names (the ready patch, applied as is); the Upgrade screen's preview and the roll use them, virtual managers keep the defaults | |
 | 6 | Small endpoints | not started | |
 
 `play.bat` stays as it is: `prepare.py`, then `start_all.py`, then `launcher\fifalauncher.exe`.

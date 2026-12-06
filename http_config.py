@@ -3699,6 +3699,7 @@ def ep_offer_collect(offerid, coupon, query, body):
 # --------------------------------------------------------------------------- #
 ENHANCE_RATE = (1.0, 1.0, 0.81, 0.64, 0.50, 0.26, 0.15, 0.07, 0.04, 0.02, 0)  # +g -> +(g+1) chance
 ENHANCE_DROP_FROM = 5  # a failed upgrade from +5 or higher drops one grade
+PLAYER_ENHANCE_RATE = fo3conf.enhance_rates(ENHANCE_RATE)
 
 
 def enhance_pair(team, a, b):
@@ -3726,7 +3727,7 @@ def enhance_rate(target, material):
     if mg == 0:
         return 1.0
     bonus = 1.0 if mg <= 1 else 1.5 if mg >= tg * 2 / 3 else 1.25 if mg >= tg / 3 else 1.1
-    return min(1.0, ENHANCE_RATE[tg] * bonus)
+    return min(1.0, PLAYER_ENHANCE_RATE[tg] * bonus)
 
 
 def enhance_cost(target, material, rate):

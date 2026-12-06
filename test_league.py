@@ -901,6 +901,21 @@ def main():
         rate = lambda t, m: hc.enhance_rate({"grade": t}, {"grade": m})
         assert [round(rate(6, m), 4) for m in (1, 2, 4)] == [0.15, 0.1875, 0.225]
         assert round(rate(9, 2), 4) == 0.022 and rate(2, 1) == 0.81
+        # FO3_ENHANCE_RATES (fo3.local.env) replaces the base odds of the grades it names only
+        os.environ["FO3_ENHANCE_RATES"] = "4=60, 9=5.5"
+        try:
+            odds = hc.fo3conf.enhance_rates(hc.ENHANCE_RATE)
+            assert odds[4] == 0.6 and odds[9] == 0.055 and odds[:4] + odds[5:9] == hc.ENHANCE_RATE[:4] + hc.ENHANCE_RATE[5:9]
+            for bad in ("4=60,4=50", "10=5", "4=101", "4", "4=x"):
+                os.environ["FO3_ENHANCE_RATES"] = bad
+                try:
+                    hc.fo3conf.enhance_rates(hc.ENHANCE_RATE)
+                    raise AssertionError(bad)
+                except ValueError:
+                    pass
+        finally:
+            del os.environ["FO3_ENHANCE_RATES"]
+        assert hc.fo3conf.enhance_rates(hc.ENHANCE_RATE) == hc.ENHANCE_RATE
         # +0 material (issue #5): a club card adds no grade, so the target keeps its grade at
         # 100% and a +10 may take one; the copy takes its squad slot and joins Tim inti
         st = hc._state(); t = st["teams"][str(hc._default_slot(st))]
