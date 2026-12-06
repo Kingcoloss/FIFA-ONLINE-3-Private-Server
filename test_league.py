@@ -448,6 +448,7 @@ def main():
         st = hc._state(); hc.ladder_match(st, {"roomid": 1, "type": "pvp_ladder_mgr", "side": {"right": {}}}); hc._save(st)
         m = st["match"]; user, him = (m["side"][s]["players"][0] for s in ("left", "right"))
         assert m["type"] == "Ladder_MGR_PvP_1v1" and m["id"].isdigit() and user["ip"] and len(user["summary"]["ladderelo"]) == 5
+        assert m["relayServer"]["address"] == f"127.0.0.1:{hc.fo3conf.RELAY_PORT}"  # the port start_all.py picked
         assert "name" not in him and not m["side"]["right"]["ready"] and m["side"]["left"]["club"] == {"clubname": ""}
         assert all(p["rankedcards"] is None for p in m["side"]["left"]["team"]["players"])  # "Pilihan terbaik"
         hc.ladder_squad(m["id"])

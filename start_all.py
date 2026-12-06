@@ -7,8 +7,9 @@ nothing is left listening. (It used to also start server.py and a second http_co
 on 8080; the client uses neither, and the two http_config.py fought over the admin port.)
 
 A default port that another program already holds moves to the next free one before they
-start (the admin page from 8088, messenger.py from 28002 with its UDP push port next to it); the
-children get the ports through FO3_ADMIN_PORT and FO3_MESSENGER_PORT. 443 is built into
+start (the admin page from 8088, messenger.py from 28002 with its UDP push port next to it, the
+relay from udp 28010); the children get the ports through FO3_ADMIN_PORT, FO3_MESSENGER_PORT and
+FO3_RELAY_PORT (http_config.py hands the messenger and relay ports to the game). 443 is built into
 fifazf.exe and cannot move, so a clash there is only reported, with the 127.0.0.2 way round it.
 
 Usage:
@@ -46,17 +47,23 @@ def port_free(port, host="127.0.0.1", udp=False):
         s.close()
 
 
-def free_port(want, host="127.0.0.1", udp_next=False):
+def free_port(want, host="127.0.0.1", udp_next=False, udp=False):
     """`want`, or the next free port after it (with udp_next, the port after it free for UDP
-    too: messenger.py's push port); None when none is free within PORT_TRIES."""
+    too: messenger.py's push port; with udp, a UDP port free on `host` and 127.0.0.1: the relay);
+    None when none is free within PORT_TRIES."""
     for port in range(want, min(65535, want + PORT_TRIES)):
+        if udp:
+            if port_free(port, host, udp=True) and port_free(port, "127.0.0.1", udp=True):
+                return port
+            continue
         if port_free(port, host) and (not udp_next or port_free(port + 1, "127.0.0.1", udp=True)):
             return port
     return None
 
 
 def pick_ports(env):
-    """Set FO3_ADMIN_PORT and FO3_MESSENGER_PORT in `env` to free ports; [(line, ok)] to print."""
+    """Set FO3_ADMIN_PORT, FO3_MESSENGER_PORT and FO3_RELAY_PORT in `env` to free ports; [(line, ok)]
+    to print."""
     import fo3conf
     out = []
     admin = int(env.get("FO3_ADMIN_PORT") or fo3conf.ADMIN_PORT)  # else fo3.local.env's, else 8088
@@ -76,6 +83,15 @@ def pick_ports(env):
         if p != msg:
             out.append((f"port {msg} or {msg + 1} is taken: messenger on {p} (push {p + 1})", True))
         env["FO3_MESSENGER_PORT"] = str(p)
+    relay = int(env.get("FO3_RELAY_PORT") or fo3conf.RELAY_PORT)
+    p = free_port(relay, "0.0.0.0", udp=True)  # relay_emu.py binds 0.0.0.0
+    if p is None:
+        out.append((f"no free udp port for the PvP relay from {relay}: Rank matches may close after 5 minutes", False))
+        env.pop("FO3_RELAY_PORT", None)
+    else:
+        if p != relay:
+            out.append((f"udp port {relay} is taken: PvP relay on {p}", True))
+        env["FO3_RELAY_PORT"] = str(p)
     if not port_free(443, fo3conf.HTTP_BIND):
         out.append((f"port 443 on {fo3conf.HTTP_BIND} is taken by another program; the game only uses 443. "
                     f"Stop that program, or add the hosts line \"127.0.0.2 APSEODESK172\" (as administrator) "
@@ -95,6 +111,10 @@ def ports_selftest():
         assert p is not None and p != held and port_free(p), (held, p)
         q = free_port(push - 1, "0.0.0.0", udp_next=True)
         assert q is not None and q != push - 1 and q + 1 != push, (push, q)  # push port held
+        r = free_port(push, "0.0.0.0", udp=True)  # the relay: a UDP port held on 127.0.0.1 is taken
+        assert r is not None and r != push and port_free(r, "0.0.0.0", udp=True), (push, r)
+        env = {"FO3_RELAY_PORT": str(push)}
+        assert any("PvP relay on" in l for l, _ in pick_ports(env)) and env["FO3_RELAY_PORT"] != str(push), env
         assert free_port(p) == p
         env = {"FO3_ADMIN_PORT": str(held)}
         lines = pick_ports(env)
@@ -147,12 +167,14 @@ def main():
     admin = int(os.environ.get("FO3_ADMIN_PORT") or 0)
     start("http_config.py", ["443", "--tls"])  # https://APSEODESK172 (hardcoded in fifazf.exe)
     start("messenger.py", [])  # FO3_MESSENGER_PORT (28002), address handed out by /info/my/services/messenger/2
-    # the PvP relay a Rank / Friendly match names (http_config ladder_match relayServer 127.0.0.1:28010).
+    # the PvP relay a Rank / Friendly match names (http_config ladder_match relayServer, FO3_RELAY_PORT).
     # With nothing on this port the 3Sea client quit every Rank match 300 s after it was made
     # (MATCH_USERCLOSE_ABNORMAL_CONNECTION, 2026-12-05/06); captures/relay.log shows what it sends.
-    start(os.path.join("tools", "re", "relay_emu.py"), ["28010", os.path.join(HERE, "captures", "relay.log")])
+    relay = os.environ.get("FO3_RELAY_PORT")
+    if relay:
+        start(os.path.join("tools", "re", "relay_emu.py"), [relay, os.path.join(HERE, "captures", "relay.log")])
     print(f"[start_all] http_config.py (:443 https, admin {f':{admin}' if admin else 'off'}) + messenger.py "
-          f":{os.environ.get('FO3_MESSENGER_PORT')} + relay (udp 28010) up. Ctrl-C to stop.")
+          f":{os.environ.get('FO3_MESSENGER_PORT')} + relay (udp {relay or 'off'}) up. Ctrl-C to stop.")
 
     if selftest:
         time.sleep(3)

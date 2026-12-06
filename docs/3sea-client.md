@@ -96,12 +96,14 @@ The zip is EA's data out of the game client, like the fifaaddict pictures alread
 | 443 | https `APSEODESK172` (built into `fifazf.exe`, cannot move) | bind address `FO3_HTTP_BIND` |
 | 28002, 28003 | messenger TCP, its UDP push port (the next one) | `FO3_MESSENGER_PORT` |
 | 8088 | admin page | `FO3_ADMIN_PORT` (0 = off) |
-| 28010 (udp) | PvP relay for Rank / Friendly matches (`tools/re/relay_emu.py`, started by `start_all.py`, log `captures\relay.log`) | fixed: `relayServer` in `ladder_match` |
+| 28010 (udp) | PvP relay for Rank / Friendly matches (`tools/re/relay_emu.py`, started by `start_all.py`, log `captures\relay.log`) | `FO3_RELAY_PORT` (handed to the game as `relayServer` in `ladder_match`) |
 
 `start_all.py` (what `play.bat` runs) checks these first. When another program already holds
-the admin page's or messenger's port, it takes the next free one (up to 100 further) and
-passes it to `http_config.py` and `messenger.py`; the server window prints the port it moved
-to (for example `admin page on http://127.0.0.1:8089/`). 28000 and 28001 are only handed to
+the admin page's, messenger's or the relay's port, it takes the next free one (up to 100
+further) and passes it to `http_config.py`, `messenger.py` and the relay; the server window
+prints the port it moved to (for example `admin page on http://127.0.0.1:8089/`).
+`http_config.py` hands the moved messenger and relay ports to the game, so it follows them (a
+moved relay port is not yet checked in a Rank match). 28000 and 28001 are only handed to
 the game on its command line; nothing listens on them. 443 cannot move, so a clash there is
 only reported, with the way round it below.
 

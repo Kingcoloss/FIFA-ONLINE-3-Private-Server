@@ -77,7 +77,7 @@ the main checkout has a full Ladder_PvP_1v1 match on 2026-12-05 22:47-22:50.
 | 11 | Client patches | `patch_game_db` (AC Milan kits and crest into `data_0.big`, faces, branding, duplicate legends, TTCN rating), admin "sync faces" and language sync into the game folder | never writes the client; serves language, crests and faces itself | left out (policy) |
 | 12 | Launcher lock, XignCode stub | `security_auth`, `find_game.setup_game` | none | left out (policy: no DRM, no anti-cheat bypass) |
 | 13 | Notice from the distributor's GitHub, branding, donation links | `offline_notice` | admin notice picture | left out |
-| 14 | Port settings (local edit of 2026-12-05) | ports read from its `config.json` | `FO3_ADMIN_PORT`, `FO3_MESSENGER_PORT`, `FO3_HTTP_BIND` in `fo3.local.env` | covered |
+| 14 | Port settings (local edit of 2026-12-05) | ports read from its `config.json` | `FO3_ADMIN_PORT`, `FO3_MESSENGER_PORT`, `FO3_RELAY_PORT`, `FO3_HTTP_BIND` in `fo3.local.env`; `start_all.py` moves the first three off a taken port | covered |
 
 Separate from the other server: `upstream/main` has 40 commits that `develop` lacks (2026-11-06
 to 11-14: Arena, Survival, Loan squad, club emblems, Classic world with AC Milan, Kontrak pemain,

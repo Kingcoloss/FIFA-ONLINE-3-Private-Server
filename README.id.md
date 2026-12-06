@@ -392,7 +392,7 @@ Belum dikerjakan: main online melawan orang lain (ranked PvP, friendly, King of 
 5. Build launcher sekali (`launcher/fifalauncher.cs`, baris build ada di dalamnya), lalu klik dua
    kali **`play.bat`**: file itu membuka jendela server (`python start_all.py` = `http_config.py 443
    --tls` + `messenger.py`; tutup jendela itu untuk menghentikan server) dan menjalankan game tanpa
-   prompt UAC. Bila port halaman admin (8088) atau messenger (28002/28003) sudah dipakai program
+   prompt UAC. Bila port halaman admin (8088), messenger (28002/28003) atau relay PvP (udp 28010) sudah dipakai program
    lain, server memakai port bebas berikutnya dan menampilkannya di jendela itu (443 tidak bisa
    dipindah: bentrokan di sana dilaporkan beserta cara `127.0.0.2`).
 

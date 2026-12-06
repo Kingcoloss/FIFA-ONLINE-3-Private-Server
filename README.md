@@ -368,8 +368,8 @@ Not done: online play against other people (ranked PvP, friendly, King of the Hi
 5. Build the launcher once (`launcher/fifalauncher.cs`, build line inside), then double-click
    **`play.bat`**: it opens the server window (`python start_all.py` = `http_config.py 443
    --tls` + `messenger.py`; close that window to stop the server) and starts the game without
-   the UAC prompt. If another program already holds the admin page's port (8088) or messenger's
-   (28002/28003), the server takes the next free one and prints it in that window (443 cannot
+   the UAC prompt. If another program already holds the admin page's port (8088), messenger's
+   (28002/28003) or the PvP relay's (udp 28010), the server takes the next free one and prints it in that window (443 cannot
    move: a clash there is reported with the `127.0.0.2` way round it).
 
 6. By hand instead: `python start_all.py`, then start the client with the server arguments

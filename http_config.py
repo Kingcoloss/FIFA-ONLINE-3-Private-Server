@@ -7673,7 +7673,7 @@ def ladder_match(st, room):
     match["type"] = {"ladder": "Ladder_MGR_PvP_1v1" if i == 3 else "Ladder_PvP_1v1", "friendly": "Friendly_PvP_1v1",
                      "vscom": "Friendly_PvE_1v1", "koth": "Regional_League", "exhibition": "Exhibition_PvP"}[kind]
     match["id"] = str(int(time.time()) % 1000000000)  # relaySessionInfo.matchid = parseInt(resourceId)
-    match["relayServer"] = {"address": "127.0.0.1:28010", "forceRelay": True}  # read, never contacted
+    match["relayServer"] = {"address": f"127.0.0.1:{fo3conf.RELAY_PORT}", "forceRelay": True}  # relay_emu.py (start_all.py)
     for p in match["side"]["left"]["players"]:
         p.update(ip="127.0.0.1", privateip=[], summary={"ladderelo": my_ladder(st)["elo"][:5]})
     if kind == "koth":  # the native user reader's KOTH rating (matchstats type Regional_League)

@@ -320,7 +320,7 @@ EALayer3(6.5 MB, `tools/re/ealayer3.py`)로 넣어도, 원본보다 작은 음�
 4. hosts 파일(관리자 권한): `127.0.0.1 APSEODESK172`.
 5. 런처를 한 번 빌드하고(`launcher/fifalauncher.cs`, 빌드 명령은 파일 안에 있음) **`play.bat`**을 더블
    클릭: 서버 창을 열고(`python start_all.py` = `http_config.py 443 --tls` + `messenger.py`, 서버를 멈추려면
-   그 창을 닫기) UAC 창 없이 게임을 실행합니다. 관리자 페이지(8088)나 messenger(28002/28003) 포트를 다른
+   그 창을 닫기) UAC 창 없이 게임을 실행합니다. 관리자 페이지(8088), messenger(28002/28003), PvP 릴레이(udp 28010) 포트를 다른
    프로그램이 쓰고 있으면 서버가 다음 빈 포트를 골라 그 창에 표시합니다(443은 옮길 수 없어 충돌 시
    `127.0.0.2` 우회 방법과 함께 알려 줍니다).
 
