@@ -869,7 +869,7 @@ function renderProducts() {
 /* editor dialog: one form per kind, rows for prizes / contents */
 let editing = null;
 const DEFAULTS = {
-  packs: {name: "", icon: "", seasons: [], top: null, ovr: null, grade: null, pos: null, league: null, all: true, draft: null},
+  packs: {name: "", icon: "", seasons: [], top: null, ovr: null, grade: null, grade_min: null, pos: null, league: null, all: true, draft: null},
   items: {name: "", icon: "", type: "ITEM_LOTTERY", description: "", ep: [100000, 1000000], prizes: [], boost: 0.1, exp: 1000, lv: null, season: null},
   packages: {name: "", icon: "", description: "", contents: []},
   monthly: {name: "", icon: "", description: "", days: 30, now: [], daily: []},
@@ -907,8 +907,8 @@ function openEditor(kind, p) {
     body += `<h3>${esc(t("f_seasons"))} <span class="muted">(${esc(t("seasons_hint"))})</span></h3>
       <div class="seasons">${SHOP.seasons.map(s => `<label class="check"><input type="checkbox" data-season="${s.code}" ${sel.has(s.code) ? "checked" : ""}> ${esc(s.label)} <span class="muted">${s.code}</span></label>`).join("")}</div>
       <div class="grid2" style="margin-top:10px">${field(t("f_top"), num("top", d.top, 1, 100000))}${field(t("f_ovr"), num("ovr", d.ovr, 40, 130))}
-      ${field(t("f_grade"), num("grade", d.grade, 1, 10))}
       ${field(t("f_pos"), `<select data-k="pos"><option value="">${esc(t("any"))}</option>${SHOP.positions.map(x => `<option${x === d.pos ? " selected" : ""}>${x}</option>`).join("")}</select>`)}
+      ${field(t("f_grade_min"), num("grade_min", d.grade_min, 1, 10))}${field(t("f_grade"), num("grade", d.grade, 1, 10))}
       ${field(t("f_league"), num("league", d.league, 1, 1000000))}${field(t("f_draft"), num("draft", d.draft, 1, 10))}</div>
       <label class="check" style="margin-top:10px"><input type="checkbox" data-k="all" ${d.all ? "checked" : ""}> ${esc(t("f_all"))}</label>`;
   } else if (kind === "items") {
@@ -945,7 +945,7 @@ function readEditor() {
   const optNum = k => v(k) === "" ? null : Number(v(k));
   const d = {name: v("name").trim(), icon: editing.icon};
   if (editing.kind === "packs") Object.assign(d, {seasons: $$("[data-season]", f).filter(c => c.checked).map(c => Number(c.dataset.season)),
-    top: optNum("top"), ovr: optNum("ovr"), grade: optNum("grade"), pos: v("pos") || null, league: optNum("league"), all: $("[data-k=all]", f).checked,
+    top: optNum("top"), ovr: optNum("ovr"), grade: optNum("grade"), grade_min: optNum("grade_min"), pos: v("pos") || null, league: optNum("league"), all: $("[data-k=all]", f).checked,
     draft: optNum("draft")});
   else d.description = v("description").trim();
   if (editing.kind === "items") {

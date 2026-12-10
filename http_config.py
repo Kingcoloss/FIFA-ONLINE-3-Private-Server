@@ -4998,12 +4998,14 @@ def pack_pool(itemid):
 
 
 def pack_grades(itemid):
-    """[(grade, weight)]: a "+N" pack's card comes at a random grade +1..+N, lower grades more
-    likely (weight N-g+1: for +5 that is 33/27/20/13/7%); other packs give +1. A draft pack's
-    cards come at its grade (the draft screen shows their prices at it)."""
+    """[(grade, weight)]: a "+N" pack's card comes at a random grade +grade_min..+N (user: "สร้าง
+    pack นักเตะอยากให้กำหนดช่วง + ได้"; grade_min defaults to +1), lower grades more likely
+    (weight N-g+1: +1..+5 is 33/27/20/13/7%, +3..+5 is 50/33/17%); other packs give +1. A draft
+    pack's cards come at its grade (the draft screen shows their prices at it)."""
     f = PACKS[itemid][1]
     n = f.get("grade", 1)
-    return [(n, 1)] if f.get("draft") else [(g, n - g + 1) for g in range(1, n + 1)]
+    lo = min(n, f.get("grade_min", 1))
+    return [(n, 1)] if f.get("draft") else [(g, n - g + 1) for g in range(lo, n + 1)]
 
 
 def draft_top(itemid, n):
@@ -5312,9 +5314,9 @@ def product_category(itemid):
 #   free     every product costs 0 EP (default SHOP_FREE)
 #   prices   {itemid: EP for one}: a fixed price, also while the Shop is free (0 = free)
 #   hidden   [itemid]: left out of every Shop tab (cards and items already owned still work)
-#   packs    {itemid: {name, icon, seasons [codes], top, ovr (rating at +1), grade (max +N), pos
-#             (FW/MF/DF/GK), league, all (any card, else ID-licensed only), draft (pick N of
-#             one season's cards, opened at +grade)}}
+#   packs    {itemid: {name, icon, seasons [codes], top, ovr (rating at +1), grade (max +N),
+#             grade_min (min +N, default +1), pos (FW/MF/DF/GK), league, all (any card, else
+#             ID-licensed only), draft (pick N of one season's cards, opened at +grade)}}
 #   items    {itemid: {name, icon, type, description, ep [min, max] | prizes [[weight, itemid |
 #             {"ep": n}]] | boost (0..1) | exp, lv, season (EXP capsule)}}: the types use_item knows
 #   packages {itemid: {name, icon, contents [[itemid, count]], description}}
@@ -5347,7 +5349,7 @@ def _pairs(rows):
 
 
 def pack_from(v):
-    f = {k: v[k] for k in ("top", "ovr", "grade", "pos", "league", "draft") if v.get(k) not in (None, "", 0)}
+    f = {k: v[k] for k in ("top", "ovr", "grade", "grade_min", "pos", "league", "draft") if v.get(k) not in (None, "", 0)}
     if v.get("seasons"):
         f["seasons"] = tuple(int(s) for s in v["seasons"])
     if v.get("all"):
@@ -5361,7 +5363,7 @@ def pack_to(entry):
     name, f = entry
     seasons = f.get("seasons") or ((f["season"],) if "season" in f else ())
     return {"name": name, "icon": f.get("icon", ""), "seasons": list(seasons), "all": bool(f.get("all")),
-            **{k: f.get(k) for k in ("top", "ovr", "grade", "pos", "league", "draft")}}
+            **{k: f.get(k) for k in ("top", "ovr", "grade", "grade_min", "pos", "league", "draft")}}
 
 
 def item_from(v):

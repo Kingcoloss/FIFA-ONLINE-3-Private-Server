@@ -109,7 +109,7 @@ Added, passing the tests but not yet checked in the client:
   Only the client's own wristband, glove and knee pad models are offered (one of each).
 - **Shop control on the admin page** (issue #10): every Shop tab (player packs, consumables,
   packages, monthly packages, Featured, MP Shop, Special bonus, chained packages). New packs (by
-  season, top N, OVR, max grade, position, league), random boxes, EP cards, packages and monthly
+  season, top N, OVR, grade range +min..+max, position, league), random boxes, EP cards, packages and monthly
   packages, with any of the client's 147 shop icons. Built-in products can be changed, hidden or
   given a fixed price, and the whole Shop can be made free or not. Changes go to
   `gamedata/shop.json`.

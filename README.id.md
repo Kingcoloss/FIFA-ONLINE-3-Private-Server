@@ -118,7 +118,7 @@ Sudah ditambahkan dan lolos tes, tapi belum dicek di client:
   tangan, dan pelindung lutut milik client yang ditawarkan (masing-masing satu).
 - **Kontrol Shop di halaman admin** (issue #10): semua tab Shop (pak pemain, item konsumsi, paket,
   paket bulanan, Rekomendasi, MP Shop, Bonus spesial, paket berantai). Pak baru (menurut musim,
-  top N, OVR, grade maks., posisi, liga), kotak acak, kartu EP, paket dan paket bulanan, dengan
+  top N, OVR, rentang grade +min..+maks., posisi, liga), kotak acak, kartu EP, paket dan paket bulanan, dengan
   ikon mana saja dari 147 ikon shop client. Produk bawaan bisa diubah, disembunyikan, atau diberi
   harga tetap, dan seluruh Shop bisa dibuat gratis atau tidak. Perubahan masuk ke
   `gamedata/shop.json`.
