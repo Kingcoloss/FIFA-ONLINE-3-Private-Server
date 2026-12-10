@@ -5,12 +5,18 @@ never runs it.
 The client has the whole World Cup mode (WCFrontScreen .. WCRewardScreen, zone "WORLDCUP"), but
 this build's main menu (MenuScreen.gfx, MainMenuInfoDefines) lists only League, Cup and Road to
 World under Single, and no other screen opens the zone (2026-12-06). install adds a fourth entry
-to that list, built like Road to World's:
+to that list, built like Road to World's, with the zone's first screen as Cup's entry has it:
     new MenuData({at: "/mainmenu/singlemode", name: "worldcup",
                   label: Localization.getLocalizedString("MENU_SCENE_WORLDCUP"),
-                  zoneData: new MenuZoneData({zoneID: "WORLDCUP", Screen: null, attachScreen: null,
-                                              userArgs: null})})
-("WORLDCUP" = Enums.ZONE_WC: entering the zone opens WCFrontScreen.swf.) The menu shows an entry
+                  zoneData: new MenuZoneData({zoneID: "WORLDCUP", Screen: "WCFrontScreen.swf",
+                                              attachScreen: null, userArgs: null})})
+("WORLDCUP" = Enums.ZONE_WC, "WCFrontScreen.swf" = Enums.SCREEN_WC_FRONT.) The Screen matters:
+MenuScreen calls ZoneManager.switchZoneTo(zoneID, Screen, userArgs), which turns the menu off and
+builds the zone with Screen as its first screen; that screen's configUI turns the menu on again.
+Road to World's and League's entries get their screen from CommonSubMenu.ProcessClick, which has
+no case for "singlemode/worldcup", so the first build of this tool (Screen null, 2026-12-06) left
+a blank zone and a dead menu (reported 2026-12-10). install replaces that old entry: it puts the
+backup back first, then adds the entry again. The menu shows an entry
 only when the account's features have it (features.mainmenu.singlemode.worldcup), which
 http_config.py sends while the World Cup is on (FO3_WORLDCUP=1 or the admin page's World Cup
 tab), so the button follows that setting without installing again.
@@ -32,6 +38,7 @@ from fo4_season import _Abc, _Bits, _u30  # noqa: E402  (also puts tools/re on s
 MENU_BIG, MENU_GFX = "data/ui/MenuScreen.big", "data/ui/MenuScreen.gfx"
 BACKUP = os.path.join(ROOT, "backup", "wcmenu")
 LABEL, ZONE = "MENU_SCENE_WORLDCUP", "WORLDCUP"  # the client's "World Cup" string; Enums.ZONE_WC
+SCREEN = "WCFrontScreen.swf"  # Enums.SCREEN_WC_FRONT: the zone's first screen
 
 
 def worldcup_abc(d, p):
@@ -57,11 +64,13 @@ def worldcup_abc(d, p):
         seg = code[e0:tail]
         z0, z1 = seg.index(ps("zoneID")) + len(ps("zoneID")), seg.index(ps("Screen"))
         assert seg.count(ps("rtw")) == 1 and seg[:z0].count(ps("MENU_SCENE_SUB_RTW")) == 1, "unexpected Road to World entry"
-        new_strs = [s for s in ("worldcup", LABEL, ZONE) if s not in first]
+        new_strs = [s for s in ("worldcup", LABEL, ZONE, SCREEN) if s not in first]
         for k, s in enumerate(new_strs):
             first[s] = len(a.strs) + k
+        s0 = z1 + len(ps("Screen"))
+        assert seg[s0:s0 + 1] == b"\x20", "Road to World's Screen is not null"  # pushnull
         entry = (seg[:z0].replace(ps("rtw"), ps("worldcup")).replace(ps("MENU_SCENE_SUB_RTW"), ps(LABEL))
-                 + ps(ZONE) + seg[z1:])
+                 + ps(ZONE) + ps("Screen") + ps(SCREEN) + seg[s0 + 1:])
         code = code[:tail] + entry + b"\x56\x04" + code[tail + 2:]
         grow = len(entry)  # the cinit has no branches; an exception range after the list moves
         body = (_u30(m) + _u30(head[0] + 1) + _u30(head[1]) + _u30(head[2]) + _u30(head[3])
@@ -103,20 +112,39 @@ def menu_with_worldcup(gfx):
     raise SystemExit(f"{MENU_GFX}: MainMenuInfoDefines not found (unknown client version)")
 
 
+def _state(gfx):
+    """"new": the entry with its screen; "old": the entry of 2026-12-06 (Screen null, a blank
+    zone); "none": no entry."""
+    body = zlib.decompress(gfx[8:])
+    return "none" if LABEL.encode() not in body else "new" if SCREEN.encode() in body else "old"
+
+
+def _source(gfx):
+    """The menu to add the entry to: the client's, or the backup's when it has the old entry."""
+    if _state(gfx) != "old":
+        return gfx
+    import bigdir
+    copy = os.path.join(BACKUP, "MenuScreen.big")
+    if not os.path.isfile(copy):
+        raise SystemExit("the menu has the old World Cup button (blank screen) and no backup/wcmenu copy")
+    return bigdir.read(copy, MENU_GFX)
+
+
 def installed(game):
-    """True / False: whether the client's menu has the World Cup entry; None without a client."""
+    """True / False: whether the client's menu has the working World Cup entry (the old one,
+    with no screen, counts as False); None without a client."""
     big = os.path.join(game or "", MENU_BIG)
     if not os.path.isfile(big):
         return None
     import bigdir
-    gfx = bigdir.read(big, MENU_GFX)
-    return LABEL.encode() in zlib.decompress(gfx[8:])
+    return _state(bigdir.read(big, MENU_GFX)) == "new"
 
 
 def install(game):
     import bigdir
     big = os.path.join(game, MENU_BIG)
-    new = menu_with_worldcup(bigdir.read(big, MENU_GFX))
+    gfx = bigdir.read(big, MENU_GFX)
+    new = menu_with_worldcup(_source(gfx))
     if new is None:
         print(f"{MENU_BIG}: the World Cup button is there already")
         return
@@ -124,6 +152,9 @@ def install(game):
     copy = os.path.join(BACKUP, "MenuScreen.big")
     if not os.path.isfile(copy):
         shutil.copyfile(big, copy)
+    if _state(gfx) == "old":  # the 2026-12-06 entry: start again from the original menu
+        shutil.copyfile(copy, big)
+        print(f"{MENU_BIG}: old World Cup button (blank screen) taken out")
     bigdir.patch(big, {MENU_GFX: new})
     assert menu_with_worldcup(bigdir.read(big, MENU_GFX)) is None
     print(f"{MENU_BIG}: Single > World Cup added (backup in {BACKUP}). The button shows while the World Cup "
@@ -147,7 +178,7 @@ def selftest():
     if not os.path.exists(big):
         print("wc_menu selftest skipped (no client MenuScreen.big)")
         return
-    gfx = bigdir.read(big, MENU_GFX)
+    gfx = _source(bigdir.read(big, MENU_GFX))
     new = menu_with_worldcup(gfx)
     if new is None:
         gfx, new = None, gfx  # installed: check the installed one
@@ -173,6 +204,8 @@ def selftest():
     j = next(k for k, l in enumerate(lines) if f'"{LABEL}"' in l)
     n = next(k for k, l in enumerate(lines) if k > j and "newarray" in l)
     assert i < j and lines[n].split()[-1] == "4" and '"WORLDCUP"' in "\n".join(lines[j:n])
+    k = next(k for k, l in enumerate(lines) if k > j and '"Screen"' in l)  # Screen: the front, not null
+    assert f'"{SCREEN}"' in lines[k + 1], lines[k + 1]
     print("wc_menu selftest ok" + (" (installed)" if gfx is None else ""))
 
 
@@ -187,7 +220,10 @@ def main():
     game = a.game or fo3conf.GAME
     if a.cmd == "status":
         s = installed(game)
-        print(f"{game}: " + ("no client here" if s is None else "World Cup button installed" if s else "no World Cup button"))
+        old = s is False and _state(__import__("bigdir").read(os.path.join(game, MENU_BIG), MENU_GFX)) == "old"
+        print(f"{game}: " + ("no client here" if s is None else "World Cup button installed" if s
+                             else "old World Cup button (blank screen): run install again" if old
+                             else "no World Cup button"))
         sys.exit(3 if s is None else 0 if s else 1)
     else:
         {"install": install, "restore": restore}[a.cmd](game)
