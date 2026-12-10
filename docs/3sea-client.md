@@ -1,8 +1,10 @@
 # Running the server with the 3Sea client
 
-_Updated 2026-12-06. Status: login, lobby and a full VS COM match work; the Rank (Ladder PvP)
-quit after 5 minutes has its cause found and a fix applied (no squad screen in Rank), awaiting a
-Rank match past 5 minutes (see "Open defects")._
+_Updated 2026-12-10. Status: login, lobby and a full VS COM match work; Rank (Ladder PvP)
+matchmaking against a virtual manager is back to the flow that reached the match (the
+2026-12-06 "skip the squad screen" fix hung it and was reverted; not yet rechecked in the game),
+and Rank matches still quit after 5 minutes: cause found, no working fix yet (see "Open
+defects")._
 
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
@@ -115,9 +117,9 @@ services do; then that program has to stop while you play.
 
 ## Open defects
 
-| Defect | Status (2026-12-06) | Evidence |
+| Defect | Status (2026-12-10) | Evidence |
 |---|---|---|
-| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fix applied, awaiting a Rank match past 5 minutes | below |
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Open. Cause found (a native 300 s timer, below); the first fix hung matchmaking and was reverted 2026-12-10 | below |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
 **Rank match closes after 5 minutes.** Five Rank matches (2026-12-05 16:18, 22:45,
@@ -130,24 +132,46 @@ timer. The ladder match is the PvP type, whose native session is given the relay
 `127.0.0.1:28010` (`forceRelay`), and nothing listened there; the client pings the relay
 (packet type 0x4005, `tools/re/relay_emu.py`) and the pong marks the relay connected.
 `start_all.py` now runs that relay (PR #2), but in the 14:56 and 15:06 matches
-`captures\relay.log` got no packet at all and the match still ended at 300 s, so the relay was
+`captures\relay.log` got no packet at all and the match still ended at 300 s, so the relay is
 not the cause (the relay stays: it costs nothing and logs any PvP traffic). The client's own
-debug output (`tools\re\dbwin.py`) showed nothing either.
+debug output (`tools\re\dbwin.py`) showed nothing either. The `ConnectionResetError` in
+`messenger.py` and the `ConnectionAbortedError` in `admin.py` in the same log are side effects
+(the client or a browser tab closing a socket).
 
-The cause is a 300 s timer in the native `LobbyManager`: its tick (fifazf `0x9717e0`) posts
-`MATCH_USERCLOSE_ABNORMAL_CONNECTION` 300 s after the session connected while the native match
-state is still CONNECTED (2), and that event's callback sets the quit flag (`0x18abe00`, then
-`CLIENT_CLOSE` and a normal exit). Only a match state change clears it: `SetMatchState` from AS3,
-or a referee in `ConnectSession` / `PopulateGameSettings`. AS3 sends
-`SetMatchState(PLAYER_READY)` from `MatchController.onPlayerReady` only when the
-`PUT /match/<id>/player/ready` reply's stage is `setting` or `playing`; the server answered
-`squad` (squad screen), so the state stayed CONNECTED for the whole match. The fix
-(`http_config.py`, `LADDER_NEXT_STAGE`): for a match run by `ladder_match` (Rank, Friendly,
-vs COM room, King of the Hill, Exhibition) that reply moves `created` straight to `setting`;
-`ladder_squad` keeps `setting` and still gives the opponent his name and ready. Every other
-match keeps `created` -> `squad`. The cost: Rank has no squad screen (the club's saved squad
-plays). The `ConnectionResetError` in `messenger.py` and the `ConnectionAbortedError` in
-`admin.py` in the same log are side effects (the client or a browser tab closing a socket).
+The cause (2026-12-06, memory dump + Ghidra, notes in `captures\native_exit_trace.txt` and
+`captures\as3_session_trace.txt`, not in git): the native `LobbyManager` tick (fifazf
+`0x9717e0`) posts `MATCH_USERCLOSE_ABNORMAL_CONNECTION` 300 s after the PvP session connected
+while the native match state is still CONNECTED (2), and that event's callback sets the quit
+flag (`0x18abe00`, then `CLIENT_CLOSE` and a normal exit). AS3 moves the state on only with
+`SetMatchState`; for the side owner that is `MatchController.onPlayerReady` (the callback of
+`PUT /match/<id>/player/ready`), and only when the match stage is `setting` or `playing` at
+that moment. A referee in `ConnectSession` also turns the timer off.
+
+What happened since (2026-12-10, read from the client's own SWFs, `data/ui/*.big`, extracted
+with `tools/re/gfxx.py`, not kept):
+- The 2026-12-06 fix (`LADDER_NEXT_STAGE`: answer the Rank `player/ready` at `created` with
+  stage `setting`) made the matching screen hang for good (user report 2026-12-10, log
+  22:22:20: one `player/ready`, then nothing until the user closed the game). The matching
+  screen moves on only on `MatchEvent.ON_SQUADING` (stage `squad`); `setting` does nothing
+  there. It also hit Friendly, vs COM room, King of the Hill and Exhibition (all run by
+  `ladder_match`). Reverted: `created` -> `squad` again for every match, so Rank plays again
+  but quits at 300 s as before.
+- The only `player/ready` of a Rank match is sent by `EffectMatchMaking.onMatchmakingTimerComplete`
+  (the matching screen), at stage `created`. The squad and setting screens send side ready
+  only, so `onPlayerReady` never sees `setting`.
+- `MultiplayGameSettingScreen.onPlaying` calls `PopulateGameSettings` at kick-off in every
+  Rank match, and the quit still came, so `PopulateGameSettings` does not stop the timer
+  during the match (its flag is probably cleared when the match loads). Only a match state
+  change or a referee are left.
+- Candidate fix that keeps the squad screen (not done, needs a test match): turn on the
+  `/livecenter` feature `boost` in `/account`. `MatchController.sendPlayerReady` then holds the
+  `created` ready (`_isReadyPending`) until a match update carries `boostweekid`; the server
+  leaves `boostweekid` null in a Rank match until the setting stage, so the held ready goes out
+  at `setting` and `onPlayerReady` sends `PLAYER_READY`. Risks: every other match must carry
+  `boostweekid` from the start (they do: 0) or its ready waits too; `boost` also switches on
+  live boost data (`/static/db/LIVEBOOST`, `PlayerBoostController`), and its weekid must match
+  `boostweekid` or the client reloads it first. Whether `PLAYER_READY` really stops the timer is
+  read from the native code, not yet seen in a match.
 
 ## Checked in Phase 0 (2026-11-08)
 
