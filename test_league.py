@@ -452,6 +452,11 @@ def main():
         assert m["relayServer"]["address"] == f"127.0.0.1:{hc.fo3conf.RELAY_PORT}"  # the port start_all.py picked
         assert "name" not in him and not m["side"]["right"]["ready"] and m["side"]["left"]["club"] == {"clubname": ""}
         assert all(p["rankedcards"] is None for p in m["side"]["left"]["team"]["players"])  # "Pilihan terbaik"
+        # the native 300 s quit: boostweekid null holds the client's player/ready until setting (ladder_match)
+        acc = body(hc.ENDPOINTS["/account"]("", b""))
+        assert acc["features"]["livecenter"] == {"boost": {}} and m["boostweekid"] is None
+        lb = body(hc.ENDPOINTS["/static/db/LIVEBOOST"]("", b""))
+        assert lb["weekid"] == 0 and lb["liveplayers"] == {} and lb["expiretime"] > hc.w3c(time.time())
         hc.ladder_squad(m["id"])
         m = hc._state()["match"]
         assert m["stage"] == "squad" and m["side"]["right"]["players"][0]["name"] and m["side"]["right"]["ready"]
@@ -460,7 +465,10 @@ def main():
         for stage, nxt in (("squad", "setting"), ("setting", "playing")):
             ready = json.dumps({"stage": stage, "ready": True}).encode()
             mb = body(hc.route(f"/match/{m['id']}/side/left/ready")("", ready))["resources"][0]["body"]
-            assert mb["stage"] == nxt and mb["side"]["left"]["ready"] == (nxt == "playing")
+            assert mb["stage"] == nxt and mb["side"]["left"]["ready"] == (nxt == "playing") and mb["boostweekid"] == 0
+            if nxt == "setting":  # the held player/ready, sent at setting, leaves the stage there
+                pr = body(hc.route(f"/match/{m['id']}/player/ready")("", b'{"ready": true, "stage": "setting"}'))
+                assert pr["resources"][0]["body"]["stage"] == "setting"
         # the Rank screen's centre panel: "no record" until a Rank game, then the best rating and its mode
         assert "ladder_total" not in body(hc.ENDPOINTS["/ladder/my/info"]("", b""))
         # the result as matchStats sends it, his side first: I win 2-0

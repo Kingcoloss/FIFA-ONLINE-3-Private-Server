@@ -2,9 +2,9 @@
 
 _Updated 2026-12-10. Status: login, lobby and a full VS COM match work; Rank (Ladder PvP)
 matchmaking against a virtual manager is back to the flow that reached the match (the
-2026-12-06 "skip the squad screen" fix hung it and was reverted; not yet rechecked in the game),
-and Rank matches still quit after 5 minutes: cause found, no working fix yet (see "Open
-defects")._
+2026-12-06 "skip the squad screen" fix hung it and was reverted), and a second fix for the Rank
+quit after 5 minutes (the live boost feature holding the ready until the setting screen) is in,
+awaiting a Rank match past 5 minutes and a League match (see "Open defects")._
 
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
@@ -119,7 +119,7 @@ services do; then that program has to stop while you play.
 
 | Defect | Status (2026-12-10) | Evidence |
 |---|---|---|
-| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Open. Cause found (a native 300 s timer, below); the first fix hung matchmaking and was reverted 2026-12-10 | below |
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fix 2 applied 2026-12-10 (live boost holds the ready), awaiting a Rank match past 5 minutes and a League match; fix 1 hung matchmaking and was reverted | below |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
 **Rank match closes after 5 minutes.** Five Rank matches (2026-12-05 16:18, 22:45,
@@ -163,15 +163,25 @@ with `tools/re/gfxx.py`, not kept):
   Rank match, and the quit still came, so `PopulateGameSettings` does not stop the timer
   during the match (its flag is probably cleared when the match loads). Only a match state
   change or a referee are left.
-- Candidate fix that keeps the squad screen (not done, needs a test match): turn on the
-  `/livecenter` feature `boost` in `/account`. `MatchController.sendPlayerReady` then holds the
-  `created` ready (`_isReadyPending`) until a match update carries `boostweekid`; the server
-  leaves `boostweekid` null in a Rank match until the setting stage, so the held ready goes out
-  at `setting` and `onPlayerReady` sends `PLAYER_READY`. Risks: every other match must carry
-  `boostweekid` from the start (they do: 0) or its ready waits too; `boost` also switches on
-  live boost data (`/static/db/LIVEBOOST`, `PlayerBoostController`), and its weekid must match
-  `boostweekid` or the client reloads it first. Whether `PLAYER_READY` really stops the timer is
-  read from the native code, not yet seen in a match.
+- Fix 2, applied 2026-12-10 (keeps the squad screen), awaiting a test: `/account` turns on the
+  `/livecenter` feature `boost`. `MatchController.sendPlayerReady` then holds the `created`
+  ready (`_isReadyPending`) until a match update carries `boostweekid`
+  (`processMatchWeekIDResource`, run on every match update after the stage, ->
+  `processPendingReady`). `ladder_match` sets `boostweekid` null; `_pvp_side_ready` sets it to 0
+  at the squad -> setting step, so the held `PUT player/ready {stage: setting}` goes out there,
+  the server keeps `setting`, and `onPlayerReady` sends `SetMatchState(PLAYER_READY)`.
+  `ladder_squad` still moves `created` -> `squad` by push, so the matching screen moves on as
+  before. `boost` also turns on `PlayerBoostController`: `/static/db/LIVEBOOST` now answers
+  `{weekid: 0, expiretime: a year ahead, liveplayers: {}}` (no boosted players; an expired
+  `expiretime` would leave its player table null, which `getLiveBoostAmount` reads). Its
+  `_matchWeekID` is an int (0) and equals `boostweekid` 0, so no reload happens.
+  `MatchController.reset` (on the match resource's deregistration) clears the hold per match.
+  Every other match carries `boostweekid` 0 from `new_match`, so its ready is held only until
+  its first update (League, Cup, World Cup: to check in a match). What to look for in
+  `captures\http_config.log`: in a Rank match, `PUT /match/<id>/player/ready {"stage":"setting"}`
+  right after `side/left/ready {"stage":"squad"}`, and no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`
+  300 s after the match push. Whether `PLAYER_READY` stops the timer is read from the native
+  code, not yet seen in a match.
 
 ## Checked in Phase 0 (2026-11-08)
 

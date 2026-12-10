@@ -460,6 +460,10 @@ def ep_account(query, body):
     # featuresAt("/friendlymatch"); none = an empty screen): against AI, see room_kind
     acc["features"]["friendlymatch"] = {"quickmatch": {}, "randommatch": {}, "custommatch": {}}
     acc["features"].setdefault("esports", {})["regionalleague"] = {}  # King of the Hill (issue #36)
+    # Live boost: MatchController.sendPlayerReady holds a match's player/ready until the match
+    # carries boostweekid (every match has 0 from new_match; a Rank one gets it at setting, see
+    # ladder_match). It also turns on PlayerBoostController, fed by /static/db/LIVEBOOST.
+    acc["features"]["livecenter"] = {"boost": {}}
     if worldcup_on():  # Single > World Cup: the mode's feature and its menu button (tools/wc_menu.py)
         acc["features"]["worldcup"] = {}
         acc["features"].setdefault("mainmenu", {}).setdefault("singlemode", {})["worldcup"] = {}
@@ -2747,6 +2751,7 @@ def _pvp_side_ready(side):
         if ready and match["stage"] == "squad":
             match["stage"] = "setting"
             match["side"][side]["ready"] = False
+            match["boostweekid"] = 0  # the held player/ready goes out now (see ladder_match)
         elif ready and match["stage"] == "setting":
             match["stage"] = "playing"
     return step
@@ -8022,6 +8027,14 @@ def ladder_match(st, room):
     for p in match["side"]["right"]["players"]:
         p.pop("name", None)
     match["side"]["right"]["ready"] = False
+    # The native 300 s quit (MATCH_USERCLOSE_ABNORMAL_CONNECTION, fifazf 0x9717e0) fires while the
+    # PvP match state stays CONNECTED; only MatchController.onPlayerReady moves it on (PLAYER_READY),
+    # and only when the stage is setting or playing at that moment. The one player/ready of this
+    # flow comes from the matching screen at "created". With the /livecenter boost feature on
+    # (ep_account), sendPlayerReady holds it until a match update carries boostweekid
+    # (processMatchWeekIDResource -> processPendingReady): null here, 0 at the squad -> setting
+    # step (_pvp_side_ready), so it goes out at "setting". ladder_squad still moves created -> squad.
+    match["boostweekid"] = None
     st["match"] = match
     st["ladder_pending"] = {"id": match["id"], "index": i, "opponent": vm["_id"] if vm else None, "kind": kind,
                             "teamid": away, "record": {"vscom": "vscom", "koth": "koth", "exhibition": "exhibition"}.get(
@@ -9252,6 +9265,11 @@ ENDPOINTS.update({"/ladder/leaderboard": ep_ladder_leaderboard, "/ladder/friends
                   "/ladder/my/info": ep_ladder_my_info, "/ladder/season/info": ep_ladder_season_info,
                   "/room": ep_room, "/matchmaking": ep_matchmaking})
 ENDPOINTS["/coaches"] = ep_coaches
+# PlayerBoostController (on with the /livecenter boost feature, see ep_account): no boosted players.
+# weekid 0 = every match's boostweekid. expiretime must lie ahead: an old one leaves the boost table
+# unset (getLiveBoostAmount then reads a null object) and asks for the data again.
+ENDPOINTS["/static/db/LIVEBOOST"] = lambda q, b: _json({"weekid": 0, "expiretime": w3c(time.time() + 365 * 86400),
+                                                        "liveplayers": {}})
 ENDPOINTS["/coach/me"] = ep_coach_me
 # Multiple > Live Center (issue #36): its front screen read these unguarded, and {} gave two UI
 # error popups (EXHIBITIONMATCH entrycondition.NORMAL_use, fixture curr.length). No live matches.
