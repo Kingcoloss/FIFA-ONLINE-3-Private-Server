@@ -1,10 +1,9 @@
 # Running the server with the 3Sea client
 
-_Updated 2026-12-10. Status: login, lobby and a full VS COM match work; Rank (Ladder PvP)
-matchmaking against a virtual manager is back to the flow that reached the match (the
-2026-12-06 "skip the squad screen" fix hung it and was reverted), and a second fix for the Rank
-quit after 5 minutes (the live boost feature holding the ready until the setting screen) is in,
-awaiting a Rank match past 5 minutes and a League match (see "Open defects")._
+_Updated 2026-12-25. Status: login, lobby, a full VS COM match and Rank (Ladder PvP) against a
+virtual manager work: the Rank quit after 5 minutes is fixed (the live boost feature holds the
+ready until the setting screen; user confirmed 2026-12-25). A League match since that fix is not
+confirmed yet (see "Open defects")._
 
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
@@ -117,12 +116,13 @@ services do; then that program has to stop while you play.
 
 ## Open defects
 
-| Defect | Status (2026-12-10) | Evidence |
+| Defect | Status (2026-12-25) | Evidence |
 |---|---|---|
-| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fix 2 applied 2026-12-10 (live boost holds the ready), awaiting a Rank match past 5 minutes and a League match; fix 1 hung matchmaking and was reverted | below |
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fixed (fix 2, 26538a5, live boost holds the ready; user confirmed 2026-12-25). Fix 1 hung matchmaking and was reverted. Not confirmed yet: a League match since fix 2 | below |
+| Rank match of 2026-12-17 20:58 sent no `/end`; `CLIENT_CRASH` 2 h 36 min later (23:45) | Not investigated; not the 300 s quit (it played past 9 minutes, no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`) | `captures\http_config.log` |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
-**Rank match closes after 5 minutes.** Five Rank matches (2026-12-05 16:18, 22:45,
+**Rank match closed after 5 minutes (fixed 2026-12-10, confirmed 2026-12-25).** Five Rank matches (2026-12-05 16:18, 22:45,
 2026-12-06 10:25, 14:56 and 15:06) all ended in the first half exactly 300 s after the server pushed the match
 (stage `matched`), whatever happened on the pitch. Each time the client sent the telemetry
 `MATCH_USERCLOSE_ABNORMAL_CONNECTION` (state `BE_MATCH`) and `CLIENT_CLOSE`, the messenger
@@ -154,8 +154,8 @@ with `tools/re/gfxx.py`, not kept):
   22:22:20: one `player/ready`, then nothing until the user closed the game). The matching
   screen moves on only on `MatchEvent.ON_SQUADING` (stage `squad`); `setting` does nothing
   there. It also hit Friendly, vs COM room, King of the Hill and Exhibition (all run by
-  `ladder_match`). Reverted: `created` -> `squad` again for every match, so Rank plays again
-  but quits at 300 s as before.
+  `ladder_match`). Reverted: `created` -> `squad` again for every match, so Rank played again
+  but quit at 300 s until fix 2 below.
 - The only `player/ready` of a Rank match is sent by `EffectMatchMaking.onMatchmakingTimerComplete`
   (the matching screen), at stage `created`. The squad and setting screens send side ready
   only, so `onPlayerReady` never sees `setting`.
@@ -163,7 +163,7 @@ with `tools/re/gfxx.py`, not kept):
   Rank match, and the quit still came, so `PopulateGameSettings` does not stop the timer
   during the match (its flag is probably cleared when the match loads). Only a match state
   change or a referee are left.
-- Fix 2, applied 2026-12-10 (keeps the squad screen), awaiting a test: `/account` turns on the
+- Fix 2, applied 2026-12-10 (26538a5, keeps the squad screen), works: `/account` turns on the
   `/livecenter` feature `boost`. `MatchController.sendPlayerReady` then holds the `created`
   ready (`_isReadyPending`) until a match update carries `boostweekid`
   (`processMatchWeekIDResource`, run on every match update after the stage, ->
@@ -177,11 +177,12 @@ with `tools/re/gfxx.py`, not kept):
   `_matchWeekID` is an int (0) and equals `boostweekid` 0, so no reload happens.
   `MatchController.reset` (on the match resource's deregistration) clears the hold per match.
   Every other match carries `boostweekid` 0 from `new_match`, so its ready is held only until
-  its first update (League, Cup, World Cup: to check in a match). What to look for in
-  `captures\http_config.log`: in a Rank match, `PUT /match/<id>/player/ready {"stage":"setting"}`
-  right after `side/left/ready {"stage":"squad"}`, and no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`
-  300 s after the match push. Whether `PLAYER_READY` stops the timer is read from the native
-  code, not yet seen in a match.
+  its first update (League, Cup, World Cup: not yet checked in a match since fix 2).
+  Seen in `captures\http_config.log`: the Rank matches of 2026-12-14 22:33 and 2026-12-17 20:57
+  each sent `PUT /match/<id>/player/ready {"stage":"setting"}` right after
+  `side/left/ready {"stage":"squad"}` and no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`; the first
+  played to its `/end` (13 min), so `PLAYER_READY` does stop the 300 s timer. The user
+  confirmed Rank no longer quits (2026-12-25).
 
 ## Checked in Phase 0 (2026-11-08)
 
