@@ -4,7 +4,9 @@ _Updated 2026-12-26. Status: the Python server (`play.bat`) is what the user pla
 3Sea client. Rank no longer quits at 5 minutes (user confirmed 2026-12-25). Open: League since
 that fix is not confirmed, one Rank match with no result and a crash (2026-12-17), one crash
 after a draft pack (2026-11-08). A rewrite is planned in .NET 10 for both server and launcher
-(user decision 2026-12-26; Rust dropped); nothing of it has started._
+(user decision 2026-12-26; Rust dropped); nothing of it has started. To keep playing while it is
+built, `build_solo.bat` makes a standalone copy of the Python server in `C:\MyProjects\FO3-SoloServer`
+(added 2026-12-26; the user's first run on Windows is not reported yet)._
 
 This page is the summary that any person or model reads first. Each line links to the page that
 has the details. When the state changes, update this page in the same commit (header, every
@@ -30,6 +32,7 @@ table row it affects, and any older line that now says otherwise).
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on | [3sea-client.md](3sea-client.md) |
 | .NET 10 host: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. Phase 2 (moving endpoints over) never started | [dotnetVersion/README.md](../dotnetVersion/README.md) |
+| Solo copy: `build_solo.bat` = `tools/build_solo.py` | added 2026-12-26 on branch `claude/project-thread-t2p4mn`; not run on Windows yet. Builds `C:\MyProjects\FO3-SoloServer` from `develop` (`git archive`, without the .NET code) with its own copy of the PC's Python plus cryptography/Pillow, and copies `gamedata\` (database, `state.json` save, images), `certs\server.pem`, `fo3.local.env` and the launcher exe; a re-run updates code and Python and keeps every file already there (the save). Same ports as `play.bat`: run one at a time | `tools/build_solo.py` docstring; `--selftest` in `run_tests.py` |
 | Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped). Planned work on a branch off `develop`; not started | "Plan" below |
 
 ## Game features with the 3Sea client
@@ -74,6 +77,7 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 | 2026-11 | The server never writes into the client folder; client-editing tools (`tools/wc_menu.py`, `tools/fo4_season.py`) run only by hand, keep a backup and have `restore` | keep the user's client safe |
 | 2026-11 | No DRM, no XignCode or other anti-cheat bypass | policy |
 | 2026-12-10 | Rank fix 1 (skip to the setting stage) reverted; fix 2 (live boost) kept | fix 1 hung the matching screen |
+| 2026-12-26 | The solo copy ships the PC's own Python as a folder (`python\`), not a PyInstaller exe | `start_all.py` and `prepare.py` start more Python scripts through `sys.executable`; a copied interpreter runs them unchanged, an exe would need code changes |
 | 2026-12-26 | Rewrite in .NET 10 for both server and launcher: PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher; Rust dropped (user's choice on the decision card, the recommended option) | builds on the tested `dotnetVersion/` code (PRNG, messenger, proxy); the SDK is on the PC; the protocols do not force a language |
 
 ## Risk register
@@ -87,6 +91,7 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 | The game client's TLS ClientHello (offered versions and ciphers) has not been checked | unknown | medium | capture it in Wireshark before the TLS front changes | open |
 | Unknown whether Docker runs on the user's PC (CNNB886, Windows x64; WSL2 or Hyper-V not checked) for the containerised server | unknown | medium | check WSL2 / Docker Desktop on the PC before any container work | open |
 | A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
+| The solo copy's save and the repository's save drift apart (two `state.json`) | medium | low | play from one of them; the build never overwrites the solo save, copy by hand to move a save | open |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
 
 ## Other pages
