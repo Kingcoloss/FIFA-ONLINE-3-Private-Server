@@ -12,6 +12,8 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 - The server makes its own `APSEODESK172` certificate.
 - Admin port 8088 (loopback): `/health` and `/fallbacks`.
 - CI: build with warnings as errors, all tests, and a start of the containers.
+- Spike S4 answered in `docs/phase-a-spikes.md`: attributes the server sends for a card count in a
+  match. S1 and S2 read from the client's code; the docs now name its HTTP client (libcurl, not WinINet).
 
 ### Changed
 

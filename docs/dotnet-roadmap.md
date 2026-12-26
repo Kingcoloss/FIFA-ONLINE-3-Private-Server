@@ -1,9 +1,9 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
 _Updated 2026-12-26. Status: **accepted by the user; phase A under way** on the branch
-`dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built; golden
-recordings and spikes S1 to S4 are open ([phase-a-spikes.md](phase-a-spikes.md)). Spike S5
-answered: Docker runs on CNNB886 (section 5). Written from
+`dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
+(PR #3). Spikes answered: S4 extra growth, yes (section 4); S5 Docker on CNNB886, yes (section 5).
+Open: golden recordings, S1, S2 and S3 ([phase-a-spikes.md](phase-a-spikes.md)). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -36,14 +36,14 @@ branches, Conventional Commits, and a `CHANGELOG.md` started on that branch.
 
 | Channel | How the client finds it | Seen | .NET today | For a container / another PC |
 |---|---|---|---|---|
-| HTTPS REST, `APSEODESK172:443` | host name and port built into `fifazf.exe`; the hosts file maps the name | WinINet, HTTP/1.1 (`dotnetVersion/src/FO3.Host/HostApp.cs`); a self-signed certificate from `prepare.py` is accepted without being installed in a trust store; gzip request bodies (`http_config.py` `_respond`) | Kestrel TLS front reached the lobby (Phase 1, PR #1) | each player's PC needs `<server IP> APSEODESK172` in its hosts file; 443 cannot move |
+| HTTPS REST, `APSEODESK172:443` | host name and port built into `fifazf.exe`; the hosts file maps the name | libcurl 7.48.0 with OpenSSL 1.0.1c built into the exe (read from its memory dump, 2026-12-26; this page said WinINet before), HTTP/1.1; it checks no certificate, so a self-signed one is accepted without being installed in a trust store; gzip request bodies (`http_config.py` `_respond`) | Kestrel TLS front reached the lobby (Phase 1, PR #1) | each player's PC needs `<server IP> APSEODESK172` in its hosts file; 443 cannot move |
 | JSON shapes | — | wrong shapes crash the client (`[]` vs `{}`, missing keys inside native callbacks: comments in `http_config.py`); unknown GET answers `{}`, unknown POST `{"result": true}` | `PyJson` writes Python's `json.dumps` text | keep the same fallback rule and the golden tests |
 | Messenger TCP 28002 | `/info/my/services/messenger/2` returns address and port | frame u16 length, u16 type 2, Blowfish-CBC key `kueec`, IV 0 (`messenger.py`) | `MessengerServer` + codec done | address must be the server's address, not `fo3conf.MESSENGER_HOST` 127.0.0.1 |
 | PvP relay UDP 28010 | `match.relayServer.address` in the match body | packet layout, checksum, rotate/XOR cipher, slot header, ping/pong 0x4005/0x4006, reliable stream (`tools/re/relay_emu.py`, RE of `fifazf` 0xa65640, 0xa651b0, 0xa66c40) | none | needs an open UDP port; see section 3 |
 | Redirector 28000, notification 28001 | `/info/server/config` and the launcher's `-QUICKMATCH/...` arguments | nothing listens on them and the game works (`docs/3sea-client.md`, Ports) | not needed | the launcher passes the server address anyway |
 | Blaze | — | `server.py` is a stub that `start_all.py` never starts | not needed | — |
-| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | **unknown** whether later REST calls carry a token, cookie or header (the log keeps no headers). Spike S1 |
-| TLS ClientHello | — | **not captured** | — | **assumed** TLS 1.2 or 1.3 with modern suites, since WinINet uses Windows SChannel. If the client offers only TLS 1.0/1.1, a Linux container's OpenSSL 3 defaults refuse it. Spike S2 |
+| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | the client sets no identity header, but keeps cookies: one set at sign-in should come back (**assumed**, recording open). Spike S1 |
+| TLS ClientHello | — | **not captured** | — | **assumed** TLS 1.2, the highest its OpenSSL 1.0.1c offers; the container takes 1.2 and 1.3 (measured). Spike S2 |
 
 Conclusion: every protocol known so far is portable to .NET, and Phase 1 already ran TLS and the
 messenger in .NET with the real client. What is open is identity (S1) and the TLS offer (S2),
@@ -136,6 +136,10 @@ market and rankings between users still work.
   (`/r2world/me/profile`, `RoadToWorldCoachSettingPopup`, `/r2world/profile/proposal`) is a coach
   career mode, by its names; not looked at further. `/extra/growth` and
   `/static/db/PLAYER_EXTRA_GROWTH` exist in the client and are unhandled.
+- Spike S4 (2026-12-26, read from the client): the client adds a card's `sp.stats`, sent by the
+  server, to its attributes, and the match engine uses the sum. It also leaves a card alone whose
+  `staticdata` (attributes, names, height, weight) the server sent
+  ([phase-a-spikes.md](phase-a-spikes.md), S4).
 - The client folder is read-only for this project, except opt-in tools the user runs by hand.
 
 **So, proposed design:**
@@ -165,13 +169,18 @@ market and rankings between users still work.
   only after the user switches it on, backup first, `restore` in the launcher. Training changes
   the stats, so the launcher rewrites the story cards before each launch from the server's data.
 - In Private mode every player's client needs the same card data, or a match can go out of
-  step (**assumed**: each client reads both teams' stats from its own database). The launcher
+  step (spike S4: each client fills both teams' stats from its own database). The launcher
   therefore writes the story cards of every account, and the server refuses a match between
   clients whose data version differs.
 - Risks to check in phase G: the packed databases must still fit their place in `data_0.big`
   (`fo4_season.py` already drops unused names to make room; its cards and the story cards share
   that room); whether the match engine reads a second database ("the engine DB too" in
   `fo4_season.py`'s `client_db`), which the patch must cover as well.
+- **Simpler option since spike S4: the server sends the player, nothing is patched.** Training goes
+  out as `sp.stats`; the whole player as `staticdata`. That would remove the patch, the rewrite
+  before each launch, the space in `data_0.big` and the data version check between clients. Not
+  tried in the game. Proposed: try it first in phase G and keep the data patch, the user's choice so
+  far, for what it cannot do (such as the face). The user decides.
 - Before coding: a short spec with the user (training calendar, hours per day, how cross-position
   training moves the attributes, what a "training day" is), with acceptance criteria.
 
@@ -249,7 +258,7 @@ Client-editing tools (`wc_menu.py`, `fo4_season.py`, ...) are not ported unless 
 | D. Launcher | full MAUI Blazor launcher and server console (replaces `admin.py`) | WCAG 2.2 AA check; every state; picks the client folder | 3–5 weeks, can run beside C |
 | E. Container | catalog upload, pictures volume, PvP port (image, compose, certificate and `Fo3:Mode` came with phase A) | `docker compose up` on CNNB886, then a match in Solo mode | 1–2 weeks |
 | F. Multiplayer | M1–M4 from section 3; Private mode; Internet set-up (VPN or port forwarding), sign-in hardening | two players finish a match (two clients on CNNB886, a VM, or a friend over the Internet); or, if M0 failed, an async match against another user's club | 7–11 weeks, least certain |
-| G. Story Mode | spec, Domain rules, launcher screens, client data patch in the launcher (from `fo4_season.py`'s method), data version check | a created player trains, the launcher rewrites the card, and the player plays a match with those stats and that name | 5–8 weeks |
+| G. Story Mode | spec, Domain rules, launcher screens, client data patch in the launcher (from `fo4_season.py`'s method), data version check | a created player trains, the launcher rewrites the card, and the player plays a match with those stats and that name | 5–8 weeks, less if the server can send the player (section 4) |
 
 Total (guess): 29–46 weeks of work sessions. The earlier guess for parity alone was 14–20 weeks.
 
@@ -267,14 +276,14 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 | Risk | Likelihood | Impact | Treatment | Status |
 |---|---|---|---|---|
 | Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
-| The client sends no per-user identity after sign-in | unknown | high | spike S1; fallback: tell users apart by client IP (one player per PC) | open |
+| The client sends no per-user identity after sign-in | medium | high | spike S1: the client keeps cookies, so set one at sign-in; fallback: tell users apart by client IP (one player per PC) | open |
 | Two clients cannot run on one PC, and there is no second PC | unknown | medium | test in M0; Hyper-V VM on CNNB886; a friend over the Internet | open |
 | Internet exposure: the client accepts any certificate, so traffic can be read in the middle | medium | medium | VPN (such as Tailscale) as the default; hashed passwords; admin API never public | open |
-| Clients with different story card data go out of step in a match | unknown | high | launcher writes every account's cards; server checks a data version before a match | open |
+| Clients with different story card data go out of step in a match | unknown | high | launcher writes every account's cards; server checks a data version before a match; gone if the server sends the player (S4) | open |
 | Story cards no longer fit in `data_0.big` | medium | medium | drop unused name rows as `fo4_season.py` does; limit story players per server | open |
 | Docker cannot run on CNNB886 | low | medium | S5 checked 2026-12-26: Docker Desktop 4.103 on WSL2 runs Linux containers | closed |
 | The branch stays unplayable for long; `develop` drifts | medium | medium | phase B first; port list of `develop` fixes | open |
-| Story Mode stats cannot be exact in a match | low | medium | client data patch by the launcher (user asked 2026-12-26), as `fo4_season.py` does; avatar card as fallback | open |
+| Story Mode stats cannot be exact in a match | low | medium | client data patch by the launcher (user asked 2026-12-26), as `fo4_season.py` does; S4 found that the server can send attributes itself; avatar card as fallback | open |
 | Accounts on a public repository leak secrets | low | high | no secrets in code or logs; tokens made at run time | open |
 
 ## 10. Questions, answered by the user (2026-12-26)
@@ -292,14 +301,16 @@ spec (G).
 ## สรุปภาษาไทย (สำหรับตรวจ)
 
 - Protocol ของ client ทุกช่องที่รู้แล้วย้ายมา .NET ได้ และ Phase 1 พิสูจน์ TLS กับ messenger กับ
-  client จริงแล้ว ที่ยังไม่รู้คือ client ส่งตัวตนผู้เล่นมากับ request หรือไม่ (S1) และ TLS ที่ client
-  เสนอ (S2)
+  client จริงแล้ว ที่รอผลบันทึกคือ cookie ที่ server ตั้งตอน sign-in กลับมากับ request ถัดไปหรือไม่ (S1)
+  และ TLS ที่ client เสนอ (S2 คาดว่า 1.2)
 - Multiplayer: ตอนนี้แมตช์ PvP เป็น session ผู้เล่นคนเดียวที่ CPU เล่นแทนคู่แข่ง relay ยังไม่เคยส่ง
   ข้อมูลแมตช์จริง จึงต้องทดสอบสอง client ผ่าน relay ตั้งแต่ phase A ถ้าไม่ผ่าน จะเป็นการแข่งกับทีมของ
   ผู้เล่นอีกคนที่ CPU คุม
 - Story Mode: สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher แล้ว launcher เขียนการ์ดของตัวละคร
   ลงฐานข้อมูลการ์ดใน client ก่อนเปิดเกม (วิธีเดียวกับ `fo4_season.py` ที่ทำได้แล้ว) จึงได้ค่าพลัง
   ส่วนสูง รูปร่าง และชื่อจริงในแมตช์ ไม่แก้ตัว `fifazf.exe` เพราะมี Themida กับ XignCode
+- ผล S4 (2026-12-26): server ส่งค่าพลังที่บวกเพิ่มรายการ์ดได้ และ engine ในแมตช์ใช้ค่านั้น จึงอาจทำ
+  Story Mode ได้โดยไม่ต้องแก้ไฟล์ client เลย ยังไม่ได้ลองในเกม ผู้ใช้เป็นคนตัดสินตอน phase G
 - Server ตั้งได้ตอน deploy ว่าเป็น Solo หรือ Private; Private เล่นผ่านอินเทอร์เน็ตได้ (แนะนำ VPN)
 - Docker บนเครื่อง CNNB886 ตรวจแล้ว (2026-12-26): Docker Desktop 4.103 บน WSL2 รัน Linux container ได้
   ไม่ต้องติดตั้งเพิ่ม และมี .NET SDK 10.0.405 กับ workload maui-windows พร้อม

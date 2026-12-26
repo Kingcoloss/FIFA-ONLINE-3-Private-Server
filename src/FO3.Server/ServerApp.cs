@@ -34,7 +34,7 @@ public static class ServerApp
             k.AddServerHeader = false;
             k.Listen(IPAddress.Parse(o.Https.Bind), o.Https.Port, listen =>
             {
-                listen.Protocols = HttpProtocols.Http1; // the client's WinINet speaks HTTP/1.1
+                listen.Protocols = HttpProtocols.Http1; // the client's libcurl 7.48 speaks HTTP/1.1
                 listen.UseHttps(ServerCertificate.LoadOrCreate(RootPath(o.Https.CertPem), DateTimeOffset.UtcNow));
             });
             k.Listen(IPAddress.Parse(o.Admin.Bind), o.Admin.Port);

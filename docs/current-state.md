@@ -4,9 +4,10 @@ _Updated 2026-12-26. Status: the Python server (`play.bat`) is what the user pla
 3Sea client; it lives on the branch `develop`. Rank no longer quits at 5 minutes (user confirmed
 2026-12-25). Open there: League since that fix is not confirmed, one Rank match with no result and
 a crash (2026-12-17), one crash after a draft pack (2026-11-08). The rewrite in .NET 10 is in
-phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI) is built and
-tested, the golden recordings and spikes S1 to S4 are open ([phase-a-spikes.md](phase-a-spikes.md),
-[dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable yet._
+phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI) is merged
+(PR #3), spikes S4 and S5 are answered, the golden recordings and spikes S1 to S3 are open
+([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not
+playable yet._
 
 You are reading the page of the branch `dotnet-version`. That branch has no Python: every `*.py`,
 `*.bat`, `tools/`, `launcher/` and `dotnetVersion/` path in these docs is a file on `develop`.
@@ -35,7 +36,7 @@ table row it affects, and any older line that now says otherwise).
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on | [3sea-client.md](3sea-client.md) |
 | .NET 10 host on `develop`: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. It ends there: the rewrite goes on in `dotnet-version` | `dotnetVersion/README.md` on `develop` |
-| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A under way: the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, 29 tests, CI. No game endpoint is ported (phase B), so the client cannot play on it | [../README.md](../README.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
+| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A under way: the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, 29 tests, CI (PR #3, merged 2026-12-26). No game endpoint is ported (phase B), so the client cannot play on it | [../README.md](../README.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
 
 ## Game features with the 3Sea client
 
@@ -96,12 +97,12 @@ is under way on the branch `dotnet-version`.
 | The work rate branch drifts from `develop` | medium | low | merge it or drop it | open |
 | Work only on the PC is lost (the device shell cannot push to GitHub) | low | high | push through a git bundle after each session; on 2026-12-26 GitHub's `develop` matched the PC | open |
 | The public repository carries EA data (`cdn/fo3id-cdn.zip`, `externalAssets/`) | n/a | medium | recorded in [3sea-client.md](3sea-client.md); the user's call | accepted |
-| The game client's TLS ClientHello (offered versions and ciphers) has not been checked | unknown | medium | spike S2. The container was measured 2026-12-26: it takes TLS 1.2 and 1.3 and refuses 1.0 and 1.1; what the client offers is not recorded yet | open |
+| The game client's TLS ClientHello (offered versions and ciphers) has not been recorded | low | medium | spike S2. The container takes TLS 1.2 and 1.3 and refuses 1.0 and 1.1 (measured 2026-12-26); the client holds OpenSSL 1.0.1c, which offers up to 1.2 | open |
 | In a container every player may seem to come from one address (Docker's gateway), so the S1 fallback "tell users apart by client IP" fails there | unknown | medium | check when S1 is answered; needed only if the client sends no identity | open |
 | `develop`'s Python server and the container both want port 443 | high | low | run one at a time, or give the container 127.0.0.2 (`FO3_BIND`) | accepted |
 | Docker cannot run on the user's PC (CNNB886) for the containerised server | low | medium | checked 2026-12-26 (read-only): Windows 11, WSL2, Docker Desktop 4.103 / Engine 29.10.2 runs Linux containers; .NET SDK 10.0.405 and the maui-windows workload are installed | closed |
 | Two clients do not stay in sync through our relay (real multiplayer never tried: today's PvP matches hold one user) | unknown | high | roadmap spike M0 in phase A; fallback: async matches against another user's club | open |
-| The client sends no per-user identity after sign-in (headers never logged) | unknown | high | roadmap spike S1; fallback: tell users apart by client IP | open |
+| The client sends no per-user identity after sign-in | medium | high | roadmap spike S1: its code sets no identity header but keeps cookies, so set one at sign-in (recording open); fallback: tell users apart by client IP | open |
 | A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
 
