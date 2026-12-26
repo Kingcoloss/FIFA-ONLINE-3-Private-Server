@@ -151,7 +151,8 @@ market and rankings between users still work.
   same skin tone. It rewrites `data/db2/fifadb.db.db2` and `data/db2/<lang>.db.db2` inside
   `data_0.big` in place (RefPack + Blowfish, the format `extract_fifadb.py` reads), keeps
   `data_0.big` the same size (40 MB longer crashed the client at boot), keeps a backup and has
-  `restore`. The user played with those cards (the +0/+1 rating feedback in its history).
+  `restore`. Those cards were used in the game by the upstream project (its in-game +0/+1
+  rating feedback); a run on this PC's 3Sea client is not recorded, so phase G checks it first.
   So a Story Mode player becomes a real card in a reserved season code: own attributes, height,
   weight, body type, positions and name, and the avatar card is no longer needed.
 - Ghidra is not needed for that: the format is already known. Patching `fifazf.exe` itself is
