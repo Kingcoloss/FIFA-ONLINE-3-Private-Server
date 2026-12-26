@@ -1,5 +1,8 @@
 # FIFA Online 3 Indonesia — Private Server Research
 
+> History (2026-10-30): the first research notes, kept as they were. The server has been built
+> since; the "Status" line below is from that day. Current state: `docs/current-state.md`.
+
 Client: `D:\FO3ID\32795` · build `20200217` · engine EA/Spearhead, publisher Garena.
 Status: client-side flow mapped from static + runtime analysis. Server not yet built. One
 hard blocker (XignCode update) stands before the game reaches its network stage.

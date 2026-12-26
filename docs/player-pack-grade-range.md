@@ -1,7 +1,7 @@
 # Player packs: the + (grade) range
 
-Updated 2026-12-10. Status: done in code (branch `claude/project-thread-smr24q`); not yet opened
-in the game by the user.
+Updated 2026-12-26. Status: done in code and on `develop` (`8e0419c`, from branch
+`claude/project-thread-smr24q`); the user has not reported opening such a pack in the game.
 
 ## Request
 

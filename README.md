@@ -15,6 +15,9 @@ backend the client talks to, so the game can be played offline on one PC.
 > modify or circumvent the client's anti-cheat (XIGNCODE3 / HackShield); that is out of scope.
 > Built for game preservation and research.
 
+This fork runs with the 3Sea client too. Its current state, open defects and plan:
+[docs/current-state.md](docs/current-state.md).
+
 ## What works
 
 Tested in the real client (Indonesian UI):
