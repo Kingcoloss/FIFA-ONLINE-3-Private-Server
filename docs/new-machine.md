@@ -1,5 +1,8 @@
 # Moving the server to another PC
 
+> On the branch `dotnet-version` this page is reference material for the port: it describes the
+> Python server, and every script it names is on `develop`.
+
 Everything that is code is in git (branch `develop`). What is not in git stays out on purpose:
 this repository is public, and these files are either extracted from the game client, a private
 key, your own save, or this PC's own settings. `play.bat` rebuilds most of them by itself

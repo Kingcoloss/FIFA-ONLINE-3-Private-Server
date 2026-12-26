@@ -5,7 +5,7 @@ using Xunit.Abstractions;
 
 namespace FO3.Domain.Tests;
 
-/// <summary>PyRandom against draws made by CPython (Golden/pyrandom.json, tools/golden/gen_pyrandom_golden.py).</summary>
+/// <summary>PyRandom against draws made by CPython (Golden/pyrandom.json, made on develop by dotnetVersion/tools/golden/gen_pyrandom_golden.py).</summary>
 public sealed class PyRandomGoldenTests(ITestOutputHelper output)
 {
     private static JsonElement Golden(string name) =>
