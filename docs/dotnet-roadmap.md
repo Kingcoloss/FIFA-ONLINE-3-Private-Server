@@ -1,7 +1,7 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2026-12-26. Status: **draft for the user's review; no code written.** Spike S5 answered:
-Docker runs on CNNB886 (section 5). Written from
+_Updated 2026-12-26. Status: **the user answered the open questions (section 10); no code
+written.** Branch `dotnet-version` created. Spike S5 answered: Docker runs on CNNB886 (section 5). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -21,8 +21,13 @@ in English like the other pages in `docs/`, so any model can pick it up.
 | Branch | a long-lived branch off `develop`; nothing of item 4 lands on `develop` |
 | Python | none is called on the new branch: no YARP forward to `http_config.py`, no `prepare.py`, no Python tools. Python on `develop` stays as the **porting reference** and the source of golden data |
 | `develop` | unchanged; the user keeps playing on `play.bat` there until the new branch passes the phase B check |
+| Branch name | `dotnet-version` (user, 2026-12-26) |
+| Deployment | one server, configured at deploy time as **Solo** (one player, virtual managers, as today) or **Private** (accounts, real players) (user, 2026-12-26) |
+| Reach | Private mode over the LAN **and the Internet** (user, 2026-12-26) |
+| Save | the current save moves to PostgreSQL (user, 2026-12-26): a one-time `state.json` importer |
+| Story Mode in the game | the player is written into the client's own card data, so stats, height, body and name are the real ones in a match (user asked, 2026-12-26; section 4) |
 
-Proposed branch name: `dotnet10` (to confirm). Work reaches it through small PRs from short
+Branch: `dotnet-version`, created 2026-12-26 from `develop` (`44d2217`) plus this roadmap. Work reaches it through small PRs from short
 branches, Conventional Commits, and a `CHANGELOG.md` started on that branch.
 
 ## 2. Client protocol compatibility
@@ -84,6 +89,33 @@ both checkable in an hour or two each.
 5. M4 results, Elo and records between people; virtual managers stay as opponents when nobody
    else is online.
 
+**Solo or Private, set at deploy time** (`Fo3:Mode` = `Solo` | `Private`):
+
+- Solo: one account made at first start, no sign-in, virtual managers as opponents; what
+  `develop` does today. The default.
+- Private: accounts with sign-in in the launcher, the features of M1 to M4, virtual managers
+  still there when nobody else is online.
+- Same code and database schema in both; the mode only switches the account and presence rules.
+  So multiplayer can be built and tested as far as one PC allows, and the user can stay on Solo.
+
+**Over the Internet** (user, 2026-12-26):
+
+- Ports to open on the server side: 443/tcp, 28002/tcp, 28010/udp. Two ways: port forwarding on
+  the router, or a VPN such as Tailscale, where the ports stay off the public Internet. The VPN is
+  the safer default; port forwarding stays possible.
+- `forceRelay: true` already sends all match traffic through the server's relay, so the players'
+  own NATs do not matter (**assumed** until M0).
+- The client does not check the certificate (the self-signed one is accepted), so over the open
+  Internet the TLS gives no protection against someone in the middle. Another reason for the VPN.
+- Each player's PC maps `APSEODESK172` to the server's public or VPN address (the launcher writes
+  the hosts entry with the user's OK).
+- Sign-in becomes a real gate: hashed passwords, a token per session, rate limits; the admin API
+  never on the public side.
+
+**Testing without a second PC** (user: no second PC): try two clients on CNNB886 first; if the
+client refuses a second copy, a Hyper-V virtual machine on CNNB886 (Hyper-V is present), or a
+friend over the Internet once Private mode works. Until then M3 cannot be proven.
+
 **If M0 fails:** the fallback is asynchronous play: another user's club, saved on the server, is
 the opponent and the client's CPU plays it, exactly as the virtual managers work today. Trades,
 market and rankings between users still work.
@@ -110,13 +142,33 @@ market and rankings between users still work.
   on training days live in the **launcher** (MAUI Blazor), backed by the server's API. The rules
   (body to base attributes, position, hours of training in other positions, caps) live in
   `FO3.Domain` with unit tests.
-- In the game the player shows as an **avatar card**: an existing card picked by nearest height,
-  weight, body type and position, owned by the user's club, with a grade from the computed level
-  (and extra growth if spike S4 shows the client applies it in a match). The name and face in the
-  game are the base card's.
-- Exact custom stats, name and face in the match need a change to the client's data. That would
-  be a new opt-in tool with a backup and `restore`, like `tools/wc_menu.py`, and only if the user
-  asks for it.
+- Fallback only, if the client data patch is switched off: an **avatar card**, an existing card
+  picked by nearest height, weight, body type and position, with a grade from the computed level.
+  The name and face in the game are then the base card's.
+- **Client data patch (user asked, 2026-12-26): feasible, and already done once.**
+  `tools/fo4_season.py install` (on `develop`) adds whole new cards to the client: new `spid`s
+  with their own stats, names in every names table, a generic head copied from a player with the
+  same skin tone. It rewrites `data/db2/fifadb.db.db2` and `data/db2/<lang>.db.db2` inside
+  `data_0.big` in place (RefPack + Blowfish, the format `extract_fifadb.py` reads), keeps
+  `data_0.big` the same size (40 MB longer crashed the client at boot), keeps a backup and has
+  `restore`. The user played with those cards (the +0/+1 rating feedback in its history).
+  So a Story Mode player becomes a real card in a reserved season code: own attributes, height,
+  weight, body type, positions and name, and the avatar card is no longer needed.
+- Ghidra is not needed for that: the format is already known. Patching `fifazf.exe` itself is
+  **not** part of the plan: it is packed with Themida and guarded by XignCode, so changing its
+  code means getting around both, which the project's policy rules out (no anti-cheat bypass).
+  Ghidra stays for reading the client to learn formats and behaviour, as before.
+- Who patches, and when: the launcher (it knows the client folder), only with the game closed,
+  only after the user switches it on, backup first, `restore` in the launcher. Training changes
+  the stats, so the launcher rewrites the story cards before each launch from the server's data.
+- In Private mode every player's client needs the same card data, or a match can go out of
+  step (**assumed**: each client reads both teams' stats from its own database). The launcher
+  therefore writes the story cards of every account, and the server refuses a match between
+  clients whose data version differs.
+- Risks to check in phase G: the packed databases must still fit their place in `data_0.big`
+  (`fo4_season.py` already drops unused names to make room; its cards and the story cards share
+  that room); whether the match engine reads a second database ("the engine DB too" in
+  `fo4_season.py`'s `client_db`), which the patch must cover as well.
 - Before coding: a short spec with the user (training calendar, hours per day, how cross-position
   training moves the attributes, what a "training day" is), with acceptance criteria.
 
@@ -190,11 +242,11 @@ Client-editing tools (`wc_menu.py`, `fo4_season.py`, ...) are not ported unless 
 | B. Core playable | sign-in, lobby, squad, VS COM and League match to `/end`, Shop basics; accounts schema; `state.json` import; a minimal launcher that starts the game | the user plays a League match on the branch with no Python running | 4–6 weeks |
 | C. Parity | the rest of the 238 handled endpoints by group: Market, trades, Cup, Rank vs virtual managers, World Cup, packs, upgrades, staff, items | golden test per endpoint; the fallback list from real play is empty for what `develop` handles | 8–12 weeks |
 | D. Launcher | full MAUI Blazor launcher and server console (replaces `admin.py`) | WCAG 2.2 AA check; every state; picks the client folder | 3–5 weeks, can run beside C |
-| E. Container | server image, compose, catalog upload, certificate, volumes; Windows-program fallback | `docker compose up` on CNNB886 (or the fallback), then a match | 1–2 weeks |
-| F. Multiplayer | M1–M4 from section 3 | two people on two PCs finish a match (or, if M0 failed, an async match against another user's club) | 6–10 weeks, least certain |
-| G. Story Mode | spec, Domain rules, launcher screens, avatar card | a created player trains, levels up and plays in a match | 4–6 weeks |
+| E. Container | server image, compose, catalog upload, certificate, volumes; `Fo3:Mode` Solo / Private | `docker compose up` on CNNB886, then a match in Solo mode | 1–2 weeks |
+| F. Multiplayer | M1–M4 from section 3; Private mode; Internet set-up (VPN or port forwarding), sign-in hardening | two players finish a match (two clients on CNNB886, a VM, or a friend over the Internet); or, if M0 failed, an async match against another user's club | 7–11 weeks, least certain |
+| G. Story Mode | spec, Domain rules, launcher screens, client data patch in the launcher (from `fo4_season.py`'s method), data version check | a created player trains, the launcher rewrites the card, and the player plays a match with those stats and that name | 5–8 weeks |
 
-Total (guess): 27–43 weeks of work sessions. The earlier guess for parity alone was 14–20 weeks.
+Total (guess): 29–46 weeks of work sessions. The earlier guess for parity alone was 14–20 weeks.
 
 Why this order and not the order of the user's list: the rewrite comes first as asked. The
 container and launcher pieces needed to start the game without Python come early (a minimal
@@ -211,21 +263,26 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 |---|---|---|---|---|
 | Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
 | The client sends no per-user identity after sign-in | unknown | high | spike S1; fallback: tell users apart by client IP (one player per PC) | open |
-| Two clients cannot run on one PC | unknown | medium | test in M0; second PC or VM | open |
+| Two clients cannot run on one PC, and there is no second PC | unknown | medium | test in M0; Hyper-V VM on CNNB886; a friend over the Internet | open |
+| Internet exposure: the client accepts any certificate, so traffic can be read in the middle | medium | medium | VPN (such as Tailscale) as the default; hashed passwords; admin API never public | open |
+| Clients with different story card data go out of step in a match | unknown | high | launcher writes every account's cards; server checks a data version before a match | open |
+| Story cards no longer fit in `data_0.big` | medium | medium | drop unused name rows as `fo4_season.py` does; limit story players per server | open |
 | Docker cannot run on CNNB886 | low | medium | S5 checked 2026-12-26: Docker Desktop 4.103 on WSL2 runs Linux containers | closed |
 | The branch stays unplayable for long; `develop` drifts | medium | medium | phase B first; port list of `develop` fixes | open |
-| Story Mode stats cannot be exact in a match (client data read-only) | high | medium | avatar card + grade; a client patch only if the user asks | open |
+| Story Mode stats cannot be exact in a match | low | medium | client data patch by the launcher (user asked 2026-12-26), as `fo4_season.py` does; avatar card as fallback | open |
 | Accounts on a public repository leak secrets | low | high | no secrets in code or logs; tokens made at run time | open |
 
-## 10. Open questions for the user
+## 10. Questions, answered by the user (2026-12-26)
 
-1. Branch name `dotnet10`?
-2. Multiplayer over LAN only, or over the Internet too (port forwarding or a VPN such as
-   Tailscale)?
-3. Is there a second PC (or a friend) for the two-client test?
-4. Carry the current save (`state.json`) over to PostgreSQL?
-5. Story Mode: is the avatar card (name and face of an existing card) acceptable, or is a client
-   data patch wanted later?
+1. Branch name: `dotnet-version`.
+2. Multiplayer over the Internet too, not only the LAN.
+3. No second PC; the server is configured at deploy time as Solo or Private.
+4. The current save moves to PostgreSQL.
+5. Patch the client (asked whether it can be done with Ghidra): yes for the client's card data,
+   as `fo4_season.py` already does; no for `fifazf.exe`'s code (Themida, XignCode, policy).
+
+Still open, for later phases: VPN or port forwarding as the Internet set-up (F); the Story Mode
+spec (G).
 
 ## สรุปภาษาไทย (สำหรับตรวจ)
 
@@ -235,10 +292,11 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 - Multiplayer: ตอนนี้แมตช์ PvP เป็น session ผู้เล่นคนเดียวที่ CPU เล่นแทนคู่แข่ง relay ยังไม่เคยส่ง
   ข้อมูลแมตช์จริง จึงต้องทดสอบสอง client ผ่าน relay ตั้งแต่ phase A ถ้าไม่ผ่าน จะเป็นการแข่งกับทีมของ
   ผู้เล่นอีกคนที่ CPU คุม
-- Story Mode: client ไม่มีหน้าสร้างนักเตะ ค่าพลังมาจากฐานข้อมูลใน client ซึ่งเราแก้ไม่ได้ จึงเสนอ
-  ให้สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher และในเกมใช้การ์ดตัวแทนที่รูปร่างกับตำแหน่ง
-  ใกล้เคียงพร้อมเกรดตามเลเวล
+- Story Mode: สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher แล้ว launcher เขียนการ์ดของตัวละคร
+  ลงฐานข้อมูลการ์ดใน client ก่อนเปิดเกม (วิธีเดียวกับ `fo4_season.py` ที่ทำได้แล้ว) จึงได้ค่าพลัง
+  ส่วนสูง รูปร่าง และชื่อจริงในแมตช์ ไม่แก้ตัว `fifazf.exe` เพราะมี Themida กับ XignCode
+- Server ตั้งได้ตอน deploy ว่าเป็น Solo หรือ Private; Private เล่นผ่านอินเทอร์เน็ตได้ (แนะนำ VPN)
 - Docker บนเครื่อง CNNB886 ตรวจแล้ว (2026-12-26): Docker Desktop 4.103 บน WSL2 รัน Linux container ได้
   ไม่ต้องติดตั้งเพิ่ม และมี .NET SDK 10.0.405 กับ workload maui-windows พร้อม
 - ลำดับ: A ฐาน + spike, B เล่น League ได้บน .NET, C ครบเท่า develop, D launcher, E container,
-  F multiplayer, G Story Mode รวมประมาณ 27–43 สัปดาห์ (เดา)
+  F multiplayer, G Story Mode รวมประมาณ 29–46 สัปดาห์ (เดา)

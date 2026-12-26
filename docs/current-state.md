@@ -4,9 +4,8 @@ _Updated 2026-12-26. Status: the Python server (`play.bat`) is what the user pla
 3Sea client. Rank no longer quits at 5 minutes (user confirmed 2026-12-25). Open: League since
 that fix is not confirmed, one Rank match with no result and a crash (2026-12-17), one crash
 after a draft pack (2026-11-08). A rewrite is planned in .NET 10 for both server and launcher
-(user decision 2026-12-26; Rust dropped); its roadmap is drafted for the user's review
-([dotnet-roadmap.md](dotnet-roadmap.md), branch `claude/project-thread-xtlzru`); no code of it
-yet._
+(user decision 2026-12-26; Rust dropped); its roadmap is drafted and the user answered its questions
+([dotnet-roadmap.md](dotnet-roadmap.md), branch `dotnet-version`); no code of it yet._
 
 This page is the summary that any person or model reads first. Each line links to the page that
 has the details. When the state changes, update this page in the same commit (header, every
@@ -32,7 +31,7 @@ table row it affects, and any older line that now says otherwise).
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on | [3sea-client.md](3sea-client.md) |
 | .NET 10 host: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. Phase 2 (moving endpoints over) never started | [dotnetVersion/README.md](../dotnetVersion/README.md) |
-| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26, waiting for the user's review; no code | [dotnet-roadmap.md](dotnet-roadmap.md) |
+| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data); no code | [dotnet-roadmap.md](dotnet-roadmap.md) |
 
 ## Game features with the 3Sea client
 
@@ -67,7 +66,8 @@ FW/MF/DF/GK and hours of training in other positions), and a launcher (desktop a
 the client folder) split from a containerised server. Work for item 4 goes on a branch off
 `develop`, not on `develop` itself. Item 4's roadmap is drafted
 ([dotnet-roadmap.md](dotnet-roadmap.md): protocol, multiplayer, Story Mode, container and
-launcher, phases A to G); it waits for the user's review, and no code of it is written.
+launcher, phases A to G); the user answered its questions on 2026-12-26; no code of it is
+written. Branch: `dotnet-version`.
 
 ## Decisions kept
 
@@ -78,6 +78,7 @@ launcher, phases A to G); it waits for the user's review, and no code of it is w
 | 2026-11 | The server never writes into the client folder; client-editing tools (`tools/wc_menu.py`, `tools/fo4_season.py`) run only by hand, keep a backup and have `restore` | keep the user's client safe |
 | 2026-11 | No DRM, no XignCode or other anti-cheat bypass | policy |
 | 2026-12-10 | Rank fix 1 (skip to the setting stage) reverted; fix 2 (live boost) kept | fix 1 hung the matching screen |
+| 2026-12-26 | Item 4: branch `dotnet-version`; server deployed as Solo or Private; Private over the Internet too; the save moves to PostgreSQL; Story Mode players written into the client's card data by the launcher (opt-in, backup, restore), never a patch of `fifazf.exe` | user's answers to the roadmap questions; the card-data method is proven by `tools/fo4_season.py`; the exe is Themida-packed and XignCode-guarded |
 | 2026-12-26 | Rewrite in .NET 10 for both server and launcher: PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher; Rust dropped (user's choice on the decision card, the recommended option) | builds on the tested `dotnetVersion/` code (PRNG, messenger, proxy); the SDK is on the PC; the protocols do not force a language |
 
 ## Risk register
