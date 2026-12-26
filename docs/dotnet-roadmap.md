@@ -1,7 +1,9 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2026-12-26. Status: **the user answered the open questions (section 10); no code
-written.** Branch `dotnet-version` created. Spike S5 answered: Docker runs on CNNB886 (section 5). Written from
+_Updated 2026-12-26. Status: **accepted by the user; phase A under way** on the branch
+`dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built; golden
+recordings and spikes S1 to S4 are open ([phase-a-spikes.md](phase-a-spikes.md)). Spike S5
+answered: Docker runs on CNNB886 (section 5). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -204,7 +206,7 @@ https://claude.ai/artifact/ERvR1XhqYjgxnLUPvWSswG).
 ## 6. Solution layout (Clean Architecture)
 
 ```
-dotnet/ (or the repository root on the branch)
+(the repository root on the branch; as of phase A, without FO3.Launcher)
   src/FO3.Domain          rules, PyRandom, Account, Club, Card, Match, VirtualManager, StoryPlayer
   src/FO3.Application     one folder per feature (use cases), ports: repositories, IClock,
                           IRandom, IMessengerPush, ICatalog
@@ -220,11 +222,13 @@ Dependencies point inward only. The client's JSON shapes stay in `FO3.Server`, n
 
 ## 7. Clean-out on the branch
 
-Removed on the branch (they stay on `develop`): every `*.py` (`http_config.py`, `messenger.py`,
+Done 2026-12-26. Removed on the branch (they stay on `develop`): every `*.py` (`http_config.py`, `messenger.py`,
 `admin.py`, `start_all.py`, `prepare.py`, `fo3conf.py`, `server.py`, `blaze.py`, test scripts,
 `tools/*.py`, `tools/re/*`, `analysis/`), `play.bat`, `launch_game.ps1`, `admin/`,
 `launcher/fifalauncher.*`, the YARP forward and the fallback counter's proxy part,
-`JsonFileStateStore`.
+`JsonFileStateStore`. Also removed, not listed here before: the golden recorder and the messenger's
+UDP push port (they only served the Python server), `Xigncode/`, `reports/`,
+`FO3ID-private-server.md` and the translated README files.
 
 Kept: `responses/` and `gamedata/*.json` (data the server serves), `docs/`, the golden JSON files
 (made on `develop` by `dotnetVersion/tools/golden/*.py`, which stay there), `PyRandom`, `PyJson`
@@ -243,7 +247,7 @@ Client-editing tools (`wc_menu.py`, `fo4_season.py`, ...) are not ported unless 
 | B. Core playable | sign-in, lobby, squad, VS COM and League match to `/end`, Shop basics; accounts schema; `state.json` import; a minimal launcher that starts the game | the user plays a League match on the branch with no Python running | 4–6 weeks |
 | C. Parity | the rest of the 238 handled endpoints by group: Market, trades, Cup, Rank vs virtual managers, World Cup, packs, upgrades, staff, items | golden test per endpoint; the fallback list from real play is empty for what `develop` handles | 8–12 weeks |
 | D. Launcher | full MAUI Blazor launcher and server console (replaces `admin.py`) | WCAG 2.2 AA check; every state; picks the client folder | 3–5 weeks, can run beside C |
-| E. Container | server image, compose, catalog upload, certificate, volumes; `Fo3:Mode` Solo / Private | `docker compose up` on CNNB886, then a match in Solo mode | 1–2 weeks |
+| E. Container | catalog upload, pictures volume, PvP port (image, compose, certificate and `Fo3:Mode` came with phase A) | `docker compose up` on CNNB886, then a match in Solo mode | 1–2 weeks |
 | F. Multiplayer | M1–M4 from section 3; Private mode; Internet set-up (VPN or port forwarding), sign-in hardening | two players finish a match (two clients on CNNB886, a VM, or a friend over the Internet); or, if M0 failed, an async match against another user's club | 7–11 weeks, least certain |
 | G. Story Mode | spec, Domain rules, launcher screens, client data patch in the launcher (from `fo4_season.py`'s method), data version check | a created player trains, the launcher rewrites the card, and the player plays a match with those stats and that name | 5–8 weeks |
 

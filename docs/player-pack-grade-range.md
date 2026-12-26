@@ -1,5 +1,8 @@
 # Player packs: the + (grade) range
 
+> On the branch `dotnet-version` this page is reference material for the port: it describes the
+> Python server, and every script it names is on `develop`.
+
 Updated 2026-12-26. Status: done in code and on `develop` (`8e0419c`, from branch
 `claude/project-thread-smr24q`); the user has not reported opening such a pack in the game.
 

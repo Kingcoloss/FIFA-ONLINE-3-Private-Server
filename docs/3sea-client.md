@@ -1,5 +1,8 @@
 # Running the server with the 3Sea client
 
+> On the branch `dotnet-version` this page is reference material for the port: it describes the
+> Python server, and every script it names is on `develop`.
+
 _Updated 2026-12-26. Status: login, lobby, VS COM, League and Cup matches and Rank (Ladder PvP)
 against a virtual manager work: the Rank quit after 5 minutes is fixed (the live boost feature
 holds the ready until the setting screen; user confirmed 2026-12-25). A League match since that

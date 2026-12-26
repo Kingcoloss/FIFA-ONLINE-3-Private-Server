@@ -1,5 +1,8 @@
 # FO3 OFFLINE 2.1.8 compared with this server: gap analysis and port
 
+> On the branch `dotnet-version` this page is reference material for the port: it describes the
+> Python server, and every script it names is on `develop`.
+
 Updated 2026-12-26. Status: analysis done; items 1 to 6 and the admin page done and on
 `develop`. The World Cup is opt-in (the admin page's World Cup tab, else `FO3_WORLDCUP=1`). This
 client's menu has no World Cup button, so `tools/wc_menu.py install` (run by hand) adds it. The

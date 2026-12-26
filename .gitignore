@@ -1,17 +1,15 @@
-# Data extracted from or written for your own game install (not redistributable)
+# Build output
+bin/
+obj/
+TestResults/
+publish/
+.vs/
+*.user
+
+# This deployment's own settings, TLS key and saves
+.env
+certs/
 gamedata/
+
+# Logs and recordings of real sessions
 captures/
-backup/
-music/
-
-# Local TLS key + cert (generate your own, see README)
-certs/*.pem
-
-# Build output and caches
-launcher/*.exe
-__pycache__/
-*.pyc
-.impeccable/
-
-# This PC's own settings (client folder and so on), see fo3conf.py
-fo3.local.env
