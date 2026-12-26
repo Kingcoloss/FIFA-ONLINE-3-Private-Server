@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FO3.Application/FO3.Application.csproj" />
+    <Project Path="src/FO3.Domain/FO3.Domain.csproj" />
+    <Project Path="src/FO3.Server/FO3.Server.csproj" />
+    <Project Path="src/FO3.Infrastructure/FO3.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FO3.Application.Tests/FO3.Application.Tests.csproj" />
+    <Project Path="tests/FO3.Domain.Tests/FO3.Domain.Tests.csproj" />
+    <Project Path="tests/FO3.Infrastructure.Tests/FO3.Infrastructure.Tests.csproj" />
+    <Project Path="tests/FO3.Server.Tests/FO3.Server.Tests.csproj" />
+  </Folder>
+</Solution>
