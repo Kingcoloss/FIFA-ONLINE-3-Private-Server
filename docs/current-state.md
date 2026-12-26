@@ -3,8 +3,8 @@
 _Updated 2026-12-26. Status: the Python server (`play.bat`) is what the user plays on, with the
 3Sea client. Rank no longer quits at 5 minutes (user confirmed 2026-12-25). Open: League since
 that fix is not confirmed, one Rank match with no result and a crash (2026-12-17), one crash
-after a draft pack (2026-11-08). A rewrite is planned; its language (Rust or .NET) is under
-assessment and nothing of it has started._
+after a draft pack (2026-11-08). A rewrite is planned in .NET 10 for both server and launcher
+(user decision 2026-12-26; Rust dropped); nothing of it has started._
 
 This page is the summary that any person or model reads first. Each line links to the page that
 has the details. When the state changes, update this page in the same commit (header, every
@@ -30,7 +30,7 @@ table row it affects, and any older line that now says otherwise).
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on | [3sea-client.md](3sea-client.md) |
 | .NET 10 host: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. Phase 2 (moving endpoints over) never started | [dotnetVersion/README.md](../dotnetVersion/README.md) |
-| Rewrite (with PostgreSQL, client protocol compatibility checked first) | planned 2026-12-26; language under assessment (Rust or .NET); not decided, not started | "Plan" below |
+| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped). Planned work on a branch off `develop`; not started | "Plan" below |
 
 ## Game features with the 3Sea client
 
@@ -58,8 +58,8 @@ table row it affects, and any older line that now says otherwise).
 ## Plan (user, 2026-12-26, in this order)
 
 1. Resolve idle threads. 2. Bring these docs up to date (this page). 3. Compact the project
-memory. 4. Assess as one roadmap before any code: a rewrite (language under assessment, Rust or
-.NET; PostgreSQL; client protocol compatibility), multiplayer (from a solo server to a private
+memory. 4. Assess as one roadmap before any code: a rewrite (.NET 10 for server and launcher, chosen
+2026-12-26; PostgreSQL through EF Core/Npgsql; client protocol compatibility), multiplayer (from a solo server to a private
 server), a Users Story Mode (a player the user creates, whose stats follow body shape, position
 FW/MF/DF/GK and hours of training in other positions), and a launcher (desktop app that can pick
 the client folder) split from a containerised server. Work for item 4 goes on a branch off
@@ -74,6 +74,7 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 | 2026-11 | The server never writes into the client folder; client-editing tools (`tools/wc_menu.py`, `tools/fo4_season.py`) run only by hand, keep a backup and have `restore` | keep the user's client safe |
 | 2026-11 | No DRM, no XignCode or other anti-cheat bypass | policy |
 | 2026-12-10 | Rank fix 1 (skip to the setting stage) reverted; fix 2 (live boost) kept | fix 1 hung the matching screen |
+| 2026-12-26 | Rewrite in .NET 10 for both server and launcher: PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher; Rust dropped (user's choice on the decision card, the recommended option) | builds on the tested `dotnetVersion/` code (PRNG, messenger, proxy); the SDK is on the PC; the protocols do not force a language |
 
 ## Risk register
 
@@ -83,6 +84,8 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 | The work rate branch drifts from `develop` | medium | low | merge it or drop it | open |
 | Work only on the PC is lost (the device shell cannot push to GitHub) | low | high | push through a git bundle after each session; on 2026-12-26 GitHub's `develop` matched the PC | open |
 | The public repository carries EA data (`cdn/fo3id-cdn.zip`, `externalAssets/`) | n/a | medium | recorded in [3sea-client.md](3sea-client.md); the user's call | accepted |
+| The game client's TLS ClientHello (offered versions and ciphers) has not been checked | unknown | medium | capture it in Wireshark before the TLS front changes | open |
+| Unknown whether Docker runs on the user's PC (CNNB886, Windows x64; WSL2 or Hyper-V not checked) for the containerised server | unknown | medium | check WSL2 / Docker Desktop on the PC before any container work | open |
 | A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
 

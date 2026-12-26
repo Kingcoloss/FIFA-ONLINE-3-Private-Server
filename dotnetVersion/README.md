@@ -1,9 +1,10 @@
 # FO3 server in .NET 10 (Phase 1 only)
 
 _Status 2026-12-26: Phase 1 (below) is done and merged (PR #1, `cebc102`, 2026-11-09). Phase 2,
-moving endpoints over, never started. A rewrite is planned, and its language (Rust or .NET) is
-under assessment, so this folder may or may not be carried on. The game is played on the Python
-server (`play.bat`). See [docs/current-state.md](../docs/current-state.md)._
+moving endpoints over, never started. The planned rewrite is .NET 10 (user decision
+2026-12-26: server and launcher, PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher), to be
+done on a branch off `develop`; not started. The game is played on the Python server
+(`play.bat`). See [docs/current-state.md](../docs/current-state.md)._
 
 The Python server moves here one piece at a time. Phase 1 (this) puts a .NET host in front of
 it: the host owns `https://APSEODESK172:443` and the messenger, and forwards every game request
