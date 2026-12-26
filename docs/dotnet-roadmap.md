@@ -1,6 +1,7 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2026-12-26. Status: **draft for the user's review; no code written.** Written from
+_Updated 2026-12-26. Status: **draft for the user's review; no code written.** Spike S5 answered:
+Docker runs on CNNB886 (section 5). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -131,11 +132,13 @@ PostgreSQL data, certificate, pictures (`gamedata/cdn`).
   catalog tables. The client folder stays read-only.
 - The server makes its own self-signed certificate for `APSEODESK172` on first start (.NET
   `CertificateRequest`), replacing `prepare.py`.
-- **Docker on CNNB886 is not checked.** Needs WSL2 and virtualization on; then Docker Desktop
-  (free for personal use, **assumed**; check the licence at install). Check with
-  `wsl --status`, `docker version`, and Task Manager > Performance > CPU > Virtualization.
-  If Docker cannot run, the same server is published as a self-contained Windows program or
-  service; the code does not change.
+- **Docker on CNNB886: seen working (checked 2026-12-26, read-only).** Windows 11 Business,
+  WSL2 (default distribution `ubuntu-gui`, plus `docker-desktop`, both version 2), Docker Desktop
+  4.103.0 with Engine 29.10.2, `docker info` OSType `linux`, `HypervisorPresent` True. Nothing to
+  install. Also on the PC: .NET SDK 10.0.405, workloads `maui-windows` and `maui-tizen`
+  (10.0.403), so the MAUI Blazor launcher can be built there. Docker Desktop's licence terms
+  (free for personal use) are **assumed**, not re-read. The self-contained Windows program stays
+  as a fallback only.
 
 **Launcher** (MAUI Blazor, Windows target): pick or detect the client folder; server address
 (this PC or another); account sign-in; write the hosts entry with the user's OK (needs
@@ -183,7 +186,7 @@ Client-editing tools (`wc_menu.py`, `fo4_season.py`, ...) are not ported unless 
 
 | Phase | What | Check (acceptance) | Size (guess) |
 |---|---|---|---|
-| A. Base and spikes | branch, clean-out, solution, `compose.yaml` with PostgreSQL, CI build; golden recordings of a full session on `develop` (`play_dotnet.bat` with `--Fo3:Golden:RecordDir`, headers added); spikes S1 identity, S2 TLS ClientHello (Wireshark), S3 = M0 two-client relay, S4 extra growth, S5 Docker on CNNB886 | each spike has a written yes/no with evidence in `docs/` | 1–2 weeks |
+| A. Base and spikes | branch, clean-out, solution, `compose.yaml` with PostgreSQL, CI build; golden recordings of a full session on `develop` (`play_dotnet.bat` with `--Fo3:Golden:RecordDir`, headers added); spikes S1 identity, S2 TLS ClientHello (Wireshark), S3 = M0 two-client relay, S4 extra growth (S5 Docker on CNNB886: done, works) | each spike has a written yes/no with evidence in `docs/` | 1–2 weeks |
 | B. Core playable | sign-in, lobby, squad, VS COM and League match to `/end`, Shop basics; accounts schema; `state.json` import; a minimal launcher that starts the game | the user plays a League match on the branch with no Python running | 4–6 weeks |
 | C. Parity | the rest of the 238 handled endpoints by group: Market, trades, Cup, Rank vs virtual managers, World Cup, packs, upgrades, staff, items | golden test per endpoint; the fallback list from real play is empty for what `develop` handles | 8–12 weeks |
 | D. Launcher | full MAUI Blazor launcher and server console (replaces `admin.py`) | WCAG 2.2 AA check; every state; picks the client folder | 3–5 weeks, can run beside C |
@@ -209,7 +212,7 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 | Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
 | The client sends no per-user identity after sign-in | unknown | high | spike S1; fallback: tell users apart by client IP (one player per PC) | open |
 | Two clients cannot run on one PC | unknown | medium | test in M0; second PC or VM | open |
-| Docker cannot run on CNNB886 | unknown | medium | S5; self-contained Windows program | open |
+| Docker cannot run on CNNB886 | low | medium | S5 checked 2026-12-26: Docker Desktop 4.103 on WSL2 runs Linux containers | closed |
 | The branch stays unplayable for long; `develop` drifts | medium | medium | phase B first; port list of `develop` fixes | open |
 | Story Mode stats cannot be exact in a match (client data read-only) | high | medium | avatar card + grade; a client patch only if the user asks | open |
 | Accounts on a public repository leak secrets | low | high | no secrets in code or logs; tokens made at run time | open |
@@ -235,6 +238,7 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 - Story Mode: client ไม่มีหน้าสร้างนักเตะ ค่าพลังมาจากฐานข้อมูลใน client ซึ่งเราแก้ไม่ได้ จึงเสนอ
   ให้สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher และในเกมใช้การ์ดตัวแทนที่รูปร่างกับตำแหน่ง
   ใกล้เคียงพร้อมเกรดตามเลเวล
-- Docker บนเครื่อง CNNB886 ยังไม่ได้ตรวจ ถ้าใช้ไม่ได้ server เดียวกันรันเป็นโปรแกรม Windows ได้
+- Docker บนเครื่อง CNNB886 ตรวจแล้ว (2026-12-26): Docker Desktop 4.103 บน WSL2 รัน Linux container ได้
+  ไม่ต้องติดตั้งเพิ่ม และมี .NET SDK 10.0.405 กับ workload maui-windows พร้อม
 - ลำดับ: A ฐาน + spike, B เล่น League ได้บน .NET, C ครบเท่า develop, D launcher, E container,
   F multiplayer, G Story Mode รวมประมาณ 27–43 สัปดาห์ (เดา)
