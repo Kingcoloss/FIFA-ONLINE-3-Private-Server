@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [dotnet-version]
+  pull_request:
+    branches: [dotnet-version]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build FO3.slnx -warnaserror
+      # the database tests start a PostgreSQL container of their own
+      - run: dotnet test FO3.slnx --no-build
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "FO3_DB_PASSWORD=$(openssl rand -hex 16)" > .env
+      - run: docker compose up --build --detach --wait
+      - name: The server answers on the admin and the game port
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:8088/health
+          test "$(curl --fail --silent --insecure https://127.0.0.1/info/server/config)" = "{}"
+      - if: failure()
+        run: docker compose logs

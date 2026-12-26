@@ -1,0 +1,40 @@
+# The FO3 server and its database. Copy .env.example to .env first, then: docker compose up --build
+name: fo3
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fo3
+      POSTGRES_USER: fo3
+      POSTGRES_PASSWORD: ${FO3_DB_PASSWORD:?copy .env.example to .env and set it there}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # over TCP: the image's first-start helper server answers on the socket only
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "fo3", "-d", "fo3"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  server:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Fo3: Host=db;Database=fo3;Username=fo3;Password=${FO3_DB_PASSWORD}
+      Fo3__Mode: ${FO3_MODE:-Solo}
+      Fo3__Admin__Bind: 0.0.0.0 # inside the container; published on this PC's loopback only, below
+    volumes:
+      - data:/data
+    ports:
+      - "${FO3_BIND:-127.0.0.1}:443:443"
+      - "${FO3_BIND:-127.0.0.1}:28002:28002"
+      - "127.0.0.1:8088:8088"
+
+volumes:
+  db:
+  data:
