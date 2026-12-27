@@ -1,9 +1,10 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2026-12-26. Status: **accepted by the user; phase A under way** on the branch
+_Updated 2026-12-27. Status: **accepted by the user; phase A under way** on the branch
 `dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
-(PR #3). Spikes answered: S4 extra growth, yes (section 4); S5 Docker on CNNB886, yes (section 5).
-Open: golden recordings, S1, S2 and S3 ([phase-a-spikes.md](phase-a-spikes.md)). Written from
+(PR #3). Spikes answered yes: S1 identity, S2 TLS (section 2), S4 extra growth (section 4), S5 Docker
+on CNNB886 (section 5). Open: S3 = M0 (two clients), and a golden recording of a League match
+([phase-a-spikes.md](phase-a-spikes.md)). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -42,12 +43,12 @@ branches, Conventional Commits, and a `CHANGELOG.md` started on that branch.
 | PvP relay UDP 28010 | `match.relayServer.address` in the match body | packet layout, checksum, rotate/XOR cipher, slot header, ping/pong 0x4005/0x4006, reliable stream (`tools/re/relay_emu.py`, RE of `fifazf` 0xa65640, 0xa651b0, 0xa66c40) | none | needs an open UDP port; see section 3 |
 | Redirector 28000, notification 28001 | `/info/server/config` and the launcher's `-QUICKMATCH/...` arguments | nothing listens on them and the game works (`docs/3sea-client.md`, Ports) | not needed | the launcher passes the server address anyway |
 | Blaze | — | `server.py` is a stub that `start_all.py` never starts | not needed | — |
-| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | the client sets no identity header, but keeps cookies: one set at sign-in should come back (**assumed**, recording open). Spike S1 |
-| TLS ClientHello | — | **not captured** | — | **assumed** TLS 1.2, the highest its OpenSSL 1.0.1c offers; the container takes 1.2 and 1.3 (measured). Spike S2 |
+| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | set the cookie `connect.sid` at sign-in: a cookie comes back on every later API request (recorded 2026-12-27), and the client copies one of that name into the messenger's `sessionid` (read from the client, live check open). Spike S1 |
+| TLS ClientHello | — | up to TLS 1.2, 66 ciphers, no ALPN (recorded 2026-12-27) | Kestrel answers the recorded one with TLS 1.2; a test repeats it | nothing to change: the container answers it too. Spike S2 |
 
 Conclusion: every protocol known so far is portable to .NET, and Phase 1 already ran TLS and the
-messenger in .NET with the real client. What is open is identity (S1) and the TLS offer (S2),
-both checkable in an hour or two each.
+messenger in .NET with the real client. Identity (S1) and the TLS offer (S2) are answered; what is
+open is a match between two clients (S3 = M0).
 
 ## 3. Multiplayer (solo server to private server)
 
@@ -276,7 +277,7 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 | Risk | Likelihood | Impact | Treatment | Status |
 |---|---|---|---|---|
 | Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
-| The client sends no per-user identity after sign-in | medium | high | spike S1: the client keeps cookies, so set one at sign-in; fallback: tell users apart by client IP (one player per PC) | open |
+| The client sends no per-user identity after sign-in | low | high | spike S1 (2026-12-27): it returns the cookie set at sign-in; for the messenger the cookie must be named `connect.sid` | closed for the API; messenger part to be seen in the next recording |
 | Two clients cannot run on one PC, and there is no second PC | unknown | medium | test in M0; Hyper-V VM on CNNB886; a friend over the Internet | open |
 | Internet exposure: the client accepts any certificate, so traffic can be read in the middle | medium | medium | VPN (such as Tailscale) as the default; hashed passwords; admin API never public | open |
 | Clients with different story card data go out of step in a match | unknown | high | launcher writes every account's cards; server checks a data version before a match; gone if the server sends the player (S4) | open |
@@ -301,8 +302,9 @@ spec (G).
 ## สรุปภาษาไทย (สำหรับตรวจ)
 
 - Protocol ของ client ทุกช่องที่รู้แล้วย้ายมา .NET ได้ และ Phase 1 พิสูจน์ TLS กับ messenger กับ
-  client จริงแล้ว ที่รอผลบันทึกคือ cookie ที่ server ตั้งตอน sign-in กลับมากับ request ถัดไปหรือไม่ (S1)
-  และ TLS ที่ client เสนอ (S2 คาดว่า 1.2)
+  client จริงแล้ว ผลบันทึก 2026-12-27: cookie ที่ server ตั้งตอน sign-in กลับมากับทุก request ของ API
+  จึงแยกผู้เล่นได้ (S1 ผ่าน) และ client ใช้ TLS 1.2 ซึ่ง container ตอบรับ (S2 ผ่าน) เหลือทดสอบสอง
+  client ในแมตช์เดียวกัน (S3)
 - Multiplayer: ตอนนี้แมตช์ PvP เป็น session ผู้เล่นคนเดียวที่ CPU เล่นแทนคู่แข่ง relay ยังไม่เคยส่ง
   ข้อมูลแมตช์จริง จึงต้องทดสอบสอง client ผ่าน relay ตั้งแต่ phase A ถ้าไม่ผ่าน จะเป็นการแข่งกับทีมของ
   ผู้เล่นอีกคนที่ CPU คุม

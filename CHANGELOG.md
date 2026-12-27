@@ -12,8 +12,10 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 - The server makes its own `APSEODESK172` certificate.
 - Admin port 8088 (loopback): `/health` and `/fallbacks`.
 - CI: build with warnings as errors, all tests, and a start of the containers.
-- Spike S4 answered in `docs/phase-a-spikes.md`: attributes the server sends for a card count in a
-  match. S1 and S2 read from the client's code; the docs now name its HTTP client (libcurl, not WinINet).
+- Spikes answered in `docs/phase-a-spikes.md`. S1: a cookie set at sign-in tells users apart. S2: the
+  client's TLS 1.2 works with our container; a test replays its recorded ClientHello. S4: attributes
+  the server sends for a card count in a match.
+- The docs name the client's HTTP client correctly (libcurl, not WinINet).
 
 ### Changed
 

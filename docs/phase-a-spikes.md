@@ -1,8 +1,8 @@
 # Phase A spikes: questions, method, answers
 
-_Updated 2026-12-26. Status: **S4 and S5 answered yes; S1 and S2 read from the client's code, their
-recording on CNNB886 open; S3 (M0) not run yet**. Roadmap: [dotnet-roadmap.md](dotnet-roadmap.md)
-section 8._
+_Updated 2026-12-27. Status: **S1, S2, S4 and S5 answered yes; S3 (M0) not run yet**. Still to be
+seen in the game: S4's effect in a match, S1's messenger part. Golden recordings: a Rank session is
+recorded, a League match is not. Roadmap: [dotnet-roadmap.md](dotnet-roadmap.md) section 8._
 
 Each spike ends in a written yes or no with its evidence. Recordings of real sessions stay on the
 user's PC (`captures/`, not in git): this repository is public.
@@ -11,38 +11,67 @@ user's PC (`captures/`, not in git): this repository is public.
 `data/ui/libs/Module.big` and the screens' `data/ui/*.big` (`tools/re/gfxx.py`, `abc.py` on
 `develop`), and the memory dump of `fifazf.exe` (`captures\memdump3`, addresses as in the running
 program). The test files for the PC are in `captures\phase-a\` there: `record_play.bat` (S1, S2,
-golden recordings), `second_client.bat` (S1, S3), `growth_test.bat` (S4).
+golden recordings), `second_client.bat` (S3), `growth_test.bat` (S4). The user runs them from
+`C:\MyProjects\FO3-SoloServer`, a copy of `develop`'s Python server made to play on during the rewrite.
 
 | Spike | Question | Pass when | Answer |
 |---|---|---|---|
-| S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | no identity of its own (read from the client); a cookie set at sign-in should come back; recording open (below) |
-| S2 TLS | Which TLS versions and ciphers does the client's ClientHello offer, and does a Linux container accept them? | the ClientHello of a real session is recorded | expected **yes**, TLS 1.2 (below); recording open |
+| S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | **yes** (2026-12-27, below): not by itself, but the cookie the server sets at sign-in comes back on every later API request |
+| S2 TLS | Which TLS versions and ciphers does the client's ClientHello offer, and does a Linux container accept them? | the ClientHello of a real session is recorded | **yes** (2026-12-27, below): it offers up to TLS 1.2, and our container answers its recorded ClientHello |
 | S3 = M0 two clients | Do two clients with two named users play one match in step through our relay? | both show the kick-off and the same score after 2 minutes | not run |
 | S4 extra growth | What do `/extra/growth` and `/static/db/PLAYER_EXTRA_GROWTH` do, and can they carry Story Mode training? | the shape and the effect are read from the client | **yes** (2026-12-26, below); seeing it in a match is open |
 | S5 Docker | Does CNNB886 run Linux containers? | `docker info` | **yes** (2026-12-26, roadmap section 5) |
 
-## S1: what the client's HTTP code does
+## The recorded session
 
-Read from the client (request set-up at `fifazf` 0x93f260 to 0x93fc80): REST goes through a libcurl
-built into the exe, not through Windows. The only headers it sets, compression aside, are
-`Connection`, `Content-Type` and `Expect`; nothing names the user. Its cookie engine is on (`CURLOPT_COOKIEFILE ""`) and one
-handle is used again for the plain requests, so a cookie set in the answer to
-`/publisher/garena/sign` should come back on the later ones. **Assumed** until the recording shows
-it: the test server sets such a cookie, and the second client signs in with another token.
+2026-12-27, 21:05 to 21:22, CNNB886, the 3Sea client on `develop`'s server code, unchanged except for
+one test cookie at sign-in: sign-in, lobby, Shop lists, matchmaking, one whole Rank match against a
+virtual manager with its `/end` (21:07 to 21:21), a clean exit. 215 requests and 1 distinct
+ClientHello. It stays on the PC (`captures\golden\session-20261227-210515` in the FO3-SoloServer folder)
+because it holds the user's save.
 
-## S2: what the client offers
+As golden data for phase B it lacks a League match, the Market, a player upgrade and most of the
+squad screens: one more session is needed. Two answers of the Python server were slow and are worth
+a look when they are ported: `/static/info/teamcolor` (27.4 s) and `/ladder/friends/info` (11.9 s).
 
-Read from the client: the exe holds `libcurl/7.48.0` with `OpenSSL/1.0.1c` and leaves
-`CURLOPT_SSLVERSION` at its default. That OpenSSL offers up to TLS 1.2, so it should connect to the
-container as it is. Certificate checks are off (`SSL_VERIFYPEER` and `SSL_VERIFYHOST` 0), which is
-why any certificate is accepted.
+## S1: telling one user from another
 
-## S2: what the container accepts
+**Yes, with a cookie that the server sets in its answer to `POST /publisher/garena/sign`.**
 
-Measured 2026-12-26 on the image this branch builds (`aspnet:10.0-noble-chiseled`), with
-`openssl s_client`: TLS 1.2 (`ECDHE-RSA-AES256-GCM-SHA384`) and TLS 1.3 connect; TLS 1.0 and 1.1
-are refused with a `protocol version` alert. So the container works as it is when the client
-offers TLS 1.2 or newer.
+Recorded:
+
+- The client sends no identity of its own. Its only headers are `Host`, `Accept`, `Connection`,
+  `Content-Type`, `Content-Length`, `Expect`, `If-Modified-Since` and `Cookie`; the launcher's token
+  appears only in the body of the sign request.
+- The test cookie came back on all 166 later API requests.
+- 49 requests came without it: the two before it was set (`/info/server/locale` and the sign
+  request itself), and the pictures (`/cdn/...`, `/club/<id>/emblem/small.png`), which are fetched
+  another way. So a picture must be served without a sign-in, and must not depend on who asks.
+
+This agrees with the client's code (request set-up at `fifazf` 0x93f260 to 0x93fc80): cookie engine
+on (`CURLOPT_COOKIEFILE ""`), one handle used again for the plain requests.
+
+**The cookie has to be called `connect.sid`.** The messenger (TCP) has no cookies: its `auth` message
+carries a `sessionid`, which was empty in every session so far. Read from the client: after an
+answer it looks up the cookie named `connect.sid` in libcurl's list (0x95db20, 0x94e9d0) and
+keeps the value; the messenger's `auth` sends that value as `sessionid` (0x92a350, 0x969e50). So one
+cookie with that name ties both channels to the same user. The test cookie had another name, which
+is why `sessionid` stayed empty. **Assumed** until the next recording, which uses the right name.
+
+For phase B: sign-in makes a random session id, sends it as `connect.sid`, and stores which account
+it belongs to. The fallback "tell users apart by client IP" is not needed.
+
+## S2: TLS
+
+**Yes.** The recorded ClientHello offers up to TLS 1.2, 66 cipher suites starting with
+`ECDHE-RSA-AES256-GCM-SHA384`, the server name `APSEODESK172` and no ALPN (so HTTP/1.1). This fits
+the `OpenSSL/1.0.1c` inside the exe (its `libcurl/7.48.0` leaves the version at the default). It
+checks no certificate (`SSL_VERIFYPEER` and `SSL_VERIFYHOST` 0), so any is accepted.
+
+The container (`aspnet:10.0-noble-chiseled`, the image this branch builds) takes TLS 1.2 and 1.3 and
+refuses 1.0 and 1.1 (measured 2026-12-26 with `openssl s_client`). The recorded ClientHello, sent to
+it byte for byte on 2026-12-27, got a TLS 1.2 ServerHello with `ECDHE-RSA-AES256-GCM-SHA384`.
+`ServerTests` repeats this on every build, so a change that shuts the game out fails the tests.
 
 ## S4: extra growth, and what it means for Story Mode
 
