@@ -3,8 +3,8 @@
 _Updated 2026-12-27. Status: **accepted by the user; phase A under way** on the branch
 `dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
 (PR #3). Spikes answered yes: S1 identity, S2 TLS (section 2), S4 extra growth (section 4), S5 Docker
-on CNNB886 (section 5). Open: S3 = M0 (two clients), and a golden recording of a League match
-([phase-a-spikes.md](phase-a-spikes.md)). Written from
+on CNNB886 (section 5). A Rank and a League match are recorded as golden data. Open: S3 = M0 (two
+clients), and seeing S4's effect in a match ([phase-a-spikes.md](phase-a-spikes.md)). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -43,7 +43,7 @@ branches, Conventional Commits, and a `CHANGELOG.md` started on that branch.
 | PvP relay UDP 28010 | `match.relayServer.address` in the match body | packet layout, checksum, rotate/XOR cipher, slot header, ping/pong 0x4005/0x4006, reliable stream (`tools/re/relay_emu.py`, RE of `fifazf` 0xa65640, 0xa651b0, 0xa66c40) | none | needs an open UDP port; see section 3 |
 | Redirector 28000, notification 28001 | `/info/server/config` and the launcher's `-QUICKMATCH/...` arguments | nothing listens on them and the game works (`docs/3sea-client.md`, Ports) | not needed | the launcher passes the server address anyway |
 | Blaze | — | `server.py` is a stub that `start_all.py` never starts | not needed | — |
-| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | set the cookie `connect.sid` at sign-in: a cookie comes back on every later API request (recorded 2026-12-27), and the client copies one of that name into the messenger's `sessionid` (read from the client, live check open). Spike S1 |
+| Login identity | launcher arguments `-PUBLISHER/GARENA/TOKEN=testtoken` and `token testtoken` | the client posts it: `POST /publisher/garena/sign {"token":"testtoken"}` (`captures\http_config.log`); the server answers a fixed `LOCAL-SIGNED-TOKEN`, `uid 1`; the messenger `auth` comes with `sessionid ""` | not ported | set the cookie `connect.sid` at sign-in: a cookie comes back on every later API request (recorded 2026-12-27), and the client copies one of that name into the messenger's `sessionid` (recorded). Spike S1 |
 | TLS ClientHello | — | up to TLS 1.2, 66 ciphers, no ALPN (recorded 2026-12-27) | Kestrel answers the recorded one with TLS 1.2; a test repeats it | nothing to change: the container answers it too. Spike S2 |
 
 Conclusion: every protocol known so far is portable to .NET, and Phase 1 already ran TLS and the
@@ -277,7 +277,7 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 | Risk | Likelihood | Impact | Treatment | Status |
 |---|---|---|---|---|
 | Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
-| The client sends no per-user identity after sign-in | low | high | spike S1 (2026-12-27): it returns the cookie set at sign-in; for the messenger the cookie must be named `connect.sid` | closed for the API; messenger part to be seen in the next recording |
+| The client sends no per-user identity after sign-in | low | high | spike S1 (2026-12-27): it returns the cookie set at sign-in, and sends its value to the messenger when it is named `connect.sid` | closed |
 | Two clients cannot run on one PC, and there is no second PC | unknown | medium | test in M0; Hyper-V VM on CNNB886; a friend over the Internet | open |
 | Internet exposure: the client accepts any certificate, so traffic can be read in the middle | medium | medium | VPN (such as Tailscale) as the default; hashed passwords; admin API never public | open |
 | Clients with different story card data go out of step in a match | unknown | high | launcher writes every account's cards; server checks a data version before a match; gone if the server sends the player (S4) | open |

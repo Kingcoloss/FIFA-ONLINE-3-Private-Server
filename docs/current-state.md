@@ -2,12 +2,13 @@
 
 _Updated 2026-12-27. Status: the Python server (`play.bat`) is what the user plays on, with the
 3Sea client; it lives on the branch `develop`. Rank no longer quits at 5 minutes (user confirmed
-2026-12-25; a whole match recorded 2026-12-27). Open there: League since that fix is not confirmed,
-one Rank match with no result and a crash (2026-12-17), one crash after a draft pack (2026-11-08).
-The rewrite in .NET 10 is in phase A on the branch `dotnet-version`: the base (solution, PostgreSQL,
-container, CI) is merged (PR #3); spikes S1, S2, S4 and S5 are answered yes; S3 (two clients) and a
-golden recording of a League match are open ([phase-a-spikes.md](phase-a-spikes.md),
-[dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable yet._
+2026-12-25), and League still plays to its end with that fix (2026-12-27). Open there: one Rank match
+with no result and a crash (2026-12-17), one crash after a draft pack (2026-11-08). The rewrite in
+.NET 10 is in phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI)
+is merged (PR #3); a Rank and a League match are recorded as golden data; spikes S1, S2, S4 and S5 are
+answered yes, S4 still to be seen in a match; S3 (two clients) is open
+([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable
+yet._
 
 You are reading the page of the branch `dotnet-version`. That branch has no Python: every `*.py`,
 `*.bat`, `tools/`, `launcher/` and `dotnetVersion/` path in these docs is a file on `develop`.
@@ -45,9 +46,9 @@ table row it affects, and any older line that now says otherwise).
 | Feature | State (2026-12-27) | Evidence |
 |---|---|---|
 | Login, lobby, manager, Shop, Market, trades | work | Phase 0 (2026-11-08); used in `captures\http_config.log` (2026-12-05 to 12-17) |
-| VS COM, League, Cup matches | play to their result | `captures\http_config.log`: League matches 2026-12-10 22:45 and 23:16, Cup matches 2026-12-06 and 2026-12-10, each with its `/end` |
+| VS COM, League, Cup matches | play to their result | `captures\http_config.log`: League matches 2026-12-10 22:45 and 23:16 and 2026-12-27 21:51, Cup matches 2026-12-06 and 2026-12-10, each with its `/end` |
 | Rank 1 vs 1 against a virtual manager | fixed: no quit at 5 minutes (`26538a5`, live boost holds the ready); user confirmed 2026-12-25; a whole match with its `/end` recorded 2026-12-27, 21:07 to 21:21 | [3sea-client.md](3sea-client.md), "Open defects"; [phase-a-spikes.md](phase-a-spikes.md) |
-| League since the Rank fix | not confirmed. Fix 2 makes every match hold its first ready until the first match update. The log's last League matches (2026-12-10 22:45, 23:16) came before fix 2 was committed (2026-12-11 06:51), so they may not have run it | same |
+| League since the Rank fix | works: a whole match with fix 2, 2026-12-27 21:51 to 22:06, no hang at its ready step, `/end` sent | [phase-a-spikes.md](phase-a-spikes.md), the recorded sessions |
 | World Cup (opt-in; on in this PC's `fo3.local.env`) | server side and the menu button fix (`83da594`) are on `develop`; not played. The log's last World Cup request is from 2026-12-06, before the fix. `python tools\wc_menu.py install` has to be run again, with the game closed, to swap in the fixed button | [fo3-offline-gap-analysis.md](fo3-offline-gap-analysis.md) |
 | Player packs with a + range (min and max grade) | on `develop` (`8e0419c`); the user has not reported a check in the game | [player-pack-grade-range.md](player-pack-grade-range.md) |
 | Formasi work rate tab (attack/defend per player) | done on branch `claude/project-thread-47vuhn` (`3f654a1`), **not merged** into `develop`; not checked in the game | the branch's own `docs/fo3-offline-gap-analysis.md` (row 15) |
@@ -57,9 +58,8 @@ table row it affects, and any older line that now says otherwise).
 
 ## Open defects
 
-| Defect | Status (2026-12-26) | Evidence |
+| Defect | Status (2026-12-27) | Evidence |
 |---|---|---|
-| League since the Rank fix | not confirmed by the user; if a League match hangs at its ready step, the boost hold is the suspect | [3sea-client.md](3sea-client.md) |
 | Rank match of 2026-12-17 20:58 sent no `/end`; `CLIENT_CRASH` at 23:45 | not investigated; not the 5-minute quit | `captures\http_config.log` |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | not investigated; no server error | `captures\http_config.log` of that day |
 
@@ -95,7 +95,7 @@ is under way on the branch `dotnet-version`.
 
 | Risk | Likelihood | Impact | Treatment | Status |
 |---|---|---|---|---|
-| The Rank fix's ready hold stops another mode (League, Cup, World Cup) | low | medium | the user plays one League match; if it hangs, limit the hold to ladder matches | open |
+| The Rank fix's ready hold stops another mode (Cup, World Cup) | low | medium | a League match played to its end with it (2026-12-27); if a Cup or World Cup match hangs, limit the hold to ladder matches | open for Cup and World Cup |
 | The work rate branch drifts from `develop` | medium | low | merge it or drop it | open |
 | Work only on the PC is lost (the device shell cannot push to GitHub) | low | high | push through a git bundle after each session; on 2026-12-26 GitHub's `develop` matched the PC | open |
 | The public repository carries EA data (`cdn/fo3id-cdn.zip`, `externalAssets/`) | n/a | medium | recorded in [3sea-client.md](3sea-client.md); the user's call | accepted |
@@ -104,7 +104,7 @@ is under way on the branch `dotnet-version`.
 | `develop`'s Python server and the container both want port 443 | high | low | run one at a time, or give the container 127.0.0.2 (`FO3_BIND`) | accepted |
 | Docker cannot run on the user's PC (CNNB886) for the containerised server | low | medium | checked 2026-12-26 (read-only): Windows 11, WSL2, Docker Desktop 4.103 / Engine 29.10.2 runs Linux containers; .NET SDK 10.0.405 and the maui-windows workload are installed | closed |
 | Two clients do not stay in sync through our relay (real multiplayer never tried: today's PvP matches hold one user) | unknown | high | roadmap spike M0 in phase A; fallback: async matches against another user's club | open |
-| The client sends no per-user identity after sign-in | low | high | spike S1 (recorded 2026-12-27): it returns the cookie set at sign-in on every later API request; for the messenger the cookie must be named `connect.sid` (read from the client) | closed for the API; messenger part to be seen in the next recording |
+| The client sends no per-user identity after sign-in | low | high | spike S1 (recorded 2026-12-27): it returns the cookie set at sign-in on every later API request, and sends its value to the messenger when it is named `connect.sid` | closed |
 | A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
 

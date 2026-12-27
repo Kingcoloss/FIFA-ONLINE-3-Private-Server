@@ -1,8 +1,8 @@
 # Phase A spikes: questions, method, answers
 
 _Updated 2026-12-27. Status: **S1, S2, S4 and S5 answered yes; S3 (M0) not run yet**. Still to be
-seen in the game: S4's effect in a match, S1's messenger part. Golden recordings: a Rank session is
-recorded, a League match is not. Roadmap: [dotnet-roadmap.md](dotnet-roadmap.md) section 8._
+seen in the game: S4's effect in a match. Golden recordings: a Rank and a League match, both to their
+end. Roadmap: [dotnet-roadmap.md](dotnet-roadmap.md) section 8._
 
 Each spike ends in a written yes or no with its evidence. Recordings of real sessions stay on the
 user's PC (`captures/`, not in git): this repository is public.
@@ -16,29 +16,33 @@ golden recordings), `second_client.bat` (S3), `growth_test.bat` (S4). The user r
 
 | Spike | Question | Pass when | Answer |
 |---|---|---|---|
-| S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | **yes** (2026-12-27, below): not by itself, but the cookie the server sets at sign-in comes back on every later API request |
+| S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | **yes** (2026-12-27, below): not by itself, but the cookie the server sets at sign-in comes back on every later API request, and named `connect.sid` it reaches the messenger too |
 | S2 TLS | Which TLS versions and ciphers does the client's ClientHello offer, and does a Linux container accept them? | the ClientHello of a real session is recorded | **yes** (2026-12-27, below): it offers up to TLS 1.2, and our container answers its recorded ClientHello |
 | S3 = M0 two clients | Do two clients with two named users play one match in step through our relay? | both show the kick-off and the same score after 2 minutes | not run |
 | S4 extra growth | What do `/extra/growth` and `/static/db/PLAYER_EXTRA_GROWTH` do, and can they carry Story Mode training? | the shape and the effect are read from the client | **yes** (2026-12-26, below); seeing it in a match is open |
 | S5 Docker | Does CNNB886 run Linux containers? | `docker info` | **yes** (2026-12-26, roadmap section 5) |
 
-## The recorded session
+## The recorded sessions
 
-2026-12-27, 21:05 to 21:22, CNNB886, the 3Sea client on `develop`'s server code, unchanged except for
-one test cookie at sign-in: sign-in, lobby, Shop lists, matchmaking, one whole Rank match against a
-virtual manager with its `/end` (21:07 to 21:21), a clean exit. 215 requests and 1 distinct
-ClientHello. It stays on the PC (`captures\golden\session-20261227-210515` in the FO3-SoloServer folder)
-because it holds the user's save.
+Both on 2026-12-27, CNNB886, the 3Sea client on `develop`'s server code, unchanged except for one test
+cookie at sign-in. They stay on the PC (`captures\golden\` in the FO3-SoloServer folder) because they
+hold the user's save.
 
-As golden data for phase B it lacks a League match, the Market, a player upgrade and most of the
-squad screens: one more session is needed. Two answers of the Python server were slow and are worth
-a look when they are ported: `/static/info/teamcolor` (27.4 s) and `/ladder/friends/info` (11.9 s).
+| Session | What it holds | Requests |
+|---|---|---|
+| `session-20261227-210515` | sign-in, lobby, Shop lists, matchmaking, a whole Rank match against a virtual manager with its `/end` (21:07 to 21:21), a clean exit | 215 |
+| `session-20261227-214926` | sign-in, lobby, achievement rewards, a whole League match with its `/end` (21:51 to 22:06), back to the lobby, a clean exit | 218 |
+
+That covers what phase B needs first. Not recorded: the Market, a player upgrade and most of the
+squad screens (phase C, except the squad screens). Two answers of the Python server were slow and are
+worth a look when they are ported: `/static/info/teamcolor` (27.4 s and 12.8 s) and
+`/ladder/friends/info` (11.9 s).
 
 ## S1: telling one user from another
 
 **Yes, with a cookie that the server sets in its answer to `POST /publisher/garena/sign`.**
 
-Recorded:
+Recorded (numbers from the first session; the second one agrees):
 
 - The client sends no identity of its own. Its only headers are `Host`, `Accept`, `Connection`,
   `Content-Type`, `Content-Length`, `Expect`, `If-Modified-Since` and `Cookie`; the launcher's token
@@ -51,12 +55,12 @@ Recorded:
 This agrees with the client's code (request set-up at `fifazf` 0x93f260 to 0x93fc80): cookie engine
 on (`CURLOPT_COOKIEFILE ""`), one handle used again for the plain requests.
 
-**The cookie has to be called `connect.sid`.** The messenger (TCP) has no cookies: its `auth` message
-carries a `sessionid`, which was empty in every session so far. Read from the client: after an
-answer it looks up the cookie named `connect.sid` in libcurl's list (0x95db20, 0x94e9d0) and
-keeps the value; the messenger's `auth` sends that value as `sessionid` (0x92a350, 0x969e50). So one
-cookie with that name ties both channels to the same user. The test cookie had another name, which
-is why `sessionid` stayed empty. **Assumed** until the next recording, which uses the right name.
+**The cookie has to be called `connect.sid`.** The messenger (TCP) has no cookies: its `auth` and
+`signon` messages carry a `sessionid`. The client fills it from the cookie of that name: after an
+answer it looks `connect.sid` up in libcurl's list (0x95db20, 0x94e9d0) and keeps the value for the
+messenger (0x92a350, 0x969e50). Seen both ways: with the test cookie under another name (first
+session) `sessionid` was empty; under this name (second session) `auth` and `signon` carried exactly
+the cookie's value. So one cookie ties both channels to the same user.
 
 For phase B: sign-in makes a random session id, sends it as `connect.sid`, and stores which account
 it belongs to. The fallback "tell users apart by client IP" is not needed.
@@ -111,5 +115,12 @@ What follows for Story Mode:
 - Both teams' numbers come from the server's answers, so in a two-player match both clients get
   the same ones.
 
-Still open: seeing it. `growth_test.bat` takes the speed out of the user's forwards in the answers
-only (the save does not change); if they crawl in the Training Ground, the chain is confirmed.
+Still open: seeing it. `growth_test.bat` takes the speed out of the user's three forwards in the
+answers (27 instead of about 130) and works on a copy of the save.
+
+- First try, 2026-12-27, Training Ground: the forwards ran as fast as ever. **That test could not show
+  anything**: in practice mode the exe ignores the attributes and gives all of the user's players 99
+  and all opponents 0 (0x94a21f to 0x94a293; `practiceMode` is read at 0x9a05f0 and set by
+  `BeginnersGuideManager.onPracticeStarted`).
+- Next: the same in a League match, which does not set `practiceMode`. If the forwards crawl there,
+  the chain is confirmed; if not, the answer above is wrong and has to be read again.
