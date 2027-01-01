@@ -20,6 +20,7 @@ public sealed class Squad
 {
     /// <summary>Left corner, right corner, free kick, penalty, second free kick.</summary>
     public const int KickerCount = 5;
+    public const int Starters = 11;
 
     public List<SquadPosition> Positions { get; set; } = [];
     public string Captain { get; set; } = "";

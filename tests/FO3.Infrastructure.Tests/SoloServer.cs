@@ -1,6 +1,7 @@
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using FO3.Application.Abstractions;
+using FO3.Domain.Randomness;
 using FO3.Infrastructure.Catalog;
 using FO3.Server;
 using Microsoft.AspNetCore.Builder;
@@ -10,11 +11,11 @@ using Npgsql;
 
 namespace FO3.Infrastructure.Tests;
 
-/// <summary>A Solo server with a database of its own, the made-up client of the golden file and a clock that stands still, as the game and its owner use it.</summary>
+/// <summary>A Solo server with a database of its own, the made-up client of the golden file, a clock that stands still and dice that always fall the same, as the game and its owner use it.</summary>
 internal sealed class SoloServer : IAsyncDisposable
 {
     /// <summary>Made by the Python server's own code; see docs/phase-b.md, Golden files.</summary>
-    public static JsonObject Golden { get; } = JsonNode.Parse(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Golden", "lobby.json")))!.AsObject();
+    public static JsonObject Golden { get; } = GoldenAnswers.Read("lobby.json").AsObject();
     public static readonly DateTimeOffset Now = new(2026, 12, 27, 14, 50, 0, TimeSpan.Zero);
 
     private readonly string _folder = Directory.CreateTempSubdirectory("fo3-").FullName;
@@ -36,11 +37,11 @@ internal sealed class SoloServer : IAsyncDisposable
     }
 
     /// <summary>The same with the client's data uploaded, the golden save imported and the game signed in.</summary>
-    public static async Task<SoloServer> PlayingAsync(PostgresTests.Postgres postgres)
+    public static async Task<SoloServer> PlayingAsync(PostgresTests.Postgres postgres, JsonNode? state = null)
     {
         var server = await StartAsync(postgres);
         await server.UploadClientAsync();
-        (await server.Admin.PutAsJsonAsync("/save", Golden["state"])).EnsureSuccessStatusCode();
+        (await server.Admin.PutAsJsonAsync("/save", state ?? Golden["state"])).EnsureSuccessStatusCode();
         (await server.Game.PostAsync("/publisher/garena/sign", null)).EnsureSuccessStatusCode();
         return server;
     }
@@ -51,7 +52,7 @@ internal sealed class SoloServer : IAsyncDisposable
         [
             $"--ConnectionStrings:Fo3={_database}", $"--Fo3:Https:CertPem={Path.Combine(_folder, "server.pem")}", $"--Fo3:ClientData={Path.Combine(_folder, "client")}",
             "--Fo3:Https:Bind=127.0.0.1", "--Fo3:Https:Port=0", "--Fo3:Admin:Port=0", "--Fo3:Messenger:Port=0",
-        ], services => services.AddSingleton<IClock>(new StoppedClock()));
+        ], services => services.AddSingleton<IClock>(new StoppedClock()).AddSingleton<Func<PyRandom>>(() => new PyRandom("dice")));
         await ServerApp.InitialiseAsync(_app.Services);
         await _app.StartAsync();
         Admin = new() { BaseAddress = new(_app.Urls.Single(u => u.StartsWith("http://"))) };

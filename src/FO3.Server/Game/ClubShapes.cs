@@ -28,10 +28,10 @@ internal static class ClubShapes
         ? new { id, name = s.Name, yearbuilt = s.YearBuilt, capacity = s.Capacity }
         : new { id, name = "-", yearbuilt = "-", capacity = "-" };
 
-    /// <summary>A player's club for the lobby and the team screens.</summary>
-    public static object Summary(GameData data, Team team) => data.Rosters.Find(team.TeamId)?.Info is { } info
-        ? new { id = team.TeamId, name = info.Name, league = new { id = info.LeagueId }, nation = Nation(info), rival = new { name = info.Rival }, ovr = team.LineRatings() }
-        : new { id = team.TeamId, ovr = team.LineRatings() };
+    /// <summary>A player's club for the lobby, the team screens and a match.</summary>
+    public static object Summary(GameData data, Team team, bool withBoosts = true) => data.Rosters.Find(team.TeamId)?.Info is { } info
+        ? new { id = team.TeamId, name = info.Name, league = new { id = info.LeagueId }, nation = Nation(info), rival = new { name = info.Rival }, ovr = team.LineRatings(withBoosts) }
+        : new { id = team.TeamId, ovr = team.LineRatings(withBoosts) };
 
     /// <summary>A real team nobody manages yet.</summary>
     public static object Summary(Roster roster) => new
@@ -110,7 +110,7 @@ internal static class ClubShapes
     public static object TeamIdOf(TeamColor color, int teamId) => color.Type == TeamColorType.Special ? teamId.ToString() : teamId;
 
     /// <summary>Never an "id": the client names a staff only without one.</summary>
-    private static Dictionary<string, object?> Staff(Staff s)
+    public static Dictionary<string, object?> Staff(Staff s)
     {
         var shape = new Dictionary<string, object?>
         {

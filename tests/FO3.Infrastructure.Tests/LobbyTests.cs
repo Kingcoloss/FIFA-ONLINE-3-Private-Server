@@ -5,6 +5,7 @@ using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 using FO3.Application.Saves;
 using Microsoft.Extensions.DependencyInjection;
+using static FO3.Infrastructure.Tests.GoldenAnswers;
 
 namespace FO3.Infrastructure.Tests;
 
@@ -29,8 +30,7 @@ public sealed partial class LobbyTests(PostgresTests.Postgres postgres) : IClass
             var expected = step["answer"]!;
             if (step["fill"] is not null)
                 (answer, expected) = (answer["resources"]![0]!["body"]!["controlOption"]!, Filled(expected["option"]!.AsObject()));
-            var other = step["other"]!.AsArray().Select(o => (string)o!).ToHashSet();
-            None(Differences(expected, answer).Where(d => !other.Contains(Index().Replace(d.Split(':')[0], "[]"))).Select(d => $"{step["request"]} {d}"));
+            None(Wrong(step, expected, answer));
         }
 
         JsonObject Filled(JsonObject some)
@@ -161,43 +161,6 @@ public sealed partial class LobbyTests(PostgresTests.Postgres postgres) : IClass
         Assert.Equal(["new", "B"], managers["coachlist"]!.AsArray().Select(m => (string)m!["name"]!));
         Assert.Equal("", (string)managers["defaultcoachid"]!);
     }
-
-    private static void None(IEnumerable<string> differences)
-    {
-        var first = differences.Take(10).ToList();
-        Assert.True(first.Count == 0, string.Join(Environment.NewLine, first));
-    }
-
-    private static IEnumerable<string> Differences(JsonNode? a, JsonNode? b, string path = "")
-    {
-        switch (a, b)
-        {
-            case (JsonObject x, JsonObject y):
-                foreach (var key in x.Select(p => p.Key).Union(y.Select(p => p.Key)))
-                    if (!y.ContainsKey(key))
-                        yield return $"{path}.{key}: missing {x[key]?.ToJsonString()}";
-                    else if (!x.ContainsKey(key))
-                        yield return $"{path}.{key}: added {y[key]?.ToJsonString()}";
-                    else
-                        foreach (var d in Differences(x[key], y[key], $"{path}.{key}"))
-                            yield return d;
-                break;
-            case (JsonArray x, JsonArray y) when x.Count == y.Count:
-                for (var i = 0; i < x.Count; i++)
-                    foreach (var d in Differences(x[i], y[i], $"{path}[{i}]"))
-                        yield return d;
-                break;
-            case (JsonValue x, JsonValue y) when x.GetValueKind() == JsonValueKind.Number && y.GetValueKind() == JsonValueKind.Number && (double)x == (double)y:
-                break;
-            default:
-                if (!JsonNode.DeepEquals(a, b))
-                    yield return $"{path}: {a?.ToJsonString()} -> {b?.ToJsonString()}";
-                break;
-        }
-    }
-
-    [GeneratedRegex(@"\[\d+\]")]
-    private static partial Regex Index();
 
     /// <summary>A default written out, a null left out, the price nobody reads, and card ids that are always texts now.</summary>
     [GeneratedRegex(@": added|\.price: missing|: missing $|\.squad\.(captain|kickers\[\d\]): ")]

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using FO3.Domain.Matches;
 
 namespace FO3.Domain.Clubs;
 
@@ -61,7 +62,8 @@ public sealed class Save
                 continue;
             CurrentManagerId = "";
             Details.Match = null;
-            foreach (var key in (string[])["league2", "cups", "trade", "club", "worldcup"])
+            Details.League2 = null;
+            foreach (var key in (string[])["cups", "trade", "club", "worldcup"])
                 Details.Rest?.Remove(key);
         }
     }
@@ -76,6 +78,10 @@ public sealed class SaveDetails
     [JsonPropertyName("controlType")] public Dictionary<string, int> ControlType { get; set; } = [];
     /// <summary>The match played last, as the game got it.</summary>
     public JsonObject? Match { get; set; }
+    /// <summary>The stadium, time, weather, length and ball picked last.</summary>
+    public JsonObject? MatchPrefs { get; set; }
+    /// <summary>Single > League.</summary>
+    public Season? League2 { get; set; }
     /// <summary>The players picked for a manager about to be made.</summary>
     public NewClub? NewClub { get; set; }
     /// <summary>What phase B does not use yet, kept as it came.</summary>

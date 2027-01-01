@@ -3,12 +3,13 @@ using FO3.Application.Accounts;
 using FO3.Application.Saves;
 using FO3.Domain;
 using FO3.Domain.Clubs;
+using FO3.Domain.Randomness;
 using FO3.Infrastructure.Catalog;
 
 namespace FO3.Server.Game;
 
 /// <summary>A request of a player who signed in: his save, the client's data and what he asks.</summary>
-public sealed record Turn(Save Save, GameData Data, GameRequest Request, RouteValueDictionary Route, DateTimeOffset Now)
+public sealed record Turn(Save Save, GameData Data, GameRequest Request, RouteValueDictionary Route, DateTimeOffset Now, PyRandom Random)
 {
     public string this[string routeValue] => (string)Route[routeValue]!;
     public int Number(string routeValue) => int.Parse(this[routeValue]);
@@ -38,8 +39,18 @@ public static class TurnEndpoints
             var request = await GameRequest.BindAsync(http);
             var now = services.GetRequiredService<IClock>().UtcNow;
             var saves = services.GetRequiredService<ISaveStore>();
-            object? Of(Save save) => answer(new(save, data, request, http.Request.RouteValues, now));
-            body = changes ? await saves.ChangeAsync(account, Of, ct) : Of(await saves.ReadAsync(account, ct));
+            var random = services.GetRequiredService<Func<PyRandom>>()();
+            var played = services.GetRequiredService<PlayTime>();
+            played.Note(account, now);
+            object? Of(Save save) => answer(new(save, data, request, http.Request.RouteValues, now, random));
+            body = changes
+                ? await saves.ChangeAsync(account, save =>
+                {
+                    if (save.Current is { } manager)
+                        manager.Details.PlayTime += played.Take(account);
+                    return Of(save);
+                }, ct)
+                : Of(await saves.ReadAsync(account, ct));
         }
         await (body is null ? Reply.Refused() : Reply.Json(body)).ExecuteAsync(http);
     }

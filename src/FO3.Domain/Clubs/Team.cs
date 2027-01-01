@@ -44,6 +44,14 @@ public sealed class Team
     /// <summary>The cards on the saved team sheet.</summary>
     private HashSet<string> InSquad { get; }
 
+    /// <summary>The average rating of the eleven best cards: what a match that nobody plays is decided by.</summary>
+    public double Strength => Cards.Count == 0 ? 60 : Cards.Select(RatingOf).OrderDescending().Take(11).Average();
+
+    public int RatingOf(Card card) => card.Rating(_data.Cards);
+
+    /// <summary>The starters' cards with their positions, in the squad's order.</summary>
+    public IEnumerable<(Card Card, int Position)> Eleven => Starters.Select(s => (s.Card, s.Starter.Position));
+
     /// <summary>A card of the first team; one on the team sheet always is.</summary>
     public bool IsFirstTeam(Card card) => !card.SecondTeam || InSquad.Contains(card.Id);
 

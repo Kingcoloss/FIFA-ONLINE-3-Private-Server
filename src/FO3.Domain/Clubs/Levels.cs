@@ -20,3 +20,6 @@ public sealed record Levels(int Top, Func<int, int> Need)
         return (level, level >= Top ? 0 : exp);
     }
 }
+
+/// <summary>EXP somebody got, with his level before and after.</summary>
+public sealed record LevelGain(int Exp, (int Level, int Exp) Before, (int Level, int Exp) After);
