@@ -2,7 +2,7 @@
 
 A private server for the FIFA Online 3 client (3Sea build 655130), written in .NET 10 with
 PostgreSQL. **Not playable yet:** this branch, `dotnet-version`, is in phase B of the
-[roadmap](docs/dotnet-roadmap.md): the game can sign in, the lobby is next ([docs/phase-b.md](docs/phase-b.md)).
+[roadmap](docs/dotnet-roadmap.md): the lobby answers, a match is next ([docs/phase-b.md](docs/phase-b.md)).
 The version to play is the Python server on the `develop` branch.
 
 Where the project stands: [docs/current-state.md](docs/current-state.md). What changed:
@@ -23,7 +23,7 @@ With Docker (Docker Desktop on Windows):
 |---|---|
 | 443/tcp | the game, `https://APSEODESK172` (built into `fifazf.exe`, cannot move) |
 | 28002/tcp | the messenger |
-| 8088/tcp | admin, on this PC only: `http://127.0.0.1:8088/health` (deploy mode, database) and `/fallbacks` (requests nobody handles yet, counted) |
+| 8088/tcp | admin, on this PC only: `http://127.0.0.1:8088/health` (deploy mode, database, client data) and `/fallbacks` (requests nobody handles yet, counted) |
 
 Port 443 is also the Python server's, so only one of the two can run at a time (or give this one
 another loopback address with `FO3_BIND`, see `.env.example`).
@@ -37,6 +37,26 @@ another loopback address with `FO3_BIND`, see `.env.example`).
 The server makes its own certificate at the first start. The database password, the certificate
 and the data stay in `.env` and in Docker volumes, never in git.
 
+### Client data
+
+The server needs the cards of your own client; the game gets no further than its sign-in without them.
+Until the launcher brings them, send the files that `prepare.py` of the Python server made in its
+`gamedata` folder:
+
+    curl.exe -T gamedata\fifadb.sqlite http://127.0.0.1:8088/clientdata/fifadb.sqlite
+    curl.exe -T gamedata\formations.json http://127.0.0.1:8088/clientdata/formations.json
+    curl.exe -T gamedata\stadiums.json http://127.0.0.1:8088/clientdata/stadiums.json
+
+`stadiumnames.json`, the stadiums' names in the client's language, is the fourth file and may be missing.
+
+### The save
+
+    curl.exe -o backup.json http://127.0.0.1:8088/save
+    curl.exe -T state.json http://127.0.0.1:8088/save
+
+The first line takes the save out, the second brings in one of the Python server (or a backup: it is the
+same format). A save that is there already is only replaced by `/save?replace=true`.
+
 ## Develop
 
 Needs the .NET 10 SDK, and Docker for the database tests.
@@ -48,13 +68,13 @@ Needs the .NET 10 SDK, and Docker for the database tests.
 |---|---|---|
 | `src/FO3.Domain` | game rules, no I/O. `PyRandom` is CPython's `random.Random`, bit for bit | nothing |
 | `src/FO3.Application` | use cases and the ports they need | Domain |
-| `src/FO3.Infrastructure` | EF Core + PostgreSQL, migrations, the certificate, `PyJson` (`json.dumps` text) | Application |
+| `src/FO3.Infrastructure` | EF Core + PostgreSQL, migrations, the client's data files, the certificate, `PyJson` (`json.dumps` text) | Application |
 | `src/FO3.Server` | composition root: Kestrel, the messenger, the client's JSON shapes, the admin port | all |
 | `tests/*` | xUnit; `ArchitectureTests` checks the table's last column | |
 
 `responses/` holds the answers that never change, one file per path (`static_db_STAFF.json` answers
 `/static/db/STAFF`). `assets/`, `externalAssets/` and `cdn/` hold the game's pictures. Golden files (`tests/*/Golden`) are made by the Python server's own code on
-`develop` (`dotnetVersion/tools/golden/`).
+`develop` (`dotnetVersion/tools/golden/`; for `lobby.json` see [docs/phase-b.md](docs/phase-b.md), Golden files).
 
 A change to the database model needs a migration:
 
