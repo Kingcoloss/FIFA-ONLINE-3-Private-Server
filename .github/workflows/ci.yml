@@ -30,6 +30,7 @@ jobs:
       - name: The server answers on the admin and the game port
         run: |
           curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:8088/health
-          test "$(curl --fail --silent --insecure https://127.0.0.1/info/server/config)" = "{}"
+          test "$(curl --fail --silent --insecure https://127.0.0.1/static/db/PLAYLIMIT)" = "$(cat responses/static_db_PLAYLIMIT.json)"
+          test "$(curl --fail --silent --insecure https://127.0.0.1/publisher/garena/sign --data '{}' | cut -c1-14)" = '{"result":"ok"'
       - if: failure()
         run: docker compose logs

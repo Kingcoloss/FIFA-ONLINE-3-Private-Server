@@ -84,6 +84,49 @@ public sealed class PostgresTests(PostgresTests.Postgres postgres) : IClassFixtu
         await app.StopAsync();
     }
 
+    /// <summary>Spike S1: the game sends this cookie back, and its value to the messenger.</summary>
+    [Fact]
+    public async Task Signing_in_sets_the_sessions_cookie_and_ends_the_session_before()
+    {
+        await using var app = Server("Solo");
+        await ServerApp.InitialiseAsync(app.Services);
+        await app.StartAsync();
+        var (first, answer) = await SignInAsync(app);
+        var (second, _) = await SignInAsync(app);
+
+        Assert.Equal("ok", answer.GetProperty("result").GetString());
+        await using var scope = app.Services.CreateAsyncScope();
+        var signIn = scope.ServiceProvider.GetRequiredService<SignIn>();
+        Assert.Null(await signIn.AccountOfAsync(first));
+        Assert.Equal(answer.GetProperty("uid").GetInt64(), await signIn.AccountOfAsync(second));
+        // the database alone is no way in: it holds the id's hash
+        var stored = await scope.ServiceProvider.GetRequiredService<Fo3DbContext>().Sessions.SingleAsync();
+        Assert.NotEqual(second, stored.IdHash);
+    }
+
+    [Fact]
+    public async Task Private_lets_nobody_in_until_it_has_accounts()
+    {
+        await using var app = Server("Private");
+        await ServerApp.InitialiseAsync(app.Services);
+        await app.StartAsync();
+        var (cookie, answer) = await SignInAsync(app);
+        Assert.Null(cookie);
+        Assert.False(answer.GetProperty("result").GetBoolean());
+    }
+
+    private static async Task<(string? Cookie, JsonElement Answer)> SignInAsync(WebApplication app)
+    {
+        using var game = new HttpClient(new HttpClientHandler
+        {
+            UseCookies = false,
+            ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator, // as the game does
+        }) { BaseAddress = new Uri(app.Urls.Single(u => u.StartsWith("https://"))) };
+        var answer = await game.PostAsync("/publisher/garena/sign", new StringContent("{\"token\":\"testtoken\"}"));
+        var cookie = answer.Headers.TryGetValues("Set-Cookie", out var set) ? set.Single() : null;
+        return (cookie is null ? null : cookie["connect.sid=".Length..cookie.IndexOf(';')], await answer.Content.ReadFromJsonAsync<JsonElement>());
+    }
+
     private static int FreePort()
     {
         using var probe = new TcpListener(IPAddress.Loopback, 0);

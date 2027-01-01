@@ -6,9 +6,9 @@ _Updated 2027-01-01. Status: the Python server (`play.bat`) is what the user pla
 with no result and a crash (2026-12-17), one crash after a draft pack (2026-11-08). The rewrite in
 .NET 10 has finished phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI)
 is merged (PR #3); a Rank and a League match are recorded as golden data; spikes S1, S2, S4 and S5 are
-answered yes, each seen with the real client; the user put S3 (two clients) off to phase F. Next is
-phase B, the first playable part ([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable
-yet._
+answered yes, each seen with the real client; the user put S3 (two clients) off to phase F. Phase B, the
+first playable part, is in progress since 2027-01-01 ([phase-b.md](phase-b.md)): sign-in, constant
+answers and pictures are ported. It is not playable yet._
 
 You are reading the page of the branch `dotnet-version`. That branch has no Python: every `*.py`,
 `*.bat`, `tools/`, `launcher/` and `dotnetVersion/` path in these docs is a file on `develop`.
@@ -35,11 +35,11 @@ table row it affects, and any older line that now says otherwise).
 
 ## What runs
 
-| Piece | State (2026-12-27) | Details |
+| Piece | State (2027-01-01) | Details |
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on, from `C:\MyProjects\FO3-SoloServer` | [3sea-client.md](3sea-client.md) |
 | .NET 10 host on `develop`: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. It ends there: the rewrite goes on in `dotnet-version` | `dotnetVersion/README.md` on `develop` |
-| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A done except S3 (put off to phase F): the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, 30 tests, CI (PR #3, merged 2026-12-26). No game endpoint is ported (phase B), so the client cannot play on it | [../README.md](../README.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
+| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A done except S3 (put off to phase F): the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, CI (PR #3, merged 2026-12-26). Phase B: the sign-in, the constant answers and the pictures are ported; the lobby is next, so the client cannot play on it yet | [../README.md](../README.md), [phase-b.md](phase-b.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
 
 ## Game features with the 3Sea client
 
@@ -74,7 +74,8 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 `develop`, not on `develop` itself. Item 4's roadmap is drafted
 ([dotnet-roadmap.md](dotnet-roadmap.md): protocol, multiplayer, Story Mode, container and
 launcher, phases A to G); the user answered its questions and accepted it on 2026-12-26. Phase A
-is done on the branch `dotnet-version`, except spike S3, which the user put off to phase F.
+is done on the branch `dotnet-version`, except spike S3, which the user put off to phase F; phase B
+([phase-b.md](phase-b.md)) is in progress.
 
 ## Decisions kept
 
@@ -91,6 +92,7 @@ is done on the branch `dotnet-version`, except spike S3, which the user put off 
 | 2026-12-26 | PostgreSQL 18, EF Core 10 (not 11) | EF Core 10 goes with .NET 10; 18 is the newest major with a year of fixes |
 | 2026-12-26 | Rewrite in .NET 10 for both server and launcher: PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher; Rust dropped (user's choice on the decision card, the recommended option) | builds on the tested `dotnetVersion/` code (PRNG, messenger, proxy); the SDK is on the PC; the protocols do not force a language |
 | 2027-01-01 | Spike S3 (two clients in one match) waits until the start of phase F | user's choice; only phase F needs the answer |
+| 2027-01-01 | Phase B: constant tables as files, the save's own keys in JSON columns, the card catalog in memory instead of in PostgreSQL, a console launcher first | [phase-b.md](phase-b.md), Decisions |
 
 ## Risk register
 
@@ -106,12 +108,13 @@ is done on the branch `dotnet-version`, except spike S3, which the user put off 
 | Docker cannot run on the user's PC (CNNB886) for the containerised server | low | medium | checked 2026-12-26 (read-only): Windows 11, WSL2, Docker Desktop 4.103 / Engine 29.10.2 runs Linux containers; .NET SDK 10.0.405 and the maui-windows workload are installed | closed |
 | Two clients do not stay in sync through our relay (real multiplayer never tried: today's PvP matches hold one user) | unknown | high | roadmap spike M0 (S3), put off by the user to the start of phase F; fallback: async matches against another user's club | open, known late |
 | The client sends no per-user identity after sign-in | low | high | spike S1 (recorded 2026-12-27): it returns the cookie set at sign-in on every later API request, and sends its value to the messenger when it is named `connect.sid` | closed |
-| A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
+| A rewrite breaks what the client expects | medium | high | the recorded sessions are replayed against the .NET server and compared answer by answer ([phase-b.md](phase-b.md)); the fallback counter shows what nobody handles | open, in use |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
 
 ## Other pages
 
 - [dotnet-roadmap.md](dotnet-roadmap.md): the .NET 10 rewrite roadmap (accepted 2026-12-26).
+- [phase-b.md](phase-b.md): phase B, its pull requests, decisions and what it leaves off.
 - [phase-a-spikes.md](phase-a-spikes.md): the spikes of phase A and their answers.
 - [3sea-client.md](3sea-client.md): client profiles, setup, ports, the Rank fix in full.
 - [fo3-offline-gap-analysis.md](fo3-offline-gap-analysis.md): what was taken from FO3 OFFLINE 2.1.8.

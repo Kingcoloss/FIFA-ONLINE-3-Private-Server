@@ -1,8 +1,8 @@
 # FO3 private server in .NET 10
 
 A private server for the FIFA Online 3 client (3Sea build 655130), written in .NET 10 with
-PostgreSQL. **Not playable yet:** this branch, `dotnet-version`, holds the base of the rewrite
-(phase A of the [roadmap](docs/dotnet-roadmap.md)); every game request gets a generic answer.
+PostgreSQL. **Not playable yet:** this branch, `dotnet-version`, is in phase B of the
+[roadmap](docs/dotnet-roadmap.md): the game can sign in, the lobby is next ([docs/phase-b.md](docs/phase-b.md)).
 The version to play is the Python server on the `develop` branch.
 
 Where the project stands: [docs/current-state.md](docs/current-state.md). What changed:
@@ -31,8 +31,8 @@ another loopback address with `FO3_BIND`, see `.env.example`).
 `FO3_MODE` in `.env` picks how the server is deployed. Same code and same database schema:
 
 - `Solo` (default): one player. The server makes the one account at its first start; no sign-in.
-- `Private`: accounts for several players. Sign-in comes in phase F of the roadmap; for now the
-  server only starts without making an account.
+- `Private`: accounts for several players. Sign-in comes in phase F of the roadmap; until then the
+  server lets nobody in.
 
 The server makes its own certificate at the first start. The database password, the certificate
 and the data stay in `.env` and in Docker volumes, never in git.
@@ -52,8 +52,8 @@ Needs the .NET 10 SDK, and Docker for the database tests.
 | `src/FO3.Server` | composition root: Kestrel, the messenger, the client's JSON shapes, the admin port | all |
 | `tests/*` | xUnit; `ArchitectureTests` checks the table's last column | |
 
-`responses/`, `assets/`, `externalAssets/` and `cdn/` are data the server will serve; no code
-reads them yet. Golden files (`tests/*/Golden`) are made by the Python server's own code on
+`responses/` holds the answers that never change, one file per path (`static_db_STAFF.json` answers
+`/static/db/STAFF`). `assets/`, `externalAssets/` and `cdn/` hold the game's pictures. Golden files (`tests/*/Golden`) are made by the Python server's own code on
 `develop` (`dotnetVersion/tools/golden/`).
 
 A change to the database model needs a migration:

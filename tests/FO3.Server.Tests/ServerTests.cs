@@ -50,9 +50,14 @@ public sealed class ServerTests : IAsyncLifetime
         Assert.Equal(HttpStatusCode.OK, get.StatusCode);
         Assert.Equal("application/json", get.Content.Headers.ContentType?.MediaType);
         Assert.Equal("{}", await get.Content.ReadAsStringAsync());
-        Assert.Equal("{}", await (await _game.PutAsync("/game/my/ipaddress", new StringContent("{}"))).Content.ReadAsStringAsync());
+        Assert.Equal("{}", await (await _game.PutAsync("/worldcup/me/team", new StringContent("{}"))).Content.ReadAsStringAsync());
         Assert.Equal("{\"result\": true}", await (await _game.PostAsync("/telemetry/x", new StringContent("{}"))).Content.ReadAsStringAsync());
     }
+
+    /// <summary>Recorded with the real client; routing took the dot for a file name and answered 404.</summary>
+    [Fact]
+    public async Task An_unhandled_path_with_a_dot_gets_it_too() =>
+        Assert.Equal("{}", await _game.GetStringAsync("/static/db/STATICVALUES/PlayerLock.duration"));
 
     /// <summary>
     /// Spike S2: the ClientHello fifazf.exe sent on 2026-12-27 (its random bytes zeroed). An alert
@@ -68,6 +73,57 @@ public sealed class ServerTests : IAsyncLifetime
         var answer = new byte[11]; // record header (5), handshake header (4), ServerHello version (2)
         await tcp.GetStream().ReadExactlyAsync(answer);
         Assert.Equal("16 02 0303", $"{answer[0]:x2} {answer[5]:x2} {answer[9]:x2}{answer[10]:x2}");
+    }
+
+    [Fact]
+    public async Task The_addresses_the_game_is_told_are_the_configured_one()
+    {
+        foreach (var path in new[] { "/info/server/config", "/info/my/services/messenger/2" })
+            Assert.Contains("\"127.0.0.1\"", await _game.GetStringAsync(path));
+        Assert.Equal("tha", (await _game.GetFromJsonAsync<JsonElement>("/info/server/locale")).GetProperty("language").GetString());
+    }
+
+    [Theory]
+    [InlineData("/static/db/PLAYLIMIT", "static_db_PLAYLIMIT")]
+    [InlineData("/static/db/STATICVALUES/max_coachlevel", "static_db_STATICVALUES_max_coachlevel")]
+    [InlineData("/static/initialize", "static_initialize")]
+    [InlineData("/static/bescript/anything", "static_bescript_camera_controller")] // {} crashed the game's parser
+    public async Task A_constant_answer_is_its_file(string path, string file)
+    {
+        var answer = await _game.GetAsync(path);
+        Assert.Equal("application/json", answer.Content.Headers.ContentType?.MediaType);
+        Assert.Equal(await File.ReadAllBytesAsync(Path.Combine(Repository(), "responses", file + ".json")), await answer.Content.ReadAsByteArrayAsync());
+    }
+
+    [Theory]
+    [InlineData("externalAssets/staffs/3109.png")] // a file of the repository
+    [InlineData("externalAssets/countries/10.png")] // packed in cdn/fo3id-cdn.zip
+    [InlineData("externalAssets/countries/smallFlags/10.png")]
+    [InlineData("externalAssets/shop/staffpack_3109.png")]
+    [InlineData("externalAssets/balls/ball_0.png")]
+    [InlineData("externalAssets/crests/small/s0.png")] // only its large size exists
+    public async Task A_picture_or_its_stand_in_is_served(string path)
+    {
+        var answer = await _game.GetAsync("/cdn/" + path);
+        Assert.Equal("image/png", answer.Content.Headers.ContentType?.MediaType);
+        Assert.Equal([0x89, 0x50, 0x4e, 0x47], (await answer.Content.ReadAsByteArrayAsync())[..4]);
+    }
+
+    [Theory]
+    [InlineData("externalAssets/nothing.png")]
+    [InlineData("README.md")]
+    [InlineData("externalAssets/..%5c..%5cREADME.md")]
+    [InlineData("externalAssets/..%2f..%2fREADME.md")]
+    public async Task No_picture_is_a_404_and_no_other_file_is_reachable(string path) =>
+        Assert.Equal(HttpStatusCode.NotFound, (await _game.GetAsync("/cdn/" + path)).StatusCode);
+
+    /// <summary>Without a database the sign-in throws: the game must get JSON all the same.</summary>
+    [Fact]
+    public async Task An_error_is_answered_with_json_and_status_200()
+    {
+        var answer = await _game.PostAsync("/publisher/garena/sign", new StringContent("{\"token\":\"x\"}"));
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal("{\"result\":false}", await answer.Content.ReadAsStringAsync());
     }
 
     [Fact]
@@ -108,5 +164,13 @@ public sealed class ServerTests : IAsyncLifetime
     {
         Assert.Throws<InvalidOperationException>(() => ServerApp.Build(["--ConnectionStrings:Fo3=Host=x", "--Fo3:Mode=Both"]));
         Assert.Throws<InvalidOperationException>(() => ServerApp.Build([]));
+    }
+
+    private static string Repository()
+    {
+        var folder = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(folder, "FO3.slnx")))
+            folder = Path.GetDirectoryName(folder.TrimEnd('/', '\\'))!;
+        return folder;
     }
 }

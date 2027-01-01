@@ -9,6 +9,7 @@ public sealed class EnsureSoloAccountTests
     private sealed class Accounts : IAccountRepository
     {
         public List<Account> All { get; } = [];
+        public Task<Account> SoloAsync(CancellationToken ct = default) => Task.FromResult(All.Single());
         public Task<bool> AnyAsync(CancellationToken ct = default) => Task.FromResult(All.Count > 0);
         public Task AddAsync(Account account, CancellationToken ct = default)
         {

@@ -13,4 +13,6 @@ public sealed class AccountRepository(Fo3DbContext db) : IAccountRepository
         db.Accounts.Add(account);
         await db.SaveChangesAsync(ct);
     }
+
+    public Task<Account> SoloAsync(CancellationToken ct = default) => db.Accounts.OrderBy(a => a.Id).FirstAsync(ct);
 }

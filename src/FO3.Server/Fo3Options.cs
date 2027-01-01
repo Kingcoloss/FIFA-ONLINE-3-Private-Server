@@ -7,6 +7,10 @@ public sealed class Fo3Options
 {
     /// <summary>Solo (default) or Private, chosen when the server is deployed.</summary>
     public DeployMode Mode { get; set; } = DeployMode.Solo;
+    /// <summary>The address the game reaches this server on, told to it for the messenger.</summary>
+    public string Address { get; set; } = "127.0.0.1";
+    /// <summary>The folder with responses/, assets/, externalAssets/ and cdn/ (relative = under the repository, or the working folder outside one).</summary>
+    public string Data { get; set; } = ".";
     public HttpsOptions Https { get; set; } = new();
     public AdminOptions Admin { get; set; } = new();
     public MessengerOptions Messenger { get; set; } = new();

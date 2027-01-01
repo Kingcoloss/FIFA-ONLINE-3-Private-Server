@@ -6,6 +6,7 @@ namespace FO3.Infrastructure.Persistence;
 public sealed class Fo3DbContext(DbContextOptions<Fo3DbContext> options) : DbContext(options)
 {
     public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<Session> Sessions => Set<Session>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -16,6 +17,15 @@ public sealed class Fo3DbContext(DbContextOptions<Fo3DbContext> options) : DbCon
             a.Property(x => x.Name).HasColumnName("name").HasMaxLength(64);
             a.Property(x => x.CreatedAt).HasColumnName("created_at");
             a.HasIndex(x => x.Name).IsUnique();
+        });
+        model.Entity<Session>(s =>
+        {
+            s.ToTable("sessions");
+            s.HasKey(x => x.IdHash);
+            s.Property(x => x.IdHash).HasColumnName("id_hash").HasMaxLength(64);
+            s.Property(x => x.AccountId).HasColumnName("account_id");
+            s.Property(x => x.CreatedAt).HasColumnName("created_at");
+            s.HasOne<Account>().WithMany().HasForeignKey(x => x.AccountId);
         });
     }
 }

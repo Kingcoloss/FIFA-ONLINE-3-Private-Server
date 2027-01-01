@@ -5,6 +5,7 @@ using FO3.Infrastructure;
 using FO3.Infrastructure.Persistence;
 using FO3.Infrastructure.Security;
 using FO3.Server.Fallback;
+using FO3.Server.Game;
 using FO3.Server.Messenger;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.EntityFrameworkCore;
@@ -14,8 +15,7 @@ namespace FO3.Server;
 
 /// <summary>
 /// The composition root: https://APSEODESK172:443 for the game, the messenger, and a plain http
-/// admin port on loopback. No game endpoint is ported yet (phase B), so every game request gets
-/// the generic answer and is counted.
+/// admin port on loopback. A game request no endpoint handles gets a generic answer and is counted.
 /// </summary>
 public static class ServerApp
 {
@@ -42,15 +42,48 @@ public static class ServerApp
 
         builder.Services.AddFo3Infrastructure(database);
         builder.Services.AddScoped<EnsureSoloAccount>();
+        builder.Services.AddScoped<SignIn>();
+        builder.Services.AddSingleton(new ResponseFiles(RootPath(Path.Combine(o.Data, "responses"))));
+        builder.Services.AddSingleton(new Pictures(RootPath(o.Data)));
         builder.Services.AddSingleton<FallbackMonitor>();
         builder.Services.AddSingleton<MessengerServer>();
         builder.Services.AddHostedService(sp => sp.GetRequiredService<MessengerServer>());
 
         var app = builder.Build();
         app.MapWhen(ctx => !ctx.Request.IsHttps, MapAdmin); // the game's port is always https, the admin port never
+        app.Use(NeverFail);
+        app.Use(FilesFirst);
         app.UseRouting(); // after the admin branch, or the fallback below would answer there too
-        app.MapFallback(GenericAnswer);
+        app.MapStart();
+        app.MapTables();
+        app.MapFallback("{*path}", GenericAnswer); // the default pattern leaves out a path with a dot
         return app;
+    }
+
+    /// <summary>An error is logged and answered: the game closes itself when a request gets no JSON.</summary>
+    private static async Task NeverFail(HttpContext http, RequestDelegate next)
+    {
+        try { await next(http); }
+        catch (Exception e) when (!http.RequestAborted.IsCancellationRequested && !http.Response.HasStarted)
+        {
+            http.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger("FO3.Server.Game")
+                .LogError(e, "{Method} {Path} failed", http.Request.Method, http.Request.Path);
+            http.Response.Clear();
+            await Reply.Refused().ExecuteAsync(http);
+        }
+    }
+
+    /// <summary>Pictures and the answers that are files, before any endpoint.</summary>
+    private static async Task FilesFirst(HttpContext http, RequestDelegate next)
+    {
+        var path = http.Request.Path.Value ?? "/";
+        if (path.StartsWith("/cdn/", StringComparison.Ordinal))
+            await (http.RequestServices.GetRequiredService<Pictures>().Find(path["/cdn/".Length..]) is var (type, bytes)
+                ? Results.Bytes(bytes, type) : Results.NotFound()).ExecuteAsync(http);
+        else if (http.RequestServices.GetRequiredService<ResponseFiles>().Find(path) is { } file)
+            await Results.Bytes(file, "application/json").ExecuteAsync(http);
+        else
+            await next(http);
     }
 
     /// <summary>Brings the database to this version's schema and applies the deploy mode. Run before the server starts.</summary>
