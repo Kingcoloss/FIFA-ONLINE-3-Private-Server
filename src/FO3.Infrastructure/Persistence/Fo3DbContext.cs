@@ -1,4 +1,5 @@
 using FO3.Domain.Accounts;
+using FO3.Domain.Clubs;
 using Microsoft.EntityFrameworkCore;
 
 namespace FO3.Infrastructure.Persistence;
@@ -7,6 +8,7 @@ public sealed class Fo3DbContext(DbContextOptions<Fo3DbContext> options) : DbCon
 {
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<Session> Sessions => Set<Session>();
+    public DbSet<Save> Saves => Set<Save>();
 
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -27,5 +29,6 @@ public sealed class Fo3DbContext(DbContextOptions<Fo3DbContext> options) : DbCon
             s.Property(x => x.CreatedAt).HasColumnName("created_at");
             s.HasOne<Account>().WithMany().HasForeignKey(x => x.AccountId);
         });
+        SaveModel.Configure(model);
     }
 }

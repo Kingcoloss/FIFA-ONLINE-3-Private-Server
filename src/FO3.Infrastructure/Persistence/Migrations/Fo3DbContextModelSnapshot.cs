@@ -71,6 +71,154 @@ namespace FO3.Infrastructure.Persistence.Migrations
                     b.ToTable("sessions", (string)null);
                 });
 
+            modelBuilder.Entity("FO3.Domain.Clubs.Card", b =>
+                {
+                    b.Property<long>("AccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("account_id");
+
+                    b.Property<string>("ManagerId")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("manager_id");
+
+                    b.Property<string>("Id")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("details");
+
+                    b.Property<int>("Exp")
+                        .HasColumnType("integer")
+                        .HasColumnName("exp");
+
+                    b.Property<int>("Grade")
+                        .HasColumnType("integer")
+                        .HasColumnName("grade");
+
+                    b.Property<int>("Jersey")
+                        .HasColumnType("integer")
+                        .HasColumnName("jersey");
+
+                    b.Property<string>("JerseyName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("jersey_name");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("integer")
+                        .HasColumnName("order");
+
+                    b.Property<bool>("SecondTeam")
+                        .HasColumnType("boolean")
+                        .HasColumnName("second_team");
+
+                    b.Property<int>("Spid")
+                        .HasColumnType("integer")
+                        .HasColumnName("spid");
+
+                    b.HasKey("AccountId", "ManagerId", "Id");
+
+                    b.ToTable("cards", (string)null);
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Manager", b =>
+                {
+                    b.Property<long>("AccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("account_id");
+
+                    b.Property<string>("Id")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("AppointedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("appointed_at");
+
+                    b.Property<string>("Club")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("club");
+
+                    b.Property<DateTimeOffset?>("DeletedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("details");
+
+                    b.Property<long>("Ep")
+                        .HasColumnType("bigint")
+                        .HasColumnName("ep");
+
+                    b.Property<int>("Exp")
+                        .HasColumnType("integer")
+                        .HasColumnName("exp");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer")
+                        .HasColumnName("level");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("integer")
+                        .HasColumnName("slot");
+
+                    b.Property<string>("Tactics")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("tactics");
+
+                    b.Property<int>("TeamId")
+                        .HasColumnType("integer")
+                        .HasColumnName("team_id");
+
+                    b.HasKey("AccountId", "Id");
+
+                    b.HasIndex("AccountId", "Slot")
+                        .IsUnique();
+
+                    b.ToTable("managers", (string)null);
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Save", b =>
+                {
+                    b.Property<long>("AccountId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("account_id");
+
+                    b.Property<string>("CurrentManagerId")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)")
+                        .HasColumnName("current_manager_id");
+
+                    b.Property<string>("Details")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("details");
+
+                    b.HasKey("AccountId");
+
+                    b.ToTable("saves", (string)null);
+                });
+
             modelBuilder.Entity("FO3.Domain.Accounts.Session", b =>
                 {
                     b.HasOne("FO3.Domain.Accounts.Account", null)
@@ -78,6 +226,43 @@ namespace FO3.Infrastructure.Persistence.Migrations
                         .HasForeignKey("AccountId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Card", b =>
+                {
+                    b.HasOne("FO3.Domain.Clubs.Manager", null)
+                        .WithMany("Cards")
+                        .HasForeignKey("AccountId", "ManagerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Manager", b =>
+                {
+                    b.HasOne("FO3.Domain.Clubs.Save", null)
+                        .WithMany("Managers")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Save", b =>
+                {
+                    b.HasOne("FO3.Domain.Accounts.Account", null)
+                        .WithOne()
+                        .HasForeignKey("FO3.Domain.Clubs.Save", "AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Manager", b =>
+                {
+                    b.Navigation("Cards");
+                });
+
+            modelBuilder.Entity("FO3.Domain.Clubs.Save", b =>
+                {
+                    b.Navigation("Managers");
                 });
 #pragma warning restore 612, 618
         }
