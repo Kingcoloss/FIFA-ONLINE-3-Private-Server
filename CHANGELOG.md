@@ -12,6 +12,11 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 - The server makes its own `APSEODESK172` certificate.
 - Admin port 8088 (loopback): `/health` and `/fallbacks`.
 - CI: build with warnings as errors, all tests, and a start of the containers.
+- Spikes answered in `docs/phase-a-spikes.md`. S1: the cookie `connect.sid`, set at sign-in,
+  tells users apart in the API and in the messenger. S2: the client's TLS 1.2 works with our
+  container; a test replays its recorded ClientHello. S4: attributes the server sends for a card count
+  in a match, seen in the game.
+- The docs name the client's HTTP client correctly (libcurl, not WinINet).
 
 ### Changed
 

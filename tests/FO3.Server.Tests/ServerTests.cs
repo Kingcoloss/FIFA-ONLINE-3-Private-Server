@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Net.Sockets;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using FO3.Infrastructure.Security;
@@ -51,6 +52,22 @@ public sealed class ServerTests : IAsyncLifetime
         Assert.Equal("{}", await get.Content.ReadAsStringAsync());
         Assert.Equal("{}", await (await _game.PutAsync("/game/my/ipaddress", new StringContent("{}"))).Content.ReadAsStringAsync());
         Assert.Equal("{\"result\": true}", await (await _game.PostAsync("/telemetry/x", new StringContent("{}"))).Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// Spike S2: the ClientHello fifazf.exe sent on 2026-12-27 (its random bytes zeroed). An alert
+    /// or a closed connection instead of a ServerHello means that the game cannot connect any more.
+    /// </summary>
+    [Fact]
+    public async Task The_games_own_ClientHello_gets_a_TLS_1_2_ServerHello()
+    {
+        var hello = Convert.FromHexString(Golden.Load("clienthello.json").GetProperty("hello").GetString()!);
+        using var tcp = new TcpClient();
+        await tcp.ConnectAsync("127.0.0.1", _game.BaseAddress!.Port);
+        await tcp.GetStream().WriteAsync(hello);
+        var answer = new byte[11]; // record header (5), handshake header (4), ServerHello version (2)
+        await tcp.GetStream().ReadExactlyAsync(answer);
+        Assert.Equal("16 02 0303", $"{answer[0]:x2} {answer[5]:x2} {answer[9]:x2}{answer[10]:x2}");
     }
 
     [Fact]

@@ -3,11 +3,10 @@
 > On the branch `dotnet-version` this page is reference material for the port: it describes the
 > Python server, and every script it names is on `develop`.
 
-_Updated 2026-12-26. Status: login, lobby, VS COM, League and Cup matches and Rank (Ladder PvP)
+_Updated 2026-12-27. Status: login, lobby, VS COM, League and Cup matches and Rank (Ladder PvP)
 against a virtual manager work: the Rank quit after 5 minutes is fixed (the live boost feature
-holds the ready until the setting screen; user confirmed 2026-12-25). A League match since that
-fix is not confirmed yet (see "Open defects"). Summary of the whole project:
-[current-state.md](current-state.md)._
+holds the ready until the setting screen; user confirmed 2026-12-25). League plays to its end with
+that fix too (2026-12-27). Summary of the whole project: [current-state.md](current-state.md)._
 
 The server was built against the Garena FO3 ID client (build 654420, region ID, Indonesian).
 The 3Sea community client (build 655130, region TH, Thai) is the same game build
@@ -122,7 +121,7 @@ services do; then that program has to stop while you play.
 
 | Defect | Status (2026-12-26) | Evidence |
 |---|---|---|
-| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fixed (fix 2, 26538a5, live boost holds the ready; user confirmed 2026-12-25). Fix 1 hung matchmaking and was reverted. Not confirmed yet: a League match since fix 2 (the log's last League matches, 2026-12-10 22:45 and 23:16, reached `/end` but came before fix 2 was committed, 2026-12-11 06:51) | below |
+| The game closes itself during a Rank 1 vs 1 match (Ladder_PvP_1v1) | Fixed (fix 2, 26538a5, live boost holds the ready; user confirmed 2026-12-25). Fix 1 hung matchmaking and was reverted. A League match with fix 2 played to its `/end` (2026-12-27, 21:51 to 22:06) | below |
 | Rank match of 2026-12-17 20:58 sent no `/end`; `CLIENT_CRASH` 2 h 36 min later (23:45) | Not investigated; not the 300 s quit (it played past 9 minutes, no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`) | `captures\http_config.log` |
 | Client crash 0xc0000409 after opening a draft pack, then `GET /item/depot` (2026-11-08) | Not investigated; no server error | `captures\http_config.log` of that day |
 
@@ -181,7 +180,7 @@ with `tools/re/gfxx.py`, not kept):
   `_matchWeekID` is an int (0) and equals `boostweekid` 0, so no reload happens.
   `MatchController.reset` (on the match resource's deregistration) clears the hold per match.
   Every other match carries `boostweekid` 0 from `new_match`, so its ready is held only until
-  its first update (League, Cup, World Cup: not yet checked in a match since fix 2).
+  its first update (League: checked in a whole match, 2026-12-27; Cup and World Cup: not yet checked since fix 2).
   Seen in `captures\http_config.log`: the Rank matches of 2026-12-14 22:33 and 2026-12-17 20:57
   each sent `PUT /match/<id>/player/ready {"stage":"setting"}` right after
   `side/left/ready {"stage":"squad"}` and no `MATCH_USERCLOSE_ABNORMAL_CONNECTION`; the first
