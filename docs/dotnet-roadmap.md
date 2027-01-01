@@ -4,8 +4,8 @@ _Updated 2027-01-01. Status: **accepted by the user; phase A done except S3**, o
 `dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
 (PR #3). Spikes answered yes: S1 identity, S2 TLS (section 2), S4 extra growth (section 4), S5 Docker
 on CNNB886 (section 5). A Rank and a League match are recorded as golden data. The user put S3 =
-M0 (two clients) off to the start of phase F ([phase-a-spikes.md](phase-a-spikes.md)). Next: phase
-B. Written from
+M0 (two clients) off to the start of phase F ([phase-a-spikes.md](phase-a-spikes.md)). Phase B is
+in progress ([phase-b.md](phase-b.md)). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -194,8 +194,8 @@ PostgreSQL data, certificate, pictures (`gamedata/cdn`).
 
 - The card database comes from the client, which the container does not have. The launcher
   (which knows the client folder) reads `fifadb.db.db2` out of `data_0.big` (C# port of
-  `extract_fifadb.py`) and uploads it once to the server's admin API, which loads it into
-  catalog tables. The client folder stays read-only.
+  `extract_fifadb.py`) and uploads it once to the server's admin API, which keeps it on its
+  data volume and loads it into memory (catalog tables were planned here; [phase-b.md](phase-b.md), Decisions). The client folder stays read-only.
 - The server makes its own self-signed certificate for `APSEODESK172` on first start (.NET
   `CertificateRequest`), replacing `prepare.py`.
 - **Docker on CNNB886: seen working (checked 2026-12-26, read-only).** Windows 11 Business,

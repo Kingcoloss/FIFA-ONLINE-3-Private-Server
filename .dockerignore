@@ -1,5 +1,9 @@
 *
 !global.json
 !src
+!responses
+!externalAssets
+!assets
+!cdn
 **/bin
 **/obj

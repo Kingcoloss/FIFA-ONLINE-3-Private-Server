@@ -14,5 +14,6 @@ public static class DependencyInjection
         services
             .AddDbContext<Fo3DbContext>(o => o.UseNpgsql(connectionString))
             .AddScoped<IAccountRepository, AccountRepository>()
+            .AddScoped<ISessionRepository, SessionRepository>()
             .AddSingleton<IClock, SystemClock>();
 }

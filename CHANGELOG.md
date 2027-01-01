@@ -2,7 +2,20 @@
 
 The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased (phase A: base and spikes)
+## Unreleased (phase B: a League match)
+
+### Added
+
+- Sign-in: a session in the cookie `connect.sid`, kept in PostgreSQL as its hash (`sessions`).
+- The answers that never change, as files in `responses/`, and the game's pictures.
+- `FO3_ADDRESS`: the address the game is told to use for the messenger.
+
+### Fixed
+
+- An unhandled path with a dot in it got a 404 instead of `{}`.
+- An error in an endpoint is answered with JSON and status 200, as the game needs.
+
+## Phase A: base and spikes (2026-12-26 to 2027-01-01)
 
 ### Added
 

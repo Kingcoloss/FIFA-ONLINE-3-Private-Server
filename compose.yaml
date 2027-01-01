@@ -27,6 +27,7 @@ services:
     environment:
       ConnectionStrings__Fo3: Host=db;Database=fo3;Username=fo3;Password=${FO3_DB_PASSWORD}
       Fo3__Mode: ${FO3_MODE:-Solo}
+      Fo3__Address: ${FO3_ADDRESS:-127.0.0.1}
       Fo3__Admin__Bind: 0.0.0.0 # inside the container; published on this PC's loopback only, below
     volumes:
       - data:/data

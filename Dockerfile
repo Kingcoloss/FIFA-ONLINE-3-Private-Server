@@ -7,6 +7,11 @@ RUN dotnet publish src/FO3.Server -c Release -o /app && mkdir -p /data/certs
 FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled
 WORKDIR /app
 COPY --from=build /app .
+# what the server answers with: files, and the pictures of the game's dead CDN
+COPY responses responses
+COPY externalAssets externalAssets
+COPY assets assets
+COPY cdn cdn
 # the certificate made at the first start is kept here; the server does not run as root
 COPY --from=build --chown=$APP_UID /data /data
 ENV Fo3__Https__CertPem=/data/certs/server.pem
