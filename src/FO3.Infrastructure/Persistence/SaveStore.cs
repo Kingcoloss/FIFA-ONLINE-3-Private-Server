@@ -47,6 +47,8 @@ public sealed class SaveStore(Fo3DbContext db) : ISaveStore
     private async Task StoreAsync(Save save, CancellationToken ct)
     {
         db.ChangeTracker.DetectChanges();
+        // once is enough: for each card again it would compare the manager and the whole save with what they were
+        db.ChangeTracker.AutoDetectChangesEnabled = false;
         foreach (var manager in save.Managers)
             for (var i = 0; i < manager.Cards.Count; i++)
                 db.Entry(manager.Cards[i]).Property(SaveModel.Order).CurrentValue = i;
