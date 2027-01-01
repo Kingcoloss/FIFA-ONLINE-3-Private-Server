@@ -14,6 +14,11 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 - Managers: list, create (with the picked players), delete and restore, choose.
 - The lobby: `/coach/me` with squad, team colors and ratings, the account and its options, stadiums,
   team colors, club lists.
+- Team: squad with its presets, captain and kickers, six tactics, first and second team.
+- Single > League: a season with its sponsor, the calendar's results and table, matches from the squad
+  screen to the reward, days without one, leaders and records, the end of the season with promotion.
+- Training Ground (the tutorial's match), which changes nothing in the save.
+- What a match gives: EP, EXP for the manager and his players, level-up rewards; the time played.
 - `FO3_ADDRESS`: the address the game is told to use for the messenger.
 
 ### Changed

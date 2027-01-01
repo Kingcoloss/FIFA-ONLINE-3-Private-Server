@@ -1,8 +1,9 @@
 # FO3 private server in .NET 10
 
 A private server for the FIFA Online 3 client (3Sea build 655130), written in .NET 10 with
-PostgreSQL. **Not playable yet:** this branch, `dotnet-version`, is in phase B of the
-[roadmap](docs/dotnet-roadmap.md): the lobby answers, a match is next ([docs/phase-b.md](docs/phase-b.md)).
+PostgreSQL. **Not ready to play yet:** this branch, `dotnet-version`, is in phase B of the
+[roadmap](docs/dotnet-roadmap.md): the lobby and a League match answer but have not been tried in the
+game, and there is no launcher ([docs/phase-b.md](docs/phase-b.md)).
 The version to play is the Python server on the `develop` branch.
 
 Where the project stands: [docs/current-state.md](docs/current-state.md). What changed:
@@ -74,7 +75,7 @@ Needs the .NET 10 SDK, and Docker for the database tests.
 
 `responses/` holds the answers that never change, one file per path (`static_db_STAFF.json` answers
 `/static/db/STAFF`). `assets/`, `externalAssets/` and `cdn/` hold the game's pictures. Golden files (`tests/*/Golden`) are made by the Python server's own code on
-`develop` (`dotnetVersion/tools/golden/`; for `lobby.json` see [docs/phase-b.md](docs/phase-b.md), Golden files).
+`develop` (`dotnetVersion/tools/golden/`; for phase B's see [docs/phase-b.md](docs/phase-b.md), Golden files).
 
 A change to the database model needs a migration:
 
