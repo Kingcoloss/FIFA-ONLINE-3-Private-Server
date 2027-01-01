@@ -1,10 +1,10 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2026-12-27. Status: **accepted by the user; phase A under way** on the branch
+_Updated 2027-01-01. Status: **accepted by the user; phase A under way** on the branch
 `dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
 (PR #3). Spikes answered yes: S1 identity, S2 TLS (section 2), S4 extra growth (section 4), S5 Docker
 on CNNB886 (section 5). A Rank and a League match are recorded as golden data. Open: S3 = M0 (two
-clients), and seeing S4's effect in a match ([phase-a-spikes.md](phase-a-spikes.md)). Written from
+clients) ([phase-a-spikes.md](phase-a-spikes.md)). Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -137,10 +137,10 @@ market and rankings between users still work.
   (`/r2world/me/profile`, `RoadToWorldCoachSettingPopup`, `/r2world/profile/proposal`) is a coach
   career mode, by its names; not looked at further. `/extra/growth` and
   `/static/db/PLAYER_EXTRA_GROWTH` exist in the client and are unhandled.
-- Spike S4 (2026-12-26, read from the client): the client adds a card's `sp.stats`, sent by the
-  server, to its attributes, and the match engine uses the sum. It also leaves a card alone whose
-  `staticdata` (attributes, names, height, weight) the server sent
-  ([phase-a-spikes.md](phase-a-spikes.md), S4).
+- Spike S4: the client adds a card's `sp.stats`, sent by the server, to its attributes, and the
+  match engine uses the sum (read from the client 2026-12-26, seen in a League match 2027-01-01).
+  Read only, not tried: it also leaves a card alone whose `staticdata` (attributes, names, height,
+  weight) the server sent ([phase-a-spikes.md](phase-a-spikes.md), S4).
 - The client folder is read-only for this project, except opt-in tools the user runs by hand.
 
 **So, proposed design:**
@@ -179,8 +179,8 @@ market and rankings between users still work.
   `fo4_season.py`'s `client_db`), which the patch must cover as well.
 - **Simpler option since spike S4: the server sends the player, nothing is patched.** Training goes
   out as `sp.stats`; the whole player as `staticdata`. That would remove the patch, the rewrite
-  before each launch, the space in `data_0.big` and the data version check between clients. Not
-  tried in the game. Proposed: try it first in phase G and keep the data patch, the user's choice so
+  before each launch, the space in `data_0.big` and the data version check between clients. The
+  `sp.stats` half works in the game (2027-01-01); the `staticdata` half is not tried. Proposed: try it first in phase G and keep the data patch, the user's choice so
   far, for what it cannot do (such as the face). The user decides.
 - Before coding: a short spec with the user (training calendar, hours per day, how cross-position
   training moves the attributes, what a "training day" is), with acceptance criteria.
@@ -311,8 +311,9 @@ spec (G).
 - Story Mode: สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher แล้ว launcher เขียนการ์ดของตัวละคร
   ลงฐานข้อมูลการ์ดใน client ก่อนเปิดเกม (วิธีเดียวกับ `fo4_season.py` ที่ทำได้แล้ว) จึงได้ค่าพลัง
   ส่วนสูง รูปร่าง และชื่อจริงในแมตช์ ไม่แก้ตัว `fifazf.exe` เพราะมี Themida กับ XignCode
-- ผล S4 (2026-12-26): server ส่งค่าพลังที่บวกเพิ่มรายการ์ดได้ และ engine ในแมตช์ใช้ค่านั้น จึงอาจทำ
-  Story Mode ได้โดยไม่ต้องแก้ไฟล์ client เลย ยังไม่ได้ลองในเกม ผู้ใช้เป็นคนตัดสินตอน phase G
+- ผล S4 (ยืนยันในแมตช์ League 2027-01-01): server ส่งค่าพลังที่บวกเพิ่มรายการ์ดได้ และ engine ในแมตช์
+  ใช้ค่านั้น จึงอาจทำ Story Mode ได้โดยไม่ต้องแก้ไฟล์ client เลย ส่วนการส่งตัวละครใหม่ทั้งคนยังไม่ได้ลอง
+  ผู้ใช้เป็นคนตัดสินตอน phase G
 - Server ตั้งได้ตอน deploy ว่าเป็น Solo หรือ Private; Private เล่นผ่านอินเทอร์เน็ตได้ (แนะนำ VPN)
 - Docker บนเครื่อง CNNB886 ตรวจแล้ว (2026-12-26): Docker Desktop 4.103 บน WSL2 รัน Linux container ได้
   ไม่ต้องติดตั้งเพิ่ม และมี .NET SDK 10.0.405 กับ workload maui-windows พร้อม

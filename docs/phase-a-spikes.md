@@ -1,8 +1,8 @@
 # Phase A spikes: questions, method, answers
 
-_Updated 2026-12-27. Status: **S1, S2, S4 and S5 answered yes; S3 (M0) not run yet**. Still to be
-seen in the game: S4's effect in a match. Golden recordings: a Rank and a League match, both to their
-end. Roadmap: [dotnet-roadmap.md](dotnet-roadmap.md) section 8._
+_Updated 2027-01-01. Status: **S1, S2, S4 and S5 answered yes, each seen with the real client; S3
+(M0) not run yet**. Golden recordings: a Rank and a League match, both to their end. Roadmap:
+[dotnet-roadmap.md](dotnet-roadmap.md) section 8._
 
 Each spike ends in a written yes or no with its evidence. Recordings of real sessions stay on the
 user's PC (`captures/`, not in git): this repository is public.
@@ -19,7 +19,7 @@ golden recordings), `second_client.bat` (S3), `growth_test.bat` (S4). The user r
 | S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | **yes** (2026-12-27, below): not by itself, but the cookie the server sets at sign-in comes back on every later API request, and named `connect.sid` it reaches the messenger too |
 | S2 TLS | Which TLS versions and ciphers does the client's ClientHello offer, and does a Linux container accept them? | the ClientHello of a real session is recorded | **yes** (2026-12-27, below): it offers up to TLS 1.2, and our container answers its recorded ClientHello |
 | S3 = M0 two clients | Do two clients with two named users play one match in step through our relay? | both show the kick-off and the same score after 2 minutes | not run |
-| S4 extra growth | What do `/extra/growth` and `/static/db/PLAYER_EXTRA_GROWTH` do, and can they carry Story Mode training? | the shape and the effect are read from the client | **yes** (2026-12-26, below); seeing it in a match is open |
+| S4 extra growth | What do `/extra/growth` and `/static/db/PLAYER_EXTRA_GROWTH` do, and can they carry Story Mode training? | the shape and the effect are read from the client | **yes** (read 2026-12-26, seen in a League match 2027-01-01, below) |
 | S5 Docker | Does CNNB886 run Linux containers? | `docker info` | **yes** (2026-12-26, roadmap section 5) |
 
 ## The recorded sessions
@@ -115,12 +115,15 @@ What follows for Story Mode:
 - Both teams' numbers come from the server's answers, so in a two-player match both clients get
   the same ones.
 
-Still open: seeing it. `growth_test.bat` takes the speed out of the user's three forwards in the
-answers (27 instead of about 130) and works on a copy of the save.
+Seen in the game with `growth_test.bat`, which takes acceleration and sprint speed out of the user's
+three forwards in the server's answers (27 instead of about 130) and works on a copy of the save:
 
-- First try, 2026-12-27, Training Ground: the forwards ran as fast as ever. **That test could not show
-  anything**: in practice mode the exe ignores the attributes and gives all of the user's players 99
+- **2027-01-01, a League match (22:06 to 22:14): confirmed.** The user saw the numbers on the cards
+  change and the forwards run much slower. No client file was touched, and the real save did not
+  change.
+- 2026-12-27, Training Ground: the forwards ran as fast as ever, but that place cannot show
+  anything: in practice mode the exe ignores the attributes and gives all of the user's players 99
   and all opponents 0 (0x94a21f to 0x94a293; `practiceMode` is read at 0x9a05f0 and set by
-  `BeginnersGuideManager.onPracticeStarted`).
-- Next: the same in a League match, which does not set `practiceMode`. If the forwards crawl there,
-  the chain is confirmed; if not, the answer above is wrong and has to be read again.
+  `BeginnersGuideManager.onPracticeStarted`). So Story Mode training will not show there either.
+
+Checked with lowered numbers only. Raised ones take the same path (the sum, capped at 150).

@@ -1,12 +1,12 @@
 # Current state of this server (start here)
 
-_Updated 2026-12-27. Status: the Python server (`play.bat`) is what the user plays on, with the
+_Updated 2027-01-01. Status: the Python server (`play.bat`) is what the user plays on, with the
 3Sea client; it lives on the branch `develop`. Rank no longer quits at 5 minutes (user confirmed
 2026-12-25), and League still plays to its end with that fix (2026-12-27). Open there: one Rank match
 with no result and a crash (2026-12-17), one crash after a draft pack (2026-11-08). The rewrite in
 .NET 10 is in phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI)
 is merged (PR #3); a Rank and a League match are recorded as golden data; spikes S1, S2, S4 and S5 are
-answered yes, S4 still to be seen in a match; S3 (two clients) is open
+answered yes, each seen with the real client; S3 (two clients) is open
 ([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable
 yet._
 
