@@ -1,7 +1,7 @@
 # Phase A spikes: questions, method, answers
 
 _Updated 2027-01-01. Status: **S1, S2, S4 and S5 answered yes, each seen with the real client; S3
-(M0) not run yet**. Golden recordings: a Rank and a League match, both to their end. Roadmap:
+(M0) put off by the user to the start of phase F**. Golden recordings: a Rank and a League match, both to their end. Roadmap:
 [dotnet-roadmap.md](dotnet-roadmap.md) section 8._
 
 Each spike ends in a written yes or no with its evidence. Recordings of real sessions stay on the
@@ -18,7 +18,7 @@ golden recordings), `second_client.bat` (S3), `growth_test.bat` (S4). The user r
 |---|---|---|---|
 | S1 identity | After `/publisher/garena/sign`, do the client's REST requests carry something that tells one user from another (header, cookie, token)? | the headers of a whole session are recorded and compared | **yes** (2026-12-27, below): not by itself, but the cookie the server sets at sign-in comes back on every later API request, and named `connect.sid` it reaches the messenger too |
 | S2 TLS | Which TLS versions and ciphers does the client's ClientHello offer, and does a Linux container accept them? | the ClientHello of a real session is recorded | **yes** (2026-12-27, below): it offers up to TLS 1.2, and our container answers its recorded ClientHello |
-| S3 = M0 two clients | Do two clients with two named users play one match in step through our relay? | both show the kick-off and the same score after 2 minutes | not run |
+| S3 = M0 two clients | Do two clients with two named users play one match in step through our relay? | both show the kick-off and the same score after 2 minutes | **not run**: put off by the user (2027-01-01) to the start of phase F, the first phase that needs it. First step then: `second_client.bat`, does a second copy of the game reach the lobby |
 | S4 extra growth | What do `/extra/growth` and `/static/db/PLAYER_EXTRA_GROWTH` do, and can they carry Story Mode training? | the shape and the effect are read from the client | **yes** (read 2026-12-26, seen in a League match 2027-01-01, below) |
 | S5 Docker | Does CNNB886 run Linux containers? | `docker info` | **yes** (2026-12-26, roadmap section 5) |
 

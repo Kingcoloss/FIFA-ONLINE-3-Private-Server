@@ -4,10 +4,10 @@ _Updated 2027-01-01. Status: the Python server (`play.bat`) is what the user pla
 3Sea client; it lives on the branch `develop`. Rank no longer quits at 5 minutes (user confirmed
 2026-12-25), and League still plays to its end with that fix (2026-12-27). Open there: one Rank match
 with no result and a crash (2026-12-17), one crash after a draft pack (2026-11-08). The rewrite in
-.NET 10 is in phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI)
+.NET 10 has finished phase A on the branch `dotnet-version`: the base (solution, PostgreSQL, container, CI)
 is merged (PR #3); a Rank and a League match are recorded as golden data; spikes S1, S2, S4 and S5 are
-answered yes, each seen with the real client; S3 (two clients) is open
-([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable
+answered yes, each seen with the real client; the user put S3 (two clients) off to phase F. Next is
+phase B, the first playable part ([phase-a-spikes.md](phase-a-spikes.md), [dotnet-roadmap.md](dotnet-roadmap.md)). It is not playable
 yet._
 
 You are reading the page of the branch `dotnet-version`. That branch has no Python: every `*.py`,
@@ -39,7 +39,7 @@ table row it affects, and any older line that now says otherwise).
 |---|---|---|
 | Python server: `play.bat` = `prepare.py`, then `start_all.py` (`http_config.py` on 443, `messenger.py` 28002/28003, admin page 8088, PvP relay udp 28010), then the launcher | what the user plays on, from `C:\MyProjects\FO3-SoloServer` | [3sea-client.md](3sea-client.md) |
 | .NET 10 host on `develop`: `play_dotnet.bat`, `dotnetVersion/` | Phase 1 done (PR #1, merged 2026-11-09 as `cebc102`): TLS front, YARP forward to Python, fallback counter, golden recorder, messenger, `PyRandom` port. It ends there: the rewrite goes on in `dotnet-version` | `dotnetVersion/README.md` on `develop` |
-| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A under way: the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, 30 tests, CI (PR #3, merged 2026-12-26). No game endpoint is ported (phase B), so the client cannot play on it | [../README.md](../README.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
+| Rewrite | decided 2026-12-26: .NET 10 for server and launcher, PostgreSQL through EF Core/Npgsql, launcher in MAUI Blazor (Rust dropped), Clean Architecture, no Python called on the new branch. Roadmap drafted 2026-12-26 and the user's answers recorded (branch `dotnet-version`, Solo or Private deploy mode, Internet play, save moves to PostgreSQL, Story Mode cards written into the client's card data). Phase A done except S3 (put off to phase F): the .NET server runs by itself in a container with PostgreSQL 18, `Fo3:Mode` Solo or Private, 30 tests, CI (PR #3, merged 2026-12-26). No game endpoint is ported (phase B), so the client cannot play on it | [../README.md](../README.md), [dotnet-roadmap.md](dotnet-roadmap.md) |
 
 ## Game features with the 3Sea client
 
@@ -74,7 +74,7 @@ the client folder) split from a containerised server. Work for item 4 goes on a 
 `develop`, not on `develop` itself. Item 4's roadmap is drafted
 ([dotnet-roadmap.md](dotnet-roadmap.md): protocol, multiplayer, Story Mode, container and
 launcher, phases A to G); the user answered its questions and accepted it on 2026-12-26. Phase A
-is under way on the branch `dotnet-version`.
+is done on the branch `dotnet-version`, except spike S3, which the user put off to phase F.
 
 ## Decisions kept
 
@@ -90,6 +90,7 @@ is under way on the branch `dotnet-version`.
 | 2026-12-26 | The admin port (8088) is separate from the game's port, plain http, published on loopback only | it must never be public, and in a container the game port cannot tell a local caller from a remote one |
 | 2026-12-26 | PostgreSQL 18, EF Core 10 (not 11) | EF Core 10 goes with .NET 10; 18 is the newest major with a year of fixes |
 | 2026-12-26 | Rewrite in .NET 10 for both server and launcher: PostgreSQL through EF Core/Npgsql, MAUI Blazor launcher; Rust dropped (user's choice on the decision card, the recommended option) | builds on the tested `dotnetVersion/` code (PRNG, messenger, proxy); the SDK is on the PC; the protocols do not force a language |
+| 2027-01-01 | Spike S3 (two clients in one match) waits until the start of phase F | user's choice; only phase F needs the answer |
 
 ## Risk register
 
@@ -103,7 +104,7 @@ is under way on the branch `dotnet-version`.
 | In a container every player may seem to come from one address (Docker's gateway), so users cannot be told apart by client IP | unknown | low | not needed: spike S1 tells them apart by cookie | closed |
 | `develop`'s Python server and the container both want port 443 | high | low | run one at a time, or give the container 127.0.0.2 (`FO3_BIND`) | accepted |
 | Docker cannot run on the user's PC (CNNB886) for the containerised server | low | medium | checked 2026-12-26 (read-only): Windows 11, WSL2, Docker Desktop 4.103 / Engine 29.10.2 runs Linux containers; .NET SDK 10.0.405 and the maui-windows workload are installed | closed |
-| Two clients do not stay in sync through our relay (real multiplayer never tried: today's PvP matches hold one user) | unknown | high | roadmap spike M0 in phase A; fallback: async matches against another user's club | open |
+| Two clients do not stay in sync through our relay (real multiplayer never tried: today's PvP matches hold one user) | unknown | high | roadmap spike M0 (S3), put off by the user to the start of phase F; fallback: async matches against another user's club | open, known late |
 | The client sends no per-user identity after sign-in | low | high | spike S1 (recorded 2026-12-27): it returns the cookie set at sign-in on every later API request, and sends its value to the messenger when it is named `connect.sid` | closed |
 | A rewrite breaks what the client expects | medium | high | golden recordings and the fallback counter (Phase 1) as the reference before switching | open |
 | Docs go stale across threads | medium | medium | this page is updated with every state change | open |
