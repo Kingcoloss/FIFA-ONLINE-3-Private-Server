@@ -32,5 +32,7 @@ jobs:
           curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 2 http://127.0.0.1:8088/health
           test "$(curl --fail --silent --insecure https://127.0.0.1/static/db/PLAYLIMIT)" = "$(cat responses/static_db_PLAYLIMIT.json)"
           test "$(curl --fail --silent --insecure https://127.0.0.1/publisher/garena/sign --data '{}' | cut -c1-14)" = '{"result":"ok"'
+          # the image has what reads the client's card database: it says that this is none
+          curl --silent --upload-file README.md http://127.0.0.1:8088/clientdata/fifadb.sqlite | grep 'not a database'
       - if: failure()
         run: docker compose logs

@@ -57,10 +57,7 @@ public static class StartEndpoints
         // no boosted players; an expired table would be asked for again and read while null
         game.Map("/static/db/LIVEBOOST", (IClock clock) => Reply.Json(new JsonObject
         {
-            ["weekid"] = 0, ["expiretime"] = W3c(clock.UtcNow.AddDays(365)), ["liveplayers"] = new JsonObject(),
+            ["weekid"] = 0, ["expiretime"] = ClubShapes.W3c(clock.UtcNow.AddDays(365)), ["liveplayers"] = new JsonObject(),
         }));
     }
-
-    /// <summary>A date as the game's W3C parser takes it.</summary>
-    internal static string W3c(DateTimeOffset t) => t.UtcDateTime.ToString("yyyy-MM-dd'T'HH:mm:ss'.000Z'");
 }
