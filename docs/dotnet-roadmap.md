@@ -1,10 +1,11 @@
 # Roadmap: .NET 10 private server (plan item 4)
 
-_Updated 2027-01-01. Status: **accepted by the user; phase A under way** on the branch
+_Updated 2027-01-01. Status: **accepted by the user; phase A done except S3**, on the branch
 `dotnet-version`: clean-out, solution, `compose.yaml` with PostgreSQL and CI are built and merged
 (PR #3). Spikes answered yes: S1 identity, S2 TLS (section 2), S4 extra growth (section 4), S5 Docker
-on CNNB886 (section 5). A Rank and a League match are recorded as golden data. Open: S3 = M0 (two
-clients) ([phase-a-spikes.md](phase-a-spikes.md)). Written from
+on CNNB886 (section 5). A Rank and a League match are recorded as golden data. The user put S3 =
+M0 (two clients) off to the start of phase F ([phase-a-spikes.md](phase-a-spikes.md)). Next: phase
+B. Written from
 `develop` at `44d2217` (local PC, 2 docs commits ahead of GitHub at the time). Estimates in this
 page are guesses, marked "(guess)". Every claim is marked either **seen** (in the code, logs or
 client data, with the place) or **assumed** (not checked)._
@@ -48,7 +49,7 @@ branches, Conventional Commits, and a `CHANGELOG.md` started on that branch.
 
 Conclusion: every protocol known so far is portable to .NET, and Phase 1 already ran TLS and the
 messenger in .NET with the real client. Identity (S1) and the TLS offer (S2) are answered; what is
-open is a match between two clients (S3 = M0).
+open is a match between two clients (S3 = M0, put off to phase F).
 
 ## 3. Multiplayer (solo server to private server)
 
@@ -81,7 +82,7 @@ open is a match between two clients (S3 = M0).
 
 **Order of work:**
 
-1. M0 spike (early, phase A): two clients, real session with two named users, relay forwarding
+1. M0 spike (first step of phase F; planned for phase A, put off by the user 2027-01-01): two clients, real session with two named users, relay forwarding
    with logs. Pass = both see the kick-off and the same score after 2 minutes.
 2. M1 accounts: one PostgreSQL schema for many accounts from phase B on, even while one person
    plays, so the database is not redone later. Launcher login gives each account its own token,
@@ -253,12 +254,12 @@ Client-editing tools (`wc_menu.py`, `fo4_season.py`, ...) are not ported unless 
 
 | Phase | What | Check (acceptance) | Size (guess) |
 |---|---|---|---|
-| A. Base and spikes | branch, clean-out, solution, `compose.yaml` with PostgreSQL, CI build; golden recordings of a full session on `develop` (`play_dotnet.bat` with `--Fo3:Golden:RecordDir`, headers added); spikes S1 identity, S2 TLS ClientHello (Wireshark), S3 = M0 two-client relay, S4 extra growth (S5 Docker on CNNB886: done, works) | each spike has a written yes/no with evidence in `docs/` | 1–2 weeks |
+| A. Base and spikes | branch, clean-out, solution, `compose.yaml` with PostgreSQL, CI build; golden recordings of a full session on `develop` (`play_dotnet.bat` with `--Fo3:Golden:RecordDir`, headers added); spikes S1 identity, S2 TLS ClientHello (Wireshark), S4 extra growth, S5 Docker on CNNB886 (S3 = M0 two-client relay moved to F) | each spike has a written yes/no with evidence in `docs/`: met 2027-01-01 | 1–2 weeks |
 | B. Core playable | sign-in, lobby, squad, VS COM and League match to `/end`, Shop basics; accounts schema; `state.json` import; a minimal launcher that starts the game | the user plays a League match on the branch with no Python running | 4–6 weeks |
 | C. Parity | the rest of the 238 handled endpoints by group: Market, trades, Cup, Rank vs virtual managers, World Cup, packs, upgrades, staff, items | golden test per endpoint; the fallback list from real play is empty for what `develop` handles | 8–12 weeks |
 | D. Launcher | full MAUI Blazor launcher and server console (replaces `admin.py`) | WCAG 2.2 AA check; every state; picks the client folder | 3–5 weeks, can run beside C |
 | E. Container | catalog upload, pictures volume, PvP port (image, compose, certificate and `Fo3:Mode` came with phase A) | `docker compose up` on CNNB886, then a match in Solo mode | 1–2 weeks |
-| F. Multiplayer | M1–M4 from section 3; Private mode; Internet set-up (VPN or port forwarding), sign-in hardening | two players finish a match (two clients on CNNB886, a VM, or a friend over the Internet); or, if M0 failed, an async match against another user's club | 7–11 weeks, least certain |
+| F. Multiplayer | M0 (spike S3) first, then M1–M4 from section 3; Private mode; Internet set-up (VPN or port forwarding), sign-in hardening | two players finish a match (two clients on CNNB886, a VM, or a friend over the Internet); or, if M0 failed, an async match against another user's club | 7–11 weeks, least certain |
 | G. Story Mode | spec, Domain rules, launcher screens, client data patch in the launcher (from `fo4_season.py`'s method), data version check | a created player trains, the launcher rewrites the card, and the player plays a match with those stats and that name | 5–8 weeks, less if the server can send the player (section 4) |
 
 Total (guess): 29–46 weeks of work sessions. The earlier guess for parity alone was 14–20 weeks.
@@ -266,8 +267,9 @@ Total (guess): 29–46 weeks of work sessions. The earlier guess for parity alon
 Why this order and not the order of the user's list: the rewrite comes first as asked. The
 container and launcher pieces needed to start the game without Python come early (a minimal
 launcher in B), because the branch may not call Python. The accounts schema is built for many
-users from B, so multiplayer (F) does not redo the database. The relay spike runs in A, because
-if it fails, F changes shape and the user should know before months of work.
+users from B, so multiplayer (F) does not redo the database. The relay spike was planned for A,
+so that the user would know early whether F changes shape; the user put it off on 2027-01-01. Nothing
+in B to E or in G waits for it, so only F's size stays uncertain until then.
 
 The branch is not playable until B passes; `develop` stays the version to play. Fixes made on
 `develop` in the meantime are listed and ported to the branch.
@@ -276,7 +278,7 @@ The branch is not playable until B passes; `develop` stays the version to play. 
 
 | Risk | Likelihood | Impact | Treatment | Status |
 |---|---|---|---|---|
-| Two clients do not stay in sync through our relay | unknown | high | spike M0 in phase A; fallback async matches | open |
+| Two clients do not stay in sync through our relay | unknown | high | spike M0 as the first step of phase F (put off 2027-01-01); fallback async matches | open, known late |
 | The client sends no per-user identity after sign-in | low | high | spike S1 (2026-12-27): it returns the cookie set at sign-in, and sends its value to the messenger when it is named `connect.sid` | closed |
 | Two clients cannot run on one PC, and there is no second PC | unknown | medium | test in M0; Hyper-V VM on CNNB886; a friend over the Internet | open |
 | Internet exposure: the client accepts any certificate, so traffic can be read in the middle | medium | medium | VPN (such as Tailscale) as the default; hashed passwords; admin API never public | open |
@@ -303,10 +305,10 @@ spec (G).
 
 - Protocol ของ client ทุกช่องที่รู้แล้วย้ายมา .NET ได้ และ Phase 1 พิสูจน์ TLS กับ messenger กับ
   client จริงแล้ว ผลบันทึก 2026-12-27: cookie ที่ server ตั้งตอน sign-in กลับมากับทุก request ของ API
-  จึงแยกผู้เล่นได้ (S1 ผ่าน) และ client ใช้ TLS 1.2 ซึ่ง container ตอบรับ (S2 ผ่าน) เหลือทดสอบสอง
-  client ในแมตช์เดียวกัน (S3)
+  จึงแยกผู้เล่นได้ (S1 ผ่าน) และ client ใช้ TLS 1.2 ซึ่ง container ตอบรับ (S2 ผ่าน) ส่วนการทดสอบสอง
+  client ในแมตช์เดียวกัน (S3) ผู้ใช้ให้เลื่อนไปทำตอนเริ่ม phase F (2027-01-01)
 - Multiplayer: ตอนนี้แมตช์ PvP เป็น session ผู้เล่นคนเดียวที่ CPU เล่นแทนคู่แข่ง relay ยังไม่เคยส่ง
-  ข้อมูลแมตช์จริง จึงต้องทดสอบสอง client ผ่าน relay ตั้งแต่ phase A ถ้าไม่ผ่าน จะเป็นการแข่งกับทีมของ
+  ข้อมูลแมตช์จริง จึงต้องทดสอบสอง client ผ่าน relay เป็นอย่างแรกของ phase F ถ้าไม่ผ่าน จะเป็นการแข่งกับทีมของ
   ผู้เล่นอีกคนที่ CPU คุม
 - Story Mode: สร้างตัวละครและวางแผนฝึกรายชั่วโมงใน launcher แล้ว launcher เขียนการ์ดของตัวละคร
   ลงฐานข้อมูลการ์ดใน client ก่อนเปิดเกม (วิธีเดียวกับ `fo4_season.py` ที่ทำได้แล้ว) จึงได้ค่าพลัง
