@@ -24,15 +24,15 @@ are never committed.
 
 | PR | What | Checked by | State |
 |---|---|---|---|
-| 1 | sign-in with the cookie `connect.sid`, sessions, constant tables, pictures | tests; the two recordings replayed: 137 and 113 answers the same, none wrong but those below | this one |
+| 1 | sign-in with the cookie `connect.sid`, sessions, constant tables, pictures | tests; the two recordings replayed: 139 and 115 answers the same, none wrong but those below | PR #6 |
 | 2 | account and save tables, `state.json` import, card catalog, managers, lobby | replay; the game reaches the lobby | |
 | 3 | squad, tactics, roles; VS COM; League up to `/end` | replay; a match in the game | |
 | 4 | Shop basics | replay; the game | |
 | 5 | minimal launcher | the game started by it: acceptance | |
 
 What still differs in the replay after PR 1, and why: times; item names of the user's own shop
-settings (PR 4); the messenger's port (the replay uses another one); the club emblem (phase C); 74 and
-95 requests nobody handles yet.
+settings (PR 4); the messenger's port (the replay uses another one); 74 and 95 requests nobody handles
+yet.
 
 ## Decisions
 
