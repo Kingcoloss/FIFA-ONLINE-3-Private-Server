@@ -29,6 +29,7 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 
 ### Fixed
 
+- The messenger wrote the game's session id into the server's log.
 - An unhandled path with a dot in it got a 404 instead of `{}`.
 - An error in an endpoint is answered with JSON and status 200, as the game needs.
 

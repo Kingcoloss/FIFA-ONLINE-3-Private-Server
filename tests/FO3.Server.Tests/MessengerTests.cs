@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.Json.Nodes;
 using FO3.Server.Messenger;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -94,5 +95,38 @@ public sealed class MessengerTests
         {
             await server.StopAsync(CancellationToken.None);
         }
+    }
+
+    /// <summary>The client signs on with the value of its cookie, which is all it takes to play as him.</summary>
+    [Fact]
+    public async Task The_session_stays_out_of_the_log()
+    {
+        var log = new Lines();
+        var server = new MessengerServer(Options.Create(new Fo3Options { Messenger = { Bind = "127.0.0.1", Port = 0 } }), log);
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        await server.StartAsync(stop.Token);
+        await server.Listening;
+        try
+        {
+            using var tcp = new TcpClient();
+            await tcp.ConnectAsync(IPAddress.Loopback, server.Port, stop.Token);
+            foreach (var cmd in (string[])["auth", "signon", "unheard of", "ping"])
+                await tcp.GetStream().WriteAsync(MessengerCodec.Encode(new JsonObject { ["cmd"] = cmd, ["sessionid"] = "s3cret" }), stop.Token);
+            while ((string?)(await ReadFrame(tcp.GetStream()))!["cmd"] != "ping") { }
+        }
+        finally
+        {
+            await server.StopAsync(CancellationToken.None);
+        }
+        Assert.Contains(log, l => l.Contains("signon"));
+        Assert.DoesNotContain(log, l => l.Contains("s3cret"));
+    }
+
+    private sealed class Lines : System.Collections.Concurrent.ConcurrentQueue<string>, ILogger<MessengerServer>
+    {
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+            Enqueue(formatter(state, exception));
     }
 }
