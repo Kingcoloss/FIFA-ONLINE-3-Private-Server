@@ -8,7 +8,19 @@ The `dotnet-version` branch, newest first. Format: [Keep a Changelog](https://ke
 
 - Sign-in: a session in the cookie `connect.sid`, kept in PostgreSQL as its hash (`sessions`).
 - The answers that never change, as files in `responses/`, and the game's pictures.
+- The save in PostgreSQL (`saves`, `managers`, `cards`), one change at a time per account. Admin port:
+  `PUT /save` brings in the Python server's `state.json` with nothing lost, `GET /save` takes it out.
+- The client's cards, formations and stadiums, sent to `PUT /clientdata/<file>` on the admin port.
+- Managers: list, create (with the picked players), delete and restore, choose.
+- The lobby: `/coach/me` with squad, team colors and ratings, the account and its options, stadiums,
+  team colors, club lists.
 - `FO3_ADDRESS`: the address the game is told to use for the messenger.
+
+### Changed
+
+- The menus of what is not ported yet (Cup, Rank, friendlies, Market, clubs, upgrades, trades, staff, Shop,
+  items, missions) are hidden in the game: `features` in `responses/account_base.json`.
+- The admin port answers only to `localhost` and `127.0.0.1` as its name.
 
 ### Fixed
 

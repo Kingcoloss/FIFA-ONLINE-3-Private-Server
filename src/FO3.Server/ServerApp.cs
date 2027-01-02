@@ -2,8 +2,10 @@ using System.Net;
 using FO3.Application.Abstractions;
 using FO3.Application.Accounts;
 using FO3.Infrastructure;
+using FO3.Infrastructure.Catalog;
 using FO3.Infrastructure.Persistence;
 using FO3.Infrastructure.Security;
+using FO3.Server.Admin;
 using FO3.Server.Fallback;
 using FO3.Server.Game;
 using FO3.Server.Messenger;
@@ -19,7 +21,8 @@ namespace FO3.Server;
 /// </summary>
 public static class ServerApp
 {
-    public static WebApplication Build(string[] args)
+    /// <param name="replace">Last word on the services: a test's clock.</param>
+    public static WebApplication Build(string[] args, Action<IServiceCollection>? replace = null)
     {
         // appsettings.json next to the binaries, whatever folder `dotnet run` starts in
         var builder = WebApplication.CreateBuilder(new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory });
@@ -45,9 +48,12 @@ public static class ServerApp
         builder.Services.AddScoped<SignIn>();
         builder.Services.AddSingleton(new ResponseFiles(RootPath(Path.Combine(o.Data, "responses"))));
         builder.Services.AddSingleton(new Pictures(RootPath(o.Data)));
+        builder.Services.AddSingleton(new ClientData(RootPath(o.ClientData)));
         builder.Services.AddSingleton<FallbackMonitor>();
         builder.Services.AddSingleton<MessengerServer>();
         builder.Services.AddHostedService(sp => sp.GetRequiredService<MessengerServer>());
+
+        replace?.Invoke(builder.Services);
 
         var app = builder.Build();
         app.MapWhen(ctx => !ctx.Request.IsHttps, MapAdmin); // the game's port is always https, the admin port never
@@ -56,6 +62,9 @@ public static class ServerApp
         app.UseRouting(); // after the admin branch, or the fallback below would answer there too
         app.MapStart();
         app.MapTables();
+        app.MapManagers();
+        app.MapLobby(app.Services.GetRequiredService<ResponseFiles>());
+        app.MapSwitchedOff();
         app.MapFallback("{*path}", GenericAnswer); // the default pattern leaves out a path with a dot
         return app;
     }
@@ -95,15 +104,18 @@ public static class ServerApp
         await scope.ServiceProvider.GetRequiredService<EnsureSoloAccount>().RunAsync(mode, ct);
     }
 
-    private static void MapAdmin(IApplicationBuilder admin) => admin.UseRouting().UseEndpoints(e =>
+    private static void MapAdmin(IApplicationBuilder admin) => admin.Use(AdminEndpoints.OnlyLocal).UseRouting().UseEndpoints(e =>
     {
-        e.MapGet("/health", async (Fo3DbContext db, IOptions<Fo3Options> o, CancellationToken ct) =>
+        // clientData false: the game gets no further than its sign-in until PUT /clientdata/fifadb.sqlite
+        e.MapGet("/health", async (Fo3DbContext db, IOptions<Fo3Options> o, ClientData client, CancellationToken ct) =>
         {
             var database = await db.Database.CanConnectAsync(ct);
-            return Results.Json(new { mode = o.Value.Mode.ToString(), database },
+            return Results.Json(new { mode = o.Value.Mode.ToString(), database, clientData = client.Current is not null },
                 statusCode: database ? StatusCodes.Status200OK : StatusCodes.Status503ServiceUnavailable);
         });
         e.MapGet("/fallbacks", (FallbackMonitor m) => m.Snapshot());
+        e.MapClientData();
+        e.MapSave();
     });
 
     /// <summary>
