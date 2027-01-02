@@ -81,19 +81,19 @@ public sealed class MessengerServer(IOptions<Fo3Options> options, ILogger<Messen
                     buf.SetLength(0);
                     buf.Write(rest);
 
-                    JsonNode? msg;
+                    JsonNode? msg = null;
                     try
                     {
-                        msg = type == MessengerCodec.JsonType
-                            ? MessengerCodec.Decode(body)
-                            : new JsonObject { ["raw"] = Convert.ToHexStringLower(body), ["type"] = type };
+                        if (type == MessengerCodec.JsonType)
+                            msg = MessengerCodec.Decode(body);
                     }
                     catch (Exception e)
                     {
-                        msg = new JsonObject { ["undecodable"] = Convert.ToHexStringLower(body), ["error"] = e.Message };
+                        log.LogWarning("a frame of type {Type} with {Length} bytes that cannot be read: {Error}", type, len, e.Message);
                     }
-                    if ((string?)(msg as JsonObject)?["cmd"] != "ping")
-                        log.LogInformation("<- {Message}", msg?.ToJsonString());
+                    // the command only: auth and signon carry the session, which is as good as a password
+                    if ((msg as JsonObject)?["cmd"]?.ToString() is { } cmd and not "ping")
+                        log.LogInformation("<- {Command}", cmd);
                     foreach (var reply in MessengerCodec.Replies(msg))
                     {
                         await Send(s, MessengerCodec.Encode(reply), stop);

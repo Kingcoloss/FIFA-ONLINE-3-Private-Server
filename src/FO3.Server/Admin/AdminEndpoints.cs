@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Http.Metadata;
 namespace FO3.Server.Admin;
 
 /// <summary>
-/// What the server's owner (today) and the launcher (PR 5 of phase B) do on the admin port: bring
+/// What the server's owner (today) and the launcher (PR 6 of phase B) do on the admin port: bring
 /// the client's data, and take the save in and out.
 /// </summary>
 public static class AdminEndpoints

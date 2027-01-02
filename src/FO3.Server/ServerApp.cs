@@ -1,6 +1,8 @@
 using System.Net;
+using System.Security.Cryptography;
 using FO3.Application.Abstractions;
 using FO3.Application.Accounts;
+using FO3.Domain.Randomness;
 using FO3.Infrastructure;
 using FO3.Infrastructure.Catalog;
 using FO3.Infrastructure.Persistence;
@@ -21,7 +23,7 @@ namespace FO3.Server;
 /// </summary>
 public static class ServerApp
 {
-    /// <param name="replace">Last word on the services: a test's clock.</param>
+    /// <param name="replace">Last word on the services: a test's clock and dice.</param>
     public static WebApplication Build(string[] args, Action<IServiceCollection>? replace = null)
     {
         // appsettings.json next to the binaries, whatever folder `dotnet run` starts in
@@ -49,6 +51,8 @@ public static class ServerApp
         builder.Services.AddSingleton(new ResponseFiles(RootPath(Path.Combine(o.Data, "responses"))));
         builder.Services.AddSingleton(new Pictures(RootPath(o.Data)));
         builder.Services.AddSingleton(new ClientData(RootPath(o.ClientData)));
+        builder.Services.AddSingleton<PlayTime>();
+        builder.Services.AddSingleton<Func<PyRandom>>(() => new PyRandom(RandomNumberGenerator.GetString("0123456789abcdef", 32)));
         builder.Services.AddSingleton<FallbackMonitor>();
         builder.Services.AddSingleton<MessengerServer>();
         builder.Services.AddHostedService(sp => sp.GetRequiredService<MessengerServer>());
@@ -63,7 +67,12 @@ public static class ServerApp
         app.MapStart();
         app.MapTables();
         app.MapManagers();
-        app.MapLobby(app.Services.GetRequiredService<ResponseFiles>());
+        var files = app.Services.GetRequiredService<ResponseFiles>();
+        var rules = new GameRules(files);
+        app.MapLobby(files);
+        app.MapSquad();
+        app.MapLeague(rules);
+        app.MapMatch(rules);
         app.MapSwitchedOff();
         app.MapFallback("{*path}", GenericAnswer); // the default pattern leaves out a path with a dot
         return app;

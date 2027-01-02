@@ -1,14 +1,13 @@
 using System.Text.Json.Nodes;
 using FO3.Domain.Cards;
 using FO3.Domain.Clubs;
+using FO3.Domain.Matches;
 
 namespace FO3.Server.Game;
 
 /// <summary>What the game asks on its way into the lobby and while it stands there.</summary>
 public static class LobbyEndpoints
 {
-    private static readonly int[] TimesOfDay = [1, 3], Weathers = [0, 1, 2, 3]; // day, night; clear, rain, snow, overcast
-
     public static void MapLobby(this IEndpointRouteBuilder game, ResponseFiles files)
     {
         var account = (JsonObject)JsonNode.Parse(files["account_base"])!;
@@ -34,7 +33,7 @@ public static class LobbyEndpoints
 
         game.MapRead("/stadium/list", t => Stadiums.Playable.Select(id => new
         {
-            id, name = t.Data.Stadiums.NameOf(id), todWeatherAvailables = TimesOfDay.ToDictionary(tod => tod, _ => Weathers),
+            id, name = t.Data.Stadiums.NameOf(id), todWeatherAvailables = MatchSettings.TimesOfDay.ToDictionary(tod => tod, _ => MatchSettings.Weathers),
         }).OrderBy(s => s.name.ToLowerInvariant(), StringComparer.Ordinal));
         game.MapRead("/stadium/{id:int}", t => ClubShapes.Stadium(t.Data, t.Number("id")));
 

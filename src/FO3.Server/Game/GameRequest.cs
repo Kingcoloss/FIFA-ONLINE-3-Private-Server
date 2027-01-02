@@ -23,6 +23,8 @@ public sealed record GameRequest(string Method, JsonObject Body)
     }
 
     public int? Int(string name) => Body[name] is JsonValue v && v.TryGetValue(out int n) ? n : null;
+    /// <summary>A switch that is on unless the request turns it off.</summary>
+    public bool IsOn(string name) => Body[name]?.GetValueKind() is not JsonValueKind.False;
     public string Text(string name) => Body[name] is JsonValue v && v.TryGetValue(out string? text) ? text : "";
     public IReadOnlyList<int> Ints(string name) => [.. (Body[name] as JsonArray ?? []).OfType<JsonValue>().Where(v => v.TryGetValue(out int _)).Select(v => v.GetValue<int>())];
 
